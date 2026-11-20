@@ -1,13 +1,22 @@
 import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
+import { useAnchoredPanel } from '../lib/anchoredPanel'
 import type { ScanGap } from '../lib/types'
 
 // Models chip + anchored popover: which models fed a play's fair value.
 export function ModelsPopover({ g }: { g: ScanGap }) {
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLSpanElement>(null)
+  // Fixed, viewport-clamped and portalled to <body>: the absolute panel ran
+  // off the bottom of the window, and the play card clipped it.
+  const { anchorRef, panelRef, style } = useAnchoredPanel<HTMLButtonElement, HTMLDivElement>(open, { align: 'start' })
   useEffect(() => {
     if (!open) return
-    const onDown = (e: MouseEvent) => { if (!ref.current?.contains(e.target as Node)) setOpen(false) }
+    const onDown = (e: MouseEvent) => {
+      const t = e.target as Node
+      if (ref.current?.contains(t) || panelRef.current?.contains(t)) return
+      setOpen(false)
+    }
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false) }
     document.addEventListener('mousedown', onDown)
     document.addEventListener('keydown', onKey)
@@ -15,7 +24,7 @@ export function ModelsPopover({ g }: { g: ScanGap }) {
       document.removeEventListener('mousedown', onDown)
       document.removeEventListener('keydown', onKey)
     }
-  }, [open])
+  }, [open, panelRef])
 
   const d = g.model_diagnostics
   const fired = Object.entries(d?.fired ?? {})
@@ -28,12 +37,12 @@ export function ModelsPopover({ g }: { g: ScanGap }) {
   const label = g.sharp_only ? 'Sharp only' : `Models ${fired.length}/${total}`
   return (
     <span className="pop" ref={ref}>
-      <button type="button" className={`chip chip-btn chip-${tone}`} aria-expanded={open} aria-haspopup="dialog"
+      <button ref={anchorRef} type="button" className={`chip chip-btn chip-${tone}`} aria-expanded={open} aria-haspopup="dialog"
         onClick={e => { e.stopPropagation(); setOpen(o => !o) }}>
         <span className="chip-dot" />{label}<span className="chip-caret">▾</span>
       </button>
-      {open && (
-        <div className="pop-panel" role="dialog" aria-label="Model diagnostics">
+      {open && createPortal(
+        <div ref={panelRef} style={style} className="pop-panel" role="dialog" aria-label="Model diagnostics">
           <div className="pop-head">Blend inputs</div>
           <div className="pop-sources">{g.model_sources || 'no sources'}</div>
           {g.sharp_only && (
@@ -59,7 +68,8 @@ export function ModelsPopover({ g }: { g: ScanGap }) {
               </li>
             ))}
           </ul>
-        </div>
+        </div>,
+        document.body,
       )}
     </span>
   )

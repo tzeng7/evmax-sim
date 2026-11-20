@@ -36,8 +36,9 @@
 .chip-btn.chip-warn { text-transform: none; letter-spacing: 0.02em; }
 
 .pop-panel {
-  position: absolute; top: calc(100% + 8px); left: 0; z-index: 40;
-  width: 300px; max-width: calc(100vw - 48px); padding: 12px 12px 8px;
+  /* Placed by useAnchoredPanel (position: fixed, viewport-clamped, portalled). */
+  z-index: 40;
+  width: 300px; max-width: calc(100vw - 32px); padding: 12px 12px 8px;
   background: var(--elevated); border: 1px solid var(--border); border-radius: var(--radius);
   box-shadow: var(--shadow-lg); white-space: normal; text-align: left; cursor: default;
   animation: popIn .16s var(--ease-out) both; transform-origin: top left;
@@ -56,11 +57,7 @@
 .pop-row.bad .pop-ico { color: var(--red); }
 .pop-row.bad .pop-name { color: var(--text-dim); }
 
-/* Phone: the models popover becomes an in-flow block so it cannot clip. */
 @media (max-width: 640px) {
   .scan-tools { justify-content: flex-start; }
-  .pop { display: contents; }
-  .mkt-meta { position: relative; }
-  .pop-panel { position: static; width: 100%; max-width: none; flex-basis: 100%; margin-top: 4px; }
 }
 @media (prefers-reduced-motion: reduce) { .pop-panel { animation: none; } }
