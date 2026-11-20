@@ -160,6 +160,10 @@ def record_maker_fill(
            WHERE market_id = ?""",
         (now_str, fill_prob, stake_amt, market_id),
     )
+    # A logged resting order on this row is now filled (Portfolio → Positions).
+    from evmax.agents.cleanup.limit_orders import mark_order_filled
+
+    mark_order_filled(conn, market_id)
 
     return MakerFillResult(
         market_id=market_id,

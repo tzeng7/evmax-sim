@@ -1,0 +1,66 @@
+/* Plays toolbar, chips and the models popover (shared with book.css). */
+
+.scan-tools { display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; flex: 1 1 auto; justify-content: flex-end; }
+.scan-filters, .scan-btns { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.scan-filters input[type="date"], .scan-filters select { height: 30px; padding: 4px 28px 4px 10px; font-size: 11.5px; }
+.scan-filters input[type="date"] { padding-right: 10px; }
+.scan-late { display: inline-flex; align-items: center; gap: 7px; font-size: 11.5px; color: var(--muted); cursor: pointer; user-select: none; }
+.btn-verify { border-color: var(--amber-line); color: var(--amber); }
+
+/* Chips */
+.chip {
+  display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 9px;
+  border-radius: 999px; border: 1px solid var(--border); background: var(--panel);
+  font: 600 10.5px/1 var(--sans); letter-spacing: 0.02em; color: var(--text-dim); white-space: nowrap;
+}
+.chip-sector { text-transform: uppercase; letter-spacing: 0.05em; color: var(--text); background: var(--elevated); }
+.chip-blue { background: rgba(97, 175, 239, 0.12); border-color: rgba(97, 175, 239, 0.32); color: #6fb6f2; }
+.chip-warn { background: rgba(224, 179, 65, 0.12); border-color: rgba(224, 179, 65, 0.34); color: var(--yellow); text-transform: uppercase; }
+.chip-maker { background: rgba(198, 120, 221, 0.13); border-color: rgba(198, 120, 221, 0.36); color: #c68ae0; text-transform: uppercase; letter-spacing: 0.05em; }
+.chip-venue { padding-left: 6px; }
+.chip-time { font-weight: 500; color: var(--muted); }
+.chip-tip.tip-pick { background: var(--green-soft); border-color: var(--amber-line); color: var(--green); }
+.chip-tip.tip-late { background: rgba(224, 179, 65, 0.12); border-color: rgba(224, 179, 65, 0.34); color: var(--yellow); }
+.chip-tip { font-variant-numeric: tabular-nums; }
+
+/* Models chip + popover */
+.pop { position: relative; display: inline-flex; }
+.chip-btn { cursor: pointer; font-family: var(--sans); transition: border-color .15s var(--ease-out), background .15s var(--ease-out); }
+.chip-btn:hover { border-color: var(--amber-line); color: var(--text); }
+.chip-btn:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--amber-soft); }
+.chip-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); flex: none; }
+.chip-caret { font-size: 9px; opacity: 0.7; }
+.chip-ok .chip-dot { background: var(--green); }
+.chip-mix .chip-dot { background: var(--yellow); }
+.chip-warn .chip-dot { background: var(--yellow); }
+.chip-btn.chip-warn { text-transform: none; letter-spacing: 0.02em; }
+
+.pop-panel {
+  position: absolute; top: calc(100% + 8px); left: 0; z-index: 40;
+  width: 300px; max-width: calc(100vw - 48px); padding: 12px 12px 8px;
+  background: var(--elevated); border: 1px solid var(--border); border-radius: var(--radius);
+  box-shadow: var(--shadow-lg); white-space: normal; text-align: left; cursor: default;
+  animation: popIn .16s var(--ease-out) both; transform-origin: top left;
+}
+@keyframes popIn { from { opacity: 0; transform: translateY(-4px) scale(.98); } to { opacity: 1; transform: none; } }
+.pop-head { font: 700 10px/1 var(--sans); letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); }
+.pop-sources { margin-top: 6px; font-size: 11px; line-height: 1.45; color: var(--text-dim); overflow-wrap: anywhere; }
+.pop-note { margin-top: 8px; padding: 7px 9px; border-radius: var(--radius-xs); background: rgba(224, 179, 65, 0.09); color: var(--yellow); font-size: 11px; line-height: 1.4; }
+.pop-list { list-style: none; margin: 10px 0 0; padding: 0; }
+.pop-row { display: grid; grid-template-columns: 16px 1fr auto; gap: 8px; align-items: baseline; padding: 6px 0; border-top: 1px solid var(--border-soft); font-size: 12px; color: var(--text); }
+.pop-ico { font-weight: 800; font-size: 11px; text-align: center; }
+.pop-name { font-weight: 600; overflow-wrap: break-word; }
+.pop-detail { font-size: 11px; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; max-width: 150px; overflow-wrap: anywhere; }
+.pop-row.ok .pop-ico { color: var(--green); }
+.pop-row.warn .pop-ico { color: var(--yellow); }
+.pop-row.bad .pop-ico { color: var(--red); }
+.pop-row.bad .pop-name { color: var(--text-dim); }
+
+/* Phone: the models popover becomes an in-flow block so it cannot clip. */
+@media (max-width: 640px) {
+  .scan-tools { justify-content: flex-start; }
+  .pop { display: contents; }
+  .mkt-meta { position: relative; }
+  .pop-panel { position: static; width: 100%; max-width: none; flex-basis: 100%; margin-top: 4px; }
+}
+@media (prefers-reduced-motion: reduce) { .pop-panel { animation: none; } }

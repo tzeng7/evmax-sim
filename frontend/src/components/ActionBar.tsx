@@ -139,7 +139,7 @@ export function ActionBar({ bankrollStr, setBankrollStr, kelly, setKelly, onScan
         bankroll_venue: bankrollVenue || undefined,
       })
       // The server may have re-sized the bankroll from a live venue balance.
-      // Adopt the value it actually used so ScanResults sizes stakes against the
+      // Adopt the value it actually used so Plays sizes stakes against the
       // same number, and reflect it back into the input.
       const usedBankroll = typeof data.bankroll === 'number' ? data.bankroll : bankroll
       if (typeof data.bankroll === 'number' && data.bankroll !== bankroll) {

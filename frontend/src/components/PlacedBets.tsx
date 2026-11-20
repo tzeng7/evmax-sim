@@ -11,9 +11,11 @@ interface Props {
   bets: Bet[]
   toast: (msg: string, type?: 'info' | 'ok' | 'err', opts?: ToastOptions) => void
   onChanged: () => void
+  // Inside Portfolio → Positions: no panel chrome, the tab is the title.
+  embedded?: boolean
 }
 
-export function PlacedBets({ bets, toast, onChanged }: Props) {
+export function PlacedBets({ bets, toast, onChanged, embedded = false }: Props) {
   const [sector, setSector] = useState('')
   const [edits, setEdits] = useState<Record<string, { odds: string; stake: string }>>({})
   const [dirty, setDirty] = useState(false)
@@ -104,9 +106,11 @@ export function PlacedBets({ bets, toast, onChanged }: Props) {
   if (!bets.length) return null
 
   return (
-    <div className="panel">
-      <div className="panel-header">
-        <h2>Placed Bets ({filtered.length})</h2>
+    <div className={embedded ? "embed" : "panel"}>
+      <div className={embedded ? "embed-head" : "panel-header"}>
+        {embedded
+          ? <span className="panel-sub">Bets you logged. Edit the price or amount if your fill differed; × removes one.</span>
+          : <h2>Placed Bets ({filtered.length})</h2>}
         <div className="actions" style={{ gap: 4 }}>
           <SectorFilter value={sector} onChange={setSector} />
           {dirty && <button className="btn btn-sm" onClick={handleSave}>Save Changes</button>}

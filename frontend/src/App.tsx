@@ -6,12 +6,10 @@ import { useToast } from './hooks/useToast'
 import { KpiCards } from './components/KpiCards'
 import { ProfitChart } from './components/ProfitChart'
 import { ActionBar } from './components/ActionBar'
-import { ScanResults } from './components/ScanResults'
-import { PlacedBets } from './components/PlacedBets'
+import { Plays } from './components/Plays'
+import { Portfolio } from './components/Portfolio'
+import { useRestingOrders } from './hooks/useRestingOrders'
 import { SectorPerformance } from './components/SectorPerformance'
-import { OpenPositions } from './components/OpenPositions'
-import { RestingOrders } from './components/RestingOrders'
-import { RecentSettled } from './components/RecentSettled'
 import { MetricsPage } from './components/MetricsPage'
 import { PromotionBoard } from './components/PromotionBoard'
 import { ProjectionsPage } from './components/ProjectionsPage'
@@ -50,11 +48,13 @@ export default function App() {
   const setPage = (p: Page) => updateRoute({ page: p })
   const setView = (v: 'all' | 'placed') => updateRoute({ view: v })
   const dash = useDashboard(page.kind === 'dashboard')
+  const resting = useRestingOrders(page.kind === 'dashboard')
+  const refreshAll = () => { void dash.refresh(); void resting.refresh() }
   const { toast, activity, ...toastProps } = useToast()
   // Top-bar slot that ActionBar portals its Scan/Resolve verbs into, so the
   // primary actions sit with navigation rather than trailing the toolbar.
   const [actionsSlot, setActionsSlot] = useState<HTMLDivElement | null>(null)
-  // Lifted to App so ScanResults can re-size stakes live when these change
+  // Lifted to App so Plays can re-size stakes live when these change
   // without forcing a re-scan. ActionBar still owns the inputs.
   const [bankrollStr, setBankrollStr] = usePersistedState('bankroll', '250')
   const [kelly, setKelly] = usePersistedState('kelly', 0.5)
@@ -163,23 +163,28 @@ export default function App() {
         {loadingDash && <DashboardSkeleton />}
         {!loadingDash && page.kind === 'dashboard' && (
           <>
-            {/* Workflow order: what to bet now -> what is on -> how it has gone. */}
-            <ScanResults
+            {/* Workflow order, like an exchange: what to bet (Plays + ticket)
+                -> what you hold or wait on (Portfolio) -> how it has gone. */}
+            <Plays
               gaps={dash.scanGaps}
+              openBets={dash.openBets}
               meta={dash.scanMeta}
               scanAt={dash.scanAt}
               bankroll={bankroll}
               kelly={kelly}
               scanKelly={dash.scanKelly}
+              resting={resting.orders}
               toast={toast}
-              onPicked={dash.refresh}
+              onChanged={refreshAll}
             />
 
-            <RestingOrders toast={toast} onChanged={dash.refresh} />
-
-            <PlacedBets bets={dash.placedBets} toast={toast} onChanged={dash.refresh} />
-
-            <OpenPositions bets={dash.openBets} scanGaps={dash.scanGaps} bankroll={bankroll} kelly={kelly} scanKelly={dash.scanKelly} toast={toast} onPicked={dash.refresh} />
+            <Portfolio
+              placed={dash.placedBets}
+              resting={resting.orders}
+              settled={dash.recent}
+              toast={toast}
+              onChanged={refreshAll}
+            />
 
             <div className="section-head">
               <h2>Performance</h2>
@@ -193,10 +198,7 @@ export default function App() {
             <KpiCards summary={summary} onOpenEval={() => setPage({ kind: 'eval' })} />
             <ProfitChart seriesAll={dash.seriesAll} seriesPlaced={dash.seriesPlaced} view={view} />
 
-            <div className="two-col">
-              <SectorPerformance sectors={dash.sectors} />
-              <RecentSettled bets={dash.recent} />
-            </div>
+            <SectorPerformance sectors={dash.sectors} />
           </>
         )}
 
