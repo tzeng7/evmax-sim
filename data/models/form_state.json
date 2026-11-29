@@ -121623,6 +121623,14 @@
     ],
     "sacramento state": [
       {
+        "date": "2026-11-28",
+        "won": false,
+        "opp": "hawaii",
+        "home": false,
+        "drew": false,
+        "margin": -3.0
+      },
+      {
         "date": "2026-11-11",
         "won": false,
         "opp": "central michigan",
@@ -121808,6 +121816,14 @@
       }
     ],
     "hawaii": [
+      {
+        "date": "2026-11-28",
+        "won": true,
+        "opp": "sacramento state",
+        "home": true,
+        "drew": false,
+        "margin": 3.0
+      },
       {
         "date": "2026-11-21",
         "won": false,
