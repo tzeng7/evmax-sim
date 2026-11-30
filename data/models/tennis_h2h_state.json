@@ -1082,7 +1082,7 @@
     },
     "felix auger aliassime|jiri lehecka": {
       "wins_a": 3,
-      "wins_b": 0
+      "wins_b": 1
     },
     "andrey rublev|holger rune": {
       "wins_a": 2,
@@ -2377,7 +2377,7 @@
       "wins_b": 1
     },
     "carlos alcaraz|daniil medvedev": {
-      "wins_a": 4,
+      "wins_a": 5,
       "wins_b": 1
     },
     "carlos alcaraz|jannik sinner": {
@@ -2385,7 +2385,7 @@
       "wins_b": 3
     },
     "daniil medvedev|frances tiafoe": {
-      "wins_a": 1,
+      "wins_a": 2,
       "wins_b": 1
     },
     "carlos alcaraz|felix auger aliassime": {
@@ -2413,7 +2413,7 @@
       "wins_b": 1
     },
     "alexander zverev|daniil medvedev": {
-      "wins_a": 1,
+      "wins_a": 2,
       "wins_b": 3
     },
     "alejandro davidovich fokina|cristian garin": {
@@ -3966,7 +3966,7 @@
     },
     "alexander zverev|carlos alcaraz": {
       "wins_a": 2,
-      "wins_b": 4
+      "wins_b": 5
     },
     "daniel altmaier|jaume munar": {
       "wins_a": 0,
@@ -4793,7 +4793,7 @@
       "wins_b": 1
     },
     "carlos alcaraz|flavio cobolli": {
-      "wins_a": 1,
+      "wins_a": 2,
       "wins_b": 0
     },
     "christopher oconnell|taro daniel": {
@@ -6325,7 +6325,7 @@
       "wins_b": 1
     },
     "alexander shevchenko|casper ruud": {
-      "wins_a": 1,
+      "wins_a": 0,
       "wins_b": 1
     },
     "bernabe zapata miralles|sebastian ofner": {
@@ -6589,7 +6589,7 @@
       "wins_b": 0
     },
     "alexander zverev|arthur fils": {
-      "wins_a": 4,
+      "wins_a": 5,
       "wins_b": 2
     },
     "laslo djere|zhizhen zhang": {
@@ -6818,7 +6818,7 @@
     },
     "laslo djere|thiago seyboth wild": {
       "wins_a": 0,
-      "wins_b": 1
+      "wins_b": 2
     },
     "dominic thiem|zhizhen zhang": {
       "wins_a": 1,
@@ -7154,7 +7154,7 @@
     },
     "ben shelton|carlos alcaraz": {
       "wins_a": 1,
-      "wins_b": 3
+      "wins_b": 4
     },
     "hubert hurkacz|miomir kecmanovic": {
       "wins_a": 0,
@@ -7661,8 +7661,8 @@
       "wins_b": 1
     },
     "otto virtanen|tomas martin etcheverry": {
-      "wins_a": 0,
-      "wins_b": 1
+      "wins_a": 1,
+      "wins_b": 0
     },
     "stan wawrinka|yoshihito nishioka": {
       "wins_a": 1,
@@ -11446,7 +11446,7 @@
     },
     "flavio cobolli|frances tiafoe": {
       "wins_a": 1,
-      "wins_b": 4
+      "wins_b": 5
     },
     "nuno borges|taylor fritz": {
       "wins_a": 0,
@@ -11866,7 +11866,7 @@
     },
     "jaume munar|thiago seyboth wild": {
       "wins_a": 1,
-      "wins_b": 0
+      "wins_b": 1
     },
     "cameron norrie|tomas barrios vera": {
       "wins_a": 1,
@@ -12253,7 +12253,7 @@
       "wins_b": 3
     },
     "alexander shevchenko|francisco cerundolo": {
-      "wins_a": 1,
+      "wins_a": 0,
       "wins_b": 3
     },
     "borna coric|jan lennard struff": {
@@ -12270,7 +12270,7 @@
     },
     "karen khachanov|thiago seyboth wild": {
       "wins_a": 1,
-      "wins_b": 0
+      "wins_b": 1
     },
     "fabian marozsan|nicolas jarry": {
       "wins_a": 1,
@@ -12494,7 +12494,7 @@
     },
     "taylor fritz|thiago seyboth wild": {
       "wins_a": 1,
-      "wins_b": 0
+      "wins_b": 1
     },
     "dominik koepfer|sebastian baez": {
       "wins_a": 0,
@@ -12598,7 +12598,7 @@
     },
     "nuno borges|thiago seyboth wild": {
       "wins_a": 0,
-      "wins_b": 2
+      "wins_b": 3
     },
     "botic van de zandschulp|rinky hijikata": {
       "wins_a": 1,
@@ -13709,7 +13709,7 @@
       "wins_b": 1
     },
     "alexander shevchenko|fabian marozsan": {
-      "wins_a": 2,
+      "wins_a": 0,
       "wins_b": 1
     },
     "alex michelsen|pavel kotov": {
@@ -13809,7 +13809,7 @@
       "wins_b": 2
     },
     "alexander shevchenko|flavio cobolli": {
-      "wins_a": 1,
+      "wins_a": 0,
       "wins_b": 1
     },
     "novak djokovic|yannick hanfmann": {
@@ -13914,7 +13914,7 @@
     },
     "pedro martinez|thiago seyboth wild": {
       "wins_a": 0,
-      "wins_b": 1
+      "wins_b": 2
     },
     "nikolas sanchez izquierdo|tomas martin etcheverry": {
       "wins_a": 0,
@@ -15109,7 +15109,7 @@
       "wins_b": 1
     },
     "carlos alcaraz|frances tiafoe": {
-      "wins_a": 1,
+      "wins_a": 2,
       "wins_b": 0
     },
     "brandon nakashima|ugo humbert": {
@@ -15674,7 +15674,7 @@
     },
     "jakub mensik|lorenzo musetti": {
       "wins_a": 0,
-      "wins_b": 1
+      "wins_b": 2
     },
     "andrey rublev|fabian marozsan": {
       "wins_a": 3,
@@ -16169,7 +16169,7 @@
       "wins_b": 0
     },
     "alexander zverev|ben shelton": {
-      "wins_a": 6,
+      "wins_a": 7,
       "wins_b": 0
     },
     "frances tiafoe|hubert hurkacz": {
@@ -16693,7 +16693,7 @@
       "wins_b": 2
     },
     "daniil medvedev|flavio cobolli": {
-      "wins_a": 2,
+      "wins_a": 3,
       "wins_b": 1
     },
     "botic van de zandschulp|jack draper": {
@@ -16822,7 +16822,7 @@
     },
     "brandon nakashima|marin cilic": {
       "wins_a": 1,
-      "wins_b": 2
+      "wins_b": 0
     },
     "bu yunchaokete|zhizhen zhang": {
       "wins_a": 0,
@@ -16897,7 +16897,7 @@
       "wins_b": 0
     },
     "marin cilic|zachary svajda": {
-      "wins_a": 1,
+      "wins_a": 0,
       "wins_b": 1
     },
     "damir dzumhur|rinky hijikata": {
@@ -16930,7 +16930,7 @@
     },
     "arthur fils|ben shelton": {
       "wins_a": 1,
-      "wins_b": 1
+      "wins_b": 2
     },
     "jack draper|ugo humbert": {
       "wins_a": 0,
@@ -18045,8 +18045,8 @@
       "wins_b": 0
     },
     "billy harris|otto virtanen": {
-      "wins_a": 1,
-      "wins_b": 0
+      "wins_a": 0,
+      "wins_b": 1
     },
     "daniel evans|tomas martin etcheverry": {
       "wins_a": 0,
@@ -18121,7 +18121,7 @@
       "wins_b": 0
     },
     "marin cilic|zizou bergs": {
-      "wins_a": 1,
+      "wins_a": 0,
       "wins_b": 1
     },
     "duje ajdukovic|joris de loore": {
@@ -18146,7 +18146,7 @@
     },
     "nuno borges|otto virtanen": {
       "wins_a": 2,
-      "wins_b": 0
+      "wins_b": 1
     },
     "emil ruusuvuori|joao sousa": {
       "wins_a": 1,
@@ -20174,7 +20174,7 @@
     },
     "camila osorio|linda noskova": {
       "wins_a": 0,
-      "wins_b": 2
+      "wins_b": 1
     },
     "alycia parks|danka kovinic": {
       "wins_a": 1,
@@ -21973,7 +21973,7 @@
       "wins_b": 1
     },
     "anna blinkova|jessica pegula": {
-      "wins_a": 0,
+      "wins_a": 1,
       "wins_b": 3
     },
     "irina camelia begu|sofia kenin": {
@@ -23294,7 +23294,7 @@
     },
     "magdalena frech|shuai zhang": {
       "wins_a": 1,
-      "wins_b": 1
+      "wins_b": 0
     },
     "kamilla rakhimova|sara bejlek": {
       "wins_a": 1,
@@ -30517,7 +30517,7 @@
       "wins_b": 0
     },
     "anna blinkova|diane parry": {
-      "wins_a": 0,
+      "wins_a": 1,
       "wins_b": 1
     },
     "elina svitolina|emma navarro": {
@@ -30793,7 +30793,7 @@
       "wins_b": 0
     },
     "dayana yastremska|maria sakkari": {
-      "wins_a": 0,
+      "wins_a": 1,
       "wins_b": 1
     },
     "elena rybakina|taylor townsend": {
@@ -31157,7 +31157,7 @@
       "wins_b": 5
     },
     "dayana yastremska|magda linette": {
-      "wins_a": 0,
+      "wins_a": 3,
       "wins_b": 1
     },
     "elisabetta cocciaretto|victoria azarenka": {
@@ -31450,7 +31450,7 @@
     },
     "coco gauff|dayana yastremska": {
       "wins_a": 4,
-      "wins_b": 0
+      "wins_b": 1
     },
     "jelena ostapenko|maria lourdes carle": {
       "wins_a": 1,
@@ -31657,7 +31657,7 @@
       "wins_b": 0
     },
     "anna blinkova|sara bejlek": {
-      "wins_a": 0,
+      "wins_a": 1,
       "wins_b": 2
     },
     "lauren davis|mayar sherif": {
@@ -31830,7 +31830,7 @@
     },
     "dayana yastremska|laura siegemund": {
       "wins_a": 1,
-      "wins_b": 1
+      "wins_b": 0
     },
     "aryna sabalenka|katie volynets": {
       "wins_a": 1,
@@ -32145,7 +32145,7 @@
       "wins_b": 1
     },
     "ajla tomljanovic|dayana yastremska": {
-      "wins_a": 1,
+      "wins_a": 0,
       "wins_b": 1
     },
     "liudmila samsonova|magda linette": {
@@ -32793,7 +32793,7 @@
       "wins_b": 1
     },
     "dayana yastremska|diana shnaider": {
-      "wins_a": 0,
+      "wins_a": 1,
       "wins_b": 2
     },
     "emma navarro|peyton stearns": {
@@ -33834,7 +33834,7 @@
     },
     "camila osorio|dayana yastremska": {
       "wins_a": 1,
-      "wins_b": 0
+      "wins_b": 1
     },
     "caroline wozniacki|danielle collins": {
       "wins_a": 0,
@@ -34434,7 +34434,7 @@
     },
     "ashlyn krueger|shuai zhang": {
       "wins_a": 2,
-      "wins_b": 1
+      "wins_b": 0
     },
     "liudmila samsonova|qiang wang": {
       "wins_a": 1,
@@ -35262,7 +35262,7 @@
     },
     "emma navarro|shuai zhang": {
       "wins_a": 1,
-      "wins_b": 3
+      "wins_b": 0
     },
     "anastasia potapova|greet minnen": {
       "wins_a": 0,
@@ -35445,7 +35445,7 @@
       "wins_b": 1
     },
     "shuai zhang|yulia putintseva": {
-      "wins_a": 1,
+      "wins_a": 0,
       "wins_b": 3
     },
     "donna vekic|elise mertens": {
@@ -40194,7 +40194,7 @@
     },
     "cameron norrie|rafael jodar": {
       "wins_a": 0,
-      "wins_b": 2
+      "wins_b": 3
     },
     "rafael jodar|terence atmane": {
       "wins_a": 0,
@@ -40689,7 +40689,7 @@
       "wins_b": 0
     },
     "arthur fils|rafael jodar": {
-      "wins_a": 1,
+      "wins_a": 2,
       "wins_b": 2
     },
     "brandon nakashima|juan manuel cerundolo": {
@@ -41105,7 +41105,7 @@
       "wins_b": 0
     },
     "alexander zverev|rafael jodar": {
-      "wins_a": 1,
+      "wins_a": 2,
       "wins_b": 0
     },
     "alexander zverev|benjamin bonzi": {
@@ -41298,7 +41298,7 @@
     },
     "kamil majchrzak|otto virtanen": {
       "wins_a": 1,
-      "wins_b": 0
+      "wins_b": 1
     },
     "elias ymer|ugo humbert": {
       "wins_a": 0,
@@ -41409,7 +41409,7 @@
       "wins_b": 1
     },
     "alexander shevchenko|stefanos tsitsipas": {
-      "wins_a": 1,
+      "wins_a": 0,
       "wins_b": 1
     },
     "billy harris|hubert hurkacz": {
@@ -41682,7 +41682,7 @@
     },
     "daniel altmaier|otto virtanen": {
       "wins_a": 1,
-      "wins_b": 0
+      "wins_b": 1
     },
     "daniel altmaier|hamad medjedovic": {
       "wins_a": 2,
@@ -42949,7 +42949,7 @@
       "wins_b": 1
     },
     "marin cilic|nikoloz basilashvili": {
-      "wins_a": 1,
+      "wins_a": 0,
       "wins_b": 1
     },
     "adam walton|mattia bellucci": {
@@ -42978,7 +42978,7 @@
     },
     "adam walton|tristan schoolkate": {
       "wins_a": 1,
-      "wins_b": 0
+      "wins_b": 2
     },
     "alexander shevchenko|laslo djere": {
       "wins_a": 1,
@@ -43189,7 +43189,7 @@
       "wins_b": 1
     },
     "marin cilic|nuno borges": {
-      "wins_a": 1,
+      "wins_a": 0,
       "wins_b": 1
     },
     "damir dzumhur|nuno borges": {
@@ -43314,7 +43314,7 @@
     },
     "daniel altmaier|marin cilic": {
       "wins_a": 1,
-      "wins_b": 1
+      "wins_b": 0
     },
     "denis shapovalov|marin cilic": {
       "wins_a": 0,
@@ -44338,7 +44338,7 @@
     },
     "maximus jones|rio noguchi": {
       "wins_a": 0,
-      "wins_b": 2
+      "wins_b": 3
     },
     "kaichi uchida|rio noguchi": {
       "wins_a": 0,
@@ -44458,7 +44458,7 @@
     },
     "harold mayot|otto virtanen": {
       "wins_a": 1,
-      "wins_b": 0
+      "wins_b": 1
     },
     "gabriel diallo|harold mayot": {
       "wins_a": 0,
@@ -44489,7 +44489,7 @@
       "wins_b": 1
     },
     "jurij rodionov|stefano travaglia": {
-      "wins_a": 0,
+      "wins_a": 2,
       "wins_b": 1
     },
     "martin damm|stefano travaglia": {
@@ -45425,7 +45425,7 @@
       "wins_b": 0
     },
     "guido ivan justo|pedro sakamoto": {
-      "wins_a": 2,
+      "wins_a": 3,
       "wins_b": 0
     },
     "juan bautista torres|luciano emanuel ambrogi": {
@@ -45729,7 +45729,7 @@
       "wins_b": 0
     },
     "jurij rodionov|matteo martineau": {
-      "wins_a": 0,
+      "wins_a": 4,
       "wins_b": 1
     },
     "daniel dutra da silva|nikolas sanchez izquierdo": {
@@ -46201,8 +46201,8 @@
       "wins_b": 1
     },
     "sho shimabukuro|tristan schoolkate": {
-      "wins_a": 1,
-      "wins_b": 0
+      "wins_a": 0,
+      "wins_b": 2
     },
     "nicolas mejia|sho shimabukuro": {
       "wins_a": 0,
@@ -47281,7 +47281,7 @@
       "wins_b": 1
     },
     "gonzalo bueno|juan pablo varillas": {
-      "wins_a": 2,
+      "wins_a": 3,
       "wins_b": 3
     },
     "matias soto|murkel alejandro dellien velasco": {
@@ -47309,7 +47309,7 @@
       "wins_b": 1
     },
     "fajing sun|ryuki matsuda": {
-      "wins_a": 1,
+      "wins_a": 2,
       "wins_b": 0
     },
     "rio noguchi|yusuke takahashi": {
@@ -47673,7 +47673,7 @@
       "wins_b": 0
     },
     "gonzalo villanueva|juan bautista torres": {
-      "wins_a": 3,
+      "wins_a": 0,
       "wins_b": 1
     },
     "alvaro guillen meza|juan carlos prado angelo": {
@@ -47998,7 +47998,7 @@
     },
     "daniel rincon|jurij rodionov": {
       "wins_a": 1,
-      "wins_b": 0
+      "wins_b": 1
     },
     "beibit zhukayev|mark lajal": {
       "wins_a": 0,
@@ -48589,8 +48589,8 @@
       "wins_b": 2
     },
     "genaro alberto olivieri|gonzalo villanueva": {
-      "wins_a": 2,
-      "wins_b": 1
+      "wins_a": 3,
+      "wins_b": 0
     },
     "diego dedura palomero|gonzalo bueno": {
       "wins_a": 0,
@@ -48654,7 +48654,7 @@
     },
     "mark lajal|rodrigo pacheco mendez": {
       "wins_a": 1,
-      "wins_b": 1
+      "wins_b": 0
     },
     "calvin hemery|jozef kovalik": {
       "wins_a": 1,
@@ -49145,7 +49145,7 @@
       "wins_b": 0
     },
     "juan carlos prado angelo|lautaro midon": {
-      "wins_a": 1,
+      "wins_a": 2,
       "wins_b": 2
     },
     "lautaro midon|mateus alves": {
@@ -50805,7 +50805,7 @@
       "wins_b": 1
     },
     "jurij rodionov|sumit nagal": {
-      "wins_a": 1,
+      "wins_a": 2,
       "wins_b": 0
     },
     "joel schwaerzler|jurij rodionov": {
@@ -52193,8 +52193,8 @@
       "wins_b": 1
     },
     "tristan schoolkate|yi zhou": {
-      "wins_a": 0,
-      "wins_b": 1
+      "wins_a": 3,
+      "wins_b": 0
     },
     "calvin hemery|jordan thompson": {
       "wins_a": 1,
@@ -52285,7 +52285,7 @@
       "wins_b": 0
     },
     "eduardo ribeiro|pedro boscardin dias": {
-      "wins_a": 3,
+      "wins_a": 0,
       "wins_b": 2
     },
     "pedro boscardin dias|roman andres burruchaga": {
@@ -53049,8 +53049,8 @@
       "wins_b": 0
     },
     "franco roncadelli|tomas barrios vera": {
-      "wins_a": 0,
-      "wins_b": 1
+      "wins_a": 1,
+      "wins_b": 0
     },
     "joaquin aguilar cardozo|zdenek kolar": {
       "wins_a": 0,
@@ -53121,7 +53121,7 @@
       "wins_b": 1
     },
     "gonzalo villanueva|nicolas kicker": {
-      "wins_a": 1,
+      "wins_a": 0,
       "wins_b": 1
     },
     "matheus pucinelli de almeida|nicolas kicker": {
@@ -53185,7 +53185,7 @@
       "wins_b": 1
     },
     "elmer moller|zdenek kolar": {
-      "wins_a": 1,
+      "wins_a": 0,
       "wins_b": 1
     },
     "marco trungelliti|zdenek kolar": {
@@ -53297,7 +53297,7 @@
       "wins_b": 1
     },
     "eduardo ribeiro|facundo diaz acosta": {
-      "wins_a": 1,
+      "wins_a": 0,
       "wins_b": 2
     },
     "benjamin torrealba|facundo diaz acosta": {
@@ -53309,7 +53309,7 @@
       "wins_b": 0
     },
     "gonzalo villanueva|juan carlos prado angelo": {
-      "wins_a": 1,
+      "wins_a": 0,
       "wins_b": 1
     },
     "diego jarry fillol|juan carlos prado angelo": {
@@ -54766,7 +54766,7 @@
     },
     "franco roncadelli|guido ivan justo": {
       "wins_a": 1,
-      "wins_b": 2
+      "wins_b": 3
     },
     "alexis galarneau|bu yunchaokete": {
       "wins_a": 1,
@@ -55257,8 +55257,8 @@
       "wins_b": 0
     },
     "tristan schoolkate|yu hsiou hsu": {
-      "wins_a": 0,
-      "wins_b": 1
+      "wins_a": 1,
+      "wins_b": 0
     },
     "enrico dalla valle|nikolas sanchez izquierdo": {
       "wins_a": 1,
@@ -55490,7 +55490,7 @@
     },
     "stefanos sakellaridis|toby samuel": {
       "wins_a": 1,
-      "wins_b": 2
+      "wins_b": 0
     },
     "felix gill|zdenek kolar": {
       "wins_a": 0,
@@ -56270,7 +56270,7 @@
     },
     "anastasia potapova|dayana yastremska": {
       "wins_a": 2,
-      "wins_b": 0
+      "wins_b": 1
     },
     "aryna sabalenka|polina kudermetova": {
       "wins_a": 2,
@@ -56505,7 +56505,7 @@
       "wins_b": 0
     },
     "anna blinkova|magdalena frech": {
-      "wins_a": 0,
+      "wins_a": 1,
       "wins_b": 1
     },
     "jule niemeier|marta kostyuk": {
@@ -60169,7 +60169,7 @@
       "wins_b": 1
     },
     "shuai zhang|sorana cirstea": {
-      "wins_a": 1,
+      "wins_a": 0,
       "wins_b": 1
     },
     "elise mertens|sorana cirstea": {
@@ -60445,7 +60445,7 @@
       "wins_b": 1
     },
     "anna blinkova|katerina siniakova": {
-      "wins_a": 0,
+      "wins_a": 1,
       "wins_b": 1
     },
     "iva jovic|leylah fernandez": {
@@ -61133,7 +61133,7 @@
       "wins_b": 2
     },
     "dayana yastremska|katie volynets": {
-      "wins_a": 1,
+      "wins_a": 2,
       "wins_b": 0
     },
     "maya joint|sofia kenin": {
@@ -61797,7 +61797,7 @@
       "wins_b": 0
     },
     "anastasia zakharova|dayana yastremska": {
-      "wins_a": 0,
+      "wins_a": 1,
       "wins_b": 2
     },
     "eva lys|yue yuan": {
@@ -62786,7 +62786,7 @@
     },
     "cristina bucsa|dayana yastremska": {
       "wins_a": 0,
-      "wins_b": 1
+      "wins_b": 2
     },
     "amanda anisimova|karolina pliskova": {
       "wins_a": 0,
@@ -63249,7 +63249,7 @@
       "wins_b": 0
     },
     "anastasia zakharova|camila osorio": {
-      "wins_a": 0,
+      "wins_a": 1,
       "wins_b": 1
     },
     "daria kasatkina|daria snigur": {
@@ -63525,7 +63525,7 @@
       "wins_b": 1
     },
     "anna blinkova|yuliia starodubtseva": {
-      "wins_a": 0,
+      "wins_a": 2,
       "wins_b": 1
     },
     "elena rybakina|yuliia starodubtseva": {
@@ -63570,7 +63570,7 @@
     },
     "ekaterina alexandrova|panna udvardy": {
       "wins_a": 1,
-      "wins_b": 1
+      "wins_b": 0
     },
     "lois boisson|solana sierra": {
       "wins_a": 0,
@@ -64018,7 +64018,7 @@
     },
     "benjamin bonzi|sascha gueymard wayenburg": {
       "wins_a": 0,
-      "wins_b": 1
+      "wins_b": 2
     },
     "pedro martinez|sascha gueymard wayenburg": {
       "wins_a": 0,
@@ -64457,7 +64457,7 @@
       "wins_b": 0
     },
     "alexander zverev|arthur fery": {
-      "wins_a": 2,
+      "wins_a": 3,
       "wins_b": 0
     },
     "arthur fery|damir dzumhur": {
@@ -65421,7 +65421,7 @@
       "wins_b": 1
     },
     "gonzalo villanueva|matheus pucinelli de almeida": {
-      "wins_a": 3,
+      "wins_a": 0,
       "wins_b": 2
     },
     "andrej martin|franco agamenone": {
@@ -67321,7 +67321,7 @@
       "wins_b": 1
     },
     "lorenzo musetti|rafael jodar": {
-      "wins_a": 0,
+      "wins_a": 1,
       "wins_b": 2
     },
     "kei nishikori|rafael jodar": {
@@ -68110,7 +68110,7 @@
     },
     "juan carlos prado angelo|matheus pucinelli de almeida": {
       "wins_a": 0,
-      "wins_b": 2
+      "wins_b": 3
     },
     "liam draxl|matheus pucinelli de almeida": {
       "wins_a": 0,
@@ -68146,7 +68146,7 @@
     },
     "michael mmoh|rodrigo pacheco mendez": {
       "wins_a": 1,
-      "wins_b": 1
+      "wins_b": 0
     },
     "andres andrade|federico agustin gomez": {
       "wins_a": 2,
@@ -69254,7 +69254,7 @@
     },
     "diego dedura palomero|miguel damas": {
       "wins_a": 1,
-      "wins_b": 1
+      "wins_b": 0
     },
     "gustavo heide|igor ribeiro marcondes": {
       "wins_a": 1,
@@ -69513,7 +69513,7 @@
       "wins_b": 0
     },
     "franco roncadelli|juan manuel la serna": {
-      "wins_a": 0,
+      "wins_a": 1,
       "wins_b": 2
     },
     "gonzalo villanueva|juan manuel la serna": {
@@ -69545,7 +69545,7 @@
       "wins_b": 1
     },
     "elmer moller|zsombor piros": {
-      "wins_a": 1,
+      "wins_a": 0,
       "wins_b": 1
     },
     "michael mmoh|timo legout": {
@@ -69590,7 +69590,7 @@
     },
     "eduardo ribeiro|juan manuel la serna": {
       "wins_a": 0,
-      "wins_b": 1
+      "wins_b": 2
     },
     "ignacio monzon|juan manuel la serna": {
       "wins_a": 0,
@@ -70074,7 +70074,7 @@
     },
     "andre ilagan|tristan schoolkate": {
       "wins_a": 1,
-      "wins_b": 0
+      "wins_b": 2
     },
     "andre ilagan|jack pinnington jones": {
       "wins_a": 1,
@@ -74370,7 +74370,7 @@
     },
     "raul brancaccio|toby samuel": {
       "wins_a": 1,
-      "wins_b": 1
+      "wins_b": 0
     },
     "keegan smith|philip sekulic": {
       "wins_a": 1,
@@ -74590,7 +74590,7 @@
     },
     "harold mayot|tristan schoolkate": {
       "wins_a": 2,
-      "wins_b": 0
+      "wins_b": 2
     },
     "matteo martineau|max schoenhaus": {
       "wins_a": 2,
@@ -75318,7 +75318,7 @@
     },
     "martin krumich|sandro kopp": {
       "wins_a": 1,
-      "wins_b": 1
+      "wins_b": 0
     },
     "stefan kozlov|toby samuel": {
       "wins_a": 0,
@@ -77621,7 +77621,7 @@
       "wins_b": 1
     },
     "liam broady|naoya honda": {
-      "wins_a": 2,
+      "wins_a": 3,
       "wins_b": 0
     },
     "james trotter|liam broady": {
@@ -77749,7 +77749,7 @@
       "wins_b": 1
     },
     "elmer moller|joao lucas reis da silva": {
-      "wins_a": 1,
+      "wins_a": 0,
       "wins_b": 1
     },
     "elmer moller|nerman fatic": {
@@ -77918,7 +77918,7 @@
     },
     "nicolas kicker|thiago seyboth wild": {
       "wins_a": 0,
-      "wins_b": 2
+      "wins_b": 3
     },
     "lucas andrade da silva|thiago seyboth wild": {
       "wins_a": 0,
@@ -78066,7 +78066,7 @@
     },
     "gonzalo villanueva|max alcala gurri": {
       "wins_a": 0,
-      "wins_b": 1
+      "wins_b": 2
     },
     "juan bautista torres|sumit nagal": {
       "wins_a": 0,
@@ -78701,7 +78701,7 @@
       "wins_b": 1
     },
     "matheus pucinelli de almeida|nicolas jarry": {
-      "wins_a": 1,
+      "wins_a": 2,
       "wins_b": 0
     },
     "jose pereira|matheus pucinelli de almeida": {
@@ -78957,7 +78957,7 @@
       "wins_b": 2
     },
     "clement chidekh|stefan kozlov": {
-      "wins_a": 0,
+      "wins_a": 1,
       "wins_b": 1
     },
     "eduardo ribeiro|luis guto miguel": {
@@ -78998,7 +78998,7 @@
     },
     "facundo diaz acosta|thiago seyboth wild": {
       "wins_a": 0,
-      "wins_b": 1
+      "wins_b": 2
     },
     "august holmgren|daniel michalski": {
       "wins_a": 1,
@@ -79074,7 +79074,7 @@
     },
     "genaro alberto olivieri|juan manuel la serna": {
       "wins_a": 0,
-      "wins_b": 1
+      "wins_b": 2
     },
     "juan manuel la serna|mateo del pino": {
       "wins_a": 1,
@@ -79887,6 +79887,814 @@
     "dayana yastremska|zeynep sonmez": {
       "wins_a": 0,
       "wins_b": 1
+    },
+    "ben shelton|rafael jodar": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "arthur fery|carlos alcaraz": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "daniel merida aguilar|joel schwaerzler": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "flavio cobolli|jiri lehecka": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "lorenzo musetti|seong chan hong": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "jurij rodionov|rafael jodar": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "sebastian baez|thiago seyboth wild": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "otto virtanen|sebastian korda": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "alexandre muller|thiago seyboth wild": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "hamad medjedovic|otto virtanen": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "roberto bautista agut|thiago seyboth wild": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "justin engel|thiago seyboth wild": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "otto virtanen|siu chi nicholas cheng": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "coleman wong|otto virtanen": {
+      "wins_a": 0,
+      "wins_b": 2
+    },
+    "ben shelton|otto virtanen": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "lucas catarina|otto virtanen": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "cameron norrie|jan lennard struff": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "liam draxl|tomas machac": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "michael mmoh|tristan schoolkate": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "casey hoole|tristan schoolkate": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "abedallah shelbayh|otto virtanen": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "kyrian jacquet|otto virtanen": {
+      "wins_a": 0,
+      "wins_b": 2
+    },
+    "gregoire barrere|otto virtanen": {
+      "wins_a": 0,
+      "wins_b": 2
+    },
+    "li tu|tristan schoolkate": {
+      "wins_a": 0,
+      "wins_b": 2
+    },
+    "omar jasika|tristan schoolkate": {
+      "wins_a": 0,
+      "wins_b": 4
+    },
+    "jake delaney|tristan schoolkate": {
+      "wins_a": 0,
+      "wins_b": 3
+    },
+    "leandro riedi|otto virtanen": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "lucas pouille|otto virtanen": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "benoit paire|otto virtanen": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "otto virtanen|tristan lamasine": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "brandon nakashima|otto virtanen": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "geoffrey blancaneaux|tristan schoolkate": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "alexander blockx|otto virtanen": {
+      "wins_a": 0,
+      "wins_b": 2
+    },
+    "oscar otte|otto virtanen": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "goncalo oliveira|tristan schoolkate": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "ramkumar ramanathan|tristan schoolkate": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "daniel masur|otto virtanen": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "otto virtanen|pierre hugues herbert": {
+      "wins_a": 2,
+      "wins_b": 0
+    },
+    "cem ilkel|otto virtanen": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "otto virtanen|remy bertola": {
+      "wins_a": 2,
+      "wins_b": 0
+    },
+    "otto virtanen|rudolf molleker": {
+      "wins_a": 2,
+      "wins_b": 0
+    },
+    "kiranpal pannu|tristan schoolkate": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "beibit zhukayev|tristan schoolkate": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "aidan mayo|tristan schoolkate": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "alex bolt|tristan schoolkate": {
+      "wins_a": 0,
+      "wins_b": 3
+    },
+    "tristan schoolkate|yasutaka uchiyama": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "mattia bellucci|tristan schoolkate": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "denis yevseyev|tristan schoolkate": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "maxime cressy|tristan schoolkate": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "otto virtanen|sebastian fanselow": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "emilio nava|tristan schoolkate": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "antoine bellier|tristan schoolkate": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "james trotter|tristan schoolkate": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "tristan boyer|tristan schoolkate": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "stefan dostanic|tristan schoolkate": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "guy den ouden|tristan schoolkate": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "ethan quinn|tristan schoolkate": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "alexey zakharov|tristan schoolkate": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "bruno kuzuhara|tristan schoolkate": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "benjamin bonzi|otto virtanen": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "luca van assche|otto virtanen": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "matteo martineau|otto virtanen": {
+      "wins_a": 0,
+      "wins_b": 3
+    },
+    "arthur gea|otto virtanen": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "benjamin hassan|otto virtanen": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "moerani bouzige|tristan schoolkate": {
+      "wins_a": 0,
+      "wins_b": 3
+    },
+    "tibo colson|tristan schoolkate": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "otto virtanen|patrick kaukovalta": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "marek gengel|tristan schoolkate": {
+      "wins_a": 0,
+      "wins_b": 2
+    },
+    "matthew dellavedova|tristan schoolkate": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "tristan schoolkate|valentin vacherot": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "ergi kirkin|tristan schoolkate": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "jurij rodionov|tristan schoolkate": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "khumoyun sultanov|tristan schoolkate": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "hyeon chung|tristan schoolkate": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "ilia simakin|tristan schoolkate": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "rei sakamoto|tristan schoolkate": {
+      "wins_a": 0,
+      "wins_b": 2
+    },
+    "hugo grenier|tristan schoolkate": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "ryan peniston|tristan schoolkate": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "alibek kachmazov|tristan schoolkate": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "colton smith|otto virtanen": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "marc andrea huesler|otto virtanen": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "aleksandar vukic|otto virtanen": {
+      "wins_a": 0,
+      "wins_b": 2
+    },
+    "brandon holt|otto virtanen": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "jack pinnington jones|tristan schoolkate": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "henry searle|tristan schoolkate": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "tristan schoolkate|zachary svajda": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "alexander blockx|tristan schoolkate": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "james mccabe|tristan schoolkate": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "otto virtanen|pavel kotov": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "hugo gaston|otto virtanen": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "calvin hemery|otto virtanen": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "otto virtanen|tom paris": {
+      "wins_a": 2,
+      "wins_b": 0
+    },
+    "otto virtanen|tristan schoolkate": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "martin landaluce|otto virtanen": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "colton smith|tristan schoolkate": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "marin cilic|otto virtanen": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "emil ruusuvuori|otto virtanen": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "gauthier onclin|otto virtanen": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "otto virtanen|sascha gueymard wayenburg": {
+      "wins_a": 2,
+      "wins_b": 0
+    },
+    "otto virtanen|stefano travaglia": {
+      "wins_a": 2,
+      "wins_b": 0
+    },
+    "lorenzo giustino|otto virtanen": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "otto virtanen|zhizhen zhang": {
+      "wins_a": 3,
+      "wins_b": 0
+    },
+    "blake ellis|tristan schoolkate": {
+      "wins_a": 0,
+      "wins_b": 2
+    },
+    "otto virtanen|ugo blanchet": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "andres andrade|tristan schoolkate": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "robin catry|tristan schoolkate": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "facundo mena|tristan schoolkate": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "corentin denolly|tristan schoolkate": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "olukayode alafia damina ayeni|tristan schoolkate": {
+      "wins_a": 0,
+      "wins_b": 2
+    },
+    "marc polmans|tristan schoolkate": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "blaise bicknell|tristan schoolkate": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "liam broady|tristan schoolkate": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "hayato matsuoka|tristan schoolkate": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "filippo romano|otto virtanen": {
+      "wins_a": 0,
+      "wins_b": 2
+    },
+    "felix gill|otto virtanen": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "otto virtanen|soon woo kwon": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "august holmgren|tristan schoolkate": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "henri squire|otto virtanen": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "dimitar kuzmanov|otto virtanen": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "otto virtanen|pedro boscardin dias": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "maks kasnikowski|otto virtanen": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "quinn vandecasteele|tristan schoolkate": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "federico cina|tristan schoolkate": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "matisse bobichon|tristan schoolkate": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "anton matusevich|tristan schoolkate": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "philip henning|tristan schoolkate": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "coleman wong|tristan schoolkate": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "keegan smith|tristan schoolkate": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "cruz hewitt|tristan schoolkate": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "sergey fomin|tristan schoolkate": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "jie cui|tristan schoolkate": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "matisse bobichon|otto virtanen": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "masamichi imamura|tristan schoolkate": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "jerome kym|jurij rodionov": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "jurij rodionov|kimmer coppejans": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "jurij rodionov|toby samuel": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "dalibor svrcina|jurij rodionov": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "otto virtanen|vitaliy sachko": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "nishesh basavareddy|otto virtanen": {
+      "wins_a": 0,
+      "wins_b": 2
+    },
+    "dalibor svrcina|otto virtanen": {
+      "wins_a": 0,
+      "wins_b": 2
+    },
+    "otto virtanen|pedro martinez": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "clement chidekh|patrick zahraj": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "clement chidekh|mikael arseneault": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "darwin blanch|samir banerjee": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "colin sinclair|darwin blanch": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "alexis galarneau|hynek barton": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "maks kasnikowski|theodore dean": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "stefan kozlov|vignesh gogineni": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "daniel de jonge|stefan kozlov": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "edas butvilas|eero vasa": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "edas butvilas|michele ribecai": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "lorenzo giustino|shintaro mochizuki": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "alexander ritschard|otto virtanen": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "moez echargui|otto virtanen": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "luka mikrut|stefano travaglia": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "keegan smith|niels mcdonald": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "kasidit samrej|liam broady": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "liam broady|maximus jones": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "jay dylan hara friend|liam broady": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "mitsuki wei kang leong|rio noguchi": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "harold mayot|inaki montes de la torre": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "harold mayot|hugo gaston": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "harold mayot|hugo grenier": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "luca nardi|sascha gueymard wayenburg": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "arthur nagel|sascha gueymard wayenburg": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "alexandre muller|zsombor piros": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "alex barrena|matias soto": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "guido ivan justo|henrique rocha": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "daniel rincon|guido ivan justo": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "francisco comesana|juan manuel la serna": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "felipe meligeni alves|matheus pucinelli de almeida": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "guido ivan justo|matheus pucinelli de almeida": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "matheus pucinelli de almeida|thiago seyboth wild": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "oriol roca batalla|thiago seyboth wild": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "carlos sanchez jover|thiago seyboth wild": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "elmer moller|thiago seyboth wild": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "valerio aboian|zdenek kolar": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "carl emil overbeck|tristan schoolkate": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "daniel rincon|matisse bobichon": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "daniel rincon|leonardo rossi": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "diego dedura palomero|ergi kirkin": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "diego dedura palomero|oleg prihodko": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "diego dedura palomero|joshua sheehy": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "franco roncadelli|ryan nijboer": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "daniel dutra da silva|franco roncadelli": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "genaro alberto olivieri|joaquin aguilar cardozo": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "alvaro guillen meza|genaro alberto olivieri": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "guido ivan justo|javier barranco cosano": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "juan manuel la serna|thiago cigarran": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "juan manuel la serna|santiago de la fuente": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "dali blanch|kimmer coppejans": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "branko djuric|kimmer coppejans": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "kimmer coppejans|wojciech marek": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "stefan vujic|tristan schoolkate": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "benjamin hassan|rio noguchi": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "anastasia zakharova|linda fruhvirtova": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "anastasia zakharova|yushan shao": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "caty mcnally|dayana yastremska": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "dayana yastremska|maja chwalinska": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "anastasia zakharova|lucrezia stefanini": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "anastasia zakharova|vaishnavi adkar": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "anastasia zakharova|polina iatcenko": {
+      "wins_a": 1,
+      "wins_b": 0
     }
   }
 }
