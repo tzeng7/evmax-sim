@@ -1023,6 +1023,16 @@
     "fulham": {
       "matches": [
         {
+          "date": "2026-12-03",
+          "goals_for": 1,
+          "goals_against": 1,
+          "sot": 4,
+          "shots": 9,
+          "xg": 1.35,
+          "xga": 0.63,
+          "is_home": false
+        },
+        {
           "date": "2026-11-29",
           "goals_for": 1,
           "goals_against": 2,
@@ -1211,16 +1221,6 @@
           "xg": 1.65,
           "xga": 1.89,
           "is_home": false
-        },
-        {
-          "date": "2026-03-21",
-          "goals_for": 3,
-          "goals_against": 1,
-          "sot": 6,
-          "shots": 22,
-          "xg": 2.28,
-          "xga": 1.62,
-          "is_home": true
         }
       ]
     },
@@ -1635,6 +1635,16 @@
     "tottenham": {
       "matches": [
         {
+          "date": "2026-12-03",
+          "goals_for": 1,
+          "goals_against": 1,
+          "sot": 1,
+          "shots": 12,
+          "xg": 0.63,
+          "xga": 1.35,
+          "is_home": true
+        },
+        {
           "date": "2026-11-29",
           "goals_for": 2,
           "goals_against": 0,
@@ -1823,16 +1833,6 @@
           "xg": 0.54,
           "xga": 0.3,
           "is_home": true
-        },
-        {
-          "date": "2026-09-05",
-          "goals_for": 0,
-          "goals_against": 0,
-          "sot": 0,
-          "shots": 12,
-          "xg": 0.36,
-          "xga": 0.9,
-          "is_home": false
         }
       ]
     },
@@ -35719,6 +35719,16 @@
     "monterrey": {
       "matches": [
         {
+          "date": "2026-12-03",
+          "goals_for": 0,
+          "goals_against": 0,
+          "sot": 5,
+          "shots": 17,
+          "xg": 1.86,
+          "xga": 1.86,
+          "is_home": true
+        },
+        {
           "date": "2026-11-28",
           "goals_for": 2,
           "goals_against": 0,
@@ -35907,16 +35917,6 @@
           "xg": 4.08,
           "xga": 1.14,
           "is_home": true
-        },
-        {
-          "date": "2026-04-26",
-          "goals_for": 0,
-          "goals_against": 3,
-          "sot": 2,
-          "shots": 16,
-          "xg": 1.02,
-          "xga": 1.02,
-          "is_home": false
         }
       ]
     },
@@ -36331,6 +36331,16 @@
     "guadalajara": {
       "matches": [
         {
+          "date": "2026-12-03",
+          "goals_for": 0,
+          "goals_against": 0,
+          "sot": 5,
+          "shots": 17,
+          "xg": 1.86,
+          "xga": 1.86,
+          "is_home": false
+        },
+        {
           "date": "2026-11-29",
           "goals_for": 4,
           "goals_against": 1,
@@ -36518,16 +36528,6 @@
           "shots": 13,
           "xg": 1.47,
           "xga": 2.85,
-          "is_home": true
-        },
-        {
-          "date": "2026-05-17",
-          "goals_for": 1,
-          "goals_against": 2,
-          "sot": 7,
-          "shots": 15,
-          "xg": 2.34,
-          "xga": 2.55,
           "is_home": true
         }
       ]
