@@ -499,7 +499,7 @@ evmax archive resolve --date YYYY-MM-DD
 evmax cleanup show                              # default window = last 7 days (--since/--until to change)
 
 # Twice daily (launchd com.evmax.integrity, 06:45 + 20:30; Monday adds --weekly) —
-# the ONE consolidated read-only integrity sweep: cadence, seed-state age, in-play /
+# the ONE consolidated read-only integrity sweep: cadence (incl. a scan cycle within 90 min of each daily light-scan slot — `heartbeat.EXPECTED_SCAN_SLOTS`), seed-state age, in-play /
 # absurd-EV live rows, a model newly missing from a blend, fetched-but-matched-zero
 # sectors (scan_sector_stats ledger; incl. a baseline-free streak — matched 0 on each of
 # the last 3 fetch days → critical for live/shadow unless Pinnacle posted 0 records;
