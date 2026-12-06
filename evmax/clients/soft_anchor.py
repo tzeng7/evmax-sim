@@ -96,6 +96,19 @@ def _norm(name: str, sector: str) -> str:
     return first
 
 
+def _label(name: str, sector: str) -> str:
+    """Outcome label for a record: the canonical key whenever normalization
+    changed the name (an alias or dropped mascot words), else the name as given.
+
+    The label travels to the EV gap (a NO-side row stores the OTHER outcome's
+    label as ``yes_team``) and to the resolver. A raw "Mississippi St Bulldogs"
+    resolves to no school, so that row could never be graded (ncaaw TCU vs
+    Mississippi State spread, 2026-11-28).
+    """
+    key = _norm(name, sector)
+    return key if key != (name or "").strip().lower() else name
+
+
 def _base_event_id(sector: str, home: str, away: str, event_date: Optional[datetime]) -> str:
     h = _norm(home, sector).replace(" ", "_").replace(".", "")
     a = _norm(away, sector).replace(" ", "_").replace(".", "")
@@ -124,6 +137,7 @@ def build_records(
     total  = (line, over decimal, under decimal)
     """
     base = _base_event_id(sector, home, away, event_date)
+    home, away = _label(home, sector), _label(away, sector)
     out: list[SharpOdds] = []
     if ml:
         dv = _two_way(ml[0], ml[1])

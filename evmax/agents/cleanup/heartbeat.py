@@ -45,20 +45,49 @@ _MODELS_DIR = Path(__file__).resolve().parents[3] / "data" / "models"
 # is caught by NEITHER the cadence check (resolve keeps running) NOR a
 # top-level-stamp check. `max_age_days` overrides the default staleness bound
 # per file (a weekly reseed should stamp within ~8 days).
+#
+# `also` = extra {stamp_path, max_age_days} bounds checked on every run; when
+# a spec has them, a missing PRIMARY stamp (a state written before that stamp
+# existed) is skipped instead of warned. `season_window` =
+# ("MM-DD", "MM-DD") overrides the category's season for a sector whose
+# categories.yaml entry has no window but whose reseed is seasonal.
 _SEED_STATE_CHECKS: list[dict] = [
-    {"file": "ufc_rating_state.json", "sector": "ufc", "label": "ufc_rating"},
+    # UFC: `last_updated` is the date of the last fight in the dataset, so it
+    # ages through every week without a card even when the weekly reseed ran
+    # (2026-11-30: reseed ran, no card since 11-21, flagged 15d stale on
+    # 12-05). `seeded_at` (written by every seed since 2026-12-05) dates the
+    # reseed itself (8d = weekly). The fight date keeps a bound wider than a
+    # normal card gap (the Dec→Jan break runs ~4-5 weeks) and still inside the
+    # agent's 60-day staleness guard: it catches a reseed that runs but ingests
+    # nothing (the ESPN-403 regression) and covers states without `seeded_at`.
+    {"file": "ufc_rating_state.json", "sector": "ufc", "label": "ufc_rating",
+     "stamp_path": ["seeded_at"], "max_age_days": 8,
+     "also": [{"stamp_path": ["last_updated"], "max_age_days": 35}]},
     {"file": "tennis_surface_state.json", "sector": "tennis", "label": "tennis_surface"},
     {"file": "nfl_efficiency_state.json", "sector": "nfl", "label": "nfl_efficiency",
      "stamp_path": ["nfl", "fetched_at"], "max_age_days": 8},
     {"file": "nfl_qb_elo_state.json", "sector": "nfl", "label": "nfl_qb_elo",
      "stamp_path": ["nfl", "fetched_at"], "max_age_days": 8},
+    # wnba has no season_window in categories.yaml (scans are year-round), but
+    # its reseed only runs May-Oct: regular season + playoffs (2026 rows run
+    # 05-08 → 10-31). Out of window the state is frozen by design.
     {"file": "wnba_efficiency_state.json", "sector": "wnba", "label": "wnba_efficiency",
-     "stamp_path": ["fetched_at"], "max_age_days": 8},
+     "stamp_path": ["fetched_at"], "max_age_days": 8,
+     "season_window": ("05-01", "10-31")},
     {"file": "ncaaf_efficiency_state.json", "sector": "ncaaf", "label": "ncaaf_efficiency",
      "stamp_path": ["ncaaf", "fetched_at"], "max_age_days": 8},
     # pitcher_state.json deliberately omitted: it carries no freshness stamp
     # (no fetched_at / last_updated), so it can't be age-checked here.
 ]
+
+
+def _in_window(window: tuple[str, str], today: date) -> bool:
+    """True when ``today`` falls in the inclusive ("MM-DD", "MM-DD") window
+    (wraps the year boundary when end < start, like categories.SeasonWindow)."""
+    from evmax.categories import SeasonWindow
+
+    (sm, sd), (em, ed) = (tuple(int(x) for x in w.split("-")) for w in window)
+    return SeasonWindow(sm, sd, em, ed).contains(today)
 
 
 def _resolve_stamp(data: dict, stamp_path: list[str]) -> Optional[str]:
@@ -189,17 +218,26 @@ def check_seed_states(
             data = json.loads(path.read_text())
         except (OSError, ValueError):
             continue  # missing/unreadable state — not this check's alarm
-        try:
-            in_season = is_in_season(spec["sector"], today)
-        except Exception:  # noqa: BLE001 — unknown sector → treat as in-season
-            in_season = True
-        stamp = _resolve_stamp(data, spec.get("stamp_path", ["last_updated"]))
-        issue = _seed_state_issue(
-            spec["label"], stamp, now,
-            spec.get("max_age_days", stale_days), in_season,
-        )
-        if issue:
-            issues.append(issue)
+        if spec.get("season_window"):
+            in_season = _in_window(spec["season_window"], today)
+        else:
+            try:
+                in_season = is_in_season(spec["sector"], today)
+            except Exception:  # noqa: BLE001 — unknown sector → treat as in-season
+                in_season = True
+        bounds = [(spec.get("stamp_path", ["last_updated"]),
+                   spec.get("max_age_days", stale_days))]
+        bounds += [(b["stamp_path"], b.get("max_age_days", stale_days))
+                   for b in spec.get("also", [])]
+        for i, (stamp_path, max_age) in enumerate(bounds):
+            stamp = _resolve_stamp(data, stamp_path)
+            if stamp is None and i == 0 and len(bounds) > 1:
+                continue  # pre-stamp state: the other bounds still apply
+            issue = _seed_state_issue(spec["label"], stamp, now, max_age, in_season)
+            if issue:
+                issue["detail"] += f" [{'.'.join(stamp_path)}]"
+                issues.append(issue)
+                break
     return issues
 
 

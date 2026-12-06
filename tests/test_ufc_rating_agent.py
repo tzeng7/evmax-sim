@@ -393,3 +393,14 @@ class TestSeedFromHistory:
         assert n == 2
         assert "ghost fighter" not in agent._state["fighters"]
         assert agent._state["last_updated"] == "2026-07-01"
+
+    def test_seed_stamps_the_run_date_separately_from_the_fight_date(self, tmp_path):
+        """``last_updated`` is the last fight; ``seeded_at`` is the reseed run.
+        The integrity check reads ``seeded_at`` so a card-free week is not a
+        dead reseed (2026-12-05: flagged 15d stale after the 11-30 reseed)."""
+        from datetime import date
+
+        agent = _agent(tmp_path, {})
+        agent.seed_from_history([_fight("Al Ace", "Bo Bell", "a", "2026-07-01")], {})
+        assert agent._state["seeded_at"] == date.today().isoformat()
+        assert agent._state["last_updated"] == "2026-07-01"
