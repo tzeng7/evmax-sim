@@ -23,10 +23,15 @@ function ago(iso: string, now: number): string {
   return `${Math.floor(s / 3600)}h ago`
 }
 
+const PROBLEM: ReadonlySet<Sev> = new Set(['warning', 'critical'])
+const RANK: Record<Sev, number> = { critical: 0, warning: 1, info: 2, ok: 3 }
+
 /**
- * Top-bar health chip over GET /api/integrity (the read-only `evmax cleanup
- * integrity` sweep). Green/amber/red = worst severity. Fails soft: any fetch
- * error shows "unknown" and never throws into the page.
+ * Top-bar alert chip over GET /api/integrity (the read-only `evmax cleanup
+ * integrity` sweep). It renders ONLY when a check is at warning or critical, or
+ * a check crashed: a healthy sweep, or no data at all, shows nothing. The panel
+ * lists only those problem checks (critical first) plus a count of OK checks.
+ * Fails soft: a fetch error never throws into the page, and keeps the last result.
  */
 export function HealthChip() {
   const [data, setData] = useState<Integrity | null>(null)
@@ -75,8 +80,27 @@ export function HealthChip() {
     }
   }, [open, panelRef])
 
-  const level = failed || !data ? 'unknown' : data.status === 'critical' ? 'red' : data.status === 'warning' ? 'amber' : 'green'
-  const label = level === 'unknown' ? 'unknown' : level === 'red' ? 'critical' : level === 'amber' ? 'warning' : 'healthy'
+  const problems = (data?.checks ?? [])
+    .filter((c) => PROBLEM.has(c.severity))
+    .sort((a, b) => RANK[a.severity] - RANK[b.severity])
+  const crashed = data?.failed ?? []
+  const visible = problems.length > 0 || crashed.length > 0
+
+  // A chip that disappears (everything recovered) must not pop back open later.
+  // Also drop the opt-in Pinnacle probe: with the chip gone it could not be unticked.
+  useEffect(() => { if (!visible) { setOpen(false); setWithPinnacle(false) } }, [visible])
+
+  if (!data || !visible) return null
+
+  const nCrit = problems.filter((c) => c.severity === 'critical').length
+  const nWarn = problems.length - nCrit
+  const level = nCrit > 0 ? 'red' : 'amber'
+  const label = [
+    nCrit > 0 ? `${nCrit} critical` : '',
+    nWarn > 0 ? `${nWarn} warning${nWarn === 1 ? '' : 's'}` : '',
+    crashed.length > 0 ? `${crashed.length} crashed` : '',
+  ].filter(Boolean).join(' · ')
+  const nOk = data.checks.length - problems.length
 
   return (
     <div className="health-chip" ref={root}>
@@ -97,31 +121,31 @@ export function HealthChip() {
           <div className="health-head">
             <strong>Integrity</strong>
             <span className="health-age">
-              {data ? `checked ${ago(data.generated_at, now)}` : 'no data'}
+              checked {ago(data.generated_at, now)}
             </span>
           </div>
-          {failed && <div className="health-err">Integrity endpoint unavailable{data ? ' — showing last result' : ''}.</div>}
+          {failed && <div className="health-err">Integrity endpoint unavailable — showing last result.</div>}
           <label className="health-opt">
             <input type="checkbox" checked={withPinnacle} onChange={(e) => setWithPinnacle(e.target.checked)} />
             Probe Pinnacle (live request)
           </label>
           <ul className="health-list">
-            {data?.checks.map((c) => (
+            {problems.map((c) => (
               <li key={c.check} className="health-row">
                 <div className="health-row-top">
                   <span className={`health-sev ${c.severity}`}>{c.severity}</span>
                   <span className="health-check">{c.check}</span>
-                  <span className="health-age">{ago(data.generated_at, now)}</span>
                 </div>
-                {c.issues.map((i, k) => (
+                {c.issues.filter((i) => PROBLEM.has(i.severity)).map((i, k) => (
                   <div key={k} className="health-msg">{i.detail}</div>
                 ))}
               </li>
             ))}
           </ul>
-          {data && data.failed.length > 0 && (
-            <div className="health-err">Crashed checks: {data.failed.join(', ')}</div>
+          {crashed.length > 0 && (
+            <div className="health-err">Crashed checks: {crashed.join(', ')}</div>
           )}
+          {nOk > 0 && <div className="health-ok">{nOk} other check{nOk === 1 ? '' : 's'} OK</div>}
         </div>,
         // Portal: an ancestor with a transform/overflow would otherwise offset or clip the panel.
         document.body,

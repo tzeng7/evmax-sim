@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 import type { Locator, Page } from '@playwright/test'
-import { mockApi } from './mockApi'
+import { integrityCritical, mockApi } from './mockApi'
 
 // Every popup must open fully visible at every window size (see the layout-*
 // projects in playwright.config.ts). Regression: the health popup was pinned
@@ -64,6 +64,31 @@ test('integrity health popup opens fully on screen', async ({ page }) => {
   await expect(panel.getByText('match_rate')).toBeVisible()
   await panel.getByText('drawdown').scrollIntoViewIfNeeded()
   await expect(panel.getByText('drawdown')).toBeVisible()
+})
+
+test('integrity popup lists only warning and critical checks', async ({ page }) => {
+  const chip = page.getByTitle('System integrity')
+  await expect(chip).toHaveText('1 critical · 3 warnings')
+  await chip.click()
+  const panel = page.getByRole('dialog', { name: 'Integrity checks' })
+  await expect(panel.locator('.health-check')).toHaveText(['match_rate', 'state:tennis_surface', 'passthrough', 'drawdown'])
+  await expect(panel.getByText('cadence')).toHaveCount(0)
+  await expect(panel.getByText('1 other check OK')).toBeVisible()
+})
+
+test('integrity chip is hidden when every check is OK', async ({ page }) => {
+  await page.unrouteAll()
+  await mockApi(page, { '/api/integrity': { ...integrityCritical, status: 'ok', checks: [{ check: 'cadence', severity: 'ok', issues: [] }] } })
+  await page.reload()
+  await expect(page.getByRole('button', { name: 'Dashboard' })).toBeVisible()
+  await expect(page.getByTitle('System integrity')).toHaveCount(0)
+})
+
+test('integrity chip is hidden when the endpoint fails', async ({ page }) => {
+  await page.route('**/api/integrity', (r) => r.fulfill({ status: 500, json: {} }))
+  await page.reload()
+  await expect(page.getByRole('button', { name: 'Dashboard' })).toBeVisible()
+  await expect(page.getByTitle('System integrity')).toHaveCount(0)
 })
 
 test('integrity popup stays on screen when the window shrinks while open', async ({ page }) => {
