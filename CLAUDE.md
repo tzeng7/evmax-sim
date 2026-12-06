@@ -502,9 +502,15 @@ evmax cleanup show                              # default window = last 7 days (
 # the ONE consolidated read-only integrity sweep: cadence, seed-state age, in-play /
 # absurd-EV live rows, a model newly missing from a blend, fetched-but-matched-zero
 # sectors (scan_sector_stats ledger; incl. a baseline-free streak — matched 0 on each of
-# the last 3 fetch days → critical for live/shadow unless Pinnacle posted 0 records),
+# the last 3 fetch days → critical for live/shadow unless Pinnacle posted 0 records;
+# the same-day rules stay silent when Pinnacle posted 0 records today or under half its
+# baseline — a late game-day scan sees in-play venue markets Pinnacle has dropped),
 # resolution backlog, close-capture coverage,
-# LIVE-DEGRADING CLV, live sharp-passthrough, live drawdown, launchd exits; --weekly
+# LIVE-DEGRADING CLV, live sharp-passthrough (blend divergence ÷ the model share the
+# sector's sharp weight allows, (1−sw)² with FLB; warns under 2pp implied model-vs-sharp
+# disagreement — 0.15–0.5pp raw at sw 0.85 is by design), live drawdown, launchd exits.
+# Seed-state age reads ufc_rating's `seeded_at` (the reseed run, ≤8d) AND `last_updated`
+# (last fight, ≤35d); wnba_efficiency is checked 05-01→10-31 only; --weekly
 # adds calibration bias, promotion-gate clearances and the per-sector devig-method
 # recommendation (WEEKLY_CHECKS = calibration/gates/devig). ONE alert at worst severity.
 # `heartbeat` / `clv-monitor` / `calibration-alert` remain as standalone aliases.

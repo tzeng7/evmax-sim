@@ -126,6 +126,45 @@ class TestMatchRate:
         base = {"nfl": [{"fetched": 100, "matched": 60}] * 3}
         assert ig._match_rate_issues({"nfl": {"fetched": 110, "matched": 58}}, base) == []
 
+    # --- Pinnacle supply (2026-12-05: a 19:48 PT scan on a game day) ---------
+
+    def test_zero_matched_when_pinnacle_posted_nothing_is_silent(self):
+        """ncaaf's last two FBS games were in play and UFC's card was running:
+        Kalshi still listed them, Pinnacle had 0 game records. Not a break."""
+        today = {
+            "ncaaf": {"fetched": 32, "matched": 0, "sharp": 0},
+            "ufc": {"fetched": 96, "matched": 0, "sharp": 0},
+        }
+        base = {
+            "ncaaf": [{"fetched": 40, "matched": 20, "sharp": 110}] * 5,
+            "ufc": [{"fetched": 50, "matched": 26, "sharp": 14}] * 5,
+        }
+        assert ig._match_rate_issues(today, base) == []
+
+    def test_zero_matched_with_pinnacle_records_is_still_critical(self):
+        today = {"ncaaf": {"fetched": 32, "matched": 0, "sharp": 4}}
+        base = {"ncaaf": [{"fetched": 40, "matched": 20, "sharp": 110}] * 5}
+        issues = ig._match_rate_issues(today, base)
+        assert len(issues) == 1 and issues[0]["severity"] == "critical"
+
+    def test_ratio_collapse_from_thin_pinnacle_supply_is_silent(self):
+        """ncaab 232/14,484 matched against 19 Pinnacle records vs ~600 usual."""
+        today = {"ncaab": {"fetched": 14484, "matched": 232, "sharp": 19}}
+        base = {"ncaab": [{"fetched": 6000, "matched": 1400, "sharp": 600}] * 7}
+        assert ig._match_rate_issues(today, base) == []
+
+    def test_ratio_collapse_with_normal_supply_still_warns(self):
+        today = {"ncaab": {"fetched": 14484, "matched": 232, "sharp": 580}}
+        base = {"ncaab": [{"fetched": 6000, "matched": 1400, "sharp": 600}] * 7}
+        issues = ig._match_rate_issues(today, base)
+        assert len(issues) == 1 and issues[0]["severity"] == "warning"
+
+    def test_unknown_supply_keeps_venue_only_rule(self):
+        """Ledger rows before the sharp_events column: old behaviour."""
+        today = {"ncaab": {"fetched": 14484, "matched": 232, "sharp": None}}
+        base = {"ncaab": [{"fetched": 6000, "matched": 1400, "sharp": None}] * 7}
+        assert len(ig._match_rate_issues(today, base)) == 1
+
 
 def _days(*triples, start: int = 1) -> list[dict]:
     """(fetched, matched, sharp) per consecutive day from 2026-09-{start}."""
@@ -251,6 +290,66 @@ class TestCheckMatchRateWiring:
         assert by_sector["soccer"]["severity"] == "critical"
         assert "14d median" in by_sector["soccer"]["detail"]   # relative, not the streak
         assert sum(1 for i in issues if i["detail"].startswith("soccer")) == 1
+
+    def test_game_day_evening_scan_is_quiet(self, tmp_path, monkeypatch):
+        """The 2026-12-05 ledger shape: daytime baseline, then a late scan where
+        Pinnacle has dropped every started game. Nothing may alarm."""
+        rows = []
+        for day in ("2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04"):
+            rows.append((day, "ncaaf", 40, 20, None, 110))
+            rows.append((day, "ufc", 50, 26, None, 14))
+            rows.append((day, "ncaab", 3400, 900, None, 450))
+        for _ in range(4):
+            rows.append(("2026-12-05", "ncaaf", 8, 0, None, 0))
+            rows.append(("2026-12-05", "ufc", 24, 0, None, 0))
+            rows.append(("2026-12-05", "ncaab", 3621, 58, None, 19))
+        self._ledger(tmp_path, monkeypatch, rows)
+        assert ig.check_match_rate(today=date(2026, 12, 5)) == []
+
+
+class TestPassthroughScaling:
+    """The board's 0.5pp passthrough line, scaled by the configured model share."""
+
+    @staticmethod
+    def _live(sector, div, venue="kalshi"):
+        return {
+            "sector": sector, "market_type": "moneyline", "venue": venue, "mode": "live",
+            "verdict": "SHARP-PASSTHROUGH", "blend_divergence_pp": div,
+            "n_clean_resolved": 6, "clv": {"n": 6},
+        }
+
+    def test_nominal_share(self):
+        assert abs(ig._nominal_model_share("ncaab", 0.85) - 0.0225) < 1e-9
+        assert abs(ig._nominal_model_share("nba", 0.70) - 0.30) < 1e-9   # no FLB
+        assert ig._nominal_model_share("lol", 1.0) == 0.0
+
+    def test_low_share_lanes_with_firing_models_are_quiet(self):
+        """2026-12-05 live lanes at sharp weight 0.85: 0.15–0.49pp raw divergence
+        is ~7–22pp of model-vs-sharp disagreement — models fire, by design."""
+        board = [self._live("ncaab", 0.23), self._live("ncaab", 0.19, "polymarket_us"),
+                 self._live("ncaaf", 0.17), self._live("nfl", 0.49, "polymarket_us"),
+                 self._live("tennis", 0.16), self._live("tennis", 0.15, "polymarket_us")]
+        weights = {"ncaab": 0.85, "ncaaf": 0.85, "nfl": 0.85, "tennis": 0.85}
+        assert ig._board_issues(board, include_gates=False, sharp_weights=weights) == []
+
+    def test_silent_models_still_warn(self):
+        """A live lane whose models went missing reads ~0.02pp: implied <2pp."""
+        out = ig._board_issues([self._live("ncaab", 0.02)], include_gates=False,
+                               sharp_weights={"ncaab": 0.85})
+        assert [i["check"] for i in out] == ["passthrough"]
+        assert "2.3% of the blend" in out[0]["detail"]
+
+    def test_high_share_lane_below_half_pp_still_warns(self):
+        """At sharp weight 0.40 (36% model share) 0.3pp means the models agree
+        with sharp to <1pp — the original passthrough fingerprint."""
+        out = ig._board_issues([self._live("wnba", 0.3)], include_gates=False,
+                               sharp_weights={"wnba": 0.40})
+        assert [i["check"] for i in out] == ["passthrough"]
+
+    def test_sharp_only_sector_without_model_share_warns(self):
+        out = ig._board_issues([self._live("lol", 0.01)], include_gates=False,
+                               sharp_weights={"lol": 1.0})
+        assert [i["check"] for i in out] == ["passthrough"]
 
 
 class TestSimpleChecks:
