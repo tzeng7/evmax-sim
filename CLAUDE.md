@@ -503,8 +503,9 @@ evmax cleanup show                              # default window = last 7 days (
 # absurd-EV live rows, a model newly missing from a blend, fetched-but-matched-zero
 # sectors (scan_sector_stats ledger; incl. a baseline-free streak — matched 0 on each of
 # the last 3 fetch days → critical for live/shadow unless Pinnacle posted 0 records;
-# the same-day rules stay silent when Pinnacle posted 0 records today or under half its
-# baseline — a late game-day scan sees in-play venue markets Pinnacle has dropped),
+# both same-day rules stay silent when Pinnacle posted 0 records today, and the ratio-
+# collapse rule also when Pinnacle posted under half its baseline (the zero-match rule
+# still fires then) — a late game-day scan sees in-play venue markets Pinnacle has dropped),
 # resolution backlog, close-capture coverage,
 # LIVE-DEGRADING CLV, live sharp-passthrough (blend divergence ÷ the model share the
 # sector's sharp weight allows, (1−sw)² with FLB; warns under 2pp implied model-vs-sharp
