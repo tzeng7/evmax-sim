@@ -8251,3 +8251,17 @@ event_id,comp_id,event_name,date,weight_class,fighter_a_id,fighter_a,fighter_b_i
 600061665,401934355,UFC Fight Night: Procházka vs. Stirling,2026-11-21,Lightweight,3897242,Nikolas Motta,5157806,Dom Mar Fan,b,True,3,5:00,decision,
 600061665,401934356,UFC Fight Night: Procházka vs. Stirling,2026-11-21,Light Heavyweight,5213352,Diyar Nurgozhay,5220971,Alik Lorenz,a,True,2,0:24,ko_tko,Kick
 600061665,401935762,UFC Fight Night: Procházka vs. Stirling,2026-11-21,Lightweight,4712356,Shoaib Yousaf,5080723,John Mitchell,b,True,1,3:50,ko_tko,Knee
+600062700,401933596,UFC Fight Night: Adesanya vs Kopylov,2026-12-05,Welterweight,4738092,Ian Machado Garry,4275020,Yaroslav Amosov,a,True,4,3:48,ko_tko,Punches
+600062700,401933598,UFC Fight Night: Adesanya vs Kopylov,2026-12-05,Welterweight,4867651,Levan Chokheli,5212748,Islam Dulatov,a,True,3,5:00,decision,
+600062700,401933599,UFC Fight Night: Adesanya vs Kopylov,2026-12-05,Lightweight,4914573,Mairon Santos,5210077,Akbar Abdullaev,a,True,2,0:44,ko_tko,Kick
+600062700,401933600,UFC Fight Night: Adesanya vs Kopylov,2026-12-05,Light Heavyweight,5360467,Magomed Tuchalov,3994033,Ion Cutelaba,a,True,3,5:00,decision,
+600062700,401933601,UFC Fight Night: Adesanya vs Kopylov,2026-12-05,Flyweight,3895544,Bruno Silva,3896934,Jafel Filho,b,True,1,3:23,submission,Triangle Choke
+600062700,401933602,UFC Fight Night: Adesanya vs Kopylov,2026-12-05,Light Heavyweight,5206516,Uran Satybaldiev,5292007,Ivan Gnizditskiy,a,True,2,4:03,ko_tko,Punches
+600062700,401933603,UFC Fight Night: Adesanya vs Kopylov,2026-12-05,Middleweight,5138111,Marco Tulio,4275043,JunYong Park,b,True,3,5:00,decision,
+600062700,401933604,UFC Fight Night: Adesanya vs Kopylov,2026-12-05,Bantamweight,5445620,Pavel Andrusca,5345640,Mehemmedeli Osmanli,a,True,3,5:00,decision,
+600062700,401933605,UFC Fight Night: Adesanya vs Kopylov,2026-12-05,Middleweight,5364355,Modestino Rodrigues,5013686,Matthieu Letho Duclos,b,True,3,5:00,decision,
+600062700,401933606,UFC Fight Night: Adesanya vs Kopylov,2026-12-05,Bantamweight,4905308,Abdul Hussein,5236383,Hecher Sosa,a,True,3,5:00,decision,
+600062700,401936244,UFC Fight Night: Adesanya vs Kopylov,2026-12-05,Featherweight,5146696,Luke Riley,5109762,Gabriel Santos,a,True,3,5:00,decision,
+600062700,401936473,UFC Fight Night: Adesanya vs Kopylov,2026-12-05,Lightweight,4689965,Mateusz Rębecki,5110006,Elves Brener,b,True,2,4:01,ko_tko,Punches
+600062700,401937586,UFC Fight Night: Adesanya vs Kopylov,2026-12-05,Middleweight,5212599,Anvarbek Daniyalbekov,4341572,Robert Bryczek,a,True,3,5:00,decision,
+600062700,401938020,UFC Fight Night: Adesanya vs Kopylov,2026-12-05,Middleweight,4285679,Israel Adesanya,4300149,Roman Kopylov,b,True,5,5:00,decision,

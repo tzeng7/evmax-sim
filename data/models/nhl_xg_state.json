@@ -2,263 +2,263 @@
   "nhl": {
     "schema_version": 2,
     "mode": "in_season",
-    "league_avg_xg_per_60": 2.4999,
+    "league_avg_xg_per_60": 2.5113,
     "teams": {
+      "new york islanders": {
+        "abbrev": "NYI",
+        "xgf_per_60": 2.552,
+        "xga_per_60": 2.742,
+        "gf_per_60": 2.4729,
+        "ga_per_60": 2.2668,
+        "gp": 29
+      },
       "toronto maple leafs": {
         "abbrev": "TOR",
-        "xgf_per_60": 2.1148,
-        "xga_per_60": 2.4898,
-        "gf_per_60": 2.4249,
-        "ga_per_60": 2.9012,
-        "gp": 28
+        "xgf_per_60": 2.1399,
+        "xga_per_60": 2.4829,
+        "gf_per_60": 2.3331,
+        "ga_per_60": 2.8387,
+        "gp": 31
+      },
+      "philadelphia flyers": {
+        "abbrev": "PHI",
+        "xgf_per_60": 2.1933,
+        "xga_per_60": 2.6701,
+        "gf_per_60": 1.8948,
+        "ga_per_60": 2.8228,
+        "gp": 32
+      },
+      "winnipeg jets": {
+        "abbrev": "WPG",
+        "xgf_per_60": 2.4067,
+        "xga_per_60": 2.5826,
+        "gf_per_60": 2.571,
+        "ga_per_60": 2.4965,
+        "gp": 32
       },
       "washington capitals": {
         "abbrev": "WSH",
-        "xgf_per_60": 3.0323,
-        "xga_per_60": 2.5857,
-        "gf_per_60": 3.1787,
-        "ga_per_60": 3.0745,
-        "gp": 24
-      },
-      "calgary flames": {
-        "abbrev": "CGY",
-        "xgf_per_60": 2.3719,
-        "xga_per_60": 2.778,
-        "gf_per_60": 1.9523,
-        "ga_per_60": 2.8201,
-        "gp": 28
-      },
-      "dallas stars": {
-        "abbrev": "DAL",
-        "xgf_per_60": 2.2623,
-        "xga_per_60": 2.3235,
-        "gf_per_60": 2.1021,
-        "ga_per_60": 2.2422,
-        "gp": 26
-      },
-      "florida panthers": {
-        "abbrev": "FLA",
-        "xgf_per_60": 2.2478,
-        "xga_per_60": 2.2827,
-        "gf_per_60": 2.1325,
-        "ga_per_60": 2.5202,
+        "xgf_per_60": 3.0623,
+        "xga_per_60": 2.526,
+        "gf_per_60": 3.2117,
+        "ga_per_60": 3.0255,
         "gp": 27
-      },
-      "los angeles kings": {
-        "abbrev": "LAK",
-        "xgf_per_60": 2.3224,
-        "xga_per_60": 2.3121,
-        "gf_per_60": 2.1527,
-        "ga_per_60": 2.204,
-        "gp": 24
-      },
-      "vegas golden knights": {
-        "abbrev": "VGK",
-        "xgf_per_60": 2.5353,
-        "xga_per_60": 2.3119,
-        "gf_per_60": 2.4117,
-        "ga_per_60": 2.454,
-        "gp": 28
-      },
-      "st louis blues": {
-        "abbrev": "STL",
-        "xgf_per_60": 2.5928,
-        "xga_per_60": 2.636,
-        "gf_per_60": 2.6753,
-        "ga_per_60": 2.7198,
-        "gp": 27
-      },
-      "montreal canadiens": {
-        "abbrev": "MTL",
-        "xgf_per_60": 2.6071,
-        "xga_per_60": 2.5434,
-        "gf_per_60": 2.6221,
-        "ga_per_60": 2.2475,
-        "gp": 27
-      },
-      "columbus blue jackets": {
-        "abbrev": "CBJ",
-        "xgf_per_60": 2.4841,
-        "xga_per_60": 2.6136,
-        "gf_per_60": 1.8846,
-        "ga_per_60": 2.3309,
-        "gp": 24
-      },
-      "colorado avalanche": {
-        "abbrev": "COL",
-        "xgf_per_60": 2.6771,
-        "xga_per_60": 2.3533,
-        "gf_per_60": 3.4755,
-        "ga_per_60": 2.3805,
-        "gp": 26
       },
       "new york rangers": {
         "abbrev": "NYR",
-        "xgf_per_60": 2.6354,
-        "xga_per_60": 2.3306,
-        "gf_per_60": 2.092,
-        "ga_per_60": 2.2822,
-        "gp": 26
+        "xgf_per_60": 2.6489,
+        "xga_per_60": 2.4138,
+        "gf_per_60": 2.2488,
+        "ga_per_60": 2.3336,
+        "gp": 29
       },
-      "boston bruins": {
-        "abbrev": "BOS",
-        "xgf_per_60": 2.7396,
-        "xga_per_60": 2.3894,
-        "gf_per_60": 2.7926,
-        "ga_per_60": 2.0826,
-        "gp": 26
+      "colorado avalanche": {
+        "abbrev": "COL",
+        "xgf_per_60": 2.8018,
+        "xga_per_60": 2.2873,
+        "gf_per_60": 3.4277,
+        "ga_per_60": 2.2852,
+        "gp": 29
       },
-      "ottawa senators": {
-        "abbrev": "OTT",
-        "xgf_per_60": 2.6267,
-        "xga_per_60": 2.1505,
-        "gf_per_60": 2.8338,
-        "ga_per_60": 1.9197,
+      "florida panthers": {
+        "abbrev": "FLA",
+        "xgf_per_60": 2.2557,
+        "xga_per_60": 2.4048,
+        "gf_per_60": 2.3322,
+        "ga_per_60": 2.3754,
+        "gp": 30
+      },
+      "calgary flames": {
+        "abbrev": "CGY",
+        "xgf_per_60": 2.4332,
+        "xga_per_60": 2.8345,
+        "gf_per_60": 1.9635,
+        "ga_per_60": 2.9453,
+        "gp": 31
+      },
+      "san jose sharks": {
+        "abbrev": "SJS",
+        "xgf_per_60": 2.3511,
+        "xga_per_60": 2.7291,
+        "gf_per_60": 1.8824,
+        "ga_per_60": 2.8236,
+        "gp": 33
+      },
+      "columbus blue jackets": {
+        "abbrev": "CBJ",
+        "xgf_per_60": 2.5041,
+        "xga_per_60": 2.7233,
+        "gf_per_60": 2.0449,
+        "ga_per_60": 2.2672,
+        "gp": 27
+      },
+      "nashville predators": {
+        "abbrev": "NSH",
+        "xgf_per_60": 2.5328,
+        "xga_per_60": 2.6819,
+        "gf_per_60": 2.3585,
+        "ga_per_60": 2.6383,
+        "gp": 30
+      },
+      "minnesota wild": {
+        "abbrev": "MIN",
+        "xgf_per_60": 2.5391,
+        "xga_per_60": 2.2344,
+        "gf_per_60": 2.9587,
+        "ga_per_60": 1.6907,
+        "gp": 32
+      },
+      "seattle kraken": {
+        "abbrev": "SEA",
+        "xgf_per_60": 2.2548,
+        "xga_per_60": 2.8072,
+        "gf_per_60": 2.972,
+        "ga_per_60": 2.6661,
         "gp": 28
       },
       "detroit red wings": {
         "abbrev": "DET",
-        "xgf_per_60": 2.4757,
-        "xga_per_60": 2.5199,
-        "gf_per_60": 2.1648,
-        "ga_per_60": 2.2109,
-        "gp": 26
+        "xgf_per_60": 2.4539,
+        "xga_per_60": 2.5109,
+        "gf_per_60": 2.0236,
+        "ga_per_60": 2.3539,
+        "gp": 29
       },
-      "tampa bay lightning": {
-        "abbrev": "TBL",
-        "xgf_per_60": 2.8862,
-        "xga_per_60": 2.2303,
-        "gf_per_60": 3.0937,
-        "ga_per_60": 2.3798,
-        "gp": 26
+      "vegas golden knights": {
+        "abbrev": "VGK",
+        "xgf_per_60": 2.5334,
+        "xga_per_60": 2.2703,
+        "gf_per_60": 2.5166,
+        "ga_per_60": 2.4022,
+        "gp": 31
+      },
+      "pittsburgh penguins": {
+        "abbrev": "PIT",
+        "xgf_per_60": 2.806,
+        "xga_per_60": 2.5204,
+        "gf_per_60": 2.4365,
+        "ga_per_60": 2.9558,
+        "gp": 30
+      },
+      "los angeles kings": {
+        "abbrev": "LAK",
+        "xgf_per_60": 2.3123,
+        "xga_per_60": 2.2725,
+        "gf_per_60": 2.216,
+        "ga_per_60": 2.2612,
+        "gp": 27
       },
       "buffalo sabres": {
         "abbrev": "BUF",
-        "xgf_per_60": 2.5347,
-        "xga_per_60": 2.5442,
-        "gf_per_60": 2.7148,
-        "ga_per_60": 2.6195,
-        "gp": 26
+        "xgf_per_60": 2.5337,
+        "xga_per_60": 2.6455,
+        "gf_per_60": 2.8152,
+        "ga_per_60": 2.5704,
+        "gp": 30
+      },
+      "st louis blues": {
+        "abbrev": "STL",
+        "xgf_per_60": 2.6009,
+        "xga_per_60": 2.6622,
+        "gf_per_60": 2.603,
+        "ga_per_60": 2.5629,
+        "gp": 30
+      },
+      "montreal canadiens": {
+        "abbrev": "MTL",
+        "xgf_per_60": 2.6937,
+        "xga_per_60": 2.4705,
+        "gf_per_60": 2.4312,
+        "ga_per_60": 2.1881,
+        "gp": 31
+      },
+      "anaheim ducks": {
+        "abbrev": "ANA",
+        "xgf_per_60": 2.4804,
+        "xga_per_60": 2.8547,
+        "gf_per_60": 2.8664,
+        "ga_per_60": 3.2297,
+        "gp": 31
+      },
+      "chicago blackhawks": {
+        "abbrev": "CHI",
+        "xgf_per_60": 2.0905,
+        "xga_per_60": 2.8739,
+        "gf_per_60": 1.8028,
+        "ga_per_60": 3.0178,
+        "gp": 31
+      },
+      "utah mammoth": {
+        "abbrev": "UTA",
+        "xgf_per_60": 2.7942,
+        "xga_per_60": 2.2217,
+        "gf_per_60": 2.3731,
+        "ga_per_60": 2.7498,
+        "gp": 32
+      },
+      "new jersey devils": {
+        "abbrev": "NJD",
+        "xgf_per_60": 2.7432,
+        "xga_per_60": 2.2506,
+        "gf_per_60": 3.0612,
+        "ga_per_60": 2.4251,
+        "gp": 30
+      },
+      "dallas stars": {
+        "abbrev": "DAL",
+        "xgf_per_60": 2.3416,
+        "xga_per_60": 2.2396,
+        "gf_per_60": 2.3097,
+        "ga_per_60": 2.2257,
+        "gp": 29
+      },
+      "tampa bay lightning": {
+        "abbrev": "TBL",
+        "xgf_per_60": 2.8357,
+        "xga_per_60": 2.2201,
+        "gf_per_60": 2.9589,
+        "ga_per_60": 2.3848,
+        "gp": 28
+      },
+      "boston bruins": {
+        "abbrev": "BOS",
+        "xgf_per_60": 2.6889,
+        "xga_per_60": 2.4805,
+        "gf_per_60": 2.8699,
+        "ga_per_60": 2.1635,
+        "gp": 28
       },
       "edmonton oilers": {
         "abbrev": "EDM",
-        "xgf_per_60": 2.0186,
-        "xga_per_60": 2.2661,
-        "gf_per_60": 2.4832,
-        "ga_per_60": 2.2263,
+        "xgf_per_60": 2.0641,
+        "xga_per_60": 2.2677,
+        "gf_per_60": 2.4678,
+        "ga_per_60": 2.1979,
+        "gp": 32
+      },
+      "carolina hurricanes": {
+        "abbrev": "CAR",
+        "xgf_per_60": 3.3082,
+        "xga_per_60": 2.256,
+        "gf_per_60": 3.3652,
+        "ga_per_60": 1.7465,
         "gp": 29
       },
       "vancouver canucks": {
         "abbrev": "VAN",
-        "xgf_per_60": 2.0284,
-        "xga_per_60": 3.0856,
-        "gf_per_60": 2.0003,
-        "ga_per_60": 3.2346,
-        "gp": 29
+        "xgf_per_60": 2.0101,
+        "xga_per_60": 3.0284,
+        "gf_per_60": 1.9221,
+        "ga_per_60": 3.2291,
+        "gp": 32
       },
-      "nashville predators": {
-        "abbrev": "NSH",
-        "xgf_per_60": 2.5255,
-        "xga_per_60": 2.78,
-        "gf_per_60": 2.371,
-        "ga_per_60": 2.6445,
-        "gp": 26
-      },
-      "utah mammoth": {
-        "abbrev": "UTA",
-        "xgf_per_60": 2.8743,
-        "xga_per_60": 2.1602,
-        "gf_per_60": 2.5164,
-        "ga_per_60": 2.6465,
-        "gp": 28
-      },
-      "chicago blackhawks": {
-        "abbrev": "CHI",
-        "xgf_per_60": 2.0972,
-        "xga_per_60": 2.8465,
-        "gf_per_60": 1.8922,
-        "ga_per_60": 3.0186,
-        "gp": 27
-      },
-      "carolina hurricanes": {
-        "abbrev": "CAR",
-        "xgf_per_60": 3.2473,
-        "xga_per_60": 2.1696,
-        "gf_per_60": 3.4687,
-        "ga_per_60": 1.7106,
-        "gp": 26
-      },
-      "anaheim ducks": {
-        "abbrev": "ANA",
-        "xgf_per_60": 2.4272,
-        "xga_per_60": 2.8494,
-        "gf_per_60": 2.6864,
-        "ga_per_60": 3.1341,
-        "gp": 28
-      },
-      "pittsburgh penguins": {
-        "abbrev": "PIT",
-        "xgf_per_60": 2.7887,
-        "xga_per_60": 2.5584,
-        "gf_per_60": 2.3208,
-        "ga_per_60": 3.017,
-        "gp": 26
-      },
-      "winnipeg jets": {
-        "abbrev": "WPG",
-        "xgf_per_60": 2.4085,
-        "xga_per_60": 2.5177,
-        "gf_per_60": 2.4982,
-        "ga_per_60": 2.4135,
-        "gp": 28
-      },
-      "philadelphia flyers": {
-        "abbrev": "PHI",
-        "xgf_per_60": 2.1389,
-        "xga_per_60": 2.6711,
-        "gf_per_60": 1.971,
-        "ga_per_60": 2.8279,
-        "gp": 29
-      },
-      "seattle kraken": {
-        "abbrev": "SEA",
-        "xgf_per_60": 2.292,
-        "xga_per_60": 2.754,
-        "gf_per_60": 2.7982,
-        "ga_per_60": 2.3912,
-        "gp": 24
-      },
-      "minnesota wild": {
-        "abbrev": "MIN",
-        "xgf_per_60": 2.4969,
-        "xga_per_60": 2.2655,
-        "gf_per_60": 2.8655,
-        "ga_per_60": 1.6252,
-        "gp": 29
-      },
-      "new york islanders": {
-        "abbrev": "NYI",
-        "xgf_per_60": 2.6012,
-        "xga_per_60": 2.6687,
-        "gf_per_60": 2.5255,
-        "ga_per_60": 2.1581,
-        "gp": 26
-      },
-      "san jose sharks": {
-        "abbrev": "SJS",
-        "xgf_per_60": 2.3028,
-        "xga_per_60": 2.7518,
-        "gf_per_60": 1.9014,
-        "ga_per_60": 2.8088,
-        "gp": 29
-      },
-      "new jersey devils": {
-        "abbrev": "NJD",
-        "xgf_per_60": 2.7899,
-        "xga_per_60": 2.2061,
-        "gf_per_60": 2.9985,
-        "ga_per_60": 2.4252,
-        "gp": 27
+      "ottawa senators": {
+        "abbrev": "OTT",
+        "xgf_per_60": 2.5868,
+        "xga_per_60": 2.1432,
+        "gf_per_60": 2.8122,
+        "ga_per_60": 1.9408,
+        "gp": 32
       }
     },
     "prior": {
@@ -524,7 +524,7 @@
         }
       }
     },
-    "fetched_at": "2026-11-30",
+    "fetched_at": "2026-12-07",
     "season_start_year": 2026,
     "situation": "5on5",
     "source": "moneypuck"
