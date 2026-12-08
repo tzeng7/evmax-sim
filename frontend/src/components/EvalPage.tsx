@@ -84,7 +84,7 @@ export function EvalPage({ toast }: Props) {
     <>
       <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 16, flexWrap: 'wrap' }}>
         <h2 style={{ margin: 0 }}>Eval</h2>
-        <span className="muted">`evmax cleanup eval`, read-only, unmodified</span>
+        <span className="muted">Same numbers as <code>evmax cleanup eval</code></span>
         <div style={{ flex: 1 }} />
         <input placeholder="sector" size={8} onBlur={set('sector')} defaultValue={p.sector} />
         <input placeholder="market" size={8} onBlur={set('market')} defaultValue={p.market} />
@@ -108,7 +108,7 @@ export function EvalPage({ toast }: Props) {
       {data && (
         <>
           <div style={{ marginBottom: 16 }}>
-            <div className="muted" style={{ fontSize: 12 }}>Copy into any report (CLAUDE.md Evaluation Policy)</div>
+            <div className="muted" style={{ fontSize: 12 }}>Command that reproduces these numbers</div>
             <code style={{ display: 'block', padding: 8, wordBreak: 'break-all' }}>{cmd}</code>
             <button className="seg" onClick={() => {
               navigator.clipboard.writeText(cmd).then(() => toast('Command copied', 'ok'), () => toast('Copy failed', 'err'))

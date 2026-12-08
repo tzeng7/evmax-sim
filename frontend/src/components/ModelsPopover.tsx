@@ -39,7 +39,7 @@ export function ModelsPopover({ g }: { g: ScanGap }) {
     <span className="pop" ref={ref}>
       <button ref={anchorRef} type="button" className={`chip chip-btn chip-${tone}`} aria-expanded={open} aria-haspopup="dialog"
         onClick={e => { e.stopPropagation(); setOpen(o => !o) }}>
-        <span className="chip-dot" />{label}<span className="chip-caret">▾</span>
+        {label}
       </button>
       {open && createPortal(
         <div ref={panelRef} style={style} className="pop-panel" role="dialog" aria-label="Model diagnostics">

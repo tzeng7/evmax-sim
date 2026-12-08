@@ -178,7 +178,7 @@ export function PromotionBoard({ toast }: Props) {
                       <div
                         className="muted"
                         style={{ fontSize: 11 }}
-                        title="Clean resolved rows the scanner would still log as shadow after a promotion (has_full_blend). Not counted by any gate."
+                        title="Clean resolved rows the scanner would still log as shadow after a promotion. Not counted by any gate."
                       >
                         −{r.n_not_live_eligible} not live-eligible
                       </div>

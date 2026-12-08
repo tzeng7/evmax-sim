@@ -8,7 +8,6 @@ import { fmtUsd, prettyOutcome } from '../lib/format'
 import { useNow } from '../lib/tipTime'
 import { PlacedBets } from './PlacedBets'
 import { RecentSettled } from './RecentSettled'
-import { VenueLogo } from './VenueLogo'
 import '../book.css'
 
 // Portfolio, Kalshi-style: what you own (Positions), what you are waiting on
@@ -34,12 +33,12 @@ export function Portfolio({ placed, resting, settled, toast, onChanged }: Props)
   ]
   return (
     <div className="panel">
-      <div className="panel-header">
+      <div className="portfolio-head">
         <h2>Portfolio</h2>
-        <div className="segmented" role="tablist" aria-label="Portfolio">
+        <div className="tabs section-tabs" role="tablist" aria-label="Portfolio">
           {tabs.map(t => (
             <button key={t.key} role="tab" aria-selected={tab === t.key}
-              className={`seg ${tab === t.key ? 'active' : ''}`} onClick={() => setTab(t.key)}>
+              className={`tab ${tab === t.key ? 'active' : ''}`} onClick={() => setTab(t.key)}>
               {t.label}{t.count != null ? ` ${t.count}` : ''}
               {t.key === 'resting' && warn > 0 && <span className="seg-alert" title="Started with the order unfilled">!</span>}
             </button>
@@ -130,9 +129,11 @@ function RestingTab({ orders, toast, onChanged }: {
                 <div className="mkt-title">{o.event_title}</div>
                 <div className="mkt-outcome">{outcomeText(o)}</div>
                 <div className="mkt-meta">
-                  <span className="chip chip-sector">{o.sector}</span>
-                  <span className="chip chip-venue"><VenueLogo venue={o.venue} />{o.venue === 'polymarket_us' ? 'Polymarket' : 'Kalshi'}</span>
-                  <span className={`chip ${cd.late ? 'chip-warn' : 'chip-time'}`}>{cd.text}</span>
+                  <span>{o.sector.toUpperCase()}</span>
+                  <span className="sep" aria-hidden="true" />
+                  <span>{o.venue === 'polymarket_us' ? 'Polymarket' : 'Kalshi'}</span>
+                  <span className="sep" aria-hidden="true" />
+                  <span className={cd.late ? 'warn' : ''}>{cd.text}</span>
                 </div>
               </div>
               <div className="mkt-num"><span className="mkt-l">Your limit</span><span className="mkt-v">{probToCents(o.order_price)}</span></div>

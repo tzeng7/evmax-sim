@@ -11,28 +11,34 @@
   --limit-line: rgba(97, 175, 239, 0.4);
 }
 
-.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: -4px 0 14px; font-size: 12px; color: var(--text-dim); }
-.legend .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
-.dot.buy { background: var(--buy); }
-.dot.limit { background: var(--limit); }
+.legend { margin: -4px 0 12px; font-size: 13px; color: var(--muted); }
+.legend b { font-weight: 600; }
+.legend .buy { color: var(--buy); }
+.legend .limit { color: var(--limit); }
 
 .book { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; align-items: start; }
 .book.has-ticket { grid-template-columns: minmax(0, 1fr) 340px; }
 .book-list { min-width: 0; }
 .book-group + .book-group { margin-top: 18px; }
 .book-group-head {
-  display: flex; align-items: center; gap: 8px; margin: 0 2px 6px;
-  font-size: 10.5px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted);
+  display: flex; align-items: baseline; gap: 8px; margin: 0 0 2px; padding: 0 14px;
+  font-size: 13px; font-weight: 600; color: var(--text-dim);
 }
-.book-group-head::after { content: ""; flex: 1; height: 1px; background: var(--border-soft); }
-.book-group-head.bucket-pick { color: var(--green); }
 .book-group-head.bucket-late { color: var(--yellow); }
+/* Column labels, once per list instead of on every row */
+.mkt-head {
+  display: grid; grid-template-columns: minmax(0, 1fr) 64px 76px 132px; gap: 18px;
+  padding: 0 14px 6px; border-bottom: 1px solid var(--border);
+  font-size: 12px; font-weight: 500; color: var(--muted);
+}
+.mkt-head span:not(:first-child) { text-align: right; }
+.mkt-head span:last-child { text-align: center; }
 
 /* One market row */
 .mkt, .order {
   display: grid; grid-template-columns: minmax(0, 1fr) 64px 76px 132px;
   align-items: center; gap: 10px 18px;
-  padding: 12px 14px; border: 1px solid transparent; border-bottom-color: var(--border-soft);
+  padding: 11px 14px; border: 1px solid transparent; border-bottom-color: var(--border-soft);
   border-radius: var(--radius-sm); cursor: pointer;
   transition: background .14s var(--ease-out), border-color .14s var(--ease-out);
 }
@@ -42,11 +48,15 @@
 .mkt.is-gone { opacity: 0.55; }
 .mkt-main, .order-main { min-width: 0; }
 .mkt-title { font-size: 13.5px; font-weight: 600; color: var(--text); line-height: 1.3; overflow-wrap: anywhere; }
-.mkt-outcome { margin-top: 2px; font-size: 13px; font-weight: 600; color: var(--amber); overflow-wrap: anywhere; }
-.mkt-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 7px; cursor: default; }
+.mkt-outcome { margin-top: 1px; font-size: 13.5px; font-weight: 600; color: var(--text); overflow-wrap: anywhere; }
+.mkt-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0 6px; margin-top: 3px; font-size: 12px; color: var(--muted); cursor: default; }
+.mkt-meta .sep::before { content: "·"; }
+.mkt-meta .warn { color: var(--yellow); }
 .mkt-num { display: flex; flex-direction: column; gap: 3px; text-align: right; }
-.mkt-l { font: 600 9.5px/1 var(--sans); letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); }
-.mkt-v { font-size: 14px; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
+/* Row labels: only shown where the column header is not (Resting orders) */
+.mkt-l { font: 500 11px/1 var(--sans); color: var(--muted); }
+.mkt .mkt-l { display: none; }
+.mkt-v { font-size: 14px; font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
 .mkt-x { font-size: 10.5px; color: var(--muted); }
 
 /* The action button: price on top, dollars below (Kalshi's Yes/No buttons) */
@@ -58,7 +68,7 @@
 }
 .act:active { transform: scale(0.97); }
 .act:disabled { opacity: 0.45; cursor: not-allowed; }
-.act-l { font-size: 14px; font-weight: 800; }
+.act-l { font-size: 14px; font-weight: 700; }
 .act-s { font-size: 11px; font-weight: 600; opacity: 0.85; }
 .act-buy { background: var(--buy-soft); color: var(--buy); border-color: rgba(0, 208, 130, 0.35); }
 .act-buy:hover { background: rgba(0, 208, 130, 0.24); }
@@ -78,7 +88,7 @@
 .ticket-event { font-size: 12.5px; color: var(--text-dim); line-height: 1.35; }
 .ticket-x { flex: none; width: 28px; height: 28px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); font-size: 20px; line-height: 1; cursor: pointer; }
 .ticket-x:hover { background: var(--elevated); color: var(--text); }
-.ticket-outcome { margin-top: -8px; font-size: 18px; font-weight: 800; color: var(--text); letter-spacing: -0.01em; }
+.ticket-outcome { margin-top: -8px; font-size: 18px; font-weight: 700; color: var(--text); letter-spacing: -0.01em; }
 .ticket-sub { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .ticket-venue { height: 26px; padding: 0 26px 0 10px; border-radius: 999px; font-size: 11.5px; font-weight: 600; }
 
@@ -92,14 +102,13 @@
 .ticket-tab.buy.on { background: var(--buy-soft); color: var(--buy); border-color: rgba(0, 208, 130, 0.35); }
 .ticket-tab.limit.on { background: var(--limit-soft); color: var(--limit); border-color: var(--limit-line); }
 
-.ticket-rec { padding: 10px 12px; border-radius: var(--radius-sm); font-size: 12.5px; line-height: 1.45; color: var(--text); border-left: 3px solid var(--buy); background: var(--bg); }
-.ticket-rec.limit { border-left-color: var(--limit); }
+.ticket-rec { padding: 10px 12px; border-radius: var(--radius-sm); font-size: 12.5px; line-height: 1.45; color: var(--text); background: var(--bg); }
 .ticket-why { margin-top: 4px; font-size: 11.5px; color: var(--text-dim); }
 .linkish { display: block; margin-top: 6px; padding: 0; border: 0; background: none; color: var(--amber); font: 600 11.5px var(--sans); cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
 
 .ticket-fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
 .tf { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
-.tf > span { font: 600 10px/1 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.tf > span { font: 500 12px/1 var(--sans); color: var(--muted); }
 .tf-box { display: flex; align-items: center; height: 40px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; }
 .tf-box:focus-within { border-color: var(--amber-line); }
 .tf-box input { flex: 1; min-width: 0; height: 100%; padding: 0 4px; border: 0; background: transparent; color: var(--text); font-size: 16px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
@@ -119,7 +128,7 @@
 
 .ticket-warn { padding: 8px 10px; border-radius: var(--radius-sm); background: rgba(224, 179, 65, 0.1); color: var(--yellow); font-size: 12px; line-height: 1.4; }
 .ticket-go {
-  height: 44px; border: 0; border-radius: var(--radius-sm); font: 800 14px var(--sans); cursor: pointer;
+  height: 44px; border: 0; border-radius: var(--radius-sm); font: 600 14px var(--sans); cursor: pointer;
   transition: transform .1s var(--ease-out), filter .14s var(--ease-out);
 }
 .ticket-go:active { transform: scale(0.98); }
@@ -134,7 +143,9 @@
 .ticket-scrim { display: none; }
 
 /* Portfolio */
-.seg-alert { display: inline-grid; place-items: center; width: 15px; height: 15px; margin-left: 6px; border-radius: 50%; background: var(--red); color: #fff; font-size: 10px; font-weight: 800; }
+.seg-alert, .tab .seg-alert { display: inline-grid; place-items: center; width: 15px; height: 15px; margin-left: 6px; border-radius: 50%; background: var(--red); color: #fff; font-size: 10px; font-weight: 800; }
+.portfolio-head { display: flex; align-items: flex-end; gap: 8px 28px; flex-wrap: wrap; border-bottom: 1px solid var(--border); margin-bottom: 4px; }
+.portfolio-head h2 { margin: 0 0 10px; }
 .embed-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
 .orders { display: flex; flex-direction: column; }
 .order { grid-template-columns: minmax(0, 1fr) 76px 92px 56px auto; cursor: default; }
@@ -153,6 +164,7 @@
   @keyframes sheetIn { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
 }
 @media (max-width: 640px) {
+  .mkt-head { display: none; }
   .mkt { grid-template-columns: minmax(0, 1fr) auto; }
   .mkt .mkt-num { display: none; }
   .order { grid-template-columns: 1fr 1fr 1fr; }

@@ -18,7 +18,7 @@ export function KpiCards({ summary, onOpenEval }: Props) {
     <>
     <div className="grid-kpi">
       <div className="kpi">
-        <div className="label">Total P&L</div>
+        <div className="label">P&L</div>
         <div className={`value ${pnlCls}`}>
           <AnimatedNumber value={s.total_pnl} format={fmtPnl} />
         </div>
@@ -30,7 +30,7 @@ export function KpiCards({ summary, onOpenEval }: Props) {
         </div>
       </div>
       <div className="kpi">
-        <div className="label">Win Rate</div>
+        <div className="label">Win rate</div>
         <div className="value"><AnimatedNumber value={s.win_rate} format={(n) => `${Math.round(n)}%`} /></div>
       </div>
       <div className="kpi">
@@ -38,7 +38,7 @@ export function KpiCards({ summary, onOpenEval }: Props) {
         <div className="value"><AnimatedNumber value={s.total_bets} format={fmtInt} /></div>
       </div>
       <div className="kpi">
-        <div className="label">W / L</div>
+        <div className="label">Won / lost</div>
         <div className="value">
           <AnimatedNumber value={s.wins} className="green" format={fmtInt} />
           <span className="muted"> / </span>
@@ -46,7 +46,7 @@ export function KpiCards({ summary, onOpenEval }: Props) {
         </div>
       </div>
       <div className="kpi">
-        <div className="label">Avg EV at entry</div>
+        <div className="label">Avg edge at entry</div>
         <div className="value"><AnimatedNumber value={s.avg_ev} format={(n) => `${n.toFixed(1)}%`} /></div>
       </div>
     </div>
