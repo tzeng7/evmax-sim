@@ -4,7 +4,7 @@ import { outcomeLabel } from '../lib/odds'
 import { fmtDay, fmtPnl, prettyOutcome } from '../lib/format'
 import { VenueLogo } from './VenueLogo'
 
-interface Props { bets: Bet[] }
+interface Props { bets: Bet[]; embedded?: boolean }
 
 type View = 'all' | 'placed'
 
@@ -15,23 +15,24 @@ function pnl(b: Bet): number {
   return b.outcome === 1 ? stake * (1 / price - 1) : -stake
 }
 
-export function RecentSettled({ bets }: Props) {
-  const [view, setView] = useState<View>('all')
+export function RecentSettled({ bets, embedded = false }: Props) {
+  // Inside Portfolio → Settled the default is YOUR bets; the standalone panel shows all.
+  const [view, setView] = useState<View>(embedded ? 'placed' : 'all')
   if (!bets.length) return null
   const visible = view === 'placed' ? bets.filter(b => b.placed === 1) : bets
   const net = visible.reduce((a, b) => a + pnl(b), 0)
   return (
-    <div className="panel">
-      <div className="panel-header">
+    <div className={embedded ? "embed" : "panel"}>
+      <div className={embedded ? "embed-head" : "panel-header"}>
         <div className="panel-title">
-          <h2>Recent settled</h2>
+          {!embedded && <h2>Recent settled</h2>}
           <span className="panel-sub">
             {visible.length} shown · <span className={net >= 0 ? 'green' : 'red'}>{fmtPnl(net)}</span>
           </span>
         </div>
         <div className="segmented" role="group" aria-label="Settled scope">
-          <button className={`seg ${view === 'all' ? 'active' : ''}`} onClick={() => setView('all')}>All</button>
-          <button className={`seg ${view === 'placed' ? 'active' : ''}`} onClick={() => setView('placed')}>Placed</button>
+          <button className={`seg ${view === 'all' ? 'active' : ''}`} onClick={() => setView('all')} title="Every logged live play, whether you bet it or not">All plays</button>
+          <button className={`seg ${view === 'placed' ? 'active' : ''}`} onClick={() => setView('placed')}>Your bets</button>
         </div>
       </div>
       {visible.length === 0 ? (
