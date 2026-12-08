@@ -2,13 +2,10 @@ import { useEffect, useRef, useState } from 'react'
 import { isTypingTarget } from '../hooks/useRowKeyboard'
 
 const SHORTCUTS: [string, string][] = [
-  ['Tab', 'Focus a table (then use the keys below)'],
-  ['j / ↓', 'Next row'],
-  ['k / ↑', 'Previous row'],
-  ['Space', 'Toggle selection of the focused row'],
-  ['p', 'Pick selected rows in the focused table'],
+  ['Tab', 'Move between plays'],
+  ['Enter / Space', 'Open the order ticket for the focused play'],
+  ['Esc', 'Close the order ticket or this help'],
   ['?', 'Show / hide this help'],
-  ['Esc', 'Close this help'],
 ]
 
 export function ShortcutHelp() {

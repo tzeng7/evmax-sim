@@ -60,6 +60,9 @@ test('integrity health popup opens fully on screen', async ({ page }) => {
   await chip.click()
   const panel = page.getByRole('dialog', { name: 'Integrity checks' })
   await expectFullyVisible(page, panel)
+  // Portalled outside the chip: clicking inside must not close it.
+  await panel.getByText('Integrity', { exact: true }).click()
+  await expect(panel).toBeVisible()
   // The first and the last check rows are reachable (the panel scrolls, it is not cut).
   await expect(panel.getByText('match_rate')).toBeVisible()
   await panel.getByText('drawdown').scrollIntoViewIfNeeded()
@@ -75,19 +78,23 @@ test('integrity popup stays on screen when the window shrinks while open', async
   await expectFullyVisible(page, panel)
 })
 
-test('model-diagnostics popups in scan results open fully on screen', async ({ page }) => {
+test('Models / Sharp-only chips on plays open fully on screen', async ({ page }) => {
   await page.getByRole('button', { name: 'Scan', exact: true }).click()
-  const badges = page.locator('details > summary.badge')
-  await expect(badges.first()).toBeVisible()
-  const n = await badges.count()
+  const chips = page.getByRole('button', { name: /^(Models \d+\/\d+|Sharp only)/ })
+  await expect(chips.first()).toBeVisible()
+  const n = await chips.count()
   expect(n).toBeGreaterThan(0)
   for (let i = 0; i < n; i++) {
-    const badge = badges.nth(i)
-    await badge.scrollIntoViewIfNeeded()
-    await badge.click()
-    const panel = page.locator('.diag-panel') // portalled to <body>; one open at a time
+    const chip = chips.nth(i)
+    await chip.scrollIntoViewIfNeeded()
+    await chip.click()
+    const panel = page.getByRole('dialog', { name: 'Model diagnostics' })
     await expectFullyVisible(page, panel)
-    await badge.click() // close before the next one
+    // The panel lives in a portal outside the chip: a click inside it must not
+    // count as an outside click.
+    await panel.getByText('Blend inputs').click()
+    await expect(panel).toBeVisible()
+    await page.keyboard.press('Escape')
     await expect(panel).toHaveCount(0)
   }
 })

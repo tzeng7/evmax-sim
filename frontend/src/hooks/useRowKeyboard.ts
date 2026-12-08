@@ -37,7 +37,7 @@ export function useRowKeyboard({ ids, onToggle, onPick }: Options) {
 
   useEffect(() => {
     if (!focusedId) return
-    const rows = containerRef.current?.querySelectorAll<HTMLElement>('tr[data-rowid]')
+    const rows = containerRef.current?.querySelectorAll<HTMLElement>('[data-rowid]')
     rows?.forEach(r => { if (r.dataset.rowid === focusedId) r.scrollIntoView({ block: 'nearest' }) })
   }, [focusedId])
 

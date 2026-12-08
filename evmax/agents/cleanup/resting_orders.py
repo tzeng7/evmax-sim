@@ -1,11 +1,13 @@
 """Read model for the dashboard "Resting orders" panel (record-only).
 
-The maker workflow is: a maker-only play logs as ``mode='shadow'``, the user
-rests a limit order on the exchange BY HAND, and records the fill with
-``POST /api/fill`` once it executes. Nothing here talks to an exchange — the
-panel only tracks what the user should have resting and warns when a game has
-started with an order still unfilled (cancel it on the exchange: Kalshi trades
-in-play, so a stale resting order is a free option for the other side).
+The maker workflow is: the user rests a limit order on the exchange BY HAND,
+logs it from the dashboard order ticket (``POST /api/orders`` →
+:mod:`evmax.agents.cleanup.limit_orders`), and records the fill with
+``POST /api/fill`` once it executes (or cancels it). Nothing here talks to an
+exchange — the panel lists only the orders the user logged and warns when a
+game has started with an order still unfilled (cancel it on the exchange:
+Kalshi trades in-play, so a stale resting order is a free option for the
+other side).
 
 Kickoff time is not stored as a column. It is reconstructed as
 ``logged_at + minutes_to_tipoff`` (both captured when the row was first logged;
@@ -27,7 +29,7 @@ from evmax.ev.maker_pilot import (
     checkpoint_verdict,
 )
 
-LOOKBACK_DAYS = 4
+LOOKBACK_DAYS = 7  # orders logged within this window (unresolved only)
 
 STATUS_RESTING = "resting"
 STATUS_FILLED = "filled"
@@ -62,50 +64,53 @@ def order_status(placed: int, kickoff: Optional[datetime], now: datetime) -> str
 def list_resting_orders(
     conn: sqlite3.Connection, *, now: Optional[datetime] = None
 ) -> list[dict[str, Any]]:
-    """Unresolved maker rows: unfilled shadow rows plus recorded maker fills."""
+    """Limit orders the user logged as resting and has not marked filled or cancelled.
+
+    Only rows the user logged through the order ticket appear
+    (``order_status = 'resting'``). Suggested maker plays the user never rested
+    stay on the Plays list; shadow rows the scanner hides never appear here.
+    """
     now = now or datetime.now(timezone.utc)
     since = (now - timedelta(days=LOOKBACK_DAYS)).strftime("%Y-%m-%d")
     rows = conn.execute(
-        """SELECT p.market_id, p.sector, p.event_title, p.yes_team, p.market_type,
-                  p.line, p.venue, p.mode, p.placed, p.placed_price, p.placed_stake,
-                  p.kalshi_yes_price, p.captured_yes_price, p.maker_ev_pct,
-                  p.kelly_fraction, p.model_sources, p.logged_at, p.minutes_to_tipoff,
-                  p.placed_at
+        """SELECT p.market_id, p.sector, p.event_title, p.event_date, p.yes_team,
+                  p.market_type, p.line, p.venue, p.placed, p.kalshi_yes_price,
+                  p.captured_yes_price, p.blended_true_prob, p.maker_ev_pct,
+                  p.model_sources, p.logged_at, p.minutes_to_tipoff,
+                  p.order_price, p.order_stake, p.order_at
            FROM ev_predictions p
            LEFT JOIN ev_outcomes o ON o.market_id = p.market_id
-           WHERE COALESCE(p.voided, 0) = 0
+           WHERE p.order_status = 'resting'
+             AND COALESCE(p.placed, 0) = 0
+             AND COALESCE(p.voided, 0) = 0
              AND o.outcome IS NULL
-             AND p.scan_date >= ?
-             AND (p.maker_ev_pct IS NOT NULL OR p.model_sources LIKE ?)
-             AND ((p.mode = 'shadow' AND COALESCE(p.placed, 0) = 0)
-                  OR (p.placed = 1 AND COALESCE(p.maker_fill, 0) = 1))
-           ORDER BY p.logged_at""",
-        (since, f"%{MAKER_PILOT_TOKEN}%"),
+             AND COALESCE(substr(p.order_at, 1, 10), p.scan_date) >= ?
+           ORDER BY p.order_at""",
+        (since,),
     ).fetchall()
 
     out: list[dict[str, Any]] = []
     for r in rows:
         kickoff = kickoff_time(r["logged_at"], r["minutes_to_tipoff"])
-        logged = _parse_utc(r["logged_at"])
-        placed = int(r["placed"] or 0)
+        ordered = _parse_utc(r["order_at"])
         out.append({
             "market_id": r["market_id"],
             "sector": r["sector"],
             "event_title": r["event_title"],
+            "event_date": r["event_date"],
             "yes_team": r["yes_team"],
             "market_type": r["market_type"],
             "line": r["line"],
             "venue": r["venue"] or "kalshi",
             "pilot": MAKER_PILOT_TOKEN in (r["model_sources"] or ""),
-            "status": order_status(placed, kickoff, now),
+            "status": order_status(0, kickoff, now),
             "kickoff_at": kickoff.isoformat() if kickoff else None,
-            "logged_at": logged.isoformat() if logged else None,
-            "age_minutes": int((now - logged).total_seconds() // 60) if logged else None,
+            "order_at": ordered.isoformat() if ordered else None,
+            "age_minutes": int((now - ordered).total_seconds() // 60) if ordered else None,
             "ask_price": r["captured_yes_price"] or r["kalshi_yes_price"],
-            "maker_ev_pct": r["maker_ev_pct"],
-            "kelly_fraction": r["kelly_fraction"],
-            "placed_price": r["placed_price"],
-            "placed_stake": r["placed_stake"],
+            "fair_prob": r["blended_true_prob"],
+            "order_price": r["order_price"],
+            "order_stake": r["order_stake"],
         })
     return out
 
