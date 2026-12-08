@@ -8,7 +8,10 @@
 }
 .health-btn:hover { background: var(--elevated); }
 .health-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
-.health-btn.green .health-dot { background: var(--green); }
+.health-btn.green, .health-btn.unknown { border-color: transparent; background: none; color: var(--muted); }
+.health-btn.green .health-dot, .health-btn.unknown .health-dot { display: none; }
+.health-btn.amber { color: var(--yellow); }
+.health-btn.red { color: var(--red); border-color: rgba(240, 97, 109, 0.4); }
 .health-btn.amber .health-dot { background: var(--yellow); }
 .health-btn.red .health-dot { background: var(--red); }
 .health-panel {
@@ -27,7 +30,7 @@
 .health-row { padding: 6px 0; border-top: 1px solid var(--border-soft); }
 .health-row-top { display: flex; gap: 8px; align-items: center; }
 .health-check { font-weight: 600; }
-.health-sev { text-transform: uppercase; font-size: 10px; padding: 1px 6px; border-radius: 4px; background: var(--elevated); color: var(--muted); }
+.health-sev { font-size: 11px; padding: 1px 6px; border-radius: 4px; background: var(--elevated); color: var(--muted); }
 .health-sev.ok, .health-sev.info { color: var(--green); background: var(--green-soft); }
 .health-sev.warning { color: var(--yellow); }
 .health-sev.critical { color: var(--red); background: var(--red-soft); }

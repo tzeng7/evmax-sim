@@ -104,3 +104,20 @@ test('sector filter menu opens fully on screen', async ({ page }) => {
   await toggle.click()
   await expectFullyVisible(page, page.locator('.sector-ms-menu').first())
 })
+
+test('order ticket opens fully on screen and the page never scrolls sideways', async ({ page }) => {
+  await page.getByRole('button', { name: 'Scan', exact: true }).click()
+  const buy = page.locator('.book-list .act').first()
+  await expect(buy).toBeVisible()
+  // The scan toast is transient; take it out of the way so it cannot hide a corner.
+  await page.getByRole('button', { name: 'Dismiss' }).click()
+  await buy.click()
+  const ticket = page.getByRole('complementary', { name: 'Order ticket' })
+  await expect(ticket).toBeVisible()
+  // Measure where the ticket settles, not mid slide-in.
+  await ticket.evaluate((el) => Promise.all(el.getAnimations().map((a) => a.finished)))
+  await expectFullyVisible(page, ticket)
+  await expect(ticket.getByRole('button', { name: /Log bet placed|Log limit order/ })).toBeVisible()
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
+  expect(overflow, 'horizontal overflow in px').toBeLessThanOrEqual(0)
+})

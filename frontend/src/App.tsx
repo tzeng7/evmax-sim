@@ -34,13 +34,19 @@ function RefreshChip({ updatedAt, paused, onTogglePause, onRefresh }: {
   }, [])
   const age = updatedAt === null ? null : Math.max(0, Math.round((Math.max(now, updatedAt) - updatedAt) / 1000))
   return (
-    <span className="refresh-chip" data-testid="refresh-chip" style={{ display: 'inline-flex', gap: 6, alignItems: 'center', fontSize: 12, opacity: 0.8 }}>
-      <span>{age === null ? 'Loading…' : `Updated ${age}s ago`}{paused ? ' (paused)' : ''}</span>
-      <button className="seg" onClick={onRefresh} aria-label="Refresh now" title="Refresh now">↻</button>
-      <button className="seg" onClick={onTogglePause} aria-pressed={paused} aria-label={paused ? 'Resume auto-refresh' : 'Pause auto-refresh'} title={paused ? 'Resume auto-refresh' : 'Pause auto-refresh'}>{paused ? '▶' : '⏸'}</button>
+    <span className="refresh-chip" data-testid="refresh-chip">
+      <span className="muted">{age === null ? 'Loading…' : `Updated ${age}s ago`}{paused ? ' · paused' : ''}</span>
+      <button className="btn btn-sm" onClick={onRefresh}>Refresh</button>
+      <button className="btn btn-sm" onClick={onTogglePause} aria-pressed={paused}
+        title={paused ? 'Resume auto-refresh' : 'Stop the dashboard refreshing itself'}>{paused ? 'Resume' : 'Pause'}</button>
     </span>
   )
 }
+
+const NAV: [Page['kind'], string][] = [
+  ['dashboard', 'Dashboard'], ['metrics', 'Metrics'], ['board', 'Board'], ['eval', 'Eval'],
+  ['arb', 'Arb'], ['projections', 'Projections'], ['portfolios', 'Portfolios'],
+]
 
 export default function App() {
   const [route, updateRoute] = useHashRoute()
@@ -76,66 +82,25 @@ export default function App() {
               onClick={() => setPage({ kind: 'dashboard' })}
               onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setPage({ kind: 'dashboard' }) } }}
             >evmax</h1>
-            <span className="subtitle">+EV prediction market dashboard</span>
           </div>
+          <nav className="tabs nav-tabs" aria-label="Main">
+            {NAV.map(([kind, label]) => {
+              const on = page.kind === kind || (kind === 'portfolios' && page.kind === 'portfolio')
+              return (
+                <button key={kind} className={`tab ${on ? 'active' : ''}`} aria-current={on ? 'page' : undefined}
+                  onClick={() => setPage({ kind } as Page)}>
+                  {label}
+                </button>
+              )
+            })}
+          </nav>
           <div className="topbar-right">
             <HealthChip />
-            <nav className="segmented" aria-label="Main">
-              <button
-                className={`seg ${page.kind === 'dashboard' ? 'active' : ''}`}
-                aria-current={page.kind === 'dashboard' ? 'page' : undefined}
-                onClick={() => setPage({ kind: 'dashboard' })}
-              >
-                Dashboard
-              </button>
-              <button
-                className={`seg ${page.kind === 'metrics' ? 'active' : ''}`}
-                aria-current={page.kind === 'metrics' ? 'page' : undefined}
-                onClick={() => setPage({ kind: 'metrics' })}
-              >
-                Metrics
-              </button>
-              <button
-                className={`seg ${page.kind === 'board' ? 'active' : ''}`}
-                aria-current={page.kind === 'board' ? 'page' : undefined}
-                onClick={() => setPage({ kind: 'board' })}
-              >
-                Board
-              </button>
-              <button
-                className={`seg ${page.kind === 'eval' ? 'active' : ''}`}
-                onClick={() => setPage({ kind: 'eval' })}
-              >
-                Eval
-              </button>
-              <button
-                className={`seg ${page.kind === 'arb' ? 'active' : ''}`}
-                aria-current={page.kind === 'arb' ? 'page' : undefined}
-                onClick={() => setPage({ kind: 'arb' })}
-              >
-                Arb
-              </button>
-              <button
-                className={`seg ${page.kind === 'projections' ? 'active' : ''}`}
-                aria-current={page.kind === 'projections' ? 'page' : undefined}
-                onClick={() => setPage({ kind: 'projections' })}
-              >
-                Projections
-              </button>
-              <button
-                className={`seg ${page.kind === 'portfolios' || page.kind === 'portfolio' ? 'active' : ''}`}
-                aria-current={page.kind === 'portfolios' || page.kind === 'portfolio' ? 'page' : undefined}
-                onClick={() => setPage({ kind: 'portfolios' })}
-              >
-                Portfolios
-              </button>
-            </nav>
             <ActivityLog entries={activity} />
             {page.kind === 'dashboard' && (
               <>
-                <span className="topbar-div" aria-hidden="true" />
-                <div className="topbar-actions" ref={setActionsSlot} />
                 <RefreshChip updatedAt={dash.updatedAt} paused={dash.paused} onTogglePause={() => dash.setPaused(!dash.paused)} onRefresh={() => { void dash.refresh() }} />
+                <div className="topbar-actions" ref={setActionsSlot} />
               </>
             )}
           </div>
@@ -190,9 +155,9 @@ export default function App() {
               <h2>Performance</h2>
               <div className="segmented" role="group" aria-label="Performance scope">
                 <button aria-pressed={view === 'all'} className={`seg ${view === 'all' ? 'active' : ''}`} onClick={() => setView('all')}
-                  title="Every logged live play, sized at its scan-time Kelly stake">All Scanned</button>
+                  title="Every logged live play, sized at its scan-time Kelly stake">All scanned</button>
                 <button aria-pressed={view === 'placed'} className={`seg ${view === 'placed' ? 'active' : ''}`} onClick={() => setView('placed')}
-                  title="Only plays you confirmed with Pick, at your recorded fill">Placed Only</button>
+                  title="Only bets you logged, at your recorded fill">Placed only</button>
               </div>
             </div>
             <KpiCards summary={summary} onOpenEval={() => setPage({ kind: 'eval' })} />

@@ -11,7 +11,6 @@ import {
   BUCKET_ORDER, formatTimeToTip, minutesToTip, tipBucket, useNow, type TipBucket,
 } from '../lib/tipTime'
 import { SectorFilter } from './SectorFilter'
-import { VenueLogo } from './VenueLogo'
 import { ModelsPopover } from './ModelsPopover'
 import { OrderTicket } from './OrderTicket'
 import '../scan.css'
@@ -42,8 +41,8 @@ interface Play { g: ScanGap; earlier: boolean }
 const STALE_AFTER_MS = 15 * 60 * 1000
 
 const BUCKET_TITLE: Record<TipBucket, string> = {
-  pick: 'Starting soon · best time to bet',
-  watch: 'Later · watchlist',
+  pick: 'Starting within the hour',
+  watch: 'Later',
   unknown: 'Start time unknown',
   late: 'Started or about to start',
 }
@@ -174,17 +173,18 @@ export function Plays({ gaps, openBets, meta, scanAt, bankroll, kelly, scanKelly
           <div className="mkt-title">{g.event_title}</div>
           <div className="mkt-outcome">{outcome}</div>
           <div className="mkt-meta" onClick={e => e.stopPropagation()}>
-            <span className="chip chip-sector">{g.sector}</span>
-            {g.league_display && <span className="chip chip-blue">{g.league_display}</span>}
-            <span className="chip chip-venue"><VenueLogo venue={leg.venue} />{venueShort(leg.venue)}{legsOf(g).length > 1 ? ` +${legsOf(g).length - 1}` : ''}</span>
-            <span className={`chip chip-tip tip-${bucketOf(g)}`} title={g.tip_time ? new Date(g.tip_time).toLocaleString() : 'Start time unknown'}>
-              {mins == null ? '—' : mins < 0 ? formatTimeToTip(mins) : `in ${formatTimeToTip(mins)}`}
+            <span>{g.sector.toUpperCase()}{g.league_display ? ` ${g.league_display}` : ''}</span>
+            <span className="sep" aria-hidden="true" />
+            <span>{venueShort(leg.venue)}{legsOf(g).length > 1 ? ` +${legsOf(g).length - 1}` : ''}</span>
+            <span className="sep" aria-hidden="true" />
+            <span className={bucketOf(g) === 'late' ? 'warn' : ''} title={g.tip_time ? new Date(g.tip_time).toLocaleString() : 'Start time unknown'}>
+              {mins == null ? 'start time unknown' : mins < 0 ? formatTimeToTip(mins) : `starts in ${formatTimeToTip(mins)}`}
             </span>
-            {earlier && <span className="chip chip-time" title="Found by an earlier scan (CLI or scheduled). Refresh prices before betting.">earlier scan</span>}
-            {(g.sharp_only || g.model_diagnostics) && <ModelsPopover g={g} />}
+            {earlier && <><span className="sep" aria-hidden="true" /><span title="Found by an earlier scan. Refresh prices before betting.">earlier scan</span></>}
+            {(g.sharp_only || g.model_diagnostics) && <><span className="sep" aria-hidden="true" /><ModelsPopover g={g} /></>}
           </div>
         </div>
-        <div className="mkt-num" title="evmax's fair probability (devigged Pinnacle + models)">
+        <div className="mkt-num" title="Fair price: devigged Pinnacle line blended with the models">
           <span className="mkt-l">Fair</span><span className="mkt-v">{probToCents(leg.true_prob)}</span>
         </div>
         <div className="mkt-num" title={rec.type === 'limit' ? 'Expected value if your limit order fills (after the maker fee)' : 'Expected value buying at the ask (after the taker fee)'}>
@@ -240,7 +240,7 @@ export function Plays({ gaps, openBets, meta, scanAt, bankroll, kelly, scanKelly
       <div className="panel">
         {header}
         <div className="empty-state empty-compact">
-          <div className="empty-title">{scanAt != null || plays.length ? 'No +EV plays right now' : 'No scan yet'}</div>
+          <div className="empty-title">{scanAt != null || plays.length ? 'No plays right now' : 'No scan yet'}</div>
           <div>{scanAt != null || plays.length
             ? 'Scan again closer to game time, or widen the sectors and dates.'
             : <>Press <strong>Scan</strong> at the top. Plays appear here with the price and amount to bet.</>}</div>
@@ -252,11 +252,9 @@ export function Plays({ gaps, openBets, meta, scanAt, bankroll, kelly, scanKelly
   return (
     <div className="panel">
       {header}
-      <div className="legend">
-        <span><i className="dot buy" />Buy now — the edge survives the taker fee at the ask</span>
-        <span><i className="dot limit" />Limit — rest an order below the ask; the edge only survives the lower maker fee</span>
-        <span className="muted">Click a play to open its ticket.</span>
-      </div>
+      <p className="legend">
+        <b className="buy">Buy</b> crosses the ask now. <b className="limit">Limit</b> rests an order below the ask: the edge only holds at the lower maker fee.
+      </p>
       {stale && (
         <div className="notice warn">
           This scan is {fmtAgo(scanAt!, now).replace(' ago', '')} old. Prices move toward the sharp line before games start — press Refresh prices or scan again before you bet.
@@ -264,6 +262,7 @@ export function Plays({ gaps, openBets, meta, scanAt, bankroll, kelly, scanKelly
       )}
       <div className={`book ${selLeg ? 'has-ticket' : ''}`}>
         <div className="book-list">
+          <div className="mkt-head" aria-hidden="true"><span>Game and bet</span><span>Fair</span><span>Edge</span><span>Order</span></div>
           {BUCKET_ORDER.map(b => {
             const rows = visible.filter(p => bucketOf(p.g) === b)
               .sort((x, y) => activeLeg(y.g).ev_pct - activeLeg(x.g).ev_pct)
