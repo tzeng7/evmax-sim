@@ -611,3 +611,130 @@ class TestFetchErrors:
 
     def test_is_a_daily_check(self):
         assert "fetch_errors" in ig.DAILY_CHECKS
+
+
+# ---------------------------------------------------------------------------
+# cadence — scan schedule slots (heartbeat._scan_schedule_issues)
+# ---------------------------------------------------------------------------
+
+from datetime import datetime  # noqa: E402
+
+from evmax.agents.cleanup import heartbeat as hb  # noqa: E402
+
+
+def _dt(s: str) -> datetime:
+    return datetime.fromisoformat(s)
+
+
+def _day_cycles(day: str, times=("07:11", "13:08", "15:40")) -> list[datetime]:
+    return [_dt(f"{day} {t}:00") for t in times]
+
+
+class TestScanSchedule:
+    def test_three_on_time_scans_pass(self):
+        cycles = _day_cycles("2026-12-04") + _day_cycles("2026-12-05")
+        assert hb._scan_schedule_issues(cycles, _dt("2026-12-05 20:30")) == []
+
+    def test_only_late_catch_up_scans_warn(self):
+        """2026-12-05 replay: the only scans were catch-up runs at 19:48-19:52.
+
+        The old recency check passed (a scan exists today); every slot missed.
+        """
+        cycles = _day_cycles("2026-12-04") + [
+            _dt("2026-12-05 19:48:20"), _dt("2026-12-05 19:50:00"),
+            _dt("2026-12-05 19:52:19"),
+        ]
+        issues = hb._scan_schedule_issues(cycles, _dt("2026-12-05 20:30"))
+        assert len(issues) == 1
+        i = issues[0]
+        assert i["check"] == "scan_schedule" and i["severity"] == "warning"
+        assert i["detail"].startswith("3/3 ")
+        for slot in ("2026-12-05 07:04", "2026-12-05 13:04", "2026-12-05 15:34"):
+            assert slot in i["detail"]
+
+    def test_day_with_no_scans_warns_next_morning(self):
+        """2026-12-04 replay: no scans at all; the 06:45 sweep the next morning."""
+        issues = hb._scan_schedule_issues(
+            _day_cycles("2026-12-03"), _dt("2026-12-05 06:45"),
+        )
+        assert len(issues) == 1
+        assert issues[0]["detail"].startswith("3/3 ")
+        assert "2026-12-04 07:04" in issues[0]["detail"]
+
+    def test_short_catch_up_inside_grace_serves_the_slot(self):
+        """2026-12-03 replay: the 07:04 slot ran at 08:30 after the lid opened."""
+        cycles = [_dt("2026-12-03 08:30:29"), _dt("2026-12-03 13:42:00"),
+                  _dt("2026-12-03 16:01:00")]
+        assert hb._scan_schedule_issues(cycles, _dt("2026-12-03 20:30")) == []
+
+    def test_partial_day_names_only_the_missed_slot(self):
+        cycles = _day_cycles("2026-12-05", times=("07:11", "15:40"))
+        issues = hb._scan_schedule_issues(cycles, _dt("2026-12-05 20:30"))
+        assert len(issues) == 1
+        assert issues[0]["detail"].startswith("1/3 ")
+        assert "2026-12-05 13:04" in issues[0]["detail"]
+        assert "07:04" not in issues[0]["detail"]
+
+    def test_slot_still_inside_its_window_does_not_alert(self):
+        # 08:00: today's 07:04 slot has until 08:34; yesterday was complete.
+        issues = hb._scan_schedule_issues(
+            _day_cycles("2026-12-04"), _dt("2026-12-05 08:00"),
+        )
+        assert issues == []
+
+    def test_early_tolerance(self):
+        now = _dt("2026-12-05 09:00")
+        assert hb._scan_schedule_issues(
+            [_dt("2026-12-05 06:55")], now, slots=("07:04",)) == []
+        assert len(hb._scan_schedule_issues(
+            [_dt("2026-12-05 06:40")], now, slots=("07:04",))) == 1
+
+    def test_lookback_excludes_older_slots(self):
+        # Slots on 12-03 fall outside a 24h lookback from 12-05 20:30.
+        cycles = _day_cycles("2026-12-04") + _day_cycles("2026-12-05")
+        assert hb._scan_schedule_issues(cycles, _dt("2026-12-05 20:30")) == []
+
+
+class TestCheckCadenceScheduleFromLedger:
+    def _write_cycle(self, conn, local: datetime, scan_date: str):
+        # scanned_at is stored as UTC text (SQLite datetime('now')).
+        from datetime import timezone
+
+        utc = local.astimezone(timezone.utc)  # naive ⇒ read as local time
+        conn.execute(
+            "INSERT INTO scan_sector_stats (scanned_at, scan_date, source, sector) "
+            "VALUES (?, ?, 'cli', 'nba')",
+            (utc.strftime("%Y-%m-%d %H:%M:%S"), scan_date),
+        )
+
+    def _db(self, tmp_path, monkeypatch):
+        from evmax.agents.cleanup import db as db_module
+
+        monkeypatch.setattr(db_module, "DB_PATH", tmp_path / "predictions.db")
+        return db_module.get_connection
+
+    def test_late_only_scans_warn_through_check_cadence(self, tmp_path, monkeypatch):
+        get_connection = self._db(tmp_path, monkeypatch)
+        with get_connection() as conn:
+            for t in _day_cycles("2026-12-04"):
+                self._write_cycle(conn, t, "2026-12-04")
+            self._write_cycle(conn, _dt("2026-12-05 19:48:20"), "2026-12-05")
+            conn.commit()
+        issues = hb.check_cadence(now=_dt("2026-12-05 20:30"))
+        sched = [i for i in issues if i["check"] == "scan_schedule"]
+        assert len(sched) == 1 and sched[0]["detail"].startswith("3/3 ")
+
+    def test_on_time_scans_pass_through_check_cadence(self, tmp_path, monkeypatch):
+        get_connection = self._db(tmp_path, monkeypatch)
+        with get_connection() as conn:
+            for day in ("2026-12-04", "2026-12-05"):
+                for t in _day_cycles(day):
+                    self._write_cycle(conn, t, day)
+            conn.commit()
+        issues = hb.check_cadence(now=_dt("2026-12-05 20:30"))
+        assert not [i for i in issues if i["check"] == "scan_schedule"]
+
+    def test_empty_ledger_has_no_schedule_issue(self, tmp_path, monkeypatch):
+        self._db(tmp_path, monkeypatch)
+        issues = hb.check_cadence(now=_dt("2026-12-05 20:30"))
+        assert not [i for i in issues if i["check"] == "scan_schedule"]

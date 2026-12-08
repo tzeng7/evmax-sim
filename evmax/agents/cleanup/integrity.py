@@ -14,7 +14,11 @@ worst issue found.
 Cadence groups (``run_integrity(weekly=...)``):
 
 ``daily`` (every run)
-  cadence        — last resolve / last scan recency            (heartbeat)
+  cadence        — last resolve / last scan recency, plus the scan SCHEDULE:
+                   each daily ev-scan-light-* slot (07:04/13:04/15:34 local)
+                   needs a scan cycle within 90 min of its time. One late
+                   catch-up scan a day used to satisfy the check (2026-12-05:
+                   only 19:48 scans; 12-02/12-04: none)        (heartbeat)
   state:<model>  — seed-maintained state stamp age in-season   (heartbeat)
   pinnacle       — one-request reachability probe, opt-in      (heartbeat)
   inplay         — LIVE rows logged at/after event start, or with an absurd
