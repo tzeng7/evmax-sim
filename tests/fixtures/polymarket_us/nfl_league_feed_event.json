@@ -1,0 +1,63 @@
+{
+ "id": "244815",
+ "slug": "nfl-ari-kc-2026-11-22",
+ "title": "ARI Cardinals vs. KC Chiefs",
+ "description": "ARI Cardinals vs. KC Chiefs",
+ "startDate": "2026-11-22T18:00:00Z",
+ "startTime": "2026-11-22T18:00:00Z",
+ "active": true,
+ "closed": false,
+ "marketCounts": {
+  "numMarkets": 641,
+  "numSpreadsAndTotalsMarkets": 300
+ },
+ "markets": [
+  {
+   "id": "2304821",
+   "question": "Who will win in the upcoming football event Arizona Cardinals vs Kansas City Chiefs scheduled for November 22, 2026 at 6:00 PM UTC?",
+   "slug": "aec-nfl-ari-kc-2026-11-22",
+   "active": true,
+   "closed": false,
+   "marketType": "moneyline",
+   "sportsMarketType": "football_team_full_game_winner",
+   "title": "ARI Cardinals vs KC Chiefs",
+   "gameStartTime": "2026-11-22T18:00:00Z",
+   "marketSides": [
+    {
+     "description": "Cardinals",
+     "price": "0.0850",
+     "long": true,
+     "quote": {
+      "value": "0.0900",
+      "currency": "USD"
+     },
+     "tradable": true,
+     "team": {
+      "name": "Arizona Cardinals",
+      "abbreviation": "ari",
+      "alias": "Cardinals",
+      "safeName": "ARI Cardinals",
+      "ordering": "away"
+     }
+    },
+    {
+     "description": "Chiefs",
+     "price": "0.0900",
+     "long": false,
+     "quote": {
+      "value": "0.915",
+      "currency": "USD"
+     },
+     "tradable": true,
+     "team": {
+      "name": "Kansas City Chiefs",
+      "abbreviation": "kc",
+      "alias": "Chiefs",
+      "safeName": "KC Chiefs",
+      "ordering": "home"
+     }
+    }
+   ]
+  }
+ ]
+}

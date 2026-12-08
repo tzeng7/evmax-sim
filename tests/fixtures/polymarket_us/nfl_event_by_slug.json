@@ -1,0 +1,373 @@
+{
+ "event": {
+  "id": "244815",
+  "slug": "nfl-ari-kc-2026-11-22",
+  "title": "ARI Cardinals vs. KC Chiefs",
+  "description": "ARI Cardinals vs. KC Chiefs",
+  "startDate": "2026-11-22T18:00:00Z",
+  "startTime": "2026-11-22T18:00:00Z",
+  "active": true,
+  "closed": false,
+  "marketCounts": {
+   "numMarkets": 641,
+   "numSpreadsAndTotalsMarkets": 300
+  },
+  "markets": [
+   {
+    "id": "2304821",
+    "question": "Who will win in the upcoming football event Arizona Cardinals vs Kansas City Chiefs scheduled for November 22, 2026 at 6:00 PM UTC?",
+    "slug": "aec-nfl-ari-kc-2026-11-22",
+    "active": true,
+    "closed": false,
+    "marketType": "moneyline",
+    "sportsMarketType": "football_team_full_game_winner",
+    "title": "ARI Cardinals vs KC Chiefs",
+    "gameStartTime": "2026-11-22T18:00:00Z",
+    "marketSides": [
+     {
+      "description": "Cardinals",
+      "price": "0.0850",
+      "long": true,
+      "quote": {
+       "value": "0.0900",
+       "currency": "USD"
+      },
+      "tradable": true,
+      "team": {
+       "name": "Arizona Cardinals",
+       "abbreviation": "ari",
+       "alias": "Cardinals",
+       "safeName": "ARI Cardinals",
+       "ordering": "away"
+      }
+     },
+     {
+      "description": "Chiefs",
+      "price": "0.0900",
+      "long": false,
+      "quote": {
+       "value": "0.915",
+       "currency": "USD"
+      },
+      "tradable": true,
+      "team": {
+       "name": "Kansas City Chiefs",
+       "abbreviation": "kc",
+       "alias": "Chiefs",
+       "safeName": "KC Chiefs",
+       "ordering": "home"
+      }
+     }
+    ]
+   },
+   {
+    "id": "2399967",
+    "question": "Will the Arizona Cardinals cover 41.5 vs the Kansas City Chiefs in ARI Cardinals vs. KC Chiefs?",
+    "slug": "asc-nfl-ari-kc-2026-11-22-pos-41pt5",
+    "active": true,
+    "closed": false,
+    "marketType": "spreads",
+    "sportsMarketType": "football_team_full_game_spread",
+    "line": 41.5,
+    "title": "Kansas City Chiefs wins by over 41.5 points",
+    "gameStartTime": "2026-11-22T18:00:00Z",
+    "marketSides": [
+     {
+      "description": "+41.50",
+      "price": "0.9450",
+      "long": true,
+      "quote": {
+       "value": "0.9900",
+       "currency": "USD"
+      },
+      "tradable": true,
+      "team": {
+       "name": "Arizona Cardinals",
+       "abbreviation": "ari",
+       "alias": "Cardinals",
+       "safeName": "ARI Cardinals",
+       "ordering": "away"
+      }
+     },
+     {
+      "description": "-41.50",
+      "price": "0.9900",
+      "long": false,
+      "quote": {
+       "value": "0.055",
+       "currency": "USD"
+      },
+      "tradable": true,
+      "team": {
+       "name": "Kansas City Chiefs",
+       "abbreviation": "kc",
+       "alias": "Chiefs",
+       "safeName": "KC Chiefs",
+       "ordering": "home"
+      }
+     }
+    ]
+   },
+   {
+    "id": "2399968",
+    "question": "Will the Arizona Cardinals cover 45.5 vs the Kansas City Chiefs in ARI Cardinals vs. KC Chiefs?",
+    "slug": "asc-nfl-ari-kc-2026-11-22-pos-45pt5",
+    "active": true,
+    "closed": false,
+    "marketType": "spreads",
+    "sportsMarketType": "football_team_full_game_spread",
+    "line": 45.5,
+    "title": "Kansas City Chiefs wins by over 45.5 points",
+    "gameStartTime": "2026-11-22T18:00:00Z",
+    "marketSides": [
+     {
+      "description": "+45.50",
+      "price": "0.9350",
+      "long": true,
+      "quote": {
+       "value": "0.9900",
+       "currency": "USD"
+      },
+      "tradable": true,
+      "team": {
+       "name": "Arizona Cardinals",
+       "abbreviation": "ari",
+       "alias": "Cardinals",
+       "safeName": "ARI Cardinals",
+       "ordering": "away"
+      }
+     },
+     {
+      "description": "-45.50",
+      "price": "0.9900",
+      "long": false,
+      "quote": {
+       "value": "0.065",
+       "currency": "USD"
+      },
+      "tradable": true,
+      "team": {
+       "name": "Kansas City Chiefs",
+       "abbreviation": "kc",
+       "alias": "Chiefs",
+       "safeName": "KC Chiefs",
+       "ordering": "home"
+      }
+     }
+    ]
+   },
+   {
+    "id": "2400430",
+    "question": "Will the total in ARI Cardinals vs. KC Chiefs be more than 15.5?",
+    "slug": "tsc-nfl-ari-kc-2026-11-22-total-15pt5",
+    "active": true,
+    "closed": false,
+    "marketType": "totals",
+    "sportsMarketType": "football_team_full_game_total",
+    "line": 15.5,
+    "title": "Over 15.5 total points",
+    "gameStartTime": "2026-11-22T18:00:00Z",
+    "marketSides": [
+     {
+      "description": "Over",
+      "price": "0.9500",
+      "long": true,
+      "quote": {
+       "value": "0.9900",
+       "currency": "USD"
+      },
+      "tradable": true
+     },
+     {
+      "description": "Under",
+      "price": "0.9900",
+      "long": false,
+      "quote": {
+       "value": "0.05",
+       "currency": "USD"
+      },
+      "tradable": true
+     }
+    ]
+   },
+   {
+    "id": "2400431",
+    "question": "Will the total in ARI Cardinals vs. KC Chiefs be more than 18.5?",
+    "slug": "tsc-nfl-ari-kc-2026-11-22-total-18pt5",
+    "active": true,
+    "closed": false,
+    "marketType": "totals",
+    "sportsMarketType": "football_team_full_game_total",
+    "line": 18.5,
+    "title": "Over 18.5 total points",
+    "gameStartTime": "2026-11-22T18:00:00Z",
+    "marketSides": [
+     {
+      "description": "Over",
+      "price": "0.9500",
+      "long": true,
+      "quote": {
+       "value": "0.9900",
+       "currency": "USD"
+      },
+      "tradable": true
+     },
+     {
+      "description": "Under",
+      "price": "0.9900",
+      "long": false,
+      "quote": {
+       "value": "0.05",
+       "currency": "USD"
+      },
+      "tradable": true
+     }
+    ]
+   },
+   {
+    "id": "2397454",
+    "question": "Will the total in ARI Cardinals vs. KC Chiefs be more than 14.5?",
+    "slug": "tsc-nfl-ari-kc-2026-11-22-tt-kc-14pt5",
+    "active": true,
+    "closed": false,
+    "marketType": "totals",
+    "sportsMarketType": "football_team_points_full_game_total",
+    "line": 14.5,
+    "title": "Kansas City Chiefs over 14.5 total points",
+    "gameStartTime": "2026-11-22T18:00:00Z",
+    "marketSides": [
+     {
+      "description": "Over",
+      "price": "0.9300",
+      "long": true,
+      "quote": {
+       "value": "0.9500",
+       "currency": "USD"
+      },
+      "tradable": true,
+      "team": {
+       "name": "Kansas City Chiefs",
+       "abbreviation": "kc",
+       "alias": "Chiefs",
+       "safeName": "KC Chiefs",
+       "ordering": "away"
+      }
+     },
+     {
+      "description": "Under",
+      "price": "0.9500",
+      "long": false,
+      "quote": {
+       "value": "0.07",
+       "currency": "USD"
+      },
+      "tradable": true,
+      "team": {
+       "name": "Kansas City Chiefs",
+       "abbreviation": "kc",
+       "alias": "Chiefs",
+       "safeName": "KC Chiefs",
+       "ordering": "home"
+      }
+     }
+    ]
+   },
+   {
+    "id": "2397308",
+    "question": "Will the Arizona Cardinals cover 27.5 vs the Kansas City Chiefs in ARI Cardinals vs. KC Chiefs?",
+    "slug": "asc-nfl-ari-kc-2026-11-22-1h-pos-27pt5",
+    "active": true,
+    "closed": false,
+    "marketType": "spreads",
+    "sportsMarketType": "football_team_first_half_spread",
+    "line": 27.5,
+    "title": "Kansas City Chiefs wins by over 27.5 points in 1st half",
+    "gameStartTime": "2026-11-22T18:00:00Z",
+    "marketSides": [
+     {
+      "description": "+27.50",
+      "price": "0.9300",
+      "long": true,
+      "quote": {
+       "value": "0.9900",
+       "currency": "USD"
+      },
+      "tradable": true,
+      "team": {
+       "name": "Arizona Cardinals",
+       "abbreviation": "ari",
+       "alias": "Cardinals",
+       "safeName": "ARI Cardinals",
+       "ordering": "away"
+      }
+     },
+     {
+      "description": "-27.50",
+      "price": "0.9900",
+      "long": false,
+      "quote": {
+       "value": "0.07",
+       "currency": "USD"
+      },
+      "tradable": true,
+      "team": {
+       "name": "Kansas City Chiefs",
+       "abbreviation": "kc",
+       "alias": "Chiefs",
+       "safeName": "KC Chiefs",
+       "ordering": "home"
+      }
+     }
+    ]
+   },
+   {
+    "id": "2661032",
+    "question": "Will Trey McBride record 10+ receiving yards?",
+    "slug": "astatc-nfl-ari-kc-2026-11-22-recyd-tremcb-gte10",
+    "active": true,
+    "closed": false,
+    "marketType": "props",
+    "sportsMarketType": "football_player_receiving_yards",
+    "line": 10,
+    "title": "Trey McBride 10+ receiving yards",
+    "gameStartTime": "2026-11-22T18:00:00Z",
+    "marketSides": [
+     {
+      "description": "Yes",
+      "price": "0.7200",
+      "long": true,
+      "quote": {
+       "value": "0.9800",
+       "currency": "USD"
+      },
+      "tradable": true,
+      "team": {
+       "name": "Arizona Cardinals",
+       "abbreviation": "ari",
+       "alias": "Cardinals",
+       "safeName": "ARI Cardinals",
+       "ordering": "away"
+      }
+     },
+     {
+      "description": "No",
+      "price": "0.9800",
+      "long": false,
+      "quote": {
+       "value": "0.28",
+       "currency": "USD"
+      },
+      "tradable": true,
+      "team": {
+       "name": "Arizona Cardinals",
+       "abbreviation": "ari",
+       "alias": "Cardinals",
+       "safeName": "ARI Cardinals",
+       "ordering": "home"
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

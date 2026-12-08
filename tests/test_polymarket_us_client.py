@@ -7,6 +7,10 @@ first-five variants, UCL drawable_outcome 3-way, ATP match winner).
 
 from __future__ import annotations
 
+import copy
+import json
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
 from unittest.mock import AsyncMock, patch
 
 import pytest
@@ -15,6 +19,7 @@ from evmax.clients.polymarket_us import (
     POLYMARKET_US_LEAGUE_MAP,
     PolymarketUSClient,
     _is_full_game,
+    _needs_detail_fetch,
 )
 from evmax.models.market import MarketSource, MarketType
 
@@ -434,6 +439,147 @@ class TestGetMarkets:
         mcache_get.assert_not_called()   # fresh → cache read bypassed
         assert mget.await_count == 1     # wnba → 1 league, fetched live
         assert len(markets) == 2         # both moneyline sides parsed
+
+
+# ---------------------------------------------------------------------------
+# Full-event re-fetch: the league feed dropped spreads/totals (~2026-10-19)
+# ---------------------------------------------------------------------------
+
+_FIXTURES = Path(__file__).parent / "fixtures" / "polymarket_us"
+# Trimmed live payloads captured 2026-11-21 for ARI @ KC (2026-11-22 18:00Z):
+# the league feed copy (winner market only, marketCounts says 300 spreads/
+# totals) and /v1/events/slug/{slug} (moneyline, 2 full-game spreads, 2 game
+# totals, 1 team total, 1 first-half spread, 1 player prop).
+_FEED_EVENT = json.loads((_FIXTURES / "nfl_league_feed_event.json").read_text())
+_FULL_EVENT = json.loads((_FIXTURES / "nfl_event_by_slug.json").read_text())
+_BEFORE_KICKOFF = datetime(2026, 11, 21, 18, 0, tzinfo=timezone.utc)
+
+
+def _routed_get(feed_events, full_payload=None, fail_event=False):
+    """AsyncMock `_get` that answers the league feed and event-by-slug paths."""
+    async def _get(path, params=None):
+        if path.startswith("/v2/leagues/"):
+            return {"events": copy.deepcopy(feed_events)}
+        if path.startswith("/v1/events/slug/"):
+            if fail_event:
+                raise RuntimeError("gateway 500")
+            return copy.deepcopy(full_payload)
+        raise AssertionError(f"unexpected path {path}")
+    return AsyncMock(side_effect=_get)
+
+
+class TestNeedsDetailFetch:
+    horizon = _BEFORE_KICKOFF + timedelta(days=7)
+
+    def test_feed_event_without_ladders_needs_fetch(self):
+        assert _needs_detail_fetch(_FEED_EVENT, _BEFORE_KICKOFF, self.horizon)
+
+    def test_no_spreads_or_totals_reported(self):
+        ev = {**_FEED_EVENT, "marketCounts": {"numMarkets": 1,
+                                              "numSpreadsAndTotalsMarkets": 0}}
+        assert not _needs_detail_fetch(ev, _BEFORE_KICKOFF, self.horizon)
+        ev.pop("marketCounts")
+        assert not _needs_detail_fetch(ev, _BEFORE_KICKOFF, self.horizon)
+
+    def test_feed_already_carries_ladders(self):
+        ev = {**_FEED_EVENT, "markets": _FULL_EVENT["event"]["markets"]}
+        assert not _needs_detail_fetch(ev, _BEFORE_KICKOFF, self.horizon)
+
+    def test_started_game_skipped(self):
+        after = datetime(2026, 11, 22, 18, 0, tzinfo=timezone.utc)
+        assert not _needs_detail_fetch(_FEED_EVENT, after, after + timedelta(days=7))
+
+    def test_game_beyond_horizon_skipped(self):
+        early = datetime(2026, 11, 15, 12, 0, tzinfo=timezone.utc)
+        assert not _needs_detail_fetch(_FEED_EVENT, early, early + timedelta(days=2))
+
+    def test_missing_start_time_skipped(self):
+        ev = {k: v for k, v in _FEED_EVENT.items() if k not in ("startTime", "startDate")}
+        assert not _needs_detail_fetch(ev, _BEFORE_KICKOFF, self.horizon)
+
+
+class TestGetMarketsFullEventRefetch:
+
+    @pytest.mark.asyncio
+    async def test_restores_full_game_spreads_and_totals(self):
+        client = _client()
+        mget = _routed_get([_FEED_EVENT], _FULL_EVENT)
+        with patch.object(client, "_get", new=mget), \
+             patch("evmax.clients.polymarket_us._now_utc", return_value=_BEFORE_KICKOFF), \
+             patch("evmax.clients.polymarket_us.cache_get", return_value=None), \
+             patch("evmax.clients.polymarket_us.cache_set"):
+            markets = await client.get_markets("nfl")
+        paths = [c.args[0] for c in mget.await_args_list]
+        assert paths == ["/v2/leagues/nfl/events",
+                         "/v1/events/slug/nfl-ari-kc-2026-11-22"]
+        by_type: dict = {}
+        for m in markets:
+            by_type.setdefault(m.market_type, []).append(m)
+        # Moneyline once (from the full event, not duplicated with the feed);
+        # team total, first-half spread and the player prop are filtered out.
+        assert len(by_type[MarketType.moneyline]) == 2
+        assert sorted(m.line for m in by_type[MarketType.spread]) == [41.5, 45.5]
+        assert sorted(m.line for m in by_type[MarketType.total]) == [15.5, 18.5]
+        spread = by_type[MarketType.spread][0]
+        assert spread.id.startswith("polymarket_us:asc-nfl-ari-kc-2026-11-22-pos-")
+        assert spread.yes_team == "cardinals"            # long side covers +line
+        assert {spread.team_home, spread.team_away} == {"chiefs", "cardinals"}
+        assert all(m.source == MarketSource.polymarket_us for m in markets)
+
+    @pytest.mark.asyncio
+    async def test_event_fetch_failure_keeps_feed_moneyline(self):
+        client = _client()
+        mget = _routed_get([_FEED_EVENT], fail_event=True)
+        with patch.object(client, "_get", new=mget), \
+             patch("evmax.clients.polymarket_us._now_utc", return_value=_BEFORE_KICKOFF), \
+             patch("evmax.clients.polymarket_us.cache_get", return_value=None), \
+             patch("evmax.clients.polymarket_us.cache_set"):
+            markets = await client.get_markets("nfl")
+        assert [m.market_type for m in markets] == [MarketType.moneyline] * 2
+
+    @pytest.mark.asyncio
+    async def test_sector_outside_allowlist_is_not_refetched(self):
+        # Soccer spread resolves LIVE on PolyUS and has never been validated;
+        # the re-fetch must not open it.
+        client = _client()
+        mget = _routed_get([_FEED_EVENT], _FULL_EVENT)
+        with patch.object(client, "_get", new=mget), \
+             patch("evmax.clients.polymarket_us._now_utc", return_value=_BEFORE_KICKOFF), \
+             patch("evmax.clients.polymarket_us.cache_get", return_value=None), \
+             patch("evmax.clients.polymarket_us.cache_set"):
+            await client.get_markets("soccer")
+        assert not any(c.args[0].startswith("/v1/events/slug/")
+                       for c in mget.await_args_list)
+
+    @pytest.mark.asyncio
+    async def test_weekly_sector_looks_further_ahead_than_daily(self):
+        # Five days before kickoff: inside NFL's 7-day scan horizon, outside
+        # the 2-day default a daily sector uses.
+        five_days_out = datetime(2026, 11, 17, 18, 0, tzinfo=timezone.utc)
+        for sector, expect_fetch in (("nfl", True), ("nba", False)):
+            client = _client()
+            mget = _routed_get([_FEED_EVENT], _FULL_EVENT)
+            with patch.object(client, "_get", new=mget), \
+                 patch("evmax.clients.polymarket_us._now_utc", return_value=five_days_out), \
+                 patch("evmax.clients.polymarket_us.cache_get", return_value=None), \
+                 patch("evmax.clients.polymarket_us.cache_set"):
+                await client.get_markets(sector)
+            fetched = any(c.args[0].startswith("/v1/events/slug/")
+                          for c in mget.await_args_list)
+            assert fetched is expect_fetch, sector
+
+    def test_allowlist_lanes_never_resolve_live_on_polymarket(self):
+        """Every spread/total lane the re-fetch restores must be shadow or
+        disabled on PolyUS, so restoring the markets cannot stake bankroll.
+        Promoting one of these lanes is a deliberate YAML change that must
+        update this test."""
+        from evmax.clients.polymarket_us import _DETAIL_FETCH_SECTORS
+        from evmax.modes import get_mode
+
+        for sector in _DETAIL_FETCH_SECTORS:
+            for mt in ("spread", "total"):
+                mode = get_mode(sector, mt, venue="polymarket_us")
+                assert mode in ("shadow", "disabled"), (sector, mt, mode)
 
 
 # ---------------------------------------------------------------------------
