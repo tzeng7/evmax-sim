@@ -1037,6 +1037,8 @@ class TestPolymarketUsVenueCycle:
         assert pm_gap.ev_pct > 0.05
         # Shadow firewall: kelly zeroed, excluded from bankroll sizing
         assert pm_gap.kelly_fraction == 0.0
+        # ...but the pre-zero Kelly is kept for the would-be stake display.
+        assert pm_gap.shadow_kelly_fraction is not None and pm_gap.shadow_kelly_fraction > 0
         # Kalshi gap unaffected
         assert by_venue["kalshi"].kelly_fraction > 0
 
