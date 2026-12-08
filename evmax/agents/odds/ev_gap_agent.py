@@ -179,6 +179,13 @@ class EVGap:
     # evmax.ev.best_execution.collapse_best_execution, never persisted. Nested
     # option legs carry venue_options=None (no recursion).
     venue_options: Optional[list["EVGap"]] = None
+    # The Kelly fraction this gap carried BEFORE a shadow gate zeroed
+    # kelly_fraction (partial blend, venue firewall / bankroll-venue scope,
+    # league shadow list, non-sharp anchor). Display only: the play list shows
+    # it as the would-be stake of a shadow row. kelly_fraction stays 0, so the
+    # exposure guard, the portfolio ledger and persistence never act on it.
+    # None = never zeroed (kelly_fraction is the stake). See zero_live_kelly.
+    shadow_kelly_fraction: Optional[float] = None
 
     @property
     def edge_label(self) -> str:
@@ -415,6 +422,30 @@ def has_full_blend(
             return False
 
     return True
+
+
+def zero_live_kelly(gap: "EVGap") -> "EVGap":
+    """Copy of ``gap`` with its live Kelly zeroed for a shadow gate.
+
+    The pre-zero Kelly moves to ``shadow_kelly_fraction`` so the play list can
+    show what the row would stake if its lane were live. A gap zeroed twice
+    keeps the first (non-zero) value.
+    """
+    import dataclasses
+
+    keep = gap.kelly_fraction if gap.kelly_fraction > 0 else gap.shadow_kelly_fraction
+    return dataclasses.replace(gap, kelly_fraction=0.0, shadow_kelly_fraction=keep)
+
+
+def display_kelly_fraction(gap) -> float:
+    """Kelly fraction to DISPLAY as a row's stake: the live Kelly when it is
+    positive, else the would-be Kelly a shadow gate zeroed. Accepts an EVGap or
+    a play-list dict. Never use it for sizing, exposure or persistence."""
+    get = gap.get if isinstance(gap, dict) else (lambda k: getattr(gap, k, None))
+    live = float(get("kelly_fraction") or 0.0)
+    if live > 0:
+        return live
+    return float(get("shadow_kelly_fraction") or 0.0)
 
 
 def _minutes_to_tipoff(event_date: Optional[datetime]) -> Optional[int]:

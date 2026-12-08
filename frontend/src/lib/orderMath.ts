@@ -5,7 +5,7 @@
 //   Kalshi        taker 0.07·C·p·(1−p), maker 25% of that, ceil to the cent per order
 //   Polymarket US taker 0.0695·C·p·(1−p), maker 0 (tier 1), rounded to the cent
 import type { ScanGap } from './types'
-import { resizeStake } from './resizeStake'
+import { displayKellyFraction, resizeStake } from './resizeStake'
 
 export type OrderType = 'buy' | 'limit'
 
@@ -54,7 +54,8 @@ export function recommend(
     return { type: 'limit', price, stake: round2(stake), limitOnly: true }
   }
   const price = liveAsk ?? g.kalshi_price
-  const stake = liveStake ?? resizeStake(g.kelly_fraction, bankroll, kelly, scanKelly)
+  // A shadow row a gate zeroed shows its would-be stake (shadow_kelly_fraction).
+  const stake = liveStake ?? resizeStake(displayKellyFraction(g), bankroll, kelly, scanKelly)
   return { type: 'buy', price, stake: round2(stake), limitOnly: false }
 }
 
