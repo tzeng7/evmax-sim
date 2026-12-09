@@ -31,6 +31,7 @@ posts a line the sector prices off it as usual.
 from __future__ import annotations
 
 import asyncio
+from datetime import datetime
 from typing import Any, Optional
 
 from evmax.agents.base import AgentRequest
@@ -57,13 +58,26 @@ def model_anchor_enabled(sector: Optional[str]) -> bool:
     return (sector or "").lower() in MODEL_ANCHOR_SECTORS
 
 
-def game_stubs(sector: str, markets: list[PredictionMarket]) -> dict[str, tuple[SharpOdds, PredictionMarket]]:
+def game_stubs(sector: str, markets: list[PredictionMarket],
+               start_times: Optional[dict[str, datetime]] = None,
+               ) -> dict[str, tuple[SharpOdds, PredictionMarket]]:
     """One placeholder record per listed game: {event_id: (stub, a market of that game)}.
 
     Built from the venue's own moneyline markets: home and away come from the
     market, the date from its game day. The stub carries no price (50/50); it
     only tells the models which two teams meet and when.
+
+    The stub's ``event_date`` is the game's real start from ``start_times``
+    (ESPN scoreboard, keyed by soft_anchor's base event id), or None when the
+    game has no start there. It is never the market's ``event_date``: a Kalshi
+    ticker date is a noon-UTC placeholder, and the archiver's close lookup and
+    the pre-start gate read the anchor's ``event_date`` as tip-off (a 12:00Z
+    "tip" put the close target overnight and left model-anchored rows with no
+    CLV). None is safe downstream: the pre-start gate fails open and the close
+    lookup skips a NULL start.
     """
+    from evmax.clients.soft_anchor import _base_event_id as soft_base_event_id
+
     out: dict[str, tuple[SharpOdds, PredictionMarket]] = {}
     for m in markets:
         if m.market_type != MarketType.moneyline or not m.team_home or not m.team_away:
@@ -75,11 +89,15 @@ def game_stubs(sector: str, markets: list[PredictionMarket]) -> dict[str, tuple[
         event_id = f"{sector}::{kalshi_game_day(m.event_date, sector)}::{home}_vs_{away}"
         if event_id in out:
             continue
+        start = None
+        if start_times:
+            start = start_times.get(
+                soft_base_event_id(sector, m.team_home, m.team_away, m.event_date))
         out[event_id] = (SharpOdds(
             event_id=event_id, book=SharpBook.evmax_model, sector=sector,
             outcome_a_label=m.team_home, outcome_b_label=m.team_away,
             outcome_a_decimal=2.0, outcome_b_decimal=2.0,
-            true_prob_a=0.5, true_prob_b=0.5, event_date=m.event_date,
+            true_prob_a=0.5, true_prob_b=0.5, event_date=start,
         ), m)
     return out
 
@@ -124,14 +142,16 @@ def demote_anchored_gaps(gaps: list, anchored: dict[str, str]) -> int:
 
 
 async def model_anchor_odds(ensemble: Any, sector: str,
-                            markets: list[PredictionMarket]) -> list[SharpOdds]:
+                            markets: list[PredictionMarket],
+                            start_times: Optional[dict[str, datetime]] = None) -> list[SharpOdds]:
     """Anchor records for ``sector`` from the ensemble's models alone.
 
     A game is returned only when at least one model produced a prediction that
     cleared the ensemble's confidence gate. Any failure returns [] — the sector
-    then simply stays unpriced, exactly as before.
+    then simply stays unpriced, exactly as before. ``start_times`` stamps each
+    record's real start (see :func:`game_stubs`).
     """
-    stubs = game_stubs(sector, markets)
+    stubs = game_stubs(sector, markets, start_times)
     if not stubs:
         return []
     pairs = [{"market": m, "sharp": stub} for stub, m in stubs.values()]

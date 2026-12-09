@@ -366,6 +366,55 @@ def espn_display_names(events: list[dict]) -> dict[str, str]:
     return out
 
 
+def espn_start_times(events: list[dict], sector: str) -> dict[str, datetime]:
+    """{base event id: scheduled start} for ESPN scoreboard events.
+
+    The model anchor stamps its stubs with these: a Kalshi ``event_date`` is a
+    noon-UTC ticker-date placeholder, not a start time, and the archiver's
+    close lookup and the pre-start gate both read the anchor's ``event_date``
+    as tip-off. Keyed by ``_base_event_id`` in both home/away orientations (a
+    neutral-site game may be listed either way round on the venue). A key that
+    maps to two different starts is dropped: no start beats a wrong one.
+    """
+    out: dict[str, datetime] = {}
+    conflicts: set[str] = set()
+    for event in events:
+        start = _parse_dt(event.get("date"))
+        if start is None:
+            continue
+        comp = (event.get("competitions") or [{}])[0]
+        teams = {c.get("homeAway"): ((c.get("team") or {}).get("location")
+                                     or (c.get("team") or {}).get("displayName"))
+                 for c in comp.get("competitors") or []}
+        home, away = teams.get("home"), teams.get("away")
+        if not home or not away:
+            continue
+        for key in (_base_event_id(sector, home, away, start),
+                    _base_event_id(sector, away, home, start)):
+            if key in out and out[key] != start:
+                conflicts.add(key)
+            out.setdefault(key, start)
+    for key in conflicts:
+        out.pop(key, None)
+    return out
+
+
+async def fetch_espn_start_times(sector: str, markets: list[PredictionMarket],
+                                 events: Optional[list[dict]] = None) -> dict[str, datetime]:
+    """ESPN start times for the listed markets' game days (today/tomorrow only).
+
+    ``events`` reuses a scoreboard payload the caller already fetched; when it
+    is empty or None the scoreboard is fetched here. Any failure returns {}.
+    """
+    try:
+        if not events:
+            events = await _fetch_espn(sector, _market_days(markets, sector))
+        return espn_start_times(events, sector)
+    except Exception as e:  # noqa: BLE001
+        logger.warning("soft_anchor_espn_start_times_failed", sector=sector, error=str(e))
+        return {}
+
+
 async def _fetch_espn(sector: str, days: list[str]) -> list[dict]:
     spec = ESPN_SCOREBOARD.get(sector)
     if not spec:
@@ -398,8 +447,14 @@ def _market_days(markets: list[PredictionMarket], sector: str) -> list[str]:
     return sorted(d.replace("-", "") for d in (days & allowed))
 
 
-async def soft_anchor_odds(sector: str, markets: list[PredictionMarket]) -> list[SharpOdds]:
-    """Stand-in anchor records for ``sector``. Any failure returns []."""
+async def soft_anchor_odds(sector: str, markets: list[PredictionMarket],
+                           espn_events: Optional[list[dict]] = None) -> list[SharpOdds]:
+    """Stand-in anchor records for ``sector``. Any failure returns [].
+
+    ``espn_events``, when given, receives the ESPN scoreboard events this call
+    fetched, so the caller can reuse them (the model anchor's start times)
+    without a second request.
+    """
     if not soft_anchor_enabled(sector) or not markets:
         return []
     from evmax.settings import get_settings
@@ -410,13 +465,19 @@ async def soft_anchor_odds(sector: str, markets: list[PredictionMarket]) -> list
     key = (getattr(settings, "odds_api_key", "") or "").strip()
     if key:
         data = await _fetch_odds_api(sector, key, int(getattr(settings, "soft_anchor_cache_ttl_secs", 3600)))
-        names = espn_display_names(await _fetch_espn(sector, _market_days(markets, sector))) if data else {}
+        fetched = await _fetch_espn(sector, _market_days(markets, sector)) if data else []
+        if espn_events is not None:
+            espn_events.extend(fetched)
+        names = espn_display_names(fetched)
         for event in data or []:
             out.extend(parse_odds_api_event(event, sector, names=names))
         if out:
             source = "odds_api"
     if not out:
-        for event in await _fetch_espn(sector, _market_days(markets, sector)):
+        fetched = await _fetch_espn(sector, _market_days(markets, sector))
+        if espn_events is not None and not espn_events:
+            espn_events.extend(fetched)
+        for event in fetched:
             out.extend(parse_espn_event(event, sector))
         if out:
             source = "espn"
