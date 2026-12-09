@@ -427,3 +427,64 @@ def test_open_reports_git_error_instead_of_raising(repos, tmp_path, capsys):
     assert rc == 2
     err = capsys.readouterr().err
     assert "FATAL" in err and "already exists" in err
+
+
+# --------------------------------------------------------------------------- #
+# discard (the model-improve revert path)
+# --------------------------------------------------------------------------- #
+def test_discard_removes_worktree_and_local_branch(repos, tmp_path):
+    work, origin = repos
+    wt = tmp_path / "wt-discard"
+    sched.main(["open", "--repo", str(work), "--branch", "model-improve/x",
+                "--worktree", str(wt)])
+    _write(wt, "README.md", "rejected change\n")
+    # An unrelated uncommitted file in the SHARED checkout must survive.
+    _write(work, "other_task.txt", "keep me\n")
+
+    rc = sched.main(["discard", "--repo", str(work), "--branch", "model-improve/x",
+                     "--worktree", str(wt)])
+    assert rc == 0
+    assert not wt.exists()
+    assert _git(work, "branch", "--list", "model-improve/x") == ""
+    assert (work / "other_task.txt").read_text() == "keep me\n"
+    assert (work / "README.md").read_text() == "base\n"
+    assert not _origin_has_branch(origin, "model-improve/x")
+
+
+def test_discard_is_idempotent_when_worktree_is_gone(repos, tmp_path):
+    work, _ = repos
+    rc = sched.main(["discard", "--repo", str(work), "--branch", "model-improve/never",
+                     "--worktree", str(tmp_path / "missing")])
+    assert rc == 0
+
+
+def test_discard_refuses_shared_checkout_and_base_branch(repos):
+    work, _ = repos
+    assert sched.main(["discard", "--repo", str(work), "--branch", "topic/a",
+                       "--worktree", str(work)]) == 2
+    assert sched.main(["discard", "--repo", str(work), "--branch", "main",
+                       "--worktree", str(work / "nowhere")]) == 2
+    assert work.exists() and (work / "README.md").exists()
+
+
+def test_discard_refuses_a_worktree_on_another_branch(repos, tmp_path):
+    work, _ = repos
+    wt = tmp_path / "wt-other-session"
+    sched.main(["open", "--repo", str(work), "--branch", "claude/other-session",
+                "--worktree", str(wt)])
+    _write(wt, "README.md", "another session's uncommitted work\n")
+    rc = sched.main(["discard", "--repo", str(work), "--branch", "model-improve/x",
+                     "--worktree", str(wt)])
+    assert rc == 2
+    assert (wt / "README.md").read_text() == "another session's uncommitted work\n"
+
+
+def test_discard_refuses_a_plain_directory_and_the_rolling_branch(repos, tmp_path):
+    work, _ = repos
+    plain = tmp_path / "not-a-worktree"
+    plain.mkdir()
+    (plain / "keep.txt").write_text("x")
+    assert sched.main(["discard", "--repo", str(work), "--branch", "model-improve/x",
+                       "--worktree", str(plain)]) == 2
+    assert (plain / "keep.txt").exists()
+    assert sched.main(["discard", "--repo", str(work), "--worktree", str(tmp_path / "gone")]) == 2

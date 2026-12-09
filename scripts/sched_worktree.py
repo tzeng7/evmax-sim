@@ -56,7 +56,8 @@ disjoint-file commit onto the first shipper's push and retries.
 
 Code tasks (drift-audit, model-improve) omit ``--rolling`` and get a fresh dated
 branch off ``origin/main`` each run — their diffs are real code that must pass
-review + CI on its own, so they should not share a branch.
+review + CI on its own, so they should not share a branch. A code change that
+fails its gates is thrown away with ``discard`` (worktree + local branch only).
 
 USAGE
 -----
@@ -573,6 +574,72 @@ def cmd_watch_ci(args: argparse.Namespace) -> int:
     return {"pass": 0, "fail": 1, "pending": 2}.get(bucket, 3)
 
 
+def _linked_worktrees(repo: Path) -> dict[Path, str | None]:
+    """Linked (non-main) worktrees of ``repo`` → their checked-out branch (None if detached)."""
+    cp = _git(repo, "worktree", "list", "--porcelain", check=False)
+    out: dict[Path, str | None] = {}
+    entries = [e for e in (cp.stdout or "").split("\n\n") if e.strip()]
+    for entry in entries[1:]:          # the first entry is the main working tree
+        path, branch = None, None
+        for line in entry.splitlines():
+            if line.startswith("worktree "):
+                path = Path(line[len("worktree "):]).resolve()
+            elif line.startswith("branch refs/heads/"):
+                branch = line[len("branch refs/heads/"):]
+        if path is not None:
+            out[path] = branch
+    return out
+
+
+def cmd_discard(args: argparse.Namespace) -> int:
+    """Throw away an unshipped code-task worktree and its LOCAL branch.
+
+    The revert path of the model-improve graph: a change that fails its gates
+    lives only in the isolated worktree ``open`` created, so discarding it is
+    ``git worktree remove`` plus ``git branch -D`` -- no command ever runs
+    against the shared checkout's working tree. Refuses the shared checkout
+    itself and the base branch. The remote branch is never touched (a pushed
+    branch is reviewable work, not a throwaway).
+    """
+    repo: Path = args.repo
+    branch: str = args.branch
+    worktree: Path = args.worktree
+
+    if branch in (BASE_BRANCH, DEFAULT_ROLLING_BRANCH) or args.rolling:
+        _log(f"[discard] REFUSED: will not discard {branch!r} (base or rolling branch)")
+        return 2
+    if worktree.resolve() == repo.resolve():
+        _log(f"[discard] REFUSED: {worktree} is the shared checkout, not a worktree")
+        return 2
+
+    if worktree.exists():
+        # Only a LINKED worktree of this repo, checked out on --branch, may be force-removed:
+        # a wrong path from a caller must never delete another session's uncommitted work.
+        linked = _linked_worktrees(repo)
+        if worktree.resolve() not in linked:
+            _log(f"[discard] REFUSED: {worktree} is not a linked worktree of {repo}")
+            return 2
+        if linked[worktree.resolve()] != branch:
+            _log(f"[discard] REFUSED: {worktree} is on {linked[worktree.resolve()]!r}, not {branch!r}")
+            return 2
+        cp = _git(repo, "worktree", "remove", "--force", str(worktree), check=False)
+        if cp.returncode != 0:
+            _log(f"[discard] FATAL: git worktree remove exited {cp.returncode}:\n"
+                 f"{(cp.stderr or '').strip()}")
+            return 2
+        _log(f"[discard] removed worktree {worktree}")
+    _git(repo, "worktree", "prune", check=False)
+
+    if not args.keep_branch and _remote_ref_exists(repo, f"refs/heads/{branch}"):
+        cp = _git(repo, "branch", "-D", branch, check=False)
+        if cp.returncode != 0:
+            _log(f"[discard] could not delete local branch {branch}: "
+                 f"{(cp.stderr or '').strip()}")
+            return 2
+        _log(f"[discard] deleted local branch {branch}")
+    return 0
+
+
 def _ensure_pr(args: argparse.Namespace, repo: Path, branch: str) -> str | None:
     if args.no_pr:
         _log("[ship] --no-pr: skipping PR creation")
@@ -659,6 +726,15 @@ def _build_parser() -> argparse.ArgumentParser:
     ps.add_argument("files", nargs="*",
                     help="Owned files to stage (place after `--`)")
     ps.set_defaults(func=cmd_ship)
+
+    pd = sub.add_parser("discard", parents=[common],
+                        help="Remove an unshipped code-task worktree and delete its local "
+                             "branch (never the shared checkout, never the remote branch)")
+    pd.add_argument("--worktree", type=Path, required=True,
+                    help="Worktree path returned by `open --print-path`")
+    pd.add_argument("--keep-branch", action="store_true",
+                    help="Remove the worktree but keep the local branch")
+    pd.set_defaults(func=cmd_discard)
 
     pw = sub.add_parser("watch-ci", parents=[common, ci],
                         help="Poll a branch's PR checks; print the bucket, exit "
