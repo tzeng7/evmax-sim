@@ -1807,6 +1807,137 @@ def prune_stale(
         console.print("\n[dim]prune-stale stopped.[/dim]")
 
 
+def _fmt_ci(ci) -> str:
+    return f"[{ci[0]:+.0f}, {ci[1]:+.0f}]" if ci else "—"
+
+
+def _fmt_num(v, fmt: str = "{:+.2f}") -> str:
+    return "—" if v is None else fmt.format(v)
+
+
+def render_eval(result: dict) -> None:
+    """Print a run_eval result: spec, summary per group, funnel per group.
+
+    Formatting only. Every number is read from ``result`` unchanged, so the
+    table and ``--json`` always describe the same rows.
+    """
+    spec = {k: v for k, v in result["spec"].items() if v not in (None, (), [])}
+    db = result["db"]
+    console.print(f"[bold]evmax cleanup eval[/bold]  spec={spec}")
+    console.print(
+        f"[dim]db: {db['predictions']} predictions, {db['resolved']} resolved, "
+        f"last resolved {db['last_resolved_at']}[/dim]"
+    )
+    console.print(
+        "[dim]ROI = $1 flat per row on its own side at entry (fill else scan ask); "
+        "net = minus the venue taker fee. CI95 = game-clustered bootstrap. "
+        "CLV gate counts GAMES.[/dim]"
+    )
+
+    groups = result["groups"]
+    group_cols = list(result["spec"].get("group_by") or [])
+
+    def label(g: dict) -> list[str]:
+        return [str(g["group"].get(c) or "—") for c in group_cols] or ["ALL"]
+
+    # Two tables of ~10 columns each: one 17-column table collapses into "…"
+    # cells in a normal-width terminal.
+    def table(title: str, cols: tuple[str, ...]) -> Table:
+        t = Table(title=title, box=box.SIMPLE, padding=(0, 0), pad_edge=False)
+        for c in group_cols or ["group"]:
+            t.add_column(c, no_wrap=True)
+        for c in cols:
+            t.add_column(c, justify="right", no_wrap=True)
+        return t
+
+    roi_t = table("Resolved rows: ROI and Brier",
+                  ("Rows", "Games", "Win%", "Entry", "ROI gross", "ROI net",
+                   "Net CI95", "ΔBrier/1k"))
+    clv_t = table("CLV vs the gate, and placed bets",
+                  ("CLV g", "CLV net pp", "%pos", "Gate(net)",
+                   "Placed", "Staked", "P&L", "Placed ROI"))
+    for g in groups:
+        p, c, q = g["roi_population"], g["clv_population"], g["realized"]
+        cn = c.get("net_of_fees") or {}
+        win = p.get("win_rate")
+        roi_t.add_row(
+            *label(g),
+            str(p["n_rows"]), str(p["n_games"]),
+            _fmt_num(None if win is None else 100 * win, "{:.1f}"),
+            _fmt_num(p.get("mean_entry_price"), "{:.3f}"),
+            _fmt_num(p.get("roi_gross_pct"), "{:+.1f}%"),
+            _fmt_num(p.get("roi_net_pct"), "{:+.1f}%"),
+            _fmt_ci(p.get("roi_net_ci95_pct")),
+            _fmt_num(p.get("brier_delta_per_1000"), "{:+.2f}"),
+        )
+        clv_t.add_row(
+            *label(g),
+            str(c.get("n_games") or 0),
+            _fmt_num(cn.get("mean_pp"), "{:+.2f}"),
+            _fmt_num(None if cn.get("frac_positive") is None else 100 * cn["frac_positive"], "{:.0f}%"),
+            "[green]pass[/green]" if c.get("clears_net") else "fail",
+            str(q["n_bets"]),
+            _fmt_num(q.get("staked_usd"), "${:,.2f}"),
+            _fmt_num(q.get("pnl_est_usd"), "${:+,.2f}"),
+            _fmt_num(q.get("roi_est_on_stake_pct"), "{:+.1f}%"),
+        )
+    console.print(roi_t)
+    console.print(clv_t)
+
+    # One line per group: a wide stage-per-column table wraps the stage names.
+    console.print("[bold]Funnel[/bold] (rows left after each stage)")
+    for g in groups:
+        chain = " → ".join(f"{s['stage']} {s['n_rows']}" for s in g["funnel"])
+        console.print(f"  {' / '.join(label(g))}: {chain}", soft_wrap=True)
+
+    for g in groups:
+        if g.get("roi_empty_reason"):
+            console.print(f"[yellow]{' / '.join(label(g))}: {g['roi_empty_reason']}[/yellow]")
+
+
+@app.command("eval")
+def eval_cmd(
+    sector: Optional[str] = typer.Option(None, "--sector", "-s", help="Sector key (nba, nfl, ...)."),
+    market: Optional[str] = typer.Option(None, "--market", "-m", help="Market type (moneyline/spread/total/...)."),
+    venue: Optional[str] = typer.Option(None, "--venue", help="kalshi | polymarket_us."),
+    mode: Optional[str] = typer.Option(None, "--mode", help="live | shadow (default: both)."),
+    league: Optional[str] = typer.Option(None, "--league", "-l", help="Soccer league key."),
+    side: Optional[str] = typer.Option(None, "--side", help="lay | take (spread line sign)."),
+    sources_token: Optional[str] = typer.Option(None, "--sources-token", help="Only rows whose model_sources contain this token."),
+    since: Optional[str] = typer.Option(None, "--since", help="event_date >= YYYY-MM-DD (inclusive)."),
+    until: Optional[str] = typer.Option(None, "--until", help="event_date <= YYYY-MM-DD (inclusive)."),
+    population: str = typer.Option("gate", "--population", help="gate (clean + live-eligible) | clean | raw."),
+    max_staleness_h: float = typer.Option(3.0, "--max-staleness-h", help="Close-snapshot staleness cap for the CLV population (hours)."),
+    group_by: str = typer.Option("", "--group-by", "-g", help="Comma list of sector,market_type,venue."),
+    as_json: bool = typer.Option(False, "--json", help="Print the raw result (byte-identical to GET /api/eval)."),
+) -> None:
+    """Canonical ROI / CLV / Brier evaluation (read-only).
+
+    The single source for performance claims: prints the spec, the row funnel,
+    ROI gross and net of fees with game-clustered CIs, CLV vs the promotion
+    gate, and placed-bet P&L. Same evaluation as the dashboard Eval tab.
+    """
+    from evmax.agents.cleanup import evaluation as ev
+
+    try:
+        spec = ev.EvalSpec(
+            sector=sector, market_type=market, venue=venue, mode=mode,
+            league=league, side=side, sources_token=sources_token,
+            since=since, until=until, population=population,
+            max_staleness_h=max_staleness_h,
+            group_by=tuple(g.strip() for g in group_by.split(",") if g.strip()),
+        )
+    except ValueError as exc:
+        console.print(f"[red]Invalid spec: {exc}[/red]")
+        raise typer.Exit(code=2)
+
+    result = ev.run_eval(spec)
+    if as_json:
+        typer.echo(ev.to_json(result))
+        return
+    render_eval(result)
+
+
 @app.command("metrics")
 def metrics(
     weeks: int = typer.Option(1, "--weeks", "-w", help="Look-back window in weeks."),
