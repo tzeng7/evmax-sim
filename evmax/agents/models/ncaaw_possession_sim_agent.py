@@ -36,6 +36,8 @@ from evmax.agents.models.ncaaw_efficiency_agent import (
     HCA_EFF_FALLBACK,
     MIN_GAMES,
     SHRINK_K,
+    shrinkage_config,
+    shrinkage_targets,
 )
 from evmax.agents.models.base import ModelAgent, ModelAgentPrediction
 from evmax.models.market import PredictionMarket
@@ -119,8 +121,12 @@ class NcaawPossessionSimAgent(ModelAgent):
             "league_avg_pace": eff.get("league_avg_pace", 70.0),
             "league_avg_tov_pct": eff.get("league_avg_tov_pct", AVG_TOV_RATE),
         }
-        sh = shrink_team_stats(stats_h, league, k=SHRINK_K)
-        sa = shrink_team_stats(stats_a, league, k=SHRINK_K)
+        # Shared shrinkage — both state consumers see identical inputs (same k
+        # and the same per-team prior-season target as the efficiency agent).
+        shrink_k, _, rho = shrinkage_config(eff)
+        tgt_h, tgt_a = shrinkage_targets(stats_h, stats_a, league, rho)
+        sh = shrink_team_stats(stats_h, league, k=shrink_k, target=tgt_h)
+        sa = shrink_team_stats(stats_a, league, k=shrink_k, target=tgt_a)
 
         seed = hash(
             f"{SECTOR}_{home_team}_{away_team}_{date.today().isoformat()}"
