@@ -544,6 +544,10 @@ evmax cleanup recalibrate [--sector S] [--min-n 50] [--dry-run]
 # in the MODELS (reweight / recalibrate), never by gating plays. Beating the *close* is
 # rare/not expected; CLV is context only (a fine-Brier/negative-CLV sector is an entry-
 # timing issue, not a model fix). Reports land in docs/value-audits/. See value_audit.py.
+# Population (2026-12-09): clean LIVE + SHADOW rows (blend-vs-sharp is mode-agnostic; live-only
+# starved every sector to `insufficient`), live-eligible (has_full_blend) and model-priced only
+# (spreads/totals are sharp-derived); z clustered by game, the n>=30 floor counts games.
+# `--live-only` restores the old population.
 evmax cleanup value-audit --weeks 12          # add --json for agents, --sector S to focus
 
 # Model-improve triggers beyond the value-audit rule (read-only). With sharp_weight 0.85 + the FLB

@@ -191,3 +191,160 @@ class TestCalibrationAlert:
         ]
         msg = va.format_calibration_alert(flagged)
         assert msg.count("recalibrate --sector") == 2
+
+
+# ---------------------------------------------------------------------------
+# Scored population + game clustering (2026-12-09: live-only rows starved the audit)
+# ---------------------------------------------------------------------------
+
+
+class TestClusteredDiff:
+    def test_one_row_per_cluster_matches_plain_se(self):
+        base = [_row(1, 0.5, 0.8), _row(0, 0.5, 0.3), _row(1, 0.6, 0.5), _row(0, 0.4, 0.45)] * 5
+        rows = [dict(r, game=f"g{i}") for i, r in enumerate(base)]
+        plain = va._paired_diff_stats(rows, "sharp_true_prob", "blended_true_prob")
+        clus = va._paired_diff_stats(rows, "sharp_true_prob", "blended_true_prob", cluster_key="game")
+        assert abs(plain["mean"] - clus["mean"]) < 1e-12
+        assert abs(plain["se"] - clus["se"]) < 1e-12
+        assert clus["n_clusters"] == len(rows)
+
+    def test_duplicated_sides_do_not_inflate_z(self):
+        # Both sides of a two-way game have identical squared-error differences.
+        base = [_row(1, 0.5, 0.8), _row(0, 0.5, 0.3), _row(1, 0.6, 0.5), _row(0, 0.4, 0.45)] * 5
+        one_side = []
+        both_sides = []
+        for i, r in enumerate(base):
+            a = dict(r, game=f"g{i}")
+            b = dict(outcome=1 - r["outcome"], sharp_true_prob=1 - r["sharp_true_prob"],
+                     blended_true_prob=1 - r["blended_true_prob"], game=f"g{i}")
+            one_side.append(a)
+            both_sides += [a, b]
+        z1 = va._paired_diff_stats(one_side, "sharp_true_prob", "blended_true_prob", cluster_key="game")["z"]
+        naive = va._paired_diff_stats(both_sides, "sharp_true_prob", "blended_true_prob")["z"]
+        clus = va._paired_diff_stats(both_sides, "sharp_true_prob", "blended_true_prob", cluster_key="game")
+        assert abs(naive) > abs(z1) * 1.3           # row-level z overstates
+        assert abs(abs(clus["z"]) - abs(z1)) < 0.2 * abs(z1)  # clustered z does not
+        assert clus["n_clusters"] == len(base)
+
+    def test_single_cluster_returns_none(self):
+        rows = [dict(_row(1, 0.5, 0.8), game="g"), dict(_row(0, 0.5, 0.3), game="g")]
+        assert va._paired_diff_stats(rows, "sharp_true_prob", "blended_true_prob", cluster_key="game") is None
+
+
+class TestGameKey:
+    def test_strips_market_suffix(self):
+        assert va.game_key("nfl::2026-12-07::bills_vs_jets::spread::-3.5") == "nfl::2026-12-07::bills_vs_jets"
+        assert va.game_key("nba::2026-12-07::a_vs_b") == "nba::2026-12-07::a_vs_b"
+        assert va.game_key(None) == ""
+
+
+def _prow(sector="nba", mt="moneyline", sources="efficiency+elo+form+matchup+possession_sim+shot_quality+sharp",
+          logged_at="2026-12-01 18:00:00", **kw):
+    r = {"sector": sector, "market_type": mt, "model_sources": sources, "line": None,
+         "logged_at": logged_at, "venue": "kalshi", "league": None}
+    r.update(kw)
+    return r
+
+
+class TestExclusionReason:
+    tokens = va._model_tokens()
+
+    def test_model_priced_moneyline_is_scored(self):
+        assert va._exclusion_reason(_prow(), self.tokens) is None
+
+    def test_sharp_is_not_a_model(self):
+        assert "sharp" not in self.tokens
+
+    def test_anchored_row_is_not_live_eligible(self):
+        r = _prow(sector="ncaaw", sources="ncaaw_efficiency+soft_anchor")
+        assert va._exclusion_reason(r, self.tokens) == "not_live_eligible"
+
+    def test_tennis_partial_blend_is_not_live_eligible(self):
+        r = _prow(sector="tennis", sources="tennis_surface+sharp")
+        assert va._exclusion_reason(r, self.tokens) == "not_live_eligible"
+
+    def test_sharp_derived_spread_is_not_model_priced(self):
+        r = _prow(sector="nba", mt="total", sources="sharp+total_pmf+anchored_entry")
+        assert va._exclusion_reason(r, self.tokens) == "not_model_priced"
+
+    def test_sharp_only_sector_row_is_not_model_priced(self):
+        r = _prow(sector="lol", sources="sharp")
+        assert va._exclusion_reason(r, self.tokens) == "not_model_priced"
+
+
+def _insert(conn, mid, event_id, sector, mt, sources, mode, outcome, sharp, blended,
+            game="2099-01-01", voided=0, void_reason=None):
+    conn.execute(
+        """INSERT INTO ev_predictions
+           (logged_at, scan_date, market_id, event_id, sector, yes_team,
+            market_type, event_date, kalshi_yes_price, sharp_true_prob,
+            blended_true_prob, ev_pct, kelly_fraction, model_sources, mode,
+            voided, void_reason)
+           VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+        ("2098-12-31 12:00:00", game, mid, event_id, sector, "a", mt, game, 0.5,
+         sharp, blended, 0.05, 0.01, sources, mode, voided, void_reason),
+    )
+    conn.execute(
+        """INSERT INTO ev_outcomes
+           (market_id, event_id, event_date, sector, yes_team, outcome,
+            sharp_true_prob, blended_true_prob)
+           VALUES (?,?,?,?,?,?,?,?)""",
+        (mid, event_id, game, sector, "a", outcome, sharp, blended),
+    )
+
+
+NBA_SRC = "efficiency+elo+form+matchup+possession_sim+shot_quality+sharp"
+
+
+def test_compute_value_audit_scores_shadow_rows_and_clusters_games(tmp_path, monkeypatch):
+    from evmax.agents.cleanup import db as db_module
+
+    monkeypatch.setattr(db_module, "DB_PATH", tmp_path / "predictions.db")
+    with db_module.get_connection() as conn:
+        # 40 games, both sides logged as SHADOW moneyline rows.
+        for g in range(40):
+            ev = f"nba::2099-01-01::t{g}_vs_u{g}"
+            _insert(conn, f"m{g}a", ev, "nba", "moneyline", NBA_SRC, "shadow", g % 2, 0.55, 0.57)
+            _insert(conn, f"m{g}b", ev, "nba", "moneyline", NBA_SRC, "shadow", 1 - g % 2, 0.45, 0.43)
+        # 2 live rows from 2 more games.
+        for g in range(40, 42):
+            _insert(conn, f"m{g}", f"nba::2099-01-01::t{g}_vs_u{g}", "nba", "moneyline",
+                    NBA_SRC, "live", 1, 0.6, 0.62)
+        # A stale_reverted void still counts; an in-play void does not.
+        _insert(conn, "mv1", "nba::2099-01-01::v1_vs_w1", "nba", "moneyline", NBA_SRC,
+                "live", 1, 0.6, 0.62, voided=1, void_reason="stale_reverted")
+        _insert(conn, "mv2", "nba::2099-01-01::v2_vs_w2", "nba", "moneyline", NBA_SRC,
+                "live", 1, 0.6, 0.62, voided=1, void_reason="inplay_entry")
+        # Sharp-derived spread rung: blend == sharp, never scored.
+        _insert(conn, "ms", "nba::2099-01-01::t0_vs_u0::spread::-3.5", "nba", "spread",
+                "sharp+spread_pmf", "shadow", 1, 0.5, 0.5)
+        conn.commit()
+
+    audit = {a["sector"]: a for a in va.compute_value_audit(weeks=12)}
+    nba = audit["nba"]
+    assert nba["n"] == 83                 # 80 shadow + 2 live + 1 stale_reverted
+    assert nba["n_games"] == 43
+    assert nba["n_shadow"] == 80 and nba["n_live"] == 3
+    assert nba["n_excluded_not_live_eligible"] + nba["n_excluded_not_model_priced"] == 1
+    assert nba["edge_vs_sharp"]["n_clusters"] == 43
+    assert nba["verdict"]["tag"] != "insufficient"
+
+    live = {a["sector"]: a for a in va.compute_value_audit(weeks=12, include_shadow=False)}
+    assert live["nba"]["n"] == 3
+    assert live["nba"]["verdict"]["tag"] == "insufficient"
+
+
+def test_min_n_counts_games_not_rows(tmp_path, monkeypatch):
+    from evmax.agents.cleanup import db as db_module
+
+    monkeypatch.setattr(db_module, "DB_PATH", tmp_path / "predictions.db")
+    with db_module.get_connection() as conn:
+        # 20 games x 2 sides = 40 rows: enough rows, too few games.
+        for g in range(20):
+            ev = f"nba::2099-01-01::t{g}_vs_u{g}"
+            _insert(conn, f"m{g}a", ev, "nba", "moneyline", NBA_SRC, "shadow", g % 2, 0.55, 0.57)
+            _insert(conn, f"m{g}b", ev, "nba", "moneyline", NBA_SRC, "shadow", 1 - g % 2, 0.45, 0.43)
+        conn.commit()
+    nba = {a["sector"]: a for a in va.compute_value_audit(weeks=12)}["nba"]
+    assert nba["n"] == 40 and nba["n_games"] == 20
+    assert nba["verdict"]["tag"] == "insufficient"
