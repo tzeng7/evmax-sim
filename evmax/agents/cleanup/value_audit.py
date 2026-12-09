@@ -29,6 +29,28 @@ Actionability rule (what counts as a fixable MODEL gap, not a gating decision):
   - otherwise `neutral` (within noise) or `adds_value`.
 CLV is reported for context but a negative-CLV / fine-Brier sector is a timing/selection
 problem, not a model-blend problem, so it is NOT tagged model-actionable here.
+
+Scored population (2026-12-09). Blend vs sharp Brier does not depend on the row's
+mode: a shadow row carries the same blended and sharp probabilities a live row
+would. Live rows alone starved the audit (every sector `insufficient`, n <= 10 over
+12 weeks, while the same window held hundreds of clean shadow rows), so the audit
+scores BOTH modes by default (`include_shadow=False` restores live-only). A row is
+scored only when all of these hold:
+  - it is not contaminated (`is_contaminated_row`);
+  - it is live-eligible (`ev_gap_agent.has_full_blend`): the rows the scanner would
+    log live if the lane were promoted. This drops model- and soft-anchored rows,
+    whose `sharp_true_prob` is not a sharp price, partial tennis blends and
+    sharp-only moneylines;
+  - it is model-priced: at least one genuine model from `KNOWN_MODELS` contributed.
+    Spread and total fairs are sharp-derived (blend == sharp on every row), so
+    they add zero Brier difference and would turn the calibration check into a
+    check of Pinnacle's own calibration.
+Voided rows are dropped except `stale_reverted` voids (the forecast stood; the
+void reacted to the venue price, not to the outcome), mirroring the CLV lens.
+Rows are clustered by GAME (`sector::date::matchup`): both sides of a two-way
+market have identical squared-error differences, so row-level z overstated
+significance by up to sqrt(2). The z uses a game-clustered standard error and the
+`MIN_N` floor counts games. Neither change relaxes the z threshold.
 """
 
 from __future__ import annotations
@@ -43,7 +65,8 @@ from evmax.agents.cleanup.db import get_connection
 
 logger = structlog.get_logger(__name__)
 
-# Minimum resolved sample before we trust a sector's Brier comparison at all.
+# Minimum resolved sample (independent GAMES) before we trust a sector's Brier
+# comparison at all.
 MIN_N = 30
 # z thresholds (one-sided ~95% / ~97.5%). A gap must clear this to be "real".
 Z_ACTIONABLE = 1.64
@@ -59,12 +82,18 @@ def _brier(rows: list, prob_key: str) -> Optional[float]:
     return sum((r[prob_key] - r["outcome"]) ** 2 for r in vals) / len(vals)
 
 
-def _paired_diff_stats(rows: list, a_key: str, b_key: str) -> Optional[dict]:
+def _paired_diff_stats(
+    rows: list, a_key: str, b_key: str, cluster_key: Optional[str] = None,
+) -> Optional[dict]:
     """Paired comparison of two probability columns' squared errors.
 
     d_i = (a-out)^2 - (b-out)^2, so a POSITIVE mean means column `b` (the model)
     is better than column `a` (the benchmark). Returns mean, standard error, z,
     and a 95% CI. Only rows where BOTH columns are present are used.
+
+    With `cluster_key`, the standard error is cluster-robust over the distinct
+    values of `row[cluster_key]` (one cluster per game), and `n_clusters` is
+    returned. With one row per cluster it equals the plain standard error.
     """
     paired = [r for r in rows if r[a_key] is not None and r[b_key] is not None]
     n = len(paired)
@@ -75,11 +104,26 @@ def _paired_diff_stats(rows: list, a_key: str, b_key: str) -> Optional[dict]:
         for r in paired
     ]
     mean = sum(diffs) / n
-    var = sum((d - mean) ** 2 for d in diffs) / (n - 1)
-    se = math.sqrt(var / n) if var > 0 else 0.0
+    n_clusters = None
+    if cluster_key is None:
+        var = sum((d - mean) ** 2 for d in diffs) / (n - 1)
+        se = math.sqrt(var / n) if var > 0 else 0.0
+    else:
+        # Liang-Zeger sandwich for a mean: Var = G/(G-1) * sum_g (sum_{i in g} (d_i - mean))^2 / n^2
+        resid: dict = {}
+        for r, d in zip(paired, diffs):
+            k = r[cluster_key]
+            resid[k] = resid.get(k, 0.0) + (d - mean)
+        n_clusters = len(resid)
+        if n_clusters < 2:
+            return None
+        ss = sum(v * v for v in resid.values())
+        var_mean = n_clusters / (n_clusters - 1) * ss / (n * n)
+        se = math.sqrt(var_mean) if var_mean > 0 else 0.0
     z = (mean / se) if se > 0 else 0.0
     return {
         "n": n,
+        "n_clusters": n_clusters,
         "mean": mean,          # >0 → model (b) beats benchmark (a)
         "se": se,
         "z": z,
@@ -155,10 +199,13 @@ def _calibration(rows: list, n_buckets: int = 10) -> dict:
 
 
 def _verdict(edge_sharp: Optional[dict], calib: dict, n: int) -> dict:
-    """Classify the sector. See module docstring for the rule."""
+    """Classify the sector. See module docstring for the rule.
+
+    `n` is the number of independent games scored.
+    """
     if n < MIN_N:
         return {"tag": "insufficient", "actionable": False,
-                "reason": f"only {n} resolved (need {MIN_N}+)"}
+                "reason": f"only {n} resolved games (need {MIN_N}+)"}
 
     # Model significantly WORSE than the entry sharp line → mis-weighted blend.
     if edge_sharp and edge_sharp["z"] <= -Z_ACTIONABLE:
@@ -188,36 +235,86 @@ def _verdict(edge_sharp: Optional[dict], calib: dict, n: int) -> dict:
             "reason": "blend within noise of the sharp line — not model-actionable"}
 
 
-def _fetch_rows(weeks: int) -> list:
+# Void reasons whose forecast still stands (the void reacted to the venue price,
+# not to the game). Every other void (cancelled game, in-play entry, mispriced
+# alias) is excluded.
+_SCORED_VOID_REASONS = ("stale_reverted",)
+
+
+def _fetch_rows(weeks: int, include_shadow: bool = True) -> list:
     since = (date.today() - timedelta(weeks=weeks)).isoformat()
+    modes = ("live", "shadow") if include_shadow else ("live",)
+    void_ok = (
+        "(voided = 0 OR void_reason IN ("
+        + ",".join("?" * len(_SCORED_VOID_REASONS)) + "))"
+    )
     conn = get_connection()
     rows = conn.execute(
-        """SELECT p.sector, p.market_type, p.model_sources, p.line,
-                  p.logged_at, p.venue, p.league,
+        f"""SELECT p.sector, p.market_type, p.model_sources, p.line,
+                  p.logged_at, p.venue, p.league, p.event_id, p.mode,
                   o.outcome, o.sharp_true_prob, o.blended_true_prob,
                   o.pinnacle_close_prob, p.kalshi_clv_pct
            FROM ev_outcomes o
            JOIN ev_predictions p ON o.market_id = p.market_id
            INNER JOIN (
                SELECT market_id, MAX(scan_date) AS latest_scan
-               FROM ev_predictions WHERE voided = 0 GROUP BY market_id
+               FROM ev_predictions WHERE {void_ok} GROUP BY market_id
            ) latest ON p.market_id = latest.market_id
                    AND p.scan_date = latest.latest_scan
            WHERE o.outcome IS NOT NULL
              AND p.event_date >= ?
-             AND p.mode = 'live'""",
-        (since,),
+             AND p.mode IN ({",".join("?" * len(modes))})""",
+        (*_SCORED_VOID_REASONS, since, *modes),
     ).fetchall()
     conn.close()
-    return rows
+    return [dict(r) for r in rows]
 
 
-def compute_value_audit(weeks: int = 12) -> list[dict]:
+def game_key(event_id: Optional[str]) -> str:
+    """``sector::date::matchup`` — the game an event_id belongs to.
+
+    Same convention as ``evmax.cli.commands.shadow.game_key`` (kept local so
+    this read-side module does not import the CLI package).
+    """
+    return "::".join((event_id or "").split("::")[:3])
+
+
+def _model_tokens() -> frozenset:
+    from evmax.categories import KNOWN_MODELS
+
+    return frozenset(KNOWN_MODELS) - {"sharp"}
+
+
+def _exclusion_reason(row: dict, model_tokens: frozenset) -> Optional[str]:
+    """Why a fetched row is not scored, or None when it is scored.
+
+    Order matters only for the reported counts: contamination first, then
+    live-eligibility, then model-priced.
+    """
+    from evmax.agents.cleanup.contamination import is_contaminated_row
+    from evmax.agents.odds.ev_gap_agent import has_full_blend
+
+    if is_contaminated_row(row):
+        return "contaminated"
+    if not has_full_blend(row["sector"], row["model_sources"], row["market_type"]):
+        return "not_live_eligible"
+    tokens = {t.strip() for t in (row["model_sources"] or "").split("+")}
+    if not tokens & model_tokens:
+        return "not_model_priced"
+    return None
+
+
+def compute_value_audit(weeks: int = 12, include_shadow: bool = True) -> list[dict]:
     """Per-sector model-blend value audit over the last `weeks` weeks of resolved data.
+
+    `include_shadow` (default True) scores clean shadow rows next to live rows;
+    see the module docstring for the scored population.
 
     Returns one dict per sector (sorted by resolved sample count desc):
       {
-        sector, n,
+        sector, n, n_games, n_live, n_shadow,
+        n_excluded_contaminated, n_excluded_not_live_eligible,
+        n_excluded_not_model_priced,
         brier_model, brier_sharp, brier_close,        # close may be None if no coverage
         edge_vs_sharp: {mean, se, z, ci_lo, ci_hi, n} | None,
         edge_vs_close: {...} | None,
@@ -227,26 +324,32 @@ def compute_value_audit(weeks: int = 12) -> list[dict]:
         verdict: {tag, actionable, reason},
       }
     """
-    from evmax.agents.cleanup.contamination import is_contaminated_row
-
-    rows = _fetch_rows(weeks)
+    rows = _fetch_rows(weeks, include_shadow=include_shadow)
+    model_tokens = _model_tokens()
     by_sector: dict[str, list] = {}
-    excluded: dict[str, int] = {}
+    excluded: dict[str, dict[str, int]] = {}
     for r in rows:
         sec = (r["sector"] or "").lower()
         # Rows from a superseded code state (incl. the pre-#315 0.40 sharp-weight
         # blends) measure a blend we no longer run; scoring them reported
-        # NCAAF/soccer "worse than sharp" long after the fix.
-        if is_contaminated_row(r):
-            excluded[sec] = excluded.get(sec, 0) + 1
+        # NCAAF/soccer "worse than sharp" long after the fix. Rows no model
+        # priced (spreads/totals, sharp-only) carry blend == sharp.
+        reason = _exclusion_reason(r, model_tokens)
+        if reason is not None:
+            excluded.setdefault(sec, {}).setdefault(reason, 0)
+            excluded[sec][reason] += 1
             continue
+        r["game"] = game_key(r["event_id"])
         by_sector.setdefault(sec, []).append(r)
 
     out: list[dict] = []
     for sector, srows in by_sector.items():
         n = len(srows)
-        edge_sharp = _paired_diff_stats(srows, "sharp_true_prob", "blended_true_prob")
-        edge_close = _paired_diff_stats(srows, "pinnacle_close_prob", "blended_true_prob")
+        n_games = len({r["game"] for r in srows})
+        edge_sharp = _paired_diff_stats(
+            srows, "sharp_true_prob", "blended_true_prob", cluster_key="game")
+        edge_close = _paired_diff_stats(
+            srows, "pinnacle_close_prob", "blended_true_prob", cluster_key="game")
         calib = _calibration(srows)
 
         # per-market-type Brier model-vs-sharp (no significance, just direction)
@@ -264,7 +367,14 @@ def compute_value_audit(weeks: int = 12) -> list[dict]:
         out.append({
             "sector": sector or "(unknown)",
             "n": n,
-            "n_excluded_contaminated": excluded.get(sector, 0),
+            "n_games": n_games,
+            "n_live": sum(1 for r in srows if r["mode"] == "live"),
+            "n_shadow": sum(1 for r in srows if r["mode"] == "shadow"),
+            "n_excluded_contaminated": excluded.get(sector, {}).get("contaminated", 0),
+            "n_excluded_not_live_eligible":
+                excluded.get(sector, {}).get("not_live_eligible", 0),
+            "n_excluded_not_model_priced":
+                excluded.get(sector, {}).get("not_model_priced", 0),
             "brier_model": _brier(srows, "blended_true_prob"),
             "brier_sharp": _brier(srows, "sharp_true_prob"),
             "brier_close": _brier(srows, "pinnacle_close_prob"),
@@ -273,7 +383,7 @@ def compute_value_audit(weeks: int = 12) -> list[dict]:
             "clv": _clv_stats(srows),
             "calibration": calib,
             "by_market_type": by_mt,
-            "verdict": _verdict(edge_sharp, calib, n),
+            "verdict": _verdict(edge_sharp, calib, n_games),
         })
 
     out.sort(key=lambda x: x["n"], reverse=True)

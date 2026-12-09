@@ -2285,6 +2285,11 @@ def value_audit(
     weeks: int = typer.Option(12, "--weeks", "-w", help="Look-back window in weeks."),
     sector: Optional[str] = typer.Option(None, "--sector", help="Restrict to one sector."),
     as_json: bool = typer.Option(False, "--json", help="Emit raw JSON (for agents/scripts)."),
+    live_only: bool = typer.Option(
+        False, "--live-only",
+        help="Score live rows only (the pre-2026-12-09 population). Default scores "
+             "clean live AND shadow rows: blend-vs-sharp Brier is mode-agnostic.",
+    ),
 ) -> None:
     """Per-sector model-blend VALUE audit: Brier vs entry-sharp AND vs close, with
     significance (paired z / 95% CI), CLV, calibration bias, and an actionability verdict.
@@ -2292,10 +2297,13 @@ def value_audit(
     Unlike `metrics`, this distinguishes a real model gap from noise: a sector is only
     flagged `actionable` when the blend is significantly worse than the sharp line, or has
     a systematic calibration bias — both fixable in the MODELS, never by gating plays.
+
+    Scores clean, live-eligible, model-priced rows of both modes; z is clustered by game
+    and the 30-sample floor counts games (see value_audit.py).
     """
     from evmax.agents.cleanup.value_audit import compute_value_audit
 
-    audit = compute_value_audit(weeks=weeks)
+    audit = compute_value_audit(weeks=weeks, include_shadow=not live_only)
     if sector:
         audit = [a for a in audit if a["sector"] == sector.lower()]
 
@@ -2305,12 +2313,21 @@ def value_audit(
         return
 
     if not audit:
-        console.print(f"[yellow]No resolved live predictions in the last {weeks} week(s).[/yellow]")
+        scope = "live" if live_only else "live or shadow"
+        console.print(
+            f"[yellow]No resolved {scope} model-priced predictions in the last "
+            f"{weeks} week(s).[/yellow]"
+        )
         return
 
-    table = Table(title=f"Model-Blend Value Audit — last {weeks}w", box=box.SIMPLE)
+    table = Table(
+        title=f"Model-Blend Value Audit — last {weeks}w"
+              + (" (live only)" if live_only else " (live + shadow)"),
+        box=box.SIMPLE,
+    )
     table.add_column("Sector", style="bold")
-    table.add_column("N", justify="right")
+    table.add_column("Games\n(rows)", justify="right")
+    table.add_column("Live/\nShadow", justify="right")
     table.add_column("Brier\nModel", justify="right")
     table.add_column("Brier\nSharp", justify="right")
     table.add_column("Brier\nClose", justify="right")
@@ -2344,7 +2361,8 @@ def value_audit(
         }.get(v["tag"], "white")
         verdict_str = f"[{vcol}]{v['tag']}[/{vcol}]" + (" ⚑" if v["actionable"] else "")
         table.add_row(
-            a["sector"], str(a["n"]),
+            a["sector"], f"{a.get('n_games', a['n'])}\n({a['n']})",
+            f"{a.get('n_live', 0)}/{a.get('n_shadow', 0)}",
             _bn(a["brier_model"]), _bn(a["brier_sharp"]), _bn(a["brier_close"]),
             _z(a["edge_vs_sharp"]), _z(a["edge_vs_close"]),
             clv_str,
@@ -2361,6 +2379,19 @@ def value_audit(
             "[dim]Excluded superseded-code rows (contamination.py, incl. the pre-#315 "
             "0.40 sharp-weight blends): "
             + ", ".join(f"{s} {n}" for s, n in sorted(excl.items()))
+            + "[/dim]"
+        )
+    unpriced = {
+        a["sector"]: (a.get("n_excluded_not_live_eligible", 0),
+                      a.get("n_excluded_not_model_priced", 0))
+        for a in audit
+    }
+    unpriced = {s: v for s, v in unpriced.items() if any(v)}
+    if unpriced:
+        console.print(
+            "[dim]Not scored (not live-eligible / no model priced it — spreads, totals, "
+            "sharp-only): "
+            + ", ".join(f"{s} {a}/{b}" for s, (a, b) in sorted(unpriced.items()))
             + "[/dim]"
         )
 
