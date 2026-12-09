@@ -325,7 +325,7 @@ aliases:
   "saint joseph's hawks": "saint josephs"
   "george mason patriots": "george mason"
   "la salle explorers": "la salle"
-  "umass minutemen": "umass"
+  "umass minutemen": "massachusetts"
   "fordham rams": "fordham"
 
   # Patriot / Atlantic 10 / MAAC
@@ -429,6 +429,11 @@ aliases:
   "kansas city roos": "kansas city"
   "wisc milwaukee": "milwaukee"
   "milwaukee panthers": "milwaukee"
+  # Kalshi titles say "UMass" and "Penn"; Pinnacle, ESPN's location and the
+  # efficiency state say "Massachusetts" and "Pennsylvania" (Penn State is PSU).
+  # Without these, Kalshi UMass / Penn games never matched Pinnacle.
+  "umass": "massachusetts"
+  "penn": "pennsylvania"
   # --- BEGIN generated ESPN full names (scripts/build_college_bb_fullname_aliases.py) ---
   "abilene christian wildcats": "abilene christian"
   "alabama a m bulldogs": "alabama a m"

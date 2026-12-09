@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { fetchPromotionBoard } from '../lib/api'
 import { ModesPanel } from './ModesPanel'
+import { MakerPilotCard } from './MakerPilotCard'
 import type { BoardRow } from '../lib/types'
 
 interface Props {
@@ -98,6 +99,7 @@ export function PromotionBoard({ toast }: Props) {
 
   return (
     <>
+      <MakerPilotCard />
       <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 16, flexWrap: 'wrap' }}>
         <h2 style={{ margin: 0 }}>Promotion Board</h2>
         <span className="muted">
@@ -176,7 +178,7 @@ export function PromotionBoard({ toast }: Props) {
                       <div
                         className="muted"
                         style={{ fontSize: 11 }}
-                        title="Clean resolved rows the scanner would still log as shadow after a promotion (has_full_blend). Not counted by any gate."
+                        title="Clean resolved rows the scanner would still log as shadow after a promotion. Not counted by any gate."
                       >
                         −{r.n_not_live_eligible} not live-eligible
                       </div>

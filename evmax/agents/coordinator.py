@@ -44,7 +44,7 @@ from evmax.archiver import DataArchiver
 from evmax.agents.odds.kalshi_agent import KalshiOddsAgent
 from evmax.agents.odds.polymarket_us_agent import PolymarketUSOddsAgent
 from evmax.agents.odds.sharp_agent import SharpOddsAgent
-from evmax.agents.odds.ev_gap_agent import EVGapAgent, EVGap
+from evmax.agents.odds.ev_gap_agent import EVGapAgent, EVGap, zero_live_kelly
 from evmax.ev.maker_pilot import cap_maker_pilot_game_exposure
 from evmax.agents.models.elo_agent import EloModelAgent
 from evmax.agents.models.form_agent import FormModelAgent
@@ -920,7 +920,7 @@ class AgentCoordinator:
         # budget, so pull them out before sizing and re-attach after with
         # kelly zeroed.
         partial_blend_gaps = [
-            dataclasses.replace(g, kelly_fraction=0.0)
+            zero_live_kelly(g)
             for g in result.ev_gaps if not g.full_blend
         ]
         if partial_blend_gaps:
@@ -948,7 +948,7 @@ class AgentCoordinator:
             )
 
         shadow_venue_gaps = [
-            dataclasses.replace(g, kelly_fraction=0.0)
+            zero_live_kelly(g)
             for g in result.ev_gaps
             if not _venue_gap_live(g)
         ]
@@ -971,7 +971,7 @@ class AgentCoordinator:
         from evmax.sectors.soccer_tiers import league_is_live as _league_is_live
 
         shadow_league_gaps = [
-            dataclasses.replace(g, kelly_fraction=0.0)
+            zero_live_kelly(g)
             for g in result.ev_gaps
             if not _league_is_live(getattr(g, "league", None))
         ]

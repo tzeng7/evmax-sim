@@ -66,7 +66,10 @@ aliases:
   "minn": "minnesota"
   "mich": "michigan"
   "msu": "michigan state"
-  "penn": "penn state"
+  # Kalshi PENN is Penn (Ivy, ESPN "Pennsylvania"); Penn State is PSU.
+  # Until 2026-12-05 this mapped to "penn state", so Penn's women's games were
+  # model-anchored on Penn State's ratings and never resolved.
+  "penn": "pennsylvania"
   "ks": "kansas state"
 
   # --- Pinnacle-style "{school} {mascot}" → "{school}" ---
@@ -192,6 +195,15 @@ aliases:
   "sam houston state": "sam houston"
   "middle tennessee state": "middle tennessee"
   "central connecticut state": "central connecticut"
+
+  # Kalshi titles say "UMass"; ESPN's location (the efficiency-state key) and
+  # the resolver say "Massachusetts".
+  "umass": "massachusetts"
+  "umass minutewomen": "massachusetts"
+  "penn st.": "penn state"
+  # Soft-anchor label stored as yes_team on a NO-side spread row before the
+  # labels were canonicalized (soft_anchor._label, 2026-12-05).
+  "mississippi st bulldogs": "mississippi state"
   # --- BEGIN generated ESPN full names (scripts/build_college_bb_fullname_aliases.py) ---
   "abilene christian wildcats": "abilene christian"
   "air force falcons": "air force"

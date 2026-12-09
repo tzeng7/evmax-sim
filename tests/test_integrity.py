@@ -126,6 +126,45 @@ class TestMatchRate:
         base = {"nfl": [{"fetched": 100, "matched": 60}] * 3}
         assert ig._match_rate_issues({"nfl": {"fetched": 110, "matched": 58}}, base) == []
 
+    # --- Pinnacle supply (2026-12-05: a 19:48 PT scan on a game day) ---------
+
+    def test_zero_matched_when_pinnacle_posted_nothing_is_silent(self):
+        """ncaaf's last two FBS games were in play and UFC's card was running:
+        Kalshi still listed them, Pinnacle had 0 game records. Not a break."""
+        today = {
+            "ncaaf": {"fetched": 32, "matched": 0, "sharp": 0},
+            "ufc": {"fetched": 96, "matched": 0, "sharp": 0},
+        }
+        base = {
+            "ncaaf": [{"fetched": 40, "matched": 20, "sharp": 110}] * 5,
+            "ufc": [{"fetched": 50, "matched": 26, "sharp": 14}] * 5,
+        }
+        assert ig._match_rate_issues(today, base) == []
+
+    def test_zero_matched_with_pinnacle_records_is_still_critical(self):
+        today = {"ncaaf": {"fetched": 32, "matched": 0, "sharp": 4}}
+        base = {"ncaaf": [{"fetched": 40, "matched": 20, "sharp": 110}] * 5}
+        issues = ig._match_rate_issues(today, base)
+        assert len(issues) == 1 and issues[0]["severity"] == "critical"
+
+    def test_ratio_collapse_from_thin_pinnacle_supply_is_silent(self):
+        """ncaab 232/14,484 matched against 19 Pinnacle records vs ~600 usual."""
+        today = {"ncaab": {"fetched": 14484, "matched": 232, "sharp": 19}}
+        base = {"ncaab": [{"fetched": 6000, "matched": 1400, "sharp": 600}] * 7}
+        assert ig._match_rate_issues(today, base) == []
+
+    def test_ratio_collapse_with_normal_supply_still_warns(self):
+        today = {"ncaab": {"fetched": 14484, "matched": 232, "sharp": 580}}
+        base = {"ncaab": [{"fetched": 6000, "matched": 1400, "sharp": 600}] * 7}
+        issues = ig._match_rate_issues(today, base)
+        assert len(issues) == 1 and issues[0]["severity"] == "warning"
+
+    def test_unknown_supply_keeps_venue_only_rule(self):
+        """Ledger rows before the sharp_events column: old behaviour."""
+        today = {"ncaab": {"fetched": 14484, "matched": 232, "sharp": None}}
+        base = {"ncaab": [{"fetched": 6000, "matched": 1400, "sharp": None}] * 7}
+        assert len(ig._match_rate_issues(today, base)) == 1
+
 
 def _days(*triples, start: int = 1) -> list[dict]:
     """(fetched, matched, sharp) per consecutive day from 2026-09-{start}."""
@@ -251,6 +290,66 @@ class TestCheckMatchRateWiring:
         assert by_sector["soccer"]["severity"] == "critical"
         assert "14d median" in by_sector["soccer"]["detail"]   # relative, not the streak
         assert sum(1 for i in issues if i["detail"].startswith("soccer")) == 1
+
+    def test_game_day_evening_scan_is_quiet(self, tmp_path, monkeypatch):
+        """The 2026-12-05 ledger shape: daytime baseline, then a late scan where
+        Pinnacle has dropped every started game. Nothing may alarm."""
+        rows = []
+        for day in ("2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04"):
+            rows.append((day, "ncaaf", 40, 20, None, 110))
+            rows.append((day, "ufc", 50, 26, None, 14))
+            rows.append((day, "ncaab", 3400, 900, None, 450))
+        for _ in range(4):
+            rows.append(("2026-12-05", "ncaaf", 8, 0, None, 0))
+            rows.append(("2026-12-05", "ufc", 24, 0, None, 0))
+            rows.append(("2026-12-05", "ncaab", 3621, 58, None, 19))
+        self._ledger(tmp_path, monkeypatch, rows)
+        assert ig.check_match_rate(today=date(2026, 12, 5)) == []
+
+
+class TestPassthroughScaling:
+    """The board's 0.5pp passthrough line, scaled by the configured model share."""
+
+    @staticmethod
+    def _live(sector, div, venue="kalshi"):
+        return {
+            "sector": sector, "market_type": "moneyline", "venue": venue, "mode": "live",
+            "verdict": "SHARP-PASSTHROUGH", "blend_divergence_pp": div,
+            "n_clean_resolved": 6, "clv": {"n": 6},
+        }
+
+    def test_nominal_share(self):
+        assert abs(ig._nominal_model_share("ncaab", 0.85) - 0.0225) < 1e-9
+        assert abs(ig._nominal_model_share("nba", 0.70) - 0.30) < 1e-9   # no FLB
+        assert ig._nominal_model_share("lol", 1.0) == 0.0
+
+    def test_low_share_lanes_with_firing_models_are_quiet(self):
+        """2026-12-05 live lanes at sharp weight 0.85: 0.15–0.49pp raw divergence
+        is ~7–22pp of model-vs-sharp disagreement — models fire, by design."""
+        board = [self._live("ncaab", 0.23), self._live("ncaab", 0.19, "polymarket_us"),
+                 self._live("ncaaf", 0.17), self._live("nfl", 0.49, "polymarket_us"),
+                 self._live("tennis", 0.16), self._live("tennis", 0.15, "polymarket_us")]
+        weights = {"ncaab": 0.85, "ncaaf": 0.85, "nfl": 0.85, "tennis": 0.85}
+        assert ig._board_issues(board, include_gates=False, sharp_weights=weights) == []
+
+    def test_silent_models_still_warn(self):
+        """A live lane whose models went missing reads ~0.02pp: implied <2pp."""
+        out = ig._board_issues([self._live("ncaab", 0.02)], include_gates=False,
+                               sharp_weights={"ncaab": 0.85})
+        assert [i["check"] for i in out] == ["passthrough"]
+        assert "2.3% of the blend" in out[0]["detail"]
+
+    def test_high_share_lane_below_half_pp_still_warns(self):
+        """At sharp weight 0.40 (36% model share) 0.3pp means the models agree
+        with sharp to <1pp — the original passthrough fingerprint."""
+        out = ig._board_issues([self._live("wnba", 0.3)], include_gates=False,
+                               sharp_weights={"wnba": 0.40})
+        assert [i["check"] for i in out] == ["passthrough"]
+
+    def test_sharp_only_sector_without_model_share_warns(self):
+        out = ig._board_issues([self._live("lol", 0.01)], include_gates=False,
+                               sharp_weights={"lol": 1.0})
+        assert [i["check"] for i in out] == ["passthrough"]
 
 
 class TestSimpleChecks:
@@ -512,3 +611,130 @@ class TestFetchErrors:
 
     def test_is_a_daily_check(self):
         assert "fetch_errors" in ig.DAILY_CHECKS
+
+
+# ---------------------------------------------------------------------------
+# cadence — scan schedule slots (heartbeat._scan_schedule_issues)
+# ---------------------------------------------------------------------------
+
+from datetime import datetime  # noqa: E402
+
+from evmax.agents.cleanup import heartbeat as hb  # noqa: E402
+
+
+def _dt(s: str) -> datetime:
+    return datetime.fromisoformat(s)
+
+
+def _day_cycles(day: str, times=("07:11", "13:08", "15:40")) -> list[datetime]:
+    return [_dt(f"{day} {t}:00") for t in times]
+
+
+class TestScanSchedule:
+    def test_three_on_time_scans_pass(self):
+        cycles = _day_cycles("2026-12-04") + _day_cycles("2026-12-05")
+        assert hb._scan_schedule_issues(cycles, _dt("2026-12-05 20:30")) == []
+
+    def test_only_late_catch_up_scans_warn(self):
+        """2026-12-05 replay: the only scans were catch-up runs at 19:48-19:52.
+
+        The old recency check passed (a scan exists today); every slot missed.
+        """
+        cycles = _day_cycles("2026-12-04") + [
+            _dt("2026-12-05 19:48:20"), _dt("2026-12-05 19:50:00"),
+            _dt("2026-12-05 19:52:19"),
+        ]
+        issues = hb._scan_schedule_issues(cycles, _dt("2026-12-05 20:30"))
+        assert len(issues) == 1
+        i = issues[0]
+        assert i["check"] == "scan_schedule" and i["severity"] == "warning"
+        assert i["detail"].startswith("3/3 ")
+        for slot in ("2026-12-05 07:04", "2026-12-05 13:04", "2026-12-05 15:34"):
+            assert slot in i["detail"]
+
+    def test_day_with_no_scans_warns_next_morning(self):
+        """2026-12-04 replay: no scans at all; the 06:45 sweep the next morning."""
+        issues = hb._scan_schedule_issues(
+            _day_cycles("2026-12-03"), _dt("2026-12-05 06:45"),
+        )
+        assert len(issues) == 1
+        assert issues[0]["detail"].startswith("3/3 ")
+        assert "2026-12-04 07:04" in issues[0]["detail"]
+
+    def test_short_catch_up_inside_grace_serves_the_slot(self):
+        """2026-12-03 replay: the 07:04 slot ran at 08:30 after the lid opened."""
+        cycles = [_dt("2026-12-03 08:30:29"), _dt("2026-12-03 13:42:00"),
+                  _dt("2026-12-03 16:01:00")]
+        assert hb._scan_schedule_issues(cycles, _dt("2026-12-03 20:30")) == []
+
+    def test_partial_day_names_only_the_missed_slot(self):
+        cycles = _day_cycles("2026-12-05", times=("07:11", "15:40"))
+        issues = hb._scan_schedule_issues(cycles, _dt("2026-12-05 20:30"))
+        assert len(issues) == 1
+        assert issues[0]["detail"].startswith("1/3 ")
+        assert "2026-12-05 13:04" in issues[0]["detail"]
+        assert "07:04" not in issues[0]["detail"]
+
+    def test_slot_still_inside_its_window_does_not_alert(self):
+        # 08:00: today's 07:04 slot has until 08:34; yesterday was complete.
+        issues = hb._scan_schedule_issues(
+            _day_cycles("2026-12-04"), _dt("2026-12-05 08:00"),
+        )
+        assert issues == []
+
+    def test_early_tolerance(self):
+        now = _dt("2026-12-05 09:00")
+        assert hb._scan_schedule_issues(
+            [_dt("2026-12-05 06:55")], now, slots=("07:04",)) == []
+        assert len(hb._scan_schedule_issues(
+            [_dt("2026-12-05 06:40")], now, slots=("07:04",))) == 1
+
+    def test_lookback_excludes_older_slots(self):
+        # Slots on 12-03 fall outside a 24h lookback from 12-05 20:30.
+        cycles = _day_cycles("2026-12-04") + _day_cycles("2026-12-05")
+        assert hb._scan_schedule_issues(cycles, _dt("2026-12-05 20:30")) == []
+
+
+class TestCheckCadenceScheduleFromLedger:
+    def _write_cycle(self, conn, local: datetime, scan_date: str):
+        # scanned_at is stored as UTC text (SQLite datetime('now')).
+        from datetime import timezone
+
+        utc = local.astimezone(timezone.utc)  # naive ⇒ read as local time
+        conn.execute(
+            "INSERT INTO scan_sector_stats (scanned_at, scan_date, source, sector) "
+            "VALUES (?, ?, 'cli', 'nba')",
+            (utc.strftime("%Y-%m-%d %H:%M:%S"), scan_date),
+        )
+
+    def _db(self, tmp_path, monkeypatch):
+        from evmax.agents.cleanup import db as db_module
+
+        monkeypatch.setattr(db_module, "DB_PATH", tmp_path / "predictions.db")
+        return db_module.get_connection
+
+    def test_late_only_scans_warn_through_check_cadence(self, tmp_path, monkeypatch):
+        get_connection = self._db(tmp_path, monkeypatch)
+        with get_connection() as conn:
+            for t in _day_cycles("2026-12-04"):
+                self._write_cycle(conn, t, "2026-12-04")
+            self._write_cycle(conn, _dt("2026-12-05 19:48:20"), "2026-12-05")
+            conn.commit()
+        issues = hb.check_cadence(now=_dt("2026-12-05 20:30"))
+        sched = [i for i in issues if i["check"] == "scan_schedule"]
+        assert len(sched) == 1 and sched[0]["detail"].startswith("3/3 ")
+
+    def test_on_time_scans_pass_through_check_cadence(self, tmp_path, monkeypatch):
+        get_connection = self._db(tmp_path, monkeypatch)
+        with get_connection() as conn:
+            for day in ("2026-12-04", "2026-12-05"):
+                for t in _day_cycles(day):
+                    self._write_cycle(conn, t, day)
+            conn.commit()
+        issues = hb.check_cadence(now=_dt("2026-12-05 20:30"))
+        assert not [i for i in issues if i["check"] == "scan_schedule"]
+
+    def test_empty_ledger_has_no_schedule_issue(self, tmp_path, monkeypatch):
+        self._db(tmp_path, monkeypatch)
+        issues = hb.check_cadence(now=_dt("2026-12-05 20:30"))
+        assert not [i for i in issues if i["check"] == "scan_schedule"]

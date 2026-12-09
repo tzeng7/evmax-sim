@@ -572,8 +572,8 @@ def scan(
         """True if this gap will be persisted as mode='shadow' (so its stake is
         not real bankroll). Mirrors log_gaps: category-shadow (nfl_props,
         ncaaf), a shadow_market_type (nfl spread/total), and maker-only rows all
-        log as shadow. Venue/league/full-blend shadows already have kelly zeroed
-        upstream, so their stake is $0 regardless."""
+        log as shadow. Venue/league shadows have kelly zeroed upstream and are
+        caught by the shadow_kelly_fraction check at the call site."""
         if getattr(gap, "maker_only", False):
             return True
         try:
@@ -585,12 +585,21 @@ def scan(
 
     total_stake = 0.0
     for i, gap in enumerate(gaps, 1):
-        logs_shadow = _gap_logs_shadow(gap)
-        # A shadow row is logged for calibration but stakes no bankroll — show
-        # $0.00 so "Total at risk" reflects only live plays (a shadow row used
-        # to display a real Kelly stake and inflate the at-risk total).
-        stake = 0.0 if logs_shadow else result.stake_for(gap)
-        total_stake += stake
+        # A gap a shadow gate zeroed upstream (venue firewall, league shadow)
+        # keeps its pre-zero Kelly in shadow_kelly_fraction.
+        logs_shadow = _gap_logs_shadow(gap) or (
+            gap.kelly_fraction <= 0 and (getattr(gap, "shadow_kelly_fraction", None) or 0) > 0
+        )
+        # A shadow row shows its WOULD-BE stake (dimmed) but stakes no
+        # bankroll, so "Total at risk" counts live plays only.
+        from evmax.agents.odds.ev_gap_agent import display_kelly_fraction
+        if getattr(gap, "maker_only", False):
+            # Maker-only: the suggested resting-order stake (as the dashboard seeds it).
+            stake = round(result.bankroll * min(gap.maker_bid_kelly_fraction or 0.0, 0.05), 2)
+        else:
+            stake = round(result.bankroll * display_kelly_fraction(gap), 2)
+        if not logs_shadow:
+            total_stake += stake
         is_prop = gap.market_type == "player_prop"
         # Flag suspiciously high EV on props (likely small sample / model artifact)
         min_vol = getattr(gap, "prop_minutes_volatile", False)

@@ -1239,26 +1239,92 @@ async def api_fill(request: Request) -> JSONResponse:
 
 
 @app.get("/api/resting-orders")
-def api_resting_orders(sector: str = Query("nfl")) -> JSONResponse:
-    """Maker rows that should be resting on the exchange, plus the pilot readout.
+def api_resting_orders() -> JSONResponse:
+    """Limit orders the user logged as resting (Portfolio → Resting orders).
 
-    RECORD-ONLY: nothing here places or cancels an order. Each row carries a
-    kickoff time and a status (``resting`` / ``filled`` / ``past_kickoff``);
+    RECORD-ONLY: nothing here places or cancels an exchange order. Each row
+    carries a kickoff time and a status (``resting`` / ``past_kickoff``);
     ``past_kickoff`` means the user should cancel the order on the exchange.
-    Fills are recorded through ``POST /api/fill``.
+    Fills go through ``POST /api/fill``; cancels through ``POST /api/orders/cancel``.
     """
-    from datetime import datetime, timezone
-
-    from evmax.agents.cleanup.resting_orders import list_resting_orders, pilot_readout
+    from evmax.agents.cleanup.resting_orders import list_resting_orders
 
     now = datetime.now(timezone.utc)
     conn = _conn()
     try:
         orders = list_resting_orders(conn, now=now)
+    finally:
+        conn.close()
+    for o in orders:
+        o["display_label"] = _display_label_for_row(o)
+    return JSONResponse({"now": now.isoformat(), "orders": orders})
+
+
+@app.get("/api/maker-pilot")
+def api_maker_pilot(sector: str = Query("nfl")) -> JSONResponse:
+    """Maker-pilot checkpoint readout (shown on the Board page)."""
+    from evmax.agents.cleanup.resting_orders import pilot_readout
+
+    conn = _conn()
+    try:
         readout = pilot_readout(conn, sector)
     finally:
         conn.close()
-    return JSONResponse({"now": now.isoformat(), "orders": orders, "readout": readout})
+    return JSONResponse(readout)
+
+
+@app.post("/api/orders")
+async def api_log_orders(request: Request) -> JSONResponse:
+    """Log limit orders the user rested on the exchange by hand (record-only).
+
+    Body: ``{"orders": [{"market_id": "...", "price": 0.25, "stake": 12.5}]}``.
+    ``price`` accepts cents or a fraction. Bad rows come back in ``skipped``.
+    """
+    from evmax.agents.cleanup.limit_orders import LimitOrderError, log_limit_order
+
+    body = await request.json()
+    orders: list[dict] = body.get("orders", [])
+    if not orders:
+        return JSONResponse({"error": "No orders provided"}, status_code=400)
+    conn = _conn()
+    logged: list[dict[str, Any]] = []
+    skipped: list[dict] = []
+    try:
+        for item in orders:
+            mid = item.get("market_id")
+            try:
+                logged.append(log_limit_order(conn, mid, item.get("price"), item.get("stake")))
+            except LimitOrderError as err:
+                skipped.append({"market_id": mid, "reason": str(err)})
+        conn.commit()
+    finally:
+        conn.close()
+    return JSONResponse({"logged": len(logged), "orders": logged, "skipped": skipped})
+
+
+@app.post("/api/orders/cancel")
+async def api_cancel_orders(request: Request) -> JSONResponse:
+    """Mark logged resting orders cancelled. Body: ``{"market_ids": [...]}``."""
+    from evmax.agents.cleanup.limit_orders import LimitOrderError, cancel_limit_order
+
+    body = await request.json()
+    market_ids: list[str] = body.get("market_ids", [])
+    if not market_ids:
+        return JSONResponse({"error": "No market_ids provided"}, status_code=400)
+    conn = _conn()
+    cancelled = 0
+    skipped: list[dict] = []
+    try:
+        for mid in market_ids:
+            try:
+                cancel_limit_order(conn, mid)
+                cancelled += 1
+            except LimitOrderError as err:
+                skipped.append({"market_id": mid, "reason": str(err)})
+        conn.commit()
+    finally:
+        conn.close()
+    return JSONResponse({"cancelled": cancelled, "skipped": skipped})
 
 
 @app.post("/api/update-placed")
@@ -1304,6 +1370,8 @@ async def api_update_placed(request: Request) -> JSONResponse:
 @app.post("/api/unplace")
 async def api_unplace(request: Request) -> JSONResponse:
     """Remove placed status from bets (un-pick them)."""
+    from evmax.agents.cleanup.limit_orders import restore_order_resting
+
     body = await request.json()
     market_ids: list[str] = body.get("market_ids", [])
     if not market_ids:
@@ -1331,6 +1399,8 @@ async def api_unplace(request: Request) -> JSONResponse:
         )
         if cur.rowcount > 0:
             removed += 1
+            # A filled logged limit order goes back to resting (undo of Filled).
+            restore_order_resting(conn, mid)
     conn.commit()
     conn.close()
     return JSONResponse({"removed": removed})

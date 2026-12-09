@@ -114,6 +114,9 @@ def demote_anchored_gaps(gaps: list, anchored: dict[str, str]) -> int:
             continue
         g.model_sources = retag_sources(g.model_sources, token)
         g.full_blend = False
+        # Keep the pre-zero Kelly for display only (the would-be stake).
+        if g.kelly_fraction > 0:
+            g.shadow_kelly_fraction = g.kelly_fraction
         g.kelly_fraction = 0.0
         g.kelly_full = 0.0
         n += 1

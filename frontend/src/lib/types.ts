@@ -75,6 +75,8 @@ export interface ScanGap {
   ev_pct: number
   kelly_pct: number
   kelly_fraction: number
+  // Pre-zero Kelly of a row a shadow gate zeroed; the would-be stake. Display only.
+  shadow_kelly_fraction?: number | null
   stake: number
   model_sources: string
   // Why-not diagnostics: fired/gated(note)/missing per sector-configured model.

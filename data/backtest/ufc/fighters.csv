@@ -2502,6 +2502,7 @@ athlete_id,name,dob,height_in,reach_in,stance
 5211247,Djorden Santos,1997-08-01,72.0,75.5,Orthodox
 5212351,Kody Steele,1995-04-21,69.0,71.0,Orthodox
 5212598,Rafael Cerqueira,1990-03-15,75.0,76.0,Southpaw
+5212599,Anvarbek Daniyalbekov,1995-05-27,71.0,73.0,--
 5212738,Michael Aswell,2000-09-27,68.0,69.0,Orthodox
 5212748,Islam Dulatov,1998-08-02,75.0,75.0,Orthodox
 5212749,Ernie Juarez,1998-01-12,68.0,70.0,--
@@ -2598,6 +2599,7 @@ athlete_id,name,dob,height_in,reach_in,stance
 5291085,Ryan Gandra,1995-05-08,73.0,74.5,Orthodox
 5291155,Reginaldo Junior,1999-02-10,68.0,74.5,Orthodox
 5291733,Jackson McVey,1999-03-25,76.0,77.0,Southpaw
+5292007,Ivan Gnizditskiy,1996-05-10,73.0,74.0,--
 5292011,Liu Ce,1996-09-04,77.0,77.0,Orthodox
 5292014,Felipe Franco,2001-01-01,73.0,76.0,Orthodox
 5292022,Damian Pinas,2002-03-12,73.0,79.5,Orthodox

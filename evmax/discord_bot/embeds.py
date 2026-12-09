@@ -152,8 +152,12 @@ def venue_option_label(leg: dict[str, Any]) -> str:
 
 def recomputed_stake(g: dict[str, Any], bankroll: float, kelly: float, scan_kelly: float) -> float:
     """Dashboard ``recomputedStake``: rescale the scan-time Kelly fraction to
-    the current Kelly knob and re-apply the 5% per-bet cap."""
-    frac = float(g.get("kelly_fraction") or 0.0)
+    the current Kelly knob and re-apply the 5% per-bet cap. A shadow row whose
+    Kelly a shadow gate zeroed shows its would-be stake
+    (``shadow_kelly_fraction``), like the dashboard."""
+    from evmax.agents.odds.ev_gap_agent import display_kelly_fraction
+
+    frac = display_kelly_fraction(g)
     scaled = frac * (kelly / scan_kelly) if scan_kelly > 0 else frac
     return bankroll * min(scaled, KELLY_PER_BET_CAP)
 
