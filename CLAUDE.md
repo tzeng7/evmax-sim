@@ -498,6 +498,12 @@ evmax archive resolve --date YYYY-MM-DD
 # Check bet log
 evmax cleanup show                              # default window = last 7 days (--since/--until to change)
 
+# ROI / CLV / Brier — the ONE lens for performance claims (evaluation.run_eval; same as
+# the dashboard Eval tab). Prints spec + row funnel, ROI gross AND net of fees with
+# game-clustered CIs, CLV vs the gate (games), and placed-bet P&L. Read-only.
+evmax cleanup eval --mode live --since 2026-09-01 --population raw --group-by sector,venue
+evmax cleanup eval -s nfl -m spread --venue kalshi --side lay --json   # raw result, == GET /api/eval
+
 # Twice daily (launchd com.evmax.integrity, 06:45 + 20:30; Monday adds --weekly) —
 # the ONE consolidated read-only integrity sweep: cadence (incl. a scan cycle within 90 min of each daily light-scan slot — `heartbeat.EXPECTED_SCAN_SLOTS`), seed-state age, in-play /
 # absurd-EV live rows, a model newly missing from a blend, fetched-but-matched-zero
