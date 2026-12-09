@@ -1227,12 +1227,13 @@ class AgentCoordinator:
                 MODEL_ANCHOR_TOKEN, base_event_id, model_anchor_enabled, model_anchor_odds,
             )
             from evmax.clients.soft_anchor import (
-                SOFT_ANCHOR_TOKEN, soft_anchor_enabled, soft_anchor_odds,
+                SOFT_ANCHOR_TOKEN, fetch_espn_start_times, soft_anchor_enabled, soft_anchor_odds,
             )
             anchors: list[SharpOdds] = []
+            espn_events: list[dict] = []
             if soft_anchor_enabled(sector):
                 try:
-                    anchors = await soft_anchor_odds(sector, markets)
+                    anchors = await soft_anchor_odds(sector, markets, espn_events=espn_events)
                 except Exception as e:  # noqa: BLE001
                     self.log.warning("soft_anchor_failed", sector=sector, error=str(e))
                     anchors = []
@@ -1240,7 +1241,12 @@ class AgentCoordinator:
                     anchored_tokens[base_event_id(a.event_id)] = SOFT_ANCHOR_TOKEN
             if model_anchor_enabled(sector):
                 n_soft = len(anchored_tokens)
-                for a in await model_anchor_odds(self.ensemble_agent, sector, markets):
+                # Real ESPN start times for the stubs (reuses the soft anchor's
+                # scoreboard payload): the Kalshi noon-UTC ticker date is not a
+                # tip-off, and the close lookup + pre-start gate read it as one.
+                start_times = await fetch_espn_start_times(sector, markets, espn_events)
+                for a in await model_anchor_odds(self.ensemble_agent, sector, markets,
+                                                 start_times=start_times):
                     if base_event_id(a.event_id) not in anchored_tokens:
                         anchors.append(a)
                         anchored_tokens[base_event_id(a.event_id)] = MODEL_ANCHOR_TOKEN
