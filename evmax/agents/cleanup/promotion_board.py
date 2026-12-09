@@ -28,7 +28,12 @@ Combines, per group over a trailing window of GAME dates:
                  mean ≥ 0, %pos ≥ 55) — constants imported from shadow.py,
                  the single source of truth
   - blockers:    aggregated why-not diagnostics (model_diagnostics JSON) —
-                 which model is most often missing/gated for the sector
+                 which model is most often missing/gated for the sector,
+                 counted over rows LOGGED in the last BLOCKER_WINDOW_DAYS
+                 only. A diagnostic describes the model state at scan time,
+                 so a gap that was fixed weeks ago (e.g. the NBA stack below
+                 its games-played floor in the season's first two weeks)
+                 must not stay the group's top blocker for the whole window.
 
 Scope: game markets (ev_predictions). Player props live in
 prop_observations and have their own evaluator; they are not board rows.
@@ -47,7 +52,7 @@ from __future__ import annotations
 
 import json
 from collections import Counter, defaultdict
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from typing import Optional
 
 import structlog
@@ -187,6 +192,28 @@ def _verdict(
     return "PROMOTE-READY"
 
 
+BLOCKER_WINDOW_DAYS = 7
+
+
+def _recent_diagnostics(
+    rows: list[dict], window_days: int = BLOCKER_WINDOW_DAYS,
+    today: Optional[date] = None,
+) -> list[Optional[str]]:
+    """model_diagnostics of the rows logged in the last ``window_days`` days.
+
+    ``logged_at`` is a UTC timestamp string; only its date part is compared,
+    so both ``YYYY-MM-DD HH:MM:SS`` and ISO ``T`` forms work. A row with no
+    ``logged_at`` is dropped (its scan time is unknown).
+    """
+    today = today or datetime.now(timezone.utc).date()
+    cutoff = (today - timedelta(days=window_days)).isoformat()
+    return [
+        r.get("model_diagnostics")
+        for r in rows
+        if (r.get("logged_at") or "")[:10] >= cutoff
+    ]
+
+
 def _top_blockers(diag_rows: list[str], top_n: int = 2) -> list[str]:
     """Most frequent missing/gated models across a group's diagnostics."""
     counts: Counter[str] = Counter()
@@ -223,7 +250,8 @@ def compute_promotion_board(
     is unchanged; the favorite–longshot lens for "is this group's health carried
     by cheap contracts?".
 
-    ``days`` windows on event_date. ``staleness_h`` feeds clv_stats'
+    ``days`` windows on event_date, for every column including the CLV
+    gate. ``staleness_h`` feeds clv_stats'
     stale-close filter (None disables it). ``sector`` restricts to one
     sector. Rows are sorted worst-first within sector (passthrough and
     degrading groups float up).
@@ -320,6 +348,10 @@ def compute_promotion_board(
             league=league,
             price_bucket=price_bucket,
             live_eligible_only=True,
+            # Same game-date window as the count/Brier columns. Before
+            # 2026-12-03 the CLV gate read every resolved row ever logged, so
+            # "last 30 days" scored NFL spread on the whole season (106 games).
+            event_since=since,
         )
 
         mode = _effective_mode(sec, mt, ven)
@@ -389,9 +421,7 @@ def compute_promotion_board(
             "promote_hint": (
                 promote_hint(sec, mt, ven) if verdict == "PROMOTE-READY" else None
             ),
-            "top_blockers": _top_blockers(
-                [r.get("model_diagnostics") for r in grp]
-            ),
+            "top_blockers": _top_blockers(_recent_diagnostics(grp)),
         })
 
     _SEVERITY = {

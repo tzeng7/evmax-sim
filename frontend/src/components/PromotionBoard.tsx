@@ -283,7 +283,7 @@ export function PromotionBoard({ toast }: Props) {
           {open.clv.excluded_stale > 0 && (
             <p className="muted">{open.clv.excluded_stale} stale-close rows excluded from CLV.</p>
           )}
-          <h4>Top model blockers</h4>
+          <h4>Top model blockers (rows logged in the last 7 days)</h4>
           {open.top_blockers.length === 0
             ? <p className="muted">None recorded (or no diagnostics on these rows).</p>
             : <ul style={{ paddingLeft: 18 }}>{open.top_blockers.map(b => <li key={b}>{b}</li>)}</ul>}

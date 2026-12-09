@@ -552,6 +552,7 @@ def _fetch_clv_rows(
     league: Optional[str] = None,
     price_bucket: Optional[str] = None,
     live_eligible_only: bool = False,
+    event_since: Optional[str] = None,
 ) -> tuple[list, int]:
     """Fetch a category's current-code resolved CLV rows.
 
@@ -598,6 +599,12 @@ def _fetch_clv_rows(
     if since is not None:
         where.append("p.scan_date >= ?")
         params.append(since)
+    if event_since is not None:
+        # Game-date window, matching the promotion board's other columns
+        # (``compute_promotion_board`` windows on event_date). Rows with no
+        # event_date are kept, exactly as the board keeps them.
+        where.append("(p.event_date >= ? OR p.event_date IS NULL)")
+        params.append(event_since)
     if side is not None:
         if side not in ("lay", "take"):
             raise ValueError(f"side must be 'lay' or 'take', got {side!r}")
@@ -731,6 +738,7 @@ def clv_stats(
     league: Optional[str] = None,
     price_bucket: Optional[str] = None,
     live_eligible_only: bool = False,
+    event_since: Optional[str] = None,
 ) -> dict:
     """Aggregate kalshi_clv_pct for a category's current-code resolved bets.
 
@@ -787,12 +795,16 @@ def clv_stats(
     can never go live (2026-10-07: 285 of 294 resolved Kalshi NFL spread CLV
     rows were ``spread_pmf``). Off by default; the promotion board and the
     integrity gate watches opt in.
+    `event_since` (YYYY-MM-DD) keeps rows whose GAME date is on/after it (rows
+    with no event_date are kept). `since` filters on scan date instead. The
+    promotion board passes its window here so its CLV gate covers the same
+    games as its count and Brier columns.
     """
     kept, excluded_stale = _fetch_clv_rows(
         category, market_type=market_type, mode=mode, since=since,
         side=side, venue=venue, max_staleness_h=max_staleness_h,
         sources_token=sources_token, league=league, price_bucket=price_bucket,
-        live_eligible_only=live_eligible_only,
+        live_eligible_only=live_eligible_only, event_since=event_since,
     )
     return _aggregate_clv(kept, excluded_stale)
 
@@ -1332,7 +1344,7 @@ def board(
     detector. This is the 'which sectors can I rely on' view; also served at
     GET /api/promotion-board on the dashboard.
     """
-    from evmax.agents.cleanup.promotion_board import compute_promotion_board
+    from evmax.agents.cleanup.promotion_board import BLOCKER_WINDOW_DAYS, compute_promotion_board
 
     rows = compute_promotion_board(
         days=days,
@@ -1436,7 +1448,9 @@ def board(
         f"{0.5:.1f}pp are sharp-passthrough (no independent model signal). "
         "Gates: clean-n≥30 · CLV n≥30 · mean≥0 · %pos≥55, scored on "
         "live-eligible rows only (has_full_blend: rows the scanner would still "
-        "demote to shadow after a promotion are not counted).[/dim]"
+        "demote to shadow after a promotion are not counted). Model blockers "
+        "(missing/gated) count rows logged in the last "
+        f"{BLOCKER_WINDOW_DAYS} days only.[/dim]"
     )
     ready = [r for r in rows if r.get("promote_hint")]
     if ready:
