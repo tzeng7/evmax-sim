@@ -8,8 +8,6 @@
 }
 .health-btn:hover { background: var(--elevated); }
 .health-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
-.health-btn.green, .health-btn.unknown { border-color: transparent; background: none; color: var(--muted); }
-.health-btn.green .health-dot, .health-btn.unknown .health-dot { display: none; }
 .health-btn.amber { color: var(--yellow); }
 .health-btn.red { color: var(--red); border-color: rgba(240, 97, 109, 0.4); }
 .health-btn.amber .health-dot { background: var(--yellow); }
@@ -35,3 +33,4 @@
 .health-sev.warning { color: var(--yellow); }
 .health-sev.critical { color: var(--red); background: var(--red-soft); }
 .health-msg { color: var(--text-dim); margin: 4px 0 0 2px; overflow-wrap: anywhere; }
+.health-ok { color: var(--muted); font-size: 11px; padding-top: 6px; border-top: 1px solid var(--border-soft); }
