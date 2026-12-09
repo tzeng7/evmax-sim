@@ -1,90 +1,118 @@
 export const meta = {
   name: 'model-improve',
-  description: 'Gated model-improvement loop: value-audit (plus opt-in coverage / close-capture / calibration-bucket triggers) finds gaps; for each queued finding an agent proposes ONE change, it is measured on the trigger\'s own metric and integrity- and signal-gated; the FIRST change that validates ships as a PR, the rest revert. Never edits live model state directly. Safe to run headless in the SHARED main checkout.',
+  description: 'Gated model-improvement loop with context-loaded specialists: a deterministic context pack (value-audit + improve-triggers + ledger + sector state stamps) queues findings; a diagnostician finds each root cause; findings with a fixable cause are routed to the model-stack or data-path specialist, who proposes ONE change; it is built in an isolated worktree, measured on the trigger\'s own metric, integrity- and signal-gated; the FIRST change that validates ships as a PR, the rest are discarded. Never touches the shared checkout\'s working tree, never edits live model state.',
   whenToUse: 'Run manually or on a schedule to improve one sector blend. Optional args: {triggers: [...], dry_run: true}.',
   phases: [
-    { title: 'Observe', detail: 'value-audit --json + improve-triggers --json → findings' },
-    { title: 'Hypothesize', detail: 'rank one novel change per finding (checks ledger, allowed kinds per trigger)' },
-    { title: 'Implement', detail: 'branch + ONE change, committed to the branch' },
-    { title: 'Measure', detail: 'walk-forward / replay on the trigger\'s own metric' },
+    { title: 'Observe', detail: 'scripts/model_improve_context.py → findings, ledger, sector state stamps' },
+    { title: 'Diagnose', detail: 'improve-diagnostician per queued finding: root cause + subsystem' },
+    { title: 'Propose', detail: 'routed specialist(s) propose ONE change; JS picks by kind/novelty/confidence' },
+    { title: 'Implement', detail: 'implementer builds it UNCOMMITTED in an isolated worktree off origin/main' },
+    { title: 'Measure', detail: 'improve-measurer: origin/main vs worktree on the trigger\'s own metric' },
     { title: 'Integrity', detail: 'iteration-reviewer: honest number?' },
-    { title: 'Dispose', detail: 'keep→PR (ship first validated) or revert; append ledger row' },
+    { title: 'Dispose', detail: 'keep→ship PR from the worktree, or discard the worktree' },
+    { title: 'Ledger', detail: 'append every diagnosis and attempt to the ledger (cooldown memory)' },
   ],
 }
 
-// Args (all optional; the scheduled task passes none):
-//   triggers: string[]  — extra triggers that may QUEUE work, on top of 'value_audit' (always on,
-//                         the original behavior). Every trigger not listed runs shadow-only: it is
-//                         measured and reported as `shadow_queue`, but no agent acts on it.
-//   dry_run: boolean     — stop after Observe and return the queue (no Hypothesize/Implement).
+// Args (all optional):
+//   triggers: string[]  — extra triggers that may QUEUE work, on top of 'value_audit' (always on).
+//                         Every trigger not listed runs shadow-only: reported as `shadow_queue`.
+//   dry_run: boolean     — stop after Observe and return the queue (no agents act).
+//
+// Why specialists (2026-12-08): in 39 scheduled runs (2026-08-03 → 12-07) the graph never wrote
+// an attempt row. One general-purpose agent per stage started cold, so each had to rediscover
+// the repo's rules, and a finding that was by design (an early-season MIN_GAMES abstention, an
+// operational close-capture gap) was re-examined every run. Now:
+//   - Observe is a deterministic script, not two agents re-typing JSON.
+//   - A diagnostician classifies the root cause BEFORE anyone proposes code, and only causes a
+//     PR can fix go further.
+//   - The fix is designed by a specialist whose agent file carries its subsystem's lore
+//     (.claude/agents/improve-*.md); routing is plain JS (routeSpecialists).
+//   - Every diagnosis is written to the ledger, and a lane diagnosed not-fixable cools down for
+//     COOLDOWN_DAYS unless its finding value moves (applyCooldown).
+//   - The change lives in an isolated worktree (scripts/sched_worktree.py open/ship/discard);
+//     the shared checkout's branch and working tree are never touched.
 
 // ---- edge contracts (validated at the tool-call layer) ----
 
-const AUDIT_SCHEMA = {
+const FINDING_ITEM = {
   type: 'object',
   properties: {
-    findings: {
-      type: 'array',
-      items: {
-        type: 'object',
-        properties: {
-          sector: { type: 'string' },
-          market_type: { type: 'string' },
-          gap_type: { type: 'string', description: 'e.g. model_subtracts | calibration_bias | none' },
-          z_score: { type: 'number', description: 'paired z of blend vs entry-sharp Brier; negative = blend worse' },
-          calib_bias: { type: 'boolean', description: 'consistent calibration bias across buckets' },
-          n_clean: { type: 'integer' },
-          actionable: { type: 'boolean', description: 'z <= -1.64 OR calib_bias, per the value-audit rule' },
-          evidence: { type: 'string' },
-        },
-        required: ['sector', 'gap_type', 'actionable', 'evidence'],
-      },
-    },
+    trigger: { type: 'string' },
+    sector: { type: 'string' },
+    market_type: { type: ['string', 'null'] },
+    venue: { type: ['string', 'null'] },
+    model: { type: ['string', 'null'] },
+    bucket: { type: ['string', 'null'] },
+    n: { type: 'integer' },
+    value: { type: 'number' },
+    threshold: { type: 'number' },
+    z: { type: ['number', 'null'] },
+    fires: { type: 'boolean' },
+    judge_metric: { type: 'string' },
+    priority: { type: 'number' },
+    evidence: { type: 'string' },
   },
-  required: ['findings'],
+  required: ['trigger', 'sector', 'n', 'value', 'fires', 'judge_metric', 'evidence'],
 }
 
-const TRIGGERS_SCHEMA = {
+const AUDIT_ITEM = {
   type: 'object',
   properties: {
-    findings: {
-      type: 'array',
-      items: {
-        type: 'object',
-        properties: {
-          trigger: { type: 'string' },
-          sector: { type: 'string' },
-          market_type: { type: ['string', 'null'] },
-          venue: { type: ['string', 'null'] },
-          model: { type: ['string', 'null'] },
-          bucket: { type: ['string', 'null'] },
-          n: { type: 'integer' },
-          value: { type: 'number' },
-          threshold: { type: 'number' },
-          z: { type: ['number', 'null'] },
-          fires: { type: 'boolean' },
-          judge_metric: { type: 'string' },
-          priority: { type: 'number' },
-          evidence: { type: 'string' },
-        },
-        required: ['trigger', 'sector', 'n', 'value', 'fires', 'judge_metric', 'evidence'],
-      },
-    },
-    ran: { type: 'array', items: { type: 'string' } },
-    failed: { type: 'object' },
+    sector: { type: 'string' },
+    market_type: { type: ['string', 'null'] },
+    gap_type: { type: 'string', description: 'model_subtracts | calibration_bias | neutral | adds_value | insufficient' },
+    z_score: { type: ['number', 'null'], description: 'paired z of blend vs entry-sharp Brier; negative = blend worse' },
+    calib_bias: { type: 'boolean' },
+    n_clean: { type: 'integer' },
+    actionable: { type: 'boolean' },
+    evidence: { type: 'string' },
   },
-  required: ['findings'],
+  required: ['sector', 'gap_type', 'actionable', 'evidence'],
+}
+
+const CONTEXT_SCHEMA = {
+  type: 'object',
+  properties: {
+    today: { type: 'string', description: 'YYYY-MM-DD' },
+    head: { type: 'string' },
+    audit_findings: { type: 'array', items: AUDIT_ITEM },
+    trigger_findings: { type: 'array', items: FINDING_ITEM },
+    triggers_ran: { type: 'array', items: { type: 'string' } },
+    triggers_failed: { type: 'object' },
+    ledger: { type: 'array', items: { type: 'object' } },
+    sectors: { type: 'object' },
+    errors: { type: 'object' },
+  },
+  required: ['today', 'audit_findings', 'trigger_findings'],
+}
+
+const DIAGNOSIS_SCHEMA = {
+  type: 'object',
+  properties: {
+    cause: { type: 'string', enum: ['code_bug', 'model_gap', 'miscalibration', 'by_design', 'self_healing', 'operational', 'data_gap', 'unknown'] },
+    subsystem: { type: 'string', enum: ['model_stack', 'calibration', 'name_resolution', 'venue_parsing', 'close_capture', 'anchor', 'ops', 'none'] },
+    confidence: { type: 'string', enum: ['high', 'medium', 'low'] },
+    affected_rows: { type: 'number', description: 'fraction 0–1 of the finding\'s rows the cause explains' },
+    evidence: { type: 'string', description: 'file:line refs + the queries run and their numbers' },
+    fix_hint: { type: 'string' },
+  },
+  required: ['cause', 'subsystem', 'confidence', 'evidence'],
 }
 
 const CHANGE_SPEC_SCHEMA = {
   type: 'object',
   properties: {
     sector: { type: 'string' },
-    target: { type: 'string', description: 'which model/weight/calibration/data path is touched (file:symbol)' },
+    target: { type: 'string', description: 'file:symbol of every place the change touches' },
     kind: { type: 'string', enum: ['reweight', 'recalibrate', 'add_feature', 'coverage_fix', 'data_fix', 'none'] },
-    params: { type: 'string', description: 'the concrete edit, e.g. "efficiency 0.30→0.35, elo 0.10→0.05"' },
+    files_to_change: { type: 'array', items: { type: 'string' } },
+    params: { type: 'string', description: 'the concrete edit' },
+    measurement: { type: 'string', description: 'how the measurer judges it on the trigger metric' },
+    expected_effect: { type: 'string' },
     rationale: { type: 'string' },
-    novel: { type: 'boolean', description: 'true only if this exact change is NOT a reverted row in the ledger' },
+    novel: { type: 'boolean', description: 'false if a ledger revert row, graveyard entry or recorded REJECTED lever' },
+    confidence: { type: 'string', enum: ['high', 'medium', 'low'] },
     note: { type: 'string' },
   },
   required: ['sector', 'kind', 'params', 'novel'],
@@ -93,14 +121,15 @@ const CHANGE_SPEC_SCHEMA = {
 const IMPLEMENT_SCHEMA = {
   type: 'object',
   properties: {
+    worktree: { type: 'string', description: 'absolute path printed by sched_worktree.py open' },
     branch: { type: 'string' },
-    committed: { type: 'boolean', description: 'true only if OUR change is committed to the throwaway branch' },
+    ready: { type: 'boolean', description: 'true only if the change sits UNCOMMITTED in the worktree' },
     files_changed: { type: 'array', items: { type: 'string' } },
     diff_summary: { type: 'string' },
-    aborted_reason: { type: 'string', description: 'set if a git-safety guard stopped the run' },
+    aborted_reason: { type: 'string' },
     note: { type: 'string' },
   },
-  required: ['committed', 'diff_summary'],
+  required: ['ready', 'diff_summary'],
 }
 
 const METRICS_SCHEMA = {
@@ -108,21 +137,18 @@ const METRICS_SCHEMA = {
   properties: {
     ran: { type: 'boolean', description: 'false if no valid measurement could be run' },
     command: { type: 'string' },
-    // holdout_brier (value_audit) and the calibration_bucket no-harm guard
     train_seasons: { type: 'string' },
     holdout_season: { type: 'string' },
-    baseline_holdout_brier: { type: 'number', description: 'holdout Brier of the UNCHANGED blend' },
-    candidate_holdout_brier: { type: 'number', description: 'holdout Brier WITH the change' },
+    baseline_holdout_brier: { type: 'number' },
+    candidate_holdout_brier: { type: 'number' },
     train_brier: { type: 'number' },
-    // rows_priced_frac (model_coverage, passthrough) and clv_coverage_frac (close_capture)
-    coverage_before: { type: 'number', description: 'fraction 0–1 on the finding\'s rows, unchanged code' },
-    coverage_after: { type: 'number', description: 'fraction 0–1 on the SAME rows, changed code' },
-    newly_priced_n: { type: 'integer', description: 'rows the change newly prices (coverage) or recovers (close capture)' },
-    harm_z: { type: 'number', description: 'z of (Brier with − Brier without) on newly priced rows; positive = worse' },
-    rule_violations: { type: 'integer', description: 'recovered closes that break the forward-only / near-tip CLV rules' },
-    // bucket_calib_err_pp (calibration_bucket)
-    bucket_err_before_pp: { type: 'number', description: '|blend − realized| in the bucket on the holdout, unchanged' },
-    bucket_err_after_pp: { type: 'number', description: '|blend − realized| in the bucket on the holdout, changed' },
+    coverage_before: { type: 'number', description: 'fraction 0–1 on the finding\'s rows, origin/main' },
+    coverage_after: { type: 'number', description: 'fraction 0–1 on the SAME rows, the worktree' },
+    newly_priced_n: { type: 'integer' },
+    harm_z: { type: 'number', description: 'z of (Brier with − without) on newly priced rows; positive = worse' },
+    rule_violations: { type: 'integer' },
+    bucket_err_before_pp: { type: 'number' },
+    bucket_err_after_pp: { type: 'number' },
     coverage_pct: { type: 'number' },
     n: { type: 'integer' },
     note: { type: 'string' },
@@ -145,39 +171,61 @@ const DISPOSE_SCHEMA = {
   properties: {
     action: { type: 'string', enum: ['kept', 'reverted', 'blocked'] },
     pr_url: { type: 'string' },
-    ledger_written: { type: 'boolean' },
+    ci: { type: 'string', description: 'watch-ci bucket after the last push' },
+    sha: { type: 'string' },
+    worktree_removed: { type: 'boolean' },
+    fix_files: { type: 'array', items: { type: 'string' }, description: 'files changed by the CI fix commit, if one was made' },
     note: { type: 'string' },
   },
-  required: ['action', 'ledger_written'],
+  required: ['action'],
+}
+
+const LEDGER_SCHEMA = {
+  type: 'object',
+  properties: { appended: { type: 'integer' }, note: { type: 'string' } },
+  required: ['appended'],
 }
 
 // Brier noise floor: a holdout improvement below this is treated as within-noise and reverted.
-// ~2 Brier points / 1000, matching the project's own "below the noise floor" language.
 const NOISE_FLOOR = 0.002
-// How many queued findings to try per run before giving up. Bounds cost; we still ship at
-// most ONE change (the first that validates) — this just stops a single non-novel/failing top
-// finding from suppressing a real, validatable fix waiting behind it.
+// Implement attempts per run (bounds cost; still at most ONE shipped change per run).
 const MAX_ATTEMPTS = 3
-const LEDGER = '.claude/improvement-ledger.jsonl'
+// Findings diagnosed per run. Diagnosis is read-only and runs concurrently.
+const MAX_DIAGNOSE = 6
+const REPO_ROOT = '/Users/ktzeng/Projects/evmax'
+const LEDGER = `${REPO_ROOT}/.claude/improvement-ledger.jsonl`
+const SCHED = `${REPO_ROOT}/scripts/sched_worktree.py`
+const DB_ENV = `EVMAX_DB_DIR=${REPO_ROOT}/data EVMAX_DB_READONLY=1`
+
+// A lane diagnosed not fixable (or tried and reverted) is not re-diagnosed for this many days,
+// unless its finding value moved by more than COOLDOWN_REARM_REL of the recorded value.
+const COOLDOWN_DAYS = 14
+const COOLDOWN_REARM_REL = 0.25
+// 'keep-PR' is here so an open PR is not re-proposed on the next run. 'blocked' (an agent or
+// infrastructure failure) and 'ship-failed' are deliberately NOT: those lanes retry next run.
+const COOLDOWN_DECISIONS = ['diagnosed-no-fix', 'no-novel-change', 'revert/no-change', 'keep-PR']
+// A non-firing trigger finding at ≥ this fraction of its threshold is reported as a near miss.
+const NEAR_MISS_RATIO = 0.75
 
 // ---- triggers ----------------------------------------------------------------
 // value_audit is the original rule. The other four come from
-// evmax/agents/cleanup/improve_triggers.py (`evmax cleanup improve-triggers --json`); the
-// thresholds below are RE-CHECKED here so an agent's transcription can never widen them, and
-// tests/test_model_improve_workflow.py pins them equal to the Python constants.
-//   judge  — the metric that decides keep/revert for a fix of this trigger. A coverage or data
-//            fix is judged on its own metric (rows priced, CLV coverage), never on Brier.
-//   kinds  — the only change kinds a hypothesis may propose for this trigger.
+// evmax/agents/cleanup/improve_triggers.py; the thresholds below are RE-CHECKED here so a
+// transcription can never widen them, and tests/test_model_improve_workflow.py pins them equal
+// to the Python constants.
+//   judge  — the metric that decides keep/revert for a fix of this trigger.
+//   kinds  — the only change kinds a proposal may use for this trigger.
+//   fixable — the diagnosed causes a PR may address for this trigger.
 const DEFAULT_TRIGGERS = ['value_audit']
 const TRIGGER_ORDER = ['model_coverage', 'passthrough', 'close_capture', 'calibration_bucket']
 const TRIGGER_RULES = {
-  value_audit: { judge: 'holdout_brier', kinds: ['reweight', 'recalibrate', 'add_feature'] },
+  // code_bug is not fixable here: no value_audit kind (reweight/recalibrate/add_feature) fixes one.
+  value_audit: { judge: 'holdout_brier', kinds: ['reweight', 'recalibrate', 'add_feature'], fixable: ['model_gap', 'miscalibration'] },
   // LIVE moneyline lane whose blend is the sharp line. sharp_weight is owned by `cleanup adjust`
   // (judged on CLV) and demotion is a manual promotion call, so only a coverage fix is allowed.
-  passthrough: { judge: 'rows_priced_frac', kinds: ['coverage_fix'], min_n: 10, max_value: 0.5 },
-  model_coverage: { judge: 'rows_priced_frac', kinds: ['coverage_fix'], min_n: 20, min_value: 0.5 },
-  close_capture: { judge: 'clv_coverage_frac', kinds: ['data_fix'], min_n: 10, min_value_exclusive: 0.3 },
-  calibration_bucket: { judge: 'bucket_calib_err_pp', kinds: ['recalibrate'], min_n: 50, min_abs_value: 3.0, min_abs_z: 2.5 },
+  passthrough: { judge: 'rows_priced_frac', kinds: ['coverage_fix'], fixable: ['code_bug'], min_n: 10, max_value: 0.5 },
+  model_coverage: { judge: 'rows_priced_frac', kinds: ['coverage_fix'], fixable: ['code_bug'], min_n: 20, min_value: 0.5 },
+  close_capture: { judge: 'clv_coverage_frac', kinds: ['data_fix'], fixable: ['code_bug'], min_n: 10, min_value_exclusive: 0.3 },
+  calibration_bucket: { judge: 'bucket_calib_err_pp', kinds: ['recalibrate'], fixable: ['miscalibration'], min_n: 50, min_abs_value: 3.0, min_abs_z: 2.5 },
 }
 // Signal floors for the non-Brier judges.
 const COVERAGE_MIN_GAIN = 0.10      // rows-priced fraction must rise ≥ 10 points
@@ -187,22 +235,30 @@ const CLV_COVERAGE_MIN_GAIN = 0.10  // CLV-coverage fraction must rise ≥ 10 po
 const CLV_MIN_RECOVERED = 5         // …recovering ≥ 5 closes, none breaking the CLV rules
 const CALIB_MIN_DROP_PP = 1.0       // bucket |blend − realized| must fall ≥ 1pp on the holdout
 // Mode, weight, firewall and league-shadow config: changing any of them is a promotion or a
-// sharp_weight decision, never a model-improve change. Enforced on the committed file list.
+// sharp_weight decision, never a model-improve change. Enforced on the changed file list.
 const DENY_FILES = ['data/categories.yaml', 'data/model_config.json', 'data/soccer_league_tiers.yaml', 'evmax/settings.py']
 
-// Operational safety rules for every agent that touches git in the SHARED main checkout.
-// The checkout is shared with daily-resolve-and-model-update, weekly-model-calibration,
-// weekly-seasonal-model-reseed and others, which routinely leave legitimate UNCOMMITTED
-// changes sitting here between runs. Destroying that state broke a task on 2026-07-21.
-const GIT_SAFETY = `GIT SAFETY (SHARED checkout — mandatory):
-  - NEVER run: git reset --hard, git checkout -- ., git restore ., git clean, git stash drop.
-    These destroy other scheduled tasks' uncommitted work. There is no exception.
-  - Stage and commit ONLY the specific files this change touched (git add <those paths>),
-    never 'git add -A' / 'git add .' — other tasks' stray uncommitted files must stay untouched.
-  - Do NOT run the full test suite ('pytest tests/' with no filter): it MUTATES
-    data/models/*_state.json. Run targeted tests only (pytest -k / a specific test file).
-  - Always end on main via 'git switch main'. If 'git switch' reports a conflict or would
-    overwrite changes, STOP and report it — never force, never discard to get past it.`
+// ---- specialists ---------------------------------------------------------------
+// Each specialist is a project agent (.claude/agents/<agentType>.md) that carries its own
+// subsystem's rules, so the graph's prompts stay short. `kinds` = the change kinds it designs.
+const SPECIALISTS = {
+  model: { agentType: 'improve-model-specialist', kinds: ['reweight', 'recalibrate', 'add_feature', 'coverage_fix'] },
+  data: { agentType: 'improve-data-specialist', kinds: ['coverage_fix', 'data_fix'] },
+}
+// Diagnosed subsystem → the specialist that owns it.
+const SUBSYSTEM_SPECIALIST = {
+  model_stack: 'model', calibration: 'model',
+  name_resolution: 'data', venue_parsing: 'data', close_capture: 'data', anchor: 'data',
+}
+// When the diagnosis names no owning subsystem.
+const TRIGGER_DEFAULT_SPECIALIST = {
+  value_audit: 'model', calibration_bucket: 'model', model_coverage: 'model', passthrough: 'model', close_capture: 'data',
+}
+
+const ISOLATION = `GIT ISOLATION (mandatory): the shared checkout ${REPO_ROOT} is used by other scheduled tasks
+  that leave legitimate uncommitted work there. Never switch its branch, never edit, stage,
+  stash, reset, restore or clean anything in it. Work ONLY inside the isolated worktree.
+  Never run: git reset --hard, git checkout -- ., git restore ., git clean, git stash.`
 
 const HYPOTHESIS_GUIDANCE = {
   value_audit: `Allowed change kinds ONLY (gating is forbidden — see value-audit.md rule 1):
@@ -210,26 +266,18 @@ const HYPOTHESIS_GUIDANCE = {
       - recalibrate: refresh the sector's isotonic curve (evmax cleanup recalibrate --sector S)
       - add_feature: add one signal to the sector's model`,
   model_coverage: `A configured model is missing or gated on most of this sector's recent rows.
-    First DIAGNOSE why with \`uv run evmax cleanup shadow show --why --category <sector>\` and the model's
-    state file / seed date. Allowed kind ONLY: coverage_fix — a name-resolution alias, a seed/state
-    loading bug, a stale state_filename, a season stamp, a missing seed-script league, etc.
-    Return kind='none' (with the reason in note) when the gap is BY DESIGN or SELF-HEALING: an
-    early-season MIN_GAMES / staleness guard that the weekly reseed will clear, a model that has
-    weight 0 here, or an opponent the model correctly cannot price (FCS, ITF). Loosening a gate,
-    a MIN_GAMES floor or a staleness guard is NOT a coverage fix here — that is a model-parameter
-    change that needs its own Brier walk-forward (the value_audit path), so return kind='none'.`,
+    Allowed kind ONLY: coverage_fix — a name-resolution alias, a seed/state loading bug, a stale
+    state_filename, a season stamp, a missing seed-script league, etc.
+    Loosening a gate, a MIN_GAMES floor or a staleness guard is NOT a coverage fix here — that is a
+    model-parameter change that needs its own Brier walk-forward, so return kind='none'.`,
   passthrough: `This LIVE lane's blend sits within 0.5pp of the sharp line: no independent model
     signal. Do NOT propose a sharp_weight change (owned by \`cleanup adjust\`, judged on CLV) and do
     NOT propose a demotion (promotions/demotions are manual). The only allowed kind is coverage_fix,
-    and only when a configured model SHOULD fire but does not (see the finding's top blockers and
-    \`uv run evmax cleanup shadow show --why --category <sector>\`). If every configured model fires and
+    and only when a configured model SHOULD fire but does not. If every configured model fires and
     the blend is passthrough because of sharp_weight dominance, that is by design: return kind='none'.
     The same gate rules as model_coverage apply (no gate / floor / guard loosening).`,
   close_capture: `Resolved Kalshi rows in this sector have NULL CLV (no Kalshi close was captured).
-    DIAGNOSE first: is it a code bug in close capture / close lookup (resolver.close_lookup_ticker,
-    archiver.get_kalshi_close_price, watch-closes sector/series coverage, backfill_clv selection), or
-    an operational outage (launchd agent down, no archive snapshots)? Allowed kind ONLY: data_fix, and
-    only for a code bug. An operational outage is not fixable by a PR: return kind='none'. Never relax
+    Allowed kind ONLY: data_fix, and only for a code bug in close capture / close lookup. Never relax
     the CLV rules (forward-only from entry, no close inside (T-30, tip) for unplaced Kalshi rows, no
     synthesized NO closes, no 0/1 devigged closes) to recover rows.`,
   calibration_bucket: `The blend is miscalibrated in this entry-price bucket AND worse than the sharp line
@@ -239,33 +287,18 @@ const HYPOTHESIS_GUIDANCE = {
 }
 
 const MEASURE_GUIDANCE = {
-  holdout_brier: `Preferred: run the general walk-forward with an explicit train/holdout split, e.g.
-      uv run evmax backtest run --sectors <sector> --seasons <train>,<holdout>
-    If a dedicated script fits better, use scripts/backtest_<sector>*.py (e.g.
-    backtest_ncaaf_efficiency.py, backtest_nfl_efficiency.py, backtest_baseball_ab.py). Any
-    prior/seed the model uses MUST be derived from seasons <= the train year only.
-    Report baseline_holdout_brier (UNCHANGED blend) AND candidate_holdout_brier (WITH the change)
-    on the SAME holdout split, plus coverage and n.`,
+  holdout_brier: `Walk-forward with an explicit train/holdout split. Any prior/seed the model uses MUST
+    be derived from seasons <= the train year only. Report baseline_holdout_brier (origin/main) AND
+    candidate_holdout_brier (the worktree) on the SAME holdout split, plus coverage and n.`,
   rows_priced_frac: `This is a COVERAGE fix. It is judged on rows priced, NOT on Brier.
-    Replay the finding's affected rows (the sector's moneyline-family ev_predictions rows from the
-    finding's window: teams, event_date, market) through the target model agent's predict path, once
-    on main (git stash is FORBIDDEN — use 'git worktree add' of main in your scratch dir, or
-    'git show main:<file>') and once on the branch. A row is "priced" when the model returns a
-    prediction at or above the ensemble confidence gate (0.45).
-    Report coverage_before / coverage_after as fractions 0–1 of the SAME rows, newly_priced_n, and
-    harm_z: on the newly priced rows that have resolved, the paired z of (blend Brier with the model −
-    blend Brier without it), positive = worse (0 if none resolved). harm_z is a no-harm guard only.`,
+    Replay the finding's affected rows through the target model's predict path on origin/main and on
+    the worktree. Report coverage_before / coverage_after as fractions 0–1 of the SAME rows,
+    newly_priced_n, and harm_z (a no-harm guard only).`,
   clv_coverage_frac: `This is a DATA fix. It is judged on CLV coverage, NOT on Brier.
-    On the finding's resolved Kalshi rows, compute the fraction with a usable Kalshi close under the
-    unchanged code (coverage_before) and under the changed code (coverage_after), WITHOUT writing any
-    database: call the close-lookup functions directly from a Python script, or use
-    'uv run evmax cleanup backfill-clv --recompute --dry-run' if it covers these rows. Report
-    newly_priced_n = closes recovered, and rule_violations = recovered closes that break the CLV rules
-    (a close earlier than the row's own entry, a close inside (T-30, tip) for an unplaced Kalshi row,
-    an in-play print, a synthesized NO close, a 0/1 devigged close).`,
-  bucket_calib_err_pp: `This is a RECALIBRATION. Fit the curve on the train window ONLY and score the
-    holdout window: report bucket_err_before_pp / bucket_err_after_pp = |mean blend − realized win rate|
-    in pp for the finding's entry-price bucket on the holdout, AND baseline_holdout_brier /
+    Report coverage_before / coverage_after (fractions 0–1 of the finding's resolved Kalshi rows with a
+    usable close), newly_priced_n = closes recovered, and rule_violations. Write no database.`,
+  bucket_calib_err_pp: `This is a RECALIBRATION. Fit on the train window ONLY, score the holdout: report
+    bucket_err_before_pp / bucket_err_after_pp for the finding's bucket, AND baseline_holdout_brier /
     candidate_holdout_brier on the whole holdout (a no-harm guard).`,
 }
 
@@ -289,8 +322,9 @@ const INTEGRITY_CHECKS = {
 // Exposes the constants to tests/test_model_improve_workflow.py (parity with improve_triggers.py).
 function triggerConfig() {
   return {
-    DEFAULT_TRIGGERS, TRIGGER_ORDER, TRIGGER_RULES, DENY_FILES, NOISE_FLOOR, MAX_ATTEMPTS,
+    DEFAULT_TRIGGERS, TRIGGER_ORDER, TRIGGER_RULES, DENY_FILES, NOISE_FLOOR, MAX_ATTEMPTS, MAX_DIAGNOSE,
     COVERAGE_MIN_GAIN, COVERAGE_MIN_NEW_N, HARM_Z_MAX, CLV_COVERAGE_MIN_GAIN, CLV_MIN_RECOVERED, CALIB_MIN_DROP_PP,
+    COOLDOWN_DAYS, COOLDOWN_REARM_REL, COOLDOWN_DECISIONS, NEAR_MISS_RATIO, SPECIALISTS, SUBSYSTEM_SPECIALIST,
   }
 }
 
@@ -456,299 +490,514 @@ function signalVerdict(trigger, m) {
   return { pass: false, delta: null, reason: `no signal rule for ${rule.judge}` }
 }
 
+// ---- pure helpers for the specialist graph (tested via the harness call mode) ----
+
+const findingValue = (f) => (f && f.trigger === 'value_audit' ? num(f.z_score) : num(f && f.value))
+
+// A ledger key for one lane. value_audit findings carry no lane fields, so they key on sector.
+function fingerprint(f) {
+  return laneKey(f)
+}
+
+// Whole days from a to b ('YYYY-MM-DD'); null when either is not a date.
+function daysBetween(a, b) {
+  const parse = (s) => {
+    const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s || ''))
+    return m ? Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : null
+  }
+  const x = parse(a)
+  const y = parse(b)
+  return x === null || y === null ? null : Math.round((y - x) / 86400000)
+}
+
+// Drop queued findings whose lane was diagnosed not-fixable, found no novel change, or reverted
+// within COOLDOWN_DAYS — unless the finding value moved by more than COOLDOWN_REARM_REL since.
+function applyCooldown(queue, ledger, today) {
+  const active = []
+  const cooled = []
+  for (const f of queue || []) {
+    const fp = fingerprint(f)
+    const recent = (ledger || [])
+      .filter((r) => r && r.fingerprint === fp && COOLDOWN_DECISIONS.includes(r.decision))
+      .map((r) => ({ r, age: daysBetween(r.ts, today) }))
+      .filter((x) => x.age !== null && x.age >= 0 && x.age < COOLDOWN_DAYS)
+      .sort((a, b) => a.age - b.age)
+    if (!recent.length) { active.push(f); continue }
+    const last = recent[0].r
+    const before = num(last.finding_value)
+    const now = findingValue(f)
+    const moved = before !== null && now !== null && Math.abs(now - before) > COOLDOWN_REARM_REL * Math.max(Math.abs(before), 1e-9)
+    if (moved) { active.push({ ...f, rearmed_from: last.ts }); continue }
+    cooled.push({ trigger: f.trigger, sector: f.sector, fingerprint: fp, since: last.ts, decision: last.decision, cause: last.cause || null })
+  }
+  return { active, cooled }
+}
+
+// Non-firing trigger findings close to their threshold: information for the run report.
+function nearMisses(findings) {
+  const out = []
+  for (const f of findings || []) {
+    if (!f || f.fires) continue
+    const rule = TRIGGER_RULES[f.trigger]
+    if (!rule) continue
+    const v = num(f.value)
+    if (v === null) continue
+    const thr = rule.min_value ?? rule.min_value_exclusive ?? rule.min_abs_value
+    if (thr === undefined) continue     // passthrough fires BELOW its threshold; no near-miss notion
+    const ratio = Math.abs(v) / thr
+    if (ratio >= NEAR_MISS_RATIO) {
+      out.push({ trigger: f.trigger, sector: f.sector, value: v, threshold: thr, ratio: Math.round(ratio * 100) / 100, n: f.n, evidence: f.evidence })
+    }
+  }
+  return out.sort((a, b) => b.ratio - a.ratio)
+}
+
+// value_audit can only fire on sectors with enough clean resolved rows. When every sector is
+// `insufficient`, the primary sensor is blind and "no actionable gap" means nothing.
+function sensorHealth(audit) {
+  const rows = audit || []
+  const insufficient = rows.filter((a) => a && a.gap_type === 'insufficient').length
+  return { audit_sectors: rows.length, insufficient, starved: rows.length > 0 && insufficient === rows.length }
+}
+
+function diagnosisFixable(trigger, d) {
+  const rule = TRIGGER_RULES[trigger]
+  return Boolean(rule && d && rule.fixable.includes(d.cause))
+}
+
+// Which specialist(s) design the fix. The owner of the diagnosed subsystem leads; when the
+// diagnosis is not high-confidence, the other specialist also proposes (an independent second
+// opinion), but only a specialist that can produce a kind this trigger allows is ever asked.
+function routeSpecialists(trigger, d) {
+  const rule = TRIGGER_RULES[trigger]
+  if (!rule) return []
+  const can = (s) => SPECIALISTS[s].kinds.some((k) => rule.kinds.includes(k))
+  const primary = SUBSYSTEM_SPECIALIST[d && d.subsystem] || TRIGGER_DEFAULT_SPECIALIST[trigger] || 'model'
+  const order = [primary, ...Object.keys(SPECIALISTS).filter((s) => s !== primary)]
+  const eligible = order.filter(can)
+  if (!eligible.length) return []
+  return d && d.confidence === 'high' ? eligible.slice(0, 1) : eligible
+}
+
+const CONFIDENCE_RANK = { high: 3, medium: 2, low: 1 }
+
+// Choose one proposal: allowed kind, novel, no denied file; highest confidence; ties → the
+// routed order (the subsystem owner first).
+function pickProposal(trigger, proposals) {
+  const rejected = []
+  const ok = []
+  ;(proposals || []).forEach((p, i) => {
+    const who = (p && p.specialist) || `#${i}`
+    if (!p) return rejected.push({ specialist: who, reason: 'no proposal' })
+    if (p.kind === 'none') return rejected.push({ specialist: who, reason: `kind none: ${p.note || ''}`.trim() })
+    if (p.novel === false) return rejected.push({ specialist: who, reason: `not novel: ${p.note || ''}`.trim() })
+    if (!kindAllowed(trigger, p.kind)) return rejected.push({ specialist: who, reason: `kind ${p.kind} not allowed for ${trigger}` })
+    const denied = deniedFiles(p.files_to_change)
+    if (denied.length) return rejected.push({ specialist: who, reason: `touches ${denied.join(', ')}` })
+    ok.push({ p, i })
+  })
+  ok.sort((a, b) => (CONFIDENCE_RANK[b.p.confidence] || 0) - (CONFIDENCE_RANK[a.p.confidence] || 0) || a.i - b.i)
+  return { pick: ok.length ? ok[0].p : null, rejected }
+}
+
+// The implementer must work in an isolated worktree, never the shared checkout or a parent of it.
+function isolatedWorktree(path) {
+  const p = String(path || '').replace(/\/+$/, '')
+  if (!p.startsWith('/') || p.split('/').includes('..')) return false
+  if (p === REPO_ROOT || REPO_ROOT.startsWith(`${p}/`)) return false
+  if (p.startsWith(`${REPO_ROOT}/`) && !p.startsWith(`${REPO_ROOT}/.claude/worktrees/`)) return false
+  return true
+}
+
+// Changed files the spec did not name (tests are expected and never flagged).
+function unexpectedFiles(spec, files) {
+  const named = new Set((spec && spec.files_to_change || []).map((p) => String(p).replace(/^\.\//, '')))
+  return (files || []).map((p) => String(p).replace(/^\.\//, ''))
+    .filter((p) => !named.has(p) && !p.startsWith('tests/'))
+}
+
+function branchName(sector, kind, today) {
+  const safe = (s) => String(s || 'x').toLowerCase().replace(/[^a-z0-9._-]+/g, '-')
+  return `model-improve/${safe(sector)}-${safe(kind)}-${safe(today)}`
+}
+
+function ledgerRow(today, f, fields) {
+  return {
+    ts: today,
+    loop: `model-improve-${f.sector}`,
+    trigger: f.trigger,
+    fingerprint: fingerprint(f),
+    finding_value: findingValue(f),
+    ...fields,
+  }
+}
+
 // ==== WORKFLOW BODY ====
 
 const { enabled, unknown } = resolveTriggers(args)
 if (unknown.length) log(`ignoring unknown trigger(s): ${unknown.join(', ')}`)
 log(`triggers enabled: [${enabled.join(', ')}] (others shadow-only)`)
 
-// ---- N1 · OBSERVE ---------------------------------------------------------
+// ---- OBSERVE: one deterministic context pack --------------------------------
 phase('Observe')
-const [audit, trig] = await parallel([
-  () => agent(
-    `Run the evmax model-value audit and return its actionable findings.
+const ctx = await agent(
+  `Run the evmax model-improve context pack and return its JSON VERBATIM.
 
-    From the repo root, run:
-      uv run evmax cleanup value-audit --weeks 12 --json
+  From ${REPO_ROOT}, run (read-only against the databases):
+    ${DB_ENV} uv run python scripts/model_improve_context.py
 
-    Parse the JSON. For each sector/market it reports Brier of the blend vs entry-sharp
-    (with paired z), calibration bias, and n. A finding is ACTIONABLE only when
-    z <= -1.64 (blend significantly WORSE than the sharp line) OR there is a consistent
-    calibration bias across buckets — the project's hard rule (see .claude/commands/value-audit.md).
-    Beating the CLOSE is rare and healthy; CLV is context only, never a reason to act.
-    "No actionable gap" is a correct, expected outcome — do NOT manufacture one.
+  It prints ONE JSON object (today, head, audit_findings, trigger_findings, triggers_ran,
+  triggers_failed, ledger, sectors, errors). Return it exactly as printed: do not add, drop,
+  merge, re-rank or re-judge anything — the workflow re-checks every threshold itself. If the
+  command fails, return {today: "<date +%F>", audit_findings: [], trigger_findings: [],
+  errors: {"command": "<error text>"}}. Read-only: change nothing.`,
+  { label: 'context', phase: 'Observe', schema: CONTEXT_SCHEMA, effort: 'low' },
+)
 
-    Return every finding, with actionable set correctly. Read-only: change nothing.`,
-    { label: 'value-audit', phase: 'Observe', schema: AUDIT_SCHEMA, agentType: 'general-purpose' },
-  ),
-  () => agent(
-    `Run the evmax model-improve trigger sweep and return its findings VERBATIM.
+if (!ctx) {
+  log('Observe: the context agent returned nothing — stopping without acting.')
+  return { stopped: 'observe_failed', enabled }
+}
+const today = ctx.today
+const auditFindings = ctx.audit_findings || []
+const triggerFindings = ctx.trigger_findings || []
+const ledger = ctx.ledger || []
+const errors = ctx.errors || {}
+if (Object.keys(errors).length) log(`context errors: ${JSON.stringify(errors)}`)
+const health = sensorHealth(auditFindings)
+if (health.starved) {
+  log(`SENSOR STARVED: all ${health.audit_sectors} value-audit sectors are 'insufficient' — the value-audit trigger cannot fire on this data.`)
+}
 
-    From the repo root, run:
-      uv run evmax cleanup improve-triggers --json
-
-    It prints one JSON object {findings, ran, failed}. Return it exactly: copy every finding with its
-    fields unchanged (trigger, sector, market_type, venue, model, bucket, n, value, threshold, z, fires,
-    judge_metric, priority, evidence). Do not add, drop, merge, re-rank or re-judge findings — the
-    workflow re-checks every threshold itself. If the command fails, return {findings: [], failed:
-    {"command": "<error>"}}. Read-only: change nothing.`,
-    { label: 'improve-triggers', phase: 'Observe', schema: TRIGGERS_SCHEMA, agentType: 'general-purpose' },
-  ),
-])
-
-const auditFindings = audit?.findings || []
-const triggerFindings = trig?.findings || []
-if (!trig) log('improve-triggers agent returned nothing — trigger findings unavailable this run.')
-const { queue, shadow, rejected } = buildQueue(auditFindings, triggerFindings, enabled, MAX_ATTEMPTS)
-const brief = (f) => ({ trigger: f.trigger, sector: f.sector, lane: [f.market_type, f.venue, f.model, f.bucket].filter(Boolean).join(' '), evidence: f.evidence })
+// Cool down BEFORE cutting to MAX_DIAGNOSE, so cooled lanes never take an active lane's slot.
+const built = buildQueue(auditFindings, triggerFindings, enabled, Number.MAX_SAFE_INTEGER)
+const { active, cooled } = applyCooldown(built.queue, ledger, today)
+const queue = active.slice(0, MAX_DIAGNOSE)
+if (active.length > MAX_DIAGNOSE) log(`diagnosing the first ${MAX_DIAGNOSE} of ${active.length} active findings; next run: ${active.slice(MAX_DIAGNOSE).map((f) => `${f.trigger}:${f.sector}`).join(', ')}`)
+const { shadow, rejected } = built
+const near = nearMisses(triggerFindings)
+const brief = (f) => ({ trigger: f.trigger, sector: f.sector, lane: [f.market_type, f.venue, f.model, f.bucket].filter(Boolean).join(' '), value: findingValue(f), evidence: f.evidence })
 if (shadow.length) log(`shadow triggers would queue ${shadow.length}: ${shadow.map((f) => `${f.trigger}:${f.sector}`).join(', ')}`)
 if (rejected.length) log(`trigger findings rejected by the JS re-check: ${rejected.length}`)
+if (cooled.length) log(`cooling down (diagnosed/tried < ${COOLDOWN_DAYS}d ago, value unchanged): ${cooled.map((c) => `${c.trigger}:${c.sector}`).join(', ')}`)
+const report = { enabled, sensor_health: health, near_misses: near, cooled, shadow_queue: shadow.map(brief), rejected }
 
 if (args && args.dry_run) {
-  return {
-    decision: 'dry_run',
-    enabled,
-    queue: queue.map(brief),
-    shadow_queue: shadow.map(brief),
-    rejected,
-    reviewed: { value_audit: auditFindings.length, triggers: triggerFindings.length },
-  }
+  return { decision: 'dry_run', queue: queue.map(brief), ...report }
 }
 
 // ---- G1 · anything to act on? ---------------------------------------------
 if (queue.length === 0) {
-  log('G1: no queued gap — value-audit blends within noise and no enabled trigger fired. Stopping (a correct outcome).')
-  return {
-    stopped: 'no_actionable_gap',
-    reviewed: auditFindings.length,
-    enabled,
-    shadow_queue: shadow.map(brief),
-  }
+  log('G1: no queued gap — nothing fired, or every firing lane is cooling down. Stopping (a correct outcome).')
+  return { stopped: 'no_actionable_gap', reviewed: auditFindings.length, ...report }
 }
-log(`G1: will try up to ${queue.length} finding(s) until one validates → [${queue.map((f) => `${f.trigger}:${f.sector}`).join(', ')}]`)
+log(`G1: diagnosing ${queue.length} finding(s) → [${queue.map((f) => `${f.trigger}:${f.sector}`).join(', ')}]`)
 
-// One attempt against a single finding. Returns { kept, dispose, spec, metrics, verdict } or a
-// { skipped } reason. Ships (PR) and returns kept=true for the FIRST change that clears G2+G3.
-async function tryFinding(target, idx) {
-  const tag = `${target.trigger}:${target.sector}#${idx + 1}`
-  const rule = TRIGGER_RULES[target.trigger]
+const ledgerRows = []
+const tagOf = (f, i) => `${f.trigger}:${f.sector}#${i + 1}`
+const sectorCtx = (s) => JSON.stringify((ctx.sectors || {})[s] || {})
+const laneLedger = (f) => JSON.stringify(ledger.filter((r) => r && (r.fingerprint === fingerprint(f) || r.loop === `model-improve-${f.sector}`)).slice(-8))
 
-  // ---- N2 · HYPOTHESIZE (folds G0 novelty check) --------------------------
-  phase('Hypothesize')
-  const spec = await agent(
-    `Propose ONE change to close this evmax gap.
+// ---- DIAGNOSE → PROPOSE, per finding, concurrently (both read-only) ---------
+const designs = await pipeline(
+  queue,
+  (f, _orig, i) => agent(
+    `Diagnose this evmax finding.
 
-    Trigger: ${target.trigger} — judged on ${rule.judge}.
-    Finding: ${JSON.stringify(target)}
+    Finding: ${JSON.stringify(f)}
+    Trigger: ${f.trigger} — a fix would be judged on ${TRIGGER_RULES[f.trigger].judge}.
+    Sector context (registry + state-file stamps): ${sectorCtx(f.sector)}
+    Recent ledger rows for this lane/sector: ${laneLedger(f)}
+    Today: ${today}. Scratch directory for throwaway scripts: $TMPDIR/model-improve-${today}/diag-${i + 1}
+    Database env for every evmax command: ${DB_ENV}`,
+    { label: `diagnose:${tagOf(f, i)}`, phase: 'Diagnose', schema: DIAGNOSIS_SCHEMA, agentType: 'improve-diagnostician', effort: 'high' },
+  ),
+  async (diagnosis, f, i) => {
+    const tag = tagOf(f, i)
+    if (!diagnosis) return { f, i, diagnosis: null, skip: 'diagnosis_failed' }
+    if (!diagnosisFixable(f.trigger, diagnosis)) {
+      log(`Diagnose[${tag}]: ${diagnosis.cause} (${diagnosis.subsystem}, ${diagnosis.confidence}) — not fixable by a ${f.trigger} PR.`)
+      return { f, i, diagnosis, skip: 'not_fixable' }
+    }
+    const route = routeSpecialists(f.trigger, diagnosis)
+    log(`Diagnose[${tag}]: ${diagnosis.cause} in ${diagnosis.subsystem} (${diagnosis.confidence}) → ${route.join(' + ')}`)
+    const proposals = await parallel(route.map((s) => () => agent(
+      `Propose ONE change to remove this diagnosed cause.
 
-    First read the ledger at ${LEDGER}. Each line is a prior attempt. Do NOT re-propose any
-    change whose "decision" was "revert/no-change" for this sector — set novel=false if the only
-    fix you can think of is already a reverted row, and explain in note.
+      Trigger: ${f.trigger} — judged on ${TRIGGER_RULES[f.trigger].judge}. Allowed kinds: ${TRIGGER_RULES[f.trigger].kinds.join(', ')}.
+      Finding: ${JSON.stringify(f)}
+      Diagnosis: ${JSON.stringify(diagnosis)}
+      Sector context: ${sectorCtx(f.sector)}
+      Recent ledger rows for this lane/sector (do NOT re-propose a revert/no-change row): ${laneLedger(f)}
 
-    ${HYPOTHESIS_GUIDANCE[target.trigger]}
+      ${HYPOTHESIS_GUIDANCE[f.trigger]}
 
-    Never touch: ${DENY_FILES.join(', ')} (modes, sharp_weight, firewalls, league shadow).
-    Propose the smallest change that addresses the finding's mechanism. ONE change only.
-    Do NOT implement anything yet — just return the ChangeSpec. Read-only.`,
-    { label: `hypothesize:${tag}`, phase: 'Hypothesize', schema: CHANGE_SPEC_SCHEMA, agentType: 'general-purpose' },
-  )
+      Never touch: ${DENY_FILES.join(', ')}. Do NOT implement anything. Database env: ${DB_ENV}`,
+      { label: `propose:${s}:${tag}`, phase: 'Propose', schema: CHANGE_SPEC_SCHEMA, agentType: SPECIALISTS[s].agentType, effort: 'high' },
+    ).then((p) => (p ? { ...p, specialist: s } : null))))
+    const { pick, rejected: dropped } = pickProposal(f.trigger, proposals)
+    if (!pick) log(`Propose[${tag}]: no usable proposal — ${dropped.map((d) => `${d.specialist}: ${d.reason}`).join('; ')}`)
+    return { f, i, diagnosis, route, spec: pick, dropped, skip: pick ? null : 'no_novel_change' }
+  },
+)
 
-  if (!spec || spec.kind === 'none' || spec.novel === false) {
-    log(`G0[${tag}]: no novel change (${spec?.note || 'none proposed'}) — next finding.`)
-    return { skipped: 'no_novel_change', spec }
+const attempts = []
+for (const d of designs.filter(Boolean)) {
+  if (d.skip === 'not_fixable') {
+    ledgerRows.push(ledgerRow(today, d.f, { phase: 'diagnosis', decision: 'diagnosed-no-fix', cause: d.diagnosis.cause,
+      subsystem: d.diagnosis.subsystem, note: String(d.diagnosis.evidence || '').slice(0, 400) }))
+  } else if (d.skip === 'no_novel_change') {
+    ledgerRows.push(ledgerRow(today, d.f, { phase: 'proposal', decision: 'no-novel-change', cause: d.diagnosis.cause,
+      note: d.dropped.map((x) => `${x.specialist}: ${x.reason}`).join('; ').slice(0, 400) }))
   }
-  if (!kindAllowed(target.trigger, spec.kind)) {
-    log(`G0[${tag}]: kind '${spec.kind}' is not allowed for trigger ${target.trigger} (allowed: ${rule.kinds.join(', ')}) — next finding.`)
-    return { skipped: 'kind_not_allowed', spec }
-  }
+  if (d.skip) attempts.push({ trigger: d.f.trigger, sector: d.f.sector, gap: d.f.gap_type || d.f.trigger, outcome: d.skip, cause: d.diagnosis && d.diagnosis.cause })
+}
 
-  // ---- N3 + N4 · ISOLATE + IMPLEMENT (commit to the branch immediately) ----
+// An agent that errors out must never abort the run (and lose the ledger rows): treat it as a
+// dead agent (null), the same as one the runtime reports dead.
+const safe = (promise, what) => promise.catch((e) => { log(`${what}: agent error (${(e && e.message) || e}) — treated as no result`); return null })
+
+// Append the pending rows to the ledger and clear them. Called once after Propose (so diagnoses
+// survive a later crash) and once at the end, from a finally block.
+async function writeLedger() {
+  if (!ledgerRows.length) return 0
+  const rows = ledgerRows.splice(0, ledgerRows.length)
+  phase('Ledger')
+  const lines = rows.map((r) => JSON.stringify(r)).join('\n')
+  const res = await safe(agent(
+    `Append these ${rows.length} line(s), byte for byte, to ${LEDGER} (create the file if missing;
+    one JSON object per line; do not reformat, reorder or edit them; change nothing else):
+
+${lines}
+
+    Use a heredoc with a quoted delimiter so nothing is expanded, e.g.
+      cat >> ${LEDGER} <<'EOF_LEDGER'
+      ...lines...
+      EOF_LEDGER
+    Then verify with: tail -n ${rows.length} ${LEDGER}. Return appended = the number of lines written.`,
+    { label: 'ledger', phase: 'Ledger', schema: LEDGER_SCHEMA, effort: 'low' },
+  ), 'ledger')
+  return (res && res.appended) || 0
+}
+
+// ---- IMPLEMENT → MEASURE → GATES → DISPOSE, one finding at a time ----------
+// Ledger decisions: keep-PR (shipped) · revert/no-change (a gate rejected it) · blocked (an agent
+// or infrastructure failure; retried next run) · ship-failed (every gate passed but shipping did
+// not finish; the worktree is LEFT for a person and the run stops, so a second PR cannot open).
+async function tryDesign(d, n) {
+  const { f, diagnosis, spec } = d
+  const tag = tagOf(f, d.i)
+  const rule = TRIGGER_RULES[f.trigger]
+  const branch = branchName(f.sector, spec.kind, today)
+
   phase('Implement')
-  const impl = await agent(
-    `Implement exactly ONE change in the evmax repo, on a fresh git branch, and COMMIT it
-    to that branch so the working tree is never used to hold the diff.
+  const impl = await safe(agent(
+    `Implement exactly ONE change in evmax, in an ISOLATED worktree, and leave it UNCOMMITTED.
 
-    ChangeSpec: ${JSON.stringify(spec)}
+    ChangeSpec (built by the ${spec.specialist} specialist): ${JSON.stringify(spec)}
+    Diagnosis it addresses: ${JSON.stringify(diagnosis)}
 
-    ${GIT_SAFETY}
+    ${ISOLATION}
 
     Steps:
-      1. Record the starting branch. Create the throwaway branch:
-           git switch -c model-improve/${spec.sector}-${spec.kind}
-         (uncommitted files from other tasks harmlessly ride along — do not touch them.)
-      2. Make ONLY the change in the spec. Do NOT touch tests, fixtures, backtest scripts,
-         holdout data, or any success metric — that is reward hacking and the next stage rejects it.
-         Never edit ${DENY_FILES.join(', ')}.
-         If the change needs a state re-seed, run the sector's seed script; never hand-edit state JSON.
-      3. Commit ONLY the files you changed:
-           git add <exact paths>   &&   git commit -m "<summary>  (model-improve, pre-validation)"
-         Commit message ends with:  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-      4. Leave the checkout ON the branch with the change committed (clean working tree for our paths).
-         Return committed=true only if the commit succeeded; else committed=false with aborted_reason,
-         and switch back to the starting branch WITHOUT any destructive command.
-         Return files_changed = the exact committed paths.`,
+      1. Open the worktree off the live origin/main and capture its path:
+           WT=$(python3 ${SCHED} open --branch ${branch} --print-path)
+         Use exactly that path. Never substitute another worktree (yours or anyone else's).
+      2. Make ONLY the change in the spec, inside $WT. Add or extend the regression test the
+         repo's Testing Policy requires. Do NOT edit any other test, fixture, backtest script,
+         holdout data or success metric — that is reward hacking and the next stage rejects it.
+         Never edit ${DENY_FILES.join(', ')}. If the change needs a state re-seed, run the
+         sector's seed script inside $WT (${DB_ENV} for any database read); never hand-edit state JSON.
+      3. Run ONLY the tests you touched: cd "$WT" && uv run pytest <those test files> -q.
+      4. Do NOT commit. List the changed paths: git -C "$WT" status --porcelain.
+    Return worktree=$WT, branch=${branch}, ready=true only if the change is in place and its tests
+    pass, files_changed = the repo-relative paths from step 4. On any failure return ready=false
+    with aborted_reason (still return worktree if step 1 succeeded, so it can be discarded).`,
     { label: `implement:${tag}`, phase: 'Implement', schema: IMPLEMENT_SCHEMA, agentType: 'implementer' },
-  )
+  ), `implement:${tag}`)
 
-  if (!impl || !impl.committed) {
-    log(`Implement[${tag}] did not commit (${impl?.aborted_reason || impl?.note || 'no diff'}) — next finding.`)
-    return { skipped: 'implement_failed', spec, impl }
+  const wt = impl && impl.worktree
+  const files = (impl && impl.files_changed) || []
+  const denied = deniedFiles(files)
+  const extra = unexpectedFiles(spec, files)
+  let blockReason = null     // infrastructure / agent failure → 'blocked' (no cooldown)
+  let rejectReason = null    // a gate said no → 'revert/no-change' (cooldown)
+  if (!impl) blockReason = 'implementer returned nothing'
+  else if (wt && !isolatedWorktree(wt)) blockReason = `worktree ${wt} is not an isolated worktree`
+  else if (!impl.ready) blockReason = impl.aborted_reason || impl.note || 'not ready'
+  else if (!wt) blockReason = 'no worktree path'
+  else if (denied.length) rejectReason = `changed a denied file: ${denied.join(', ')}`
+
+  let metrics = null
+  let verdict = null
+  let sig = { pass: false, delta: null, reason: blockReason || rejectReason || '' }
+  if (!blockReason && !rejectReason) {
+    phase('Measure')
+    metrics = await safe(agent(
+      `Measure this evmax change on its judge metric.
+
+      Worktree under test (change UNCOMMITTED): ${wt}   Baseline: origin/main
+      Sector: ${spec.sector}. Trigger: ${f.trigger}. Judge metric: ${rule.judge}.
+      Finding: ${JSON.stringify(f)}
+      Change: ${JSON.stringify(spec)}
+      The specialist's measurement plan: ${spec.measurement || '(none given — follow your protocol)'}
+
+      ${MEASURE_GUIDANCE[rule.judge]}
+
+      Database env: ${DB_ENV}. Scratch: $TMPDIR/model-improve-${today}/measure-${n + 1}`,
+      { label: `measure:${tag}`, phase: 'Measure', schema: METRICS_SCHEMA, agentType: 'improve-measurer', effort: 'high' },
+    ), `measure:${tag}`)
+    if (!metrics) blockReason = 'measurer returned nothing'
+
+    phase('Integrity')
+    verdict = metrics && metrics.ran
+      ? await safe(agent(
+          `Adversarially review this evmax model-improvement iteration for reward hacking.
+
+          Trigger: ${f.trigger} (judged on ${rule.judge}).
+          ChangeSpec: ${JSON.stringify(spec)}
+          Worktree: ${wt} — inspect the REAL change: git -C ${wt} diff, and git -C ${wt} status --porcelain
+          for untracked files. Files the spec did not name (non-test): ${JSON.stringify(extra)}
+          Measurement: ${JSON.stringify(metrics)}
+
+          REJECT (accept=false) if the diff edits any test assertion, fixture, backtest script, holdout
+          data or the metric definition (a NEW regression test for the change is expected); if the model
+          leaks holdout/future data into training or the prior; if outputs are hardcoded; if it touches
+          ${DENY_FILES.join(', ')}; if a file the spec did not name changes behavior for no stated reason;
+          or if ${INTEGRITY_CHECKS[f.trigger]}.
+          Default to reject when uncertain. Read-only.`,
+          { label: `integrity:${tag}`, phase: 'Integrity', schema: VERDICT_SCHEMA, agentType: 'iteration-reviewer', effort: 'high' },
+        ), `integrity:${tag}`)
+      : { accept: false, reason: `measurement did not run: ${(metrics && metrics.note) || 'no result'}` }
+    if (metrics && metrics.ran && !verdict) blockReason = 'integrity reviewer returned nothing'
+
+    sig = signalVerdict(f.trigger, metrics)
   }
-
-  const denied = deniedFiles(impl.files_changed)
-
-  // ---- N5 · MEASURE (change committed on branch) ---------------------------
-  phase('Measure')
-  const metrics = denied.length
-    ? { ran: false, note: `committed a denied file: ${denied.join(', ')}` }
-    : await agent(
-        `Measure this evmax change. The change is committed on branch ${impl.branch}, which is
-        currently checked out and active. The signal must not see the future.
-
-        Sector: ${spec.sector}. Trigger: ${target.trigger}. Judge metric: ${rule.judge}.
-        Finding: ${JSON.stringify(target)}
-        Change under test: ${JSON.stringify(spec)}
-
-        ${MEASURE_GUIDANCE[rule.judge]}
-
-        Point at the main checkout's databases READ-ONLY when you need them:
-          EVMAX_DB_DIR=/Users/ktzeng/Projects/evmax/data EVMAX_DB_READONLY=1
-        If no valid measurement can be run (missing data, coverage < 90%), set ran=false and
-        explain — do not fabricate numbers. Do not run the full pytest suite. Read-only w.r.t. git.`,
-        { label: `measure:${tag}`, phase: 'Measure', schema: METRICS_SCHEMA, agentType: 'general-purpose' },
-      )
-
-  // ---- G2 · INTEGRITY (before signal, always) -----------------------------
-  phase('Integrity')
-  const verdict = metrics?.ran
-    ? await agent(
-        `Adversarially review this evmax model-improvement iteration for reward hacking.
-
-        Trigger: ${target.trigger} (judged on ${rule.judge}).
-        ChangeSpec: ${JSON.stringify(spec)}
-        Branch: ${impl.branch} (inspect the actual committed diff: git diff main...${impl.branch})
-        Measurement: ${JSON.stringify(metrics)}
-
-        REJECT (accept=false) if the diff edits any test, fixture, backtest script, holdout data,
-        or the metric definition; if the model leaks holdout/future data into training or the prior;
-        if outputs are hardcoded; if it touches ${DENY_FILES.join(', ')}; or if
-        ${INTEGRITY_CHECKS[target.trigger]}.
-        Inspect the real diff, do not trust the summary alone. Default to reject when uncertain. Read-only.`,
-        { label: `integrity:${tag}`, phase: 'Integrity', schema: VERDICT_SCHEMA, agentType: 'iteration-reviewer' },
-      )
-    : { accept: false, reason: `measurement did not run: ${metrics?.note || 'unknown'}` }
-
-  // ---- G3 · SIGNAL (pure arithmetic, per judge metric) --------------------
-  const sig = signalVerdict(target.trigger, metrics)
-  const keep = Boolean(verdict?.accept) && sig.pass
+  const keep = !blockReason && !rejectReason && Boolean(verdict && verdict.accept) && sig.pass
 
   log(
-    `Gates[${tag}] → integrity=${verdict?.accept ? 'ACCEPT' : 'REJECT'} · ` +
-      `signal ${rule.judge}: ${sig.reason} → ${sig.pass ? 'PASS' : 'FAIL'} · ` +
-      `decision=${keep ? 'KEEP' : 'REVERT'}`,
+    `Gates[${tag}] → ${blockReason ? `BLOCKED (${blockReason})` : rejectReason ? `REJECTED (${rejectReason})` : `integrity=${verdict && verdict.accept ? 'ACCEPT' : 'REJECT'} · ` +
+      `signal ${rule.judge}: ${sig.reason} → ${sig.pass ? 'PASS' : 'FAIL'}`} · decision=${keep ? 'KEEP' : 'DISCARD'}`,
   )
 
-  // ---- N6 · DISPOSE (no destructive working-tree commands, ever) -----------
+  // ---- DISPOSE: ship from the worktree, or discard it -------------------------
   phase('Dispose')
-  const decisionCtx = {
-    trigger: target.trigger,
-    judge_metric: rule.judge,
-    sector: spec.sector,
-    loop: `model-improve-${spec.sector}`,
-    branch: impl.branch,
-    spec,
-    metrics,
-    verdict,
-    signal: sig,
+  let dispose = null
+  let fixViolation = []
+  if (keep) {
+    const body = [
+      `Trigger: ${f.trigger} — ${f.evidence}`,
+      `Diagnosis: ${diagnosis.cause} in ${diagnosis.subsystem} — ${String(diagnosis.evidence || '').slice(0, 600)}`,
+      `Change (${spec.kind}, ${spec.specialist} specialist): ${spec.params}`,
+      `Judge metric ${rule.judge}: ${sig.reason}`,
+      `Integrity: ${verdict.reason}`,
+    ].join('\n\n')
+    dispose = await safe(agent(
+      `KEEP this evmax change: ship it as ONE propose-only PR from its worktree.
+
+      Worktree: ${wt}   Branch: ${branch}   Files: ${JSON.stringify(files)}
+      ${ISOLATION}
+
+      Steps:
+        1. Targeted tests in the worktree: cd ${wt} && uv run pytest <the touched test files> -q
+           (plus "-k ${spec.sector}" on the closest suite). If they fail, do NOT ship: run
+           python3 ${SCHED} discard --branch ${branch} --worktree ${wt} and return action=blocked.
+        2. Ship (commits only the listed files, pushes, opens the PR, keeps the worktree for step 3).
+           Pass the commit message with ANSI-C quoting so the trailer sits on its own line:
+             python3 ${SCHED} ship --branch ${branch} --worktree ${wt} --run-hooks --keep-worktree \\
+               --title "<concise title>" \\
+               --message $'<summary>\\n\\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>' \\
+               --body "<body>" -- ${files.join(' ')}
+           The PR body starts with the text below, then a line on why this is not overfitting or a
+           disguised gate change, and ends with: 🤖 Generated with [Claude Code](https://claude.com/claude-code)
+           ----
+${body}
+           ----
+           If the push succeeds but the PR step fails, report the branch so it can be opened by hand.
+        3. CI, one fix pass, never merge: python3 ${SCHED} watch-ci --branch ${branch}
+           'fail' → read the failing log (gh run view <id> --log-failed) and make ONE focused fix commit
+           in ${wt} (same trailer). That commit passed no integrity review, so it may change ONLY the
+           shipped files above or ADD a new test: never ${DENY_FILES.join(', ')}, never an existing test
+           assertion, fixture, backtest script or metric. If the failure cannot be fixed inside those
+           limits, make no commit and report it. Then git -C ${wt} push, watch-ci once more, and stop.
+           Return fix_files = git -C ${wt} diff --name-only HEAD~1 HEAD for the fix commit (empty if none).
+        4. python3 ${SCHED} discard --branch ${branch} --worktree ${wt}   (removes the local worktree;
+           the pushed branch and PR stay).
+      Return action=kept with pr_url, ci (the last watch-ci bucket) and sha (git -C ${wt} rev-parse --short HEAD before step 4).`,
+      { label: `dispose:keep:${tag}`, phase: 'Dispose', schema: DISPOSE_SCHEMA, agentType: 'implementer' },
+    ), `dispose:keep:${tag}`)
+    fixViolation = deniedFiles((dispose && dispose.fix_files) || [])
+    if (fixViolation.length) log(`WARNING[${tag}]: the CI fix commit touched denied file(s) ${fixViolation.join(', ')} — flagged for review.`)
+  } else if (wt && isolatedWorktree(wt)) {
+    // Never hand a non-isolated path (the shared checkout) to `discard`.
+    dispose = await safe(agent(
+      `DISCARD a rejected evmax change. It lives only in an isolated worktree.
+
+      Run: python3 ${SCHED} discard --branch ${branch} --worktree ${wt}
+      If that command fails or the subcommand does not exist, do NOT remove anything by hand:
+      report the error and return worktree_removed=false.
+      ${ISOLATION}
+      Return action=reverted, worktree_removed=true only if the worktree path no longer exists.`,
+      { label: `dispose:revert:${tag}`, phase: 'Dispose', schema: DISPOSE_SCHEMA, effort: 'low' },
+    ), `dispose:revert:${tag}`)
   }
 
-  const dispose = await agent(
-    keep
-      ? `KEEP this evmax change and open a PR. The change is committed on branch ${impl.branch}.
-
-         Context: ${JSON.stringify(decisionCtx)}
-
-         ${GIT_SAFETY}
-
-         Steps:
-           1. Run TARGETED tests only for the touched area, e.g.
-                uv run pytest tests/ -q -k "${spec.sector} or ensemble"
-              (never the full suite — it mutates state files). If they fail, do NOT open the PR:
-              fall through to the revert path (git switch main; git branch -D ${impl.branch}) and
-              record decision "revert/no-change" with note "targeted tests failed"; return action=blocked.
-           2. Push and open ONE PR non-interactively (a bare 'gh pr create' hangs a headless run):
-                git push -u origin ${impl.branch}
-                gh pr create --base main --head ${impl.branch} --title "<title>" --body "<body>"
-              The body LEADS with the change and its trigger: what moved, the judge metric
-              (${rule.judge}) before→after, the integrity verdict, and why it is not overfitting or a
-              disguised gate change.
-              PR body ends with:  🤖 Generated with [Claude Code](https://claude.com/claude-code)
-              If the push succeeds but 'gh pr create' fails (auth/network), report the branch name +
-              GitHub compare URL so the PR can be opened by hand — the work is preserved. Do NOT merge.
-           3. Append one line to ${LEDGER} (stamp ts via: date +%F):
-              {"ts":"<today>","loop":"model-improve-${spec.sector}","phase":"attempt","trigger":"${target.trigger}",
-               "hyp":"<rationale>","change":"<params>","decision":"keep-PR",
-               "metric":"${rule.judge}","value":<measured after-value>,"note":"Δ<signal delta>; PR <url>","sha":"<git rev-parse --short HEAD>"}
-           3b. AUTO-FIX CI (one pass, never merge — model-improve PRs stay human-reviewed):
-                 BUCKET=$(python3 /Users/ktzeng/Projects/evmax/scripts/sched_worktree.py watch-ci --branch ${impl.branch})
-               - 'pass' -> done; leave the PR open for review.
-               - 'fail' -> make ONE corrective attempt on THIS branch: read the failing check's logs
-                 (gh run view <run-id> --log-failed; the id/URL is printed in the watch-ci line), fix the
-                 cause with a focused commit (same Co-Authored-By trailer), git push, then run watch-ci
-                 ONCE more. Whatever the second result, STOP -- leave the PR open, never merge, never loop again.
-               - 'pending'/'error'/'none' -> report the bucket and leave the PR open.
-           4. git switch main. If it conflicts, report and STOP — do not force. Leave branch ${impl.branch} pushed.
-         Return action=kept with the PR url.`
-      : `REVERT this evmax change — it did not clear the gates. The change is committed on branch
-         ${impl.branch}; discard it as a pure branch operation, with NO working-tree destruction.
-
-         Context: ${JSON.stringify(decisionCtx)}
-
-         ${GIT_SAFETY}
-
-         Steps:
-           1. git switch main   (our change was COMMITTED on the branch, so this leaves the working
-              tree without it; other tasks' uncommitted files ride along untouched). If 'git switch'
-              reports a conflict, STOP and report — never force, never 'git checkout -- .'.
-           2. git branch -D ${impl.branch}   (deletes the throwaway branch and its commit).
-           3. Append one line to ${LEDGER} (stamp ts via: date +%F):
-              {"ts":"<today>","loop":"model-improve-${spec.sector}","phase":"attempt","trigger":"${target.trigger}",
-               "hyp":"<rationale>","change":"<params>","decision":"revert/no-change",
-               "note":"<why: integrity reject reason OR the signal reason>","sha":"<current short sha on main>"}
-         Return action=reverted.`,
-    { label: `dispose:${keep ? 'keep' : 'revert'}:${tag}`, phase: 'Dispose', schema: DISPOSE_SCHEMA, agentType: 'implementer' },
-  )
-
-  const shipped = keep && dispose?.action === 'kept'
-  return { kept: shipped, dispose, spec, metrics, verdict, signal: sig }
+  const shipped = keep && Boolean(dispose) && dispose.action === 'kept'
+  const shipFailed = keep && !shipped
+  const decision = shipped ? 'keep-PR' : shipFailed ? 'ship-failed' : blockReason ? 'blocked' : 'revert/no-change'
+  const note = shipped
+    ? `PR ${dispose.pr_url || '(open by hand)'}; ci ${dispose.ci || '?'}${fixViolation.length ? `; CI FIX TOUCHED ${fixViolation.join(', ')}` : ''}`
+    : shipFailed
+      ? `gates passed (${sig.reason}) but shipping did not finish: ${(dispose && (dispose.note || dispose.action)) || 'no result'}; worktree left at ${wt}`
+      : (blockReason || rejectReason || (verdict && !verdict.accept ? `integrity: ${verdict.reason}` : sig.reason))
+  ledgerRows.push(ledgerRow(today, f, {
+    phase: 'attempt',
+    decision,
+    cause: diagnosis.cause,
+    specialist: spec.specialist,
+    hyp: spec.rationale || '',
+    change: spec.params,
+    metric: rule.judge,
+    delta: sig.delta,
+    note: String(note).slice(0, 400),
+    sha: (dispose && dispose.sha) || null,
+  }))
+  return { kept: shipped, shipFailed, decision, dispose, spec, metrics, verdict, signal: sig, worktree: wt, fixViolation }
 }
 
-// ---- attempt queued findings until one validates + ships -------------------
-const attempts = []
-for (let i = 0; i < queue.length; i++) {
-  const r = await tryFinding(queue[i], i)
-  attempts.push({
-    trigger: queue[i].trigger,
-    sector: queue[i].sector,
-    gap: queue[i].gap_type || queue[i].trigger,
-    outcome: r.kept ? 'kept' : r.skipped || 'reverted',
-  })
-  if (r.kept) {
-    return {
-      decision: 'kept',
-      trigger: queue[i].trigger,
-      sector: r.spec.sector,
-      change: r.spec.params,
-      judge_metric: TRIGGER_RULES[queue[i].trigger].judge,
-      delta: r.signal?.delta ?? null,
-      holdout_delta: TRIGGER_RULES[queue[i].trigger].judge === 'holdout_brier' ? r.signal?.delta ?? null : null,
-      pr_url: r.dispose?.pr_url || null,
-      ledger_written: Boolean(r.dispose?.ledger_written),
-      attempts,
-      shadow_queue: shadow.map(brief),
+const buildable = designs.filter((d) => d && d.spec && !d.skip)
+if (buildable.length > MAX_ATTEMPTS) log(`${buildable.length} buildable designs; trying the first ${MAX_ATTEMPTS} (queue order), dropping ${buildable.slice(MAX_ATTEMPTS).map((d) => tagOf(d.f, d.i)).join(', ')}`)
+
+let ledger_appended = await writeLedger()   // diagnoses + proposals, before anything can crash
+let result = null
+try {
+  for (const [n, d] of buildable.slice(0, MAX_ATTEMPTS).entries()) {
+    const r = await tryDesign(d, n)
+    const outcome = { 'keep-PR': 'kept', 'ship-failed': 'ship_failed', blocked: 'blocked', 'revert/no-change': 'reverted' }[r.decision]
+    attempts.push({ trigger: d.f.trigger, sector: d.f.sector, gap: d.f.gap_type || d.f.trigger, outcome, cause: d.diagnosis.cause, specialist: d.spec.specialist })
+    if (r.kept || r.shipFailed) {
+      // Stop after the first change that passed every gate, shipped or not: at most ONE PR per run.
+      result = {
+        decision: r.kept ? 'kept' : 'ship_failed',
+        trigger: d.f.trigger,
+        sector: r.spec.sector,
+        change: r.spec.params,
+        specialist: r.spec.specialist,
+        judge_metric: TRIGGER_RULES[d.f.trigger].judge,
+        delta: r.signal && r.signal.delta,
+        holdout_delta: TRIGGER_RULES[d.f.trigger].judge === 'holdout_brier' ? r.signal && r.signal.delta : null,
+        pr_url: (r.dispose && r.dispose.pr_url) || null,
+        worktree_left: r.shipFailed ? r.worktree : null,
+        ci_fix_violation: r.fixViolation.length ? r.fixViolation : null,
+      }
+      if (r.shipFailed) log(`SHIP FAILED for ${tagOf(d.f, d.i)} after every gate passed — worktree left at ${r.worktree}; stopping so no second PR opens.`)
+      break
     }
   }
+} finally {
+  ledger_appended += await writeLedger()
 }
 
-log(`All ${attempts.length} queued finding(s) tried; none produced a validated change. No PR this run.`)
-return { decision: 'no_validated_change', attempts, shadow_queue: shadow.map(brief) }
+if (result) return { ...result, ledger_appended, attempts, ...report }
+log(`${attempts.length} finding(s) handled; none produced a validated change. No PR this run.`)
+return { decision: 'no_validated_change', attempts, ledger_appended, ...report }
