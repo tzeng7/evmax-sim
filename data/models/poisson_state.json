@@ -1799,9 +1799,9 @@
         "games": 279
       },
       "san jose sharks": {
-        "attack": 0.8528544026164959,
-        "defense": 1.233400995465865,
-        "games": 280
+        "attack": 0.8538165913183599,
+        "defense": 1.2359506391923598,
+        "games": 281
       },
       "utah mammoth": {
         "attack": 1.0591611319600254,
@@ -1814,9 +1814,9 @@
         "games": 278
       },
       "detroit red wings": {
-        "attack": 0.9776943019310468,
-        "defense": 1.0363605080668992,
-        "games": 275
+        "attack": 0.9753782013927352,
+        "defense": 1.0404443667674028,
+        "games": 276
       },
       "washington capitals": {
         "attack": 1.0311495408155897,
@@ -1829,14 +1829,14 @@
         "games": 275
       },
       "new jersey devils": {
-        "attack": 1.0088836284179066,
-        "defense": 0.9908254025342424,
-        "games": 277
+        "attack": 1.0128306110267316,
+        "defense": 0.9884950815714707,
+        "games": 278
       },
       "dallas stars": {
-        "attack": 1.1069498175145562,
-        "defense": 0.8982137568175811,
-        "games": 275
+        "attack": 1.1061737370477542,
+        "defense": 0.8956839968291115,
+        "games": 276
       },
       "chicago blackhawks": {
         "attack": 0.8164453209216761,
@@ -1864,9 +1864,9 @@
         "games": 276
       },
       "toronto maple leafs": {
-        "attack": 1.0732897866413644,
-        "defense": 1.0478319903877267,
-        "games": 277
+        "attack": 1.0701484564735897,
+        "defense": 1.0471026424500107,
+        "games": 278
       },
       "florida panthers": {
         "attack": 1.0187415639093595,
@@ -1909,9 +1909,9 @@
         "games": 279
       },
       "los angeles kings": {
-        "attack": 0.959513061623942,
-        "defense": 0.8956640490075289,
-        "games": 273
+        "attack": 0.9615472063650417,
+        "defense": 0.8967003508179637,
+        "games": 274
       },
       "winnipeg jets": {
         "attack": 1.009571089650491,
@@ -1959,7 +1959,7 @@
         "games": 279
       }
     },
-    "last_updated": "2026-12-08"
+    "last_updated": "2026-12-09"
   },
   "soccer": {
     "league_avg": {
@@ -2003,9 +2003,9 @@
         "games": 51
       },
       "lens": {
-        "attack": 1.2626507957903454,
-        "defense": 0.9439379319248834,
-        "games": 52
+        "attack": 1.2795627408211323,
+        "defense": 0.9299013671715838,
+        "games": 53
       },
       "atletico mineiro": {
         "attack": 0.8624102524682405,
@@ -2023,9 +2023,9 @@
         "games": 53
       },
       "athletic": {
-        "attack": 0.8528851759867228,
-        "defense": 1.0700634652108993,
-        "games": 60
+        "attack": 0.8880837796590716,
+        "defense": 1.0558001297156387,
+        "games": 61
       },
       "union st.-gilloise": {
         "attack": 1.122583673443296,
@@ -2093,9 +2093,9 @@
         "games": 15
       },
       "lille": {
-        "attack": 0.9610828299756254,
-        "defense": 0.8026004247749837,
-        "games": 64
+        "attack": 0.9584412324357425,
+        "defense": 0.7933296490092148,
+        "games": 65
       },
       "newcastle": {
         "attack": 1.1518748195588198,
@@ -2103,9 +2103,9 @@
         "games": 64
       },
       "porto": {
-        "attack": 1.105814193618083,
-        "defense": 0.6618914710667868,
-        "games": 17
+        "attack": 1.1381596436776347,
+        "defense": 0.6528989913329226,
+        "games": 18
       },
       "nagoya grampus": {
         "attack": 0.9272350561121298,
@@ -2128,9 +2128,9 @@
         "games": 10
       },
       "southampton": {
-        "attack": 1.267330983445258,
-        "defense": 0.8343847883279398,
-        "games": 67
+        "attack": 1.2552006703046377,
+        "defense": 0.836874851280471,
+        "games": 68
       },
       "toulouse": {
         "attack": 1.019950892840097,
@@ -2163,9 +2163,9 @@
         "games": 38
       },
       "atletico": {
-        "attack": 1.318577437023139,
-        "defense": 0.8827007222509737,
-        "games": 75
+        "attack": 1.3122520797190051,
+        "defense": 0.8755303301903253,
+        "games": 76
       },
       "middlesbrough": {
         "attack": 1.1329280993881057,
@@ -2208,9 +2208,9 @@
         "games": 72
       },
       "dortmund": {
-        "attack": 1.3971292602035992,
-        "defense": 0.8289188770153294,
-        "games": 61
+        "attack": 1.4012567547404629,
+        "defense": 0.8233165992443581,
+        "games": 62
       },
       "go ahead eagles": {
         "attack": 1.0707912534471742,
@@ -2353,9 +2353,9 @@
         "games": 53
       },
       "lincoln city": {
-        "attack": 0.6659779677590394,
-        "defense": 1.267877806225495,
-        "games": 19
+        "attack": 0.7073089267443744,
+        "defense": 1.21448391591422,
+        "games": 20
       },
       "vitoria": {
         "attack": 0.7348246455833349,
@@ -2373,9 +2373,9 @@
         "games": 17
       },
       "arsenal": {
-        "attack": 1.3169190620985465,
-        "defense": 0.47676697899131515,
-        "games": 72
+        "attack": 1.3224252753801906,
+        "defense": 0.49767908452260873,
+        "games": 73
       },
       "lecce": {
         "attack": 0.5823466803498011,
@@ -2443,9 +2443,9 @@
         "games": 68
       },
       "preston north end": {
-        "attack": 0.8215900311383445,
-        "defense": 1.061007264922799,
-        "games": 65
+        "attack": 0.8121720003635211,
+        "defense": 1.0604404970461312,
+        "games": 66
       },
       "colorado": {
         "attack": 0.9352942436958173,
@@ -2458,9 +2458,9 @@
         "games": 8
       },
       "rayo vallecano": {
-        "attack": 0.8292855520152477,
-        "defense": 0.9308117632343896,
-        "games": 52
+        "attack": 0.8174122397130732,
+        "defense": 0.9698530507205332,
+        "games": 53
       },
       "telstar": {
         "attack": 0.9535238786580894,
@@ -2628,9 +2628,9 @@
         "games": 70
       },
       "real madrid": {
-        "attack": 1.6037388926690122,
-        "defense": 0.7401738835155134,
-        "games": 73
+        "attack": 1.6226072860113228,
+        "defense": 0.7432268275518321,
+        "games": 74
       },
       "club america": {
         "attack": 1.2422246603657356,
@@ -2713,9 +2713,9 @@
         "games": 51
       },
       "inter": {
-        "attack": 1.667878155698185,
-        "defense": 0.7696542790223785,
-        "games": 67
+        "attack": 1.6576003665044414,
+        "defense": 0.7717274178421674,
+        "games": 68
       },
       "pafos": {
         "attack": 0.7098,
@@ -2773,9 +2773,9 @@
         "games": 72
       },
       "stoke city": {
-        "attack": 0.8720408646436337,
-        "defense": 0.8523831317803456,
-        "games": 65
+        "attack": 0.8618584273005485,
+        "defense": 0.8684132426871538,
+        "games": 66
       },
       "racing santander": {
         "attack": 1.1255508012050288,
@@ -2853,9 +2853,9 @@
         "games": 50
       },
       "portsmouth": {
-        "attack": 0.7846936228122693,
-        "defense": 0.9828545991169609,
-        "games": 65
+        "attack": 0.7842744559006567,
+        "defense": 0.9709931657970069,
+        "games": 66
       },
       "espanyol": {
         "attack": 0.8038273972715113,
@@ -2883,9 +2883,9 @@
         "games": 49
       },
       "bristol city": {
-        "attack": 0.8677327855001483,
-        "defense": 1.0111270212552017,
-        "games": 65
+        "attack": 0.8576156220834794,
+        "defense": 1.0276385474513294,
+        "games": 66
       },
       "cear\u00e1": {
         "attack": 0.6351,
@@ -2898,9 +2898,9 @@
         "games": 47
       },
       "liverpool": {
-        "attack": 1.27219635008401,
-        "defense": 0.9516557875489244,
-        "games": 69
+        "attack": 1.2677518666361338,
+        "defense": 0.9588136837552869,
+        "games": 70
       },
       "coventry city": {
         "attack": 1.3418669275873532,
@@ -2918,9 +2918,9 @@
         "games": 62
       },
       "psv": {
-        "attack": 1.883436186926876,
-        "defense": 0.958659164708464,
-        "games": 62
+        "attack": 1.8649795157973441,
+        "defense": 0.9531114171103916,
+        "games": 63
       },
       "brugge": {
         "attack": 1.4464396027621549,
@@ -2958,9 +2958,9 @@
         "games": 10
       },
       "fenerbahce": {
-        "attack": 0.9161495585470185,
-        "defense": 1.0623443171210847,
-        "games": 15
+        "attack": 0.9539403678811553,
+        "defense": 1.0560843643863513,
+        "games": 16
       },
       "nac breda": {
         "attack": 0.7307,
@@ -3038,9 +3038,9 @@
         "games": 76
       },
       "stuttgart": {
-        "attack": 1.2999138637033534,
-        "defense": 1.017524993317128,
-        "games": 63
+        "attack": 1.2827277095829885,
+        "defense": 1.014684561942268,
+        "games": 64
       },
       "valencia": {
         "attack": 0.8081023274231439,
@@ -3093,9 +3093,9 @@
         "games": 63
       },
       "betis": {
-        "attack": 1.178889308281873,
-        "defense": 0.8915094892098445,
-        "games": 70
+        "attack": 1.1651021349257902,
+        "defense": 0.8817699189392834,
+        "games": 71
       },
       "gladbach": {
         "attack": 0.9002510653212127,
@@ -3103,9 +3103,9 @@
         "games": 46
       },
       "bodo glimt": {
-        "attack": 1.1923227558317577,
-        "defense": 1.1785772384886624,
-        "games": 17
+        "attack": 1.1371937138411043,
+        "defense": 1.2250578374146341,
+        "games": 18
       },
       "feyenoord": {
         "attack": 1.3951793750305,
@@ -3193,14 +3193,14 @@
         "games": 8
       },
       "como": {
-        "attack": 1.2930184147781452,
-        "defense": 0.5770737592245935,
-        "games": 57
+        "attack": 1.2741732696957633,
+        "defense": 0.5705724875138247,
+        "games": 58
       },
       "burnley": {
-        "attack": 0.8002446885587983,
-        "defense": 1.437685631505573,
-        "games": 57
+        "attack": 0.8030446217473898,
+        "defense": 1.421552197714532,
+        "games": 58
       },
       "norwich city": {
         "attack": 1.0999369374715042,
@@ -3208,9 +3208,9 @@
         "games": 66
       },
       "derby county": {
-        "attack": 0.9083764453305713,
-        "defense": 1.0548223319318615,
-        "games": 65
+        "attack": 0.9232100727163788,
+        "defense": 1.0418704784177424,
+        "games": 66
       },
       "gremio": {
         "attack": 0.8601575026144755,
@@ -3383,9 +3383,9 @@
         "games": 6
       },
       "lask linz": {
-        "attack": 1.3222660237217834,
-        "defense": 1.0563013241191002,
-        "games": 5
+        "attack": 1.3014885220453067,
+        "defense": 1.1724933630477385,
+        "games": 6
       },
       "viking": {
         "attack": 1.4353782089020297,
@@ -3393,14 +3393,14 @@
         "games": 6
       },
       "slovan bratislava": {
-        "attack": 0.37070641432466483,
-        "defense": 1.8019949193625713,
-        "games": 5
+        "attack": 0.34225534527055407,
+        "defense": 1.958680776657632,
+        "games": 6
       },
       "shakhtar donetsk": {
-        "attack": 0.8787534047644279,
-        "defense": 0.6937090462429278,
-        "games": 5
+        "attack": 0.9551621832226784,
+        "defense": 0.6114242052024399,
+        "games": 6
       },
       "sabah": {
         "attack": 0.7786953446316124,
@@ -3488,7 +3488,7 @@
         "games": 5
       }
     },
-    "last_updated": "2026-12-08"
+    "last_updated": "2026-12-09"
   },
   "ncaaf": {
     "league_avg": {
@@ -4701,9 +4701,9 @@
     },
     "teams": {
       "umass lowell river hawks": {
-        "attack": 1.0578656033697054,
-        "defense": 0.9919603453081568,
-        "games": 108
+        "attack": 1.0562818070312234,
+        "defense": 0.9899811650542146,
+        "games": 109
       },
       "illinois": {
         "attack": 1.158157085770498,
@@ -4756,9 +4756,9 @@
         "games": 110
       },
       "denver pioneers": {
-        "attack": 1.060702782954259,
-        "defense": 1.0758070235802715,
-        "games": 108
+        "attack": 1.0585324565069776,
+        "defense": 1.0756954563582117,
+        "games": 109
       },
       "air force": {
         "attack": 0.8792355275255413,
@@ -4786,9 +4786,9 @@
         "games": 107
       },
       "utah": {
-        "attack": 1.0254615183606215,
-        "defense": 1.0102854944001907,
-        "games": 110
+        "attack": 1.0257750921967537,
+        "defense": 1.0120396109862921,
+        "games": 111
       },
       "southwestern adventist knights": {
         "attack": 0.7367047994935463,
@@ -4801,9 +4801,9 @@
         "games": 112
       },
       "saint marys": {
-        "attack": 1.0319210512352244,
-        "defense": 0.859334175381627,
-        "games": 113
+        "attack": 1.0319630160145208,
+        "defense": 0.8614144658295481,
+        "games": 114
       },
       "unc greensboro spartans": {
         "attack": 1.0255915353544205,
@@ -4841,9 +4841,9 @@
         "games": 23
       },
       "east carolina": {
-        "attack": 0.9843743868312668,
-        "defense": 1.0018207861201676,
-        "games": 107
+        "attack": 0.9815381929680961,
+        "defense": 1.0007235935872392,
+        "games": 108
       },
       "cal poly mustangs": {
         "attack": 1.0377607866665806,
@@ -4876,14 +4876,14 @@
         "games": 109
       },
       "rutgers": {
-        "attack": 0.9814771807149343,
-        "defense": 0.9936570433256519,
-        "games": 106
+        "attack": 0.9822971301868297,
+        "defense": 0.9933591281498304,
+        "games": 107
       },
       "ut martin skyhawks": {
-        "attack": 1.022822009890716,
-        "defense": 0.9577104862150262,
-        "games": 109
+        "attack": 1.0241556928663083,
+        "defense": 0.9567214574530623,
+        "games": 110
       },
       "tarleton state texans": {
         "attack": 0.9569472718605185,
@@ -4916,14 +4916,14 @@
         "games": 106
       },
       "loyola marymount": {
-        "attack": 0.9904190907379392,
-        "defense": 0.9703166761713626,
-        "games": 106
+        "attack": 0.9909094384860778,
+        "defense": 0.9704242357530465,
+        "games": 107
       },
       "campbell fighting camels": {
-        "attack": 1.0014389135769535,
-        "defense": 0.9856654256109755,
-        "games": 107
+        "attack": 1.0022165778595382,
+        "defense": 0.9863106037948186,
+        "games": 108
       },
       "quinnipiac": {
         "attack": 1.024074186709453,
@@ -4996,9 +4996,9 @@
         "games": 105
       },
       "pepperdine": {
-        "attack": 0.9929059107191492,
-        "defense": 1.038089561487208,
-        "games": 111
+        "attack": 0.9921506062817214,
+        "defense": 1.037652581458368,
+        "games": 112
       },
       "se louisiana lions": {
         "attack": 0.9360882055804987,
@@ -5036,9 +5036,9 @@
         "games": 109
       },
       "north alabama lions": {
-        "attack": 1.014708897036739,
-        "defense": 1.0185844568236662,
-        "games": 106
+        "attack": 1.0136316258239162,
+        "defense": 1.019949852410212,
+        "games": 107
       },
       "purdue": {
         "attack": 1.0807579075248195,
@@ -5056,9 +5056,9 @@
         "games": 5
       },
       "temple": {
-        "attack": 1.0147726879038257,
-        "defense": 1.005598510547272,
-        "games": 109
+        "attack": 1.0179857741681186,
+        "defense": 1.005076025255821,
+        "games": 110
       },
       "wake forest": {
         "attack": 1.035480877783765,
@@ -5081,9 +5081,9 @@
         "games": 94
       },
       "sacred heart pioneers": {
-        "attack": 1.0269126325863596,
-        "defense": 1.021439850509195,
-        "games": 107
+        "attack": 1.0248447433287662,
+        "defense": 1.0198964296042734,
+        "games": 108
       },
       "northern colorado bears": {
         "attack": 1.086098368020608,
@@ -5126,9 +5126,9 @@
         "games": 108
       },
       "toledo": {
-        "attack": 1.0778358202644158,
-        "defense": 1.0471890284388072,
-        "games": 108
+        "attack": 1.077414494067131,
+        "defense": 1.0468205992031663,
+        "games": 109
       },
       "monmouth": {
         "attack": 0.9711931462060585,
@@ -5136,9 +5136,9 @@
         "games": 110
       },
       "georgia tech": {
-        "attack": 0.9949237643365506,
-        "defense": 1.0253081304469063,
-        "games": 107
+        "attack": 0.9940943390958388,
+        "defense": 1.0245721466696402,
+        "games": 108
       },
       "trinity college of jacksonville eagles": {
         "attack": 0.8218920015876159,
@@ -5176,9 +5176,9 @@
         "games": 109
       },
       "coastal carolina chanticleers": {
-        "attack": 0.9586525695597706,
-        "defense": 1.0049311655536488,
-        "games": 105
+        "attack": 0.9575828450763634,
+        "defense": 1.0019811125888691,
+        "games": 106
       },
       "florida international panthers": {
         "attack": 1.018997428799467,
@@ -5201,9 +5201,9 @@
         "games": 106
       },
       "bethesda flames": {
-        "attack": 0.7696984451021556,
-        "defense": 1.5381899456023322,
-        "games": 27
+        "attack": 0.7701500689396117,
+        "defense": 1.5389684191232667,
+        "games": 28
       },
       "bryan lions": {
         "attack": 0.7615,
@@ -5251,9 +5251,9 @@
         "games": 111
       },
       "jacksonville dolphins": {
-        "attack": 0.9755988142528458,
-        "defense": 0.9928380607033432,
-        "games": 108
+        "attack": 0.9775231504331251,
+        "defense": 0.9929865660782223,
+        "games": 109
       },
       "erskine flying fleet": {
         "attack": 0.8196612107387976,
@@ -5271,19 +5271,19 @@
         "games": 109
       },
       "hawaii rainbow warriors": {
-        "attack": 0.9990225952642299,
-        "defense": 0.9519509295063242,
-        "games": 106
+        "attack": 1.0007403593075954,
+        "defense": 0.9524437145886765,
+        "games": 107
       },
       "california baptist lancers": {
-        "attack": 0.9528727827944273,
-        "defense": 0.9336993242484654,
-        "games": 108
+        "attack": 0.9545575726569479,
+        "defense": 0.9339900770959927,
+        "games": 109
       },
       "james madison": {
-        "attack": 1.0512583760732983,
-        "defense": 0.9666806174665051,
-        "games": 111
+        "attack": 1.0515073505992245,
+        "defense": 0.9658785941051157,
+        "games": 112
       },
       "western kentucky": {
         "attack": 1.0620189663341146,
@@ -5306,9 +5306,9 @@
         "games": 9
       },
       "purdue fort wayne mastodons": {
-        "attack": 1.0779410768671882,
-        "defense": 1.0097691308219112,
-        "games": 110
+        "attack": 1.075207157236975,
+        "defense": 1.0110995621558034,
+        "games": 111
       },
       "marshall": {
         "attack": 1.0391152071927745,
@@ -5341,9 +5341,9 @@
         "games": 114
       },
       "louisiana tech bulldogs": {
-        "attack": 0.9841479601511497,
-        "defense": 0.892011470125373,
-        "games": 108
+        "attack": 0.9835223579373453,
+        "defense": 0.8940437369958661,
+        "games": 109
       },
       "central arkansas bears": {
         "attack": 1.0106,
@@ -5361,14 +5361,14 @@
         "games": 109
       },
       "yale bulldogs": {
-        "attack": 1.0606001849062687,
-        "defense": 0.9395682818690542,
-        "games": 105
+        "attack": 1.063318031198586,
+        "defense": 0.9374506706489434,
+        "games": 106
       },
       "ut arlington mavericks": {
-        "attack": 1.006608262576679,
-        "defense": 0.9785680312420681,
-        "games": 106
+        "attack": 1.0085248931313562,
+        "defense": 0.9802856335513036,
+        "games": 107
       },
       "idaho vandals": {
         "attack": 0.9990878989970332,
@@ -5411,19 +5411,19 @@
         "games": 113
       },
       "cheyney pa wolves": {
-        "attack": 0.8174427730969948,
-        "defense": 1.3343413796932424,
-        "games": 12
+        "attack": 0.8138489546038823,
+        "defense": 1.3700908739932827,
+        "games": 13
       },
       "west virginia": {
-        "attack": 0.953023788092115,
-        "defense": 0.92857368829429,
-        "games": 108
+        "attack": 0.9572447223252659,
+        "defense": 0.9269407380885866,
+        "games": 109
       },
       "prairie view a m panthers": {
-        "attack": 0.9866814874957825,
-        "defense": 1.061593771521755,
-        "games": 109
+        "attack": 0.9862585958727642,
+        "defense": 1.0607715333409253,
+        "games": 110
       },
       "coppin state eagles": {
         "attack": 0.8446743790875112,
@@ -5481,9 +5481,9 @@
         "games": 7
       },
       "oregon": {
-        "attack": 1.0146681796499206,
-        "defense": 0.9922614999523472,
-        "games": 112
+        "attack": 1.0161562784840306,
+        "defense": 0.9909742372556468,
+        "games": 113
       },
       "canisius": {
         "attack": 0.8996108974739497,
@@ -5491,9 +5491,9 @@
         "games": 105
       },
       "boston college": {
-        "attack": 0.961901156876447,
-        "defense": 0.9751084822297007,
-        "games": 108
+        "attack": 0.9623782514964963,
+        "defense": 0.9739596902071772,
+        "games": 109
       },
       "fort lauderdale eagles": {
         "attack": 0.8579132603036919,
@@ -5516,9 +5516,9 @@
         "games": 13
       },
       "kent state": {
-        "attack": 1.053396980477669,
-        "defense": 0.9835232091773813,
-        "games": 113
+        "attack": 1.0550319809891646,
+        "defense": 0.9830331664481191,
+        "games": 114
       },
       "omaha mavericks": {
         "attack": 1.021217191767502,
@@ -5526,9 +5526,9 @@
         "games": 113
       },
       "arkansas baptist buffaloes": {
-        "attack": 0.8120232145557531,
-        "defense": 1.1369512484360744,
-        "games": 8
+        "attack": 0.8344291320453232,
+        "defense": 1.1281981117237736,
+        "games": 9
       },
       "manhattan": {
         "attack": 0.977290782959346,
@@ -5571,14 +5571,14 @@
         "games": 110
       },
       "cal state northridge matadors": {
-        "attack": 1.0756577155135008,
-        "defense": 1.033089149092871,
-        "games": 109
+        "attack": 1.0753503544525072,
+        "defense": 1.0344191921320987,
+        "games": 110
       },
       "south florida": {
-        "attack": 1.083051223232191,
-        "defense": 0.9928781879451043,
-        "games": 108
+        "attack": 1.083213222388232,
+        "defense": 0.9948366071147055,
+        "games": 109
       },
       "saint peters peacocks": {
         "attack": 0.8973054500484517,
@@ -5606,9 +5606,9 @@
         "games": 104
       },
       "wofford terriers": {
-        "attack": 1.0400603126283692,
-        "defense": 1.0022993790124115,
-        "games": 110
+        "attack": 1.03841540813152,
+        "defense": 1.0026993933914972,
+        "games": 111
       },
       "calumet st. joseph crimson wave": {
         "attack": 0.7140151519957532,
@@ -5616,9 +5616,9 @@
         "games": 9
       },
       "norfolk state spartans": {
-        "attack": 1.0153925059370892,
-        "defense": 0.9610557396833395,
-        "games": 114
+        "attack": 1.0180931286627306,
+        "defense": 0.9598582541634223,
+        "games": 115
       },
       "utep miners": {
         "attack": 0.9725130472142355,
@@ -5636,9 +5636,9 @@
         "games": 10
       },
       "xavier": {
-        "attack": 1.0552480287146233,
-        "defense": 1.019257656261529,
-        "games": 111
+        "attack": 1.0566259673598561,
+        "defense": 1.0166956531076083,
+        "games": 112
       },
       "rice": {
         "attack": 0.9909225093724092,
@@ -5651,19 +5651,19 @@
         "games": 7
       },
       "georgia state panthers": {
-        "attack": 1.0128564517061065,
-        "defense": 1.0286158573759199,
-        "games": 106
+        "attack": 1.0118954552546269,
+        "defense": 1.0282310968945916,
+        "games": 107
       },
       "north dakota fighting hawks": {
-        "attack": 1.0411568289766153,
-        "defense": 1.0366228379729006,
-        "games": 111
+        "attack": 1.0405924105429396,
+        "defense": 1.0359717938846236,
+        "games": 112
       },
       "georgia southern": {
-        "attack": 1.0421259714263853,
-        "defense": 1.0645559223547574,
-        "games": 114
+        "attack": 1.0425274140658334,
+        "defense": 1.0629308384756537,
+        "games": 115
       },
       "south carolina state bulldogs": {
         "attack": 0.9777510548630773,
@@ -5676,9 +5676,9 @@
         "games": 7
       },
       "maryland": {
-        "attack": 1.0075397405174187,
-        "defense": 0.9526173661734126,
-        "games": 112
+        "attack": 1.0068679231244144,
+        "defense": 0.9534380637666131,
+        "games": 113
       },
       "uc irvine anteaters": {
         "attack": 1.0405608378424043,
@@ -5701,9 +5701,9 @@
         "games": 113
       },
       "st. bonaventure": {
-        "attack": 0.9914976755163536,
-        "defense": 0.937723848108272,
-        "games": 110
+        "attack": 0.9944854086480029,
+        "defense": 0.9404872529002981,
+        "games": 111
       },
       "lsu": {
         "attack": 1.0627093620887105,
@@ -5716,9 +5716,9 @@
         "games": 109
       },
       "eastern illinois panthers": {
-        "attack": 0.9138570880918749,
-        "defense": 0.9510495008236667,
-        "games": 107
+        "attack": 0.9146063610557205,
+        "defense": 0.9522450651479474,
+        "games": 108
       },
       "texas a m aggies": {
         "attack": 1.072169038866267,
@@ -5731,14 +5731,14 @@
         "games": 5
       },
       "arkansas-pine bluff golden lions": {
-        "attack": 1.013472841846776,
-        "defense": 1.1271415932762652,
-        "games": 104
+        "attack": 1.0130835063926245,
+        "defense": 1.1286520891030425,
+        "games": 105
       },
       "sam houston bearkats": {
-        "attack": 1.0390173258885067,
-        "defense": 0.9984182647312866,
-        "games": 108
+        "attack": 1.0389095739644343,
+        "defense": 0.9963753799569486,
+        "games": 109
       },
       "marist": {
         "attack": 0.9007587521378289,
@@ -5746,9 +5746,9 @@
         "games": 101
       },
       "pittsburgh": {
-        "attack": 1.0106152807003528,
-        "defense": 0.9445774663050088,
-        "games": 108
+        "attack": 1.0088380556386152,
+        "defense": 0.9487609918509677,
+        "games": 109
       },
       "george mason": {
         "attack": 0.9763496874593647,
@@ -5771,9 +5771,9 @@
         "games": 117
       },
       "grambling tigers": {
-        "attack": 0.9319089920126794,
-        "defense": 0.9460593541856737,
-        "games": 112
+        "attack": 0.9314807388293012,
+        "defense": 0.950352504258158,
+        "games": 113
       },
       "south dakota coyotes": {
         "attack": 1.0800538887207018,
@@ -5781,14 +5781,14 @@
         "games": 111
       },
       "tennessee state tigers": {
-        "attack": 1.046923255089378,
-        "defense": 0.996822821411519,
-        "games": 107
+        "attack": 1.0468604995737618,
+        "defense": 0.9969720755155711,
+        "games": 108
       },
       "new haven chargers": {
-        "attack": 0.8879007823589279,
-        "defense": 0.890754058583306,
-        "games": 42
+        "attack": 0.8850784163314092,
+        "defense": 0.8933278986709651,
+        "games": 43
       },
       "furman paladins": {
         "attack": 1.0618807998665483,
@@ -5816,9 +5816,9 @@
         "games": 110
       },
       "kansas city roos": {
-        "attack": 0.976008550131772,
-        "defense": 0.9955244401097905,
-        "games": 108
+        "attack": 0.9772242341434128,
+        "defense": 0.9963331839044695,
+        "games": 109
       },
       "defiance yellow jackets": {
         "attack": 0.7171552000569452,
@@ -5826,14 +5826,14 @@
         "games": 11
       },
       "north carolina a t aggies": {
-        "attack": 0.9530553637220016,
-        "defense": 1.0373961933735503,
-        "games": 103
+        "attack": 0.9522038202556854,
+        "defense": 1.0376607841973082,
+        "games": 104
       },
       "stephen f. austin lumberjacks": {
-        "attack": 0.9954904505521441,
-        "defense": 0.9357624981702211,
-        "games": 107
+        "attack": 0.9972215766835478,
+        "defense": 0.9375277374183772,
+        "games": 108
       },
       "missouri state bears": {
         "attack": 0.9696,
@@ -5851,9 +5851,9 @@
         "games": 106
       },
       "incarnate word cardinals": {
-        "attack": 0.997028489273895,
-        "defense": 1.003720442963188,
-        "games": 108
+        "attack": 0.9956348445822925,
+        "defense": 1.0034783551442892,
+        "games": 109
       },
       "north carolina": {
         "attack": 1.092387335613537,
@@ -5881,14 +5881,14 @@
         "games": 113
       },
       "new mexico state aggies": {
-        "attack": 0.9555392158591313,
-        "defense": 0.9549212945293458,
-        "games": 105
+        "attack": 0.9580269810830095,
+        "defense": 0.9549630588128722,
+        "games": 106
       },
       "southeast missouri state redhawks": {
-        "attack": 0.9868114490965634,
-        "defense": 0.9648801786340471,
-        "games": 108
+        "attack": 0.9852454429642665,
+        "defense": 0.9651309900141338,
+        "games": 109
       },
       "providence": {
         "attack": 1.0328041430935664,
@@ -5916,9 +5916,9 @@
         "games": 6
       },
       "western michigan": {
-        "attack": 0.9935478016209787,
-        "defense": 1.0252114645394685,
-        "games": 104
+        "attack": 0.9941546393008324,
+        "defense": 1.0245604383563742,
+        "games": 105
       },
       "lindenwood lions": {
         "attack": 0.9760887992708832,
@@ -5956,14 +5956,14 @@
         "games": 112
       },
       "southern illinois": {
-        "attack": 0.9977354748978914,
-        "defense": 0.9672520025995716,
-        "games": 106
+        "attack": 0.9979996743954125,
+        "defense": 0.9656883450839274,
+        "games": 107
       },
       "davidson": {
-        "attack": 0.9746029628181607,
-        "defense": 0.9256073892007486,
-        "games": 109
+        "attack": 0.975229301088029,
+        "defense": 0.9263130980655727,
+        "games": 110
       },
       "army": {
         "attack": 0.9392151469573025,
@@ -5971,9 +5971,9 @@
         "games": 109
       },
       "michigan state": {
-        "attack": 1.0434665968464925,
-        "defense": 0.9108254432134838,
-        "games": 116
+        "attack": 1.0443348288662027,
+        "defense": 0.9102388773376776,
+        "games": 117
       },
       "william mary tribe": {
         "attack": 1.0533425003824652,
@@ -6001,14 +6001,14 @@
         "games": 11
       },
       "njit highlanders": {
-        "attack": 0.902920601796292,
-        "defense": 1.0063499545257122,
-        "games": 104
+        "attack": 0.9039890475313008,
+        "defense": 1.0050399370624266,
+        "games": 105
       },
       "northeastern huskies": {
-        "attack": 0.9794774739967459,
-        "defense": 1.014436834653134,
-        "games": 105
+        "attack": 0.9782908761333174,
+        "defense": 1.0149542266600877,
+        "games": 106
       },
       "morehead state eagles": {
         "attack": 0.9800623155759456,
@@ -6041,9 +6041,9 @@
         "games": 110
       },
       "duquesne": {
-        "attack": 0.9792401439148388,
-        "defense": 0.9455823801576438,
-        "games": 111
+        "attack": 0.978185400163077,
+        "defense": 0.9425482833327188,
+        "games": 112
       },
       "east texas a m lions": {
         "attack": 0.9309680753295866,
@@ -6056,9 +6056,9 @@
         "games": 105
       },
       "george washington revolutionaries": {
-        "attack": 1.0508269301310182,
-        "defense": 0.9801460208840146,
-        "games": 111
+        "attack": 1.052173322719588,
+        "defense": 0.9803488289088401,
+        "games": 112
       },
       "ball state": {
         "attack": 0.973886173431714,
@@ -6076,9 +6076,9 @@
         "games": 108
       },
       "washington state": {
-        "attack": 1.0366051329376342,
-        "defense": 1.010607531818477,
-        "games": 112
+        "attack": 1.0369873984734932,
+        "defense": 1.0100509669221989,
+        "games": 113
       },
       "northern kentucky norse": {
         "attack": 1.0342974208946016,
@@ -6116,19 +6116,19 @@
         "games": 114
       },
       "central michigan": {
-        "attack": 0.9840164471510775,
-        "defense": 0.995590205208661,
-        "games": 103
+        "attack": 0.9834790155411702,
+        "defense": 0.9972840669195142,
+        "games": 104
       },
       "georgetown": {
-        "attack": 0.9922055150948029,
-        "defense": 0.9962199911469308,
-        "games": 109
+        "attack": 0.9971186405802839,
+        "defense": 0.999567493035295,
+        "games": 110
       },
       "utah state": {
-        "attack": 1.108059412561374,
-        "defense": 0.9565185126996992,
-        "games": 114
+        "attack": 1.1104642812182022,
+        "defense": 0.9564050802979631,
+        "games": 115
       },
       "arlington baptist patriots": {
         "attack": 0.7491773966683876,
@@ -6146,19 +6146,19 @@
         "games": 110
       },
       "weber state wildcats": {
-        "attack": 1.0310211607546629,
-        "defense": 0.9968888491587587,
-        "games": 108
+        "attack": 1.0304325166419672,
+        "defense": 0.9972699592720586,
+        "games": 109
       },
       "brown bears": {
-        "attack": 0.9684470058854309,
-        "defense": 0.9711898162559449,
-        "games": 97
+        "attack": 0.9705033279925555,
+        "defense": 0.9699205407352229,
+        "games": 98
       },
       "murray state racers": {
-        "attack": 1.0299470453474728,
-        "defense": 0.9887194759681663,
-        "games": 108
+        "attack": 1.0312766384415173,
+        "defense": 0.9883535883368209,
+        "games": 109
       },
       "idaho state bengals": {
         "attack": 0.9987985222841465,
@@ -6181,9 +6181,9 @@
         "games": 114
       },
       "kennesaw state owls": {
-        "attack": 1.0901266343732576,
-        "defense": 1.031333897669568,
-        "games": 109
+        "attack": 1.0897299863563836,
+        "defense": 1.030382056971653,
+        "games": 110
       },
       "winthrop eagles": {
         "attack": 1.1121637054839588,
@@ -6206,9 +6206,9 @@
         "games": 110
       },
       "fresno state": {
-        "attack": 0.9702043036172815,
-        "defense": 1.033204186699805,
-        "games": 107
+        "attack": 0.9714765171796317,
+        "defense": 1.0329034891862316,
+        "games": 108
       },
       "dallas crusaders": {
         "attack": 0.7557479334394891,
@@ -6236,9 +6236,9 @@
         "games": 106
       },
       "nevada": {
-        "attack": 1.0213917219538984,
-        "defense": 0.9358391429009872,
-        "games": 113
+        "attack": 1.0214979910212778,
+        "defense": 0.9362740187752484,
+        "games": 114
       },
       "liberty flames": {
         "attack": 1.0262702157988433,
@@ -6256,9 +6256,9 @@
         "games": 108
       },
       "wright state raiders": {
-        "attack": 1.1029711263311528,
-        "defense": 1.0328103524326695,
-        "games": 110
+        "attack": 1.107049493102986,
+        "defense": 1.0303587769880838,
+        "games": 111
       },
       "southern jaguars": {
         "attack": 1.0156383112547447,
@@ -6346,9 +6346,9 @@
         "games": 115
       },
       "marquette": {
-        "attack": 1.04045065636452,
-        "defense": 0.9529794774748005,
-        "games": 113
+        "attack": 1.0420989298702843,
+        "defense": 0.9505953836163148,
+        "games": 114
       },
       "unlv rebels": {
         "attack": 1.009837234744601,
@@ -6471,9 +6471,9 @@
         "games": 6
       },
       "tulane": {
-        "attack": 1.0329930266752978,
-        "defense": 1.0269567118738268,
-        "games": 108
+        "attack": 1.0313642408921548,
+        "defense": 1.0241197186856064,
+        "games": 109
       },
       "bradley": {
         "attack": 1.0115072404044545,
@@ -6486,14 +6486,14 @@
         "games": 113
       },
       "gonzaga": {
-        "attack": 1.1576365430209008,
-        "defense": 0.9340560546281678,
-        "games": 114
+        "attack": 1.1573718996295457,
+        "defense": 0.9328185521015372,
+        "games": 115
       },
       "michigan": {
-        "attack": 1.0893722802459072,
-        "defense": 0.9980364918902508,
-        "games": 119
+        "attack": 1.0890810510150029,
+        "defense": 0.9987799488585456,
+        "games": 120
       },
       "lamar cardinals": {
         "attack": 1.0013234856083546,
@@ -6501,9 +6501,9 @@
         "games": 106
       },
       "florida atlantic": {
-        "attack": 1.0824503512969001,
-        "defense": 1.0171336991793818,
-        "games": 110
+        "attack": 1.0828913053016267,
+        "defense": 1.0158577733093488,
+        "games": 111
       },
       "virginia tech": {
         "attack": 1.01436678369766,
@@ -6511,9 +6511,9 @@
         "games": 108
       },
       "baylor": {
-        "attack": 1.0788158498710485,
-        "defense": 0.9742729060221406,
-        "games": 113
+        "attack": 1.0781261833794051,
+        "defense": 0.972602435314268,
+        "games": 114
       },
       "texas state bobcats": {
         "attack": 1.0041954375763307,
@@ -6551,9 +6551,9 @@
         "games": 109
       },
       "massachusetts minutemen": {
-        "attack": 1.0346113509821013,
-        "defense": 1.0045621453611924,
-        "games": 104
+        "attack": 1.033954355716136,
+        "defense": 1.005175710365881,
+        "games": 105
       },
       "south carolina upstate spartans": {
         "attack": 0.9876596227149048,
@@ -6561,14 +6561,14 @@
         "games": 104
       },
       "siena": {
-        "attack": 0.9504698070215695,
-        "defense": 0.976263970789721,
-        "games": 109
+        "attack": 0.953296236567786,
+        "defense": 0.979232543278041,
+        "games": 110
       },
       "siu edwardsville cougars": {
-        "attack": 0.9605501402532286,
-        "defense": 0.9099297465340267,
-        "games": 110
+        "attack": 0.9599414382784289,
+        "defense": 0.9094320232661876,
+        "games": 111
       },
       "ecclesia royals": {
         "attack": 0.7495443248443849,
@@ -6581,9 +6581,9 @@
         "games": 11
       },
       "sacramento state hornets": {
-        "attack": 0.9560244830193676,
-        "defense": 1.009007135864655,
-        "games": 104
+        "attack": 0.956153507352593,
+        "defense": 1.0091650129926375,
+        "games": 105
       },
       "north florida ospreys": {
         "attack": 1.082567440756285,
@@ -6646,9 +6646,9 @@
         "games": 5
       },
       "oakwood ambassadors": {
-        "attack": 0.850150498670064,
-        "defense": 1.4091030387043937,
-        "games": 7
+        "attack": 0.8518689525934179,
+        "defense": 1.4079627532738979,
+        "games": 8
       },
       "radford highlanders": {
         "attack": 1.0272934900279103,
@@ -6656,14 +6656,14 @@
         "games": 109
       },
       "charleston cougars": {
-        "attack": 1.06352186657873,
-        "defense": 1.0044487755876685,
-        "games": 110
+        "attack": 1.0668285522386562,
+        "defense": 1.007868599760445,
+        "games": 111
       },
       "eastern michigan": {
-        "attack": 0.9549080304404807,
-        "defense": 0.9967349681901038,
-        "games": 103
+        "attack": 0.9545559161055922,
+        "defense": 0.9963266124126778,
+        "games": 104
       },
       "milligan buffaloes": {
         "attack": 0.8831913236054968,
@@ -6686,9 +6686,9 @@
         "games": 108
       },
       "new hampshire wildcats": {
-        "attack": 0.9481383975180834,
-        "defense": 1.004800419710169,
-        "games": 104
+        "attack": 0.9455631019052942,
+        "defense": 1.0065286561159117,
+        "games": 105
       },
       "troy trojans": {
         "attack": 1.0408769927014052,
@@ -6756,14 +6756,14 @@
         "games": 104
       },
       "cornell big red": {
-        "attack": 1.1514004959406525,
-        "defense": 1.057090129142313,
-        "games": 98
+        "attack": 1.1526269634215474,
+        "defense": 1.058300426904523,
+        "games": 99
       },
       "the citadel bulldogs": {
-        "attack": 0.9408309326084177,
-        "defense": 1.0082678058626862,
-        "games": 105
+        "attack": 0.940142845663122,
+        "defense": 1.0074113968409448,
+        "games": 106
       },
       "ucla": {
         "attack": 0.9988385611710632,
@@ -6776,9 +6776,9 @@
         "games": 6
       },
       "rider": {
-        "attack": 0.9151502673682151,
-        "defense": 0.9982428912459109,
-        "games": 106
+        "attack": 0.9183115759960561,
+        "defense": 1.0033245015081025,
+        "games": 107
       },
       "alice lloyd eagles": {
         "attack": 0.908993530528795,
@@ -6811,9 +6811,9 @@
         "games": 113
       },
       "queens university royals": {
-        "attack": 1.0986351813231223,
-        "defense": 1.0926140943575966,
-        "games": 114
+        "attack": 1.0967678613068788,
+        "defense": 1.0919216807141012,
+        "games": 115
       },
       "college of biblical studies ambassadors": {
         "attack": 0.8346072752607451,
@@ -6866,9 +6866,9 @@
         "games": 123
       },
       "byu": {
-        "attack": 1.1174190611148465,
-        "defense": 0.9847420371082357,
-        "games": 114
+        "attack": 1.1172865477069354,
+        "defense": 0.9868792647995096,
+        "games": 115
       },
       "minnesota": {
         "attack": 0.9682409730834863,
@@ -6876,9 +6876,9 @@
         "games": 109
       },
       "robert morris colonials": {
-        "attack": 1.0188132492996966,
-        "defense": 0.985412228148615,
-        "games": 110
+        "attack": 1.0155147249604142,
+        "defense": 0.9843412743308396,
+        "games": 111
       },
       "suny oneonta red dragons": {
         "attack": 0.8382,
@@ -6946,9 +6946,9 @@
         "games": 110
       },
       "american university eagles": {
-        "attack": 0.9588783743017353,
-        "defense": 0.9415568276650624,
-        "games": 110
+        "attack": 0.9590785691614677,
+        "defense": 0.9427740841559132,
+        "games": 111
       },
       "boise state": {
         "attack": 1.0467883545291188,
@@ -7006,9 +7006,9 @@
         "games": 9
       },
       "abilene christian": {
-        "attack": 0.9775054593049948,
-        "defense": 1.1082593201872823,
-        "games": 9
+        "attack": 0.9890375053004403,
+        "defense": 1.0849839809291248,
+        "games": 10
       },
       "central arkansas": {
         "attack": 1.0297271403890504,
@@ -7181,9 +7181,9 @@
         "games": 2
       },
       "rhode island college anchormen": {
-        "attack": 0.9433208404426636,
-        "defense": 0.9342118897601691,
-        "games": 1
+        "attack": 0.8306391948135308,
+        "defense": 1.0610922645882468,
+        "games": 2
       },
       "saint vincent bearcats": {
         "attack": 0.7630071709527438,
@@ -7616,9 +7616,9 @@
         "games": 1
       },
       "apprentice school builders": {
-        "attack": 0.8193044457230009,
-        "defense": 0.8920477791300893,
-        "games": 1
+        "attack": 0.7606048851724125,
+        "defense": 1.0284702543886344,
+        "games": 2
       },
       "penn state lehigh valley nittany lions": {
         "attack": 0.6922260566272139,
@@ -7651,9 +7651,9 @@
         "games": 1
       },
       "voorhees tigers": {
-        "attack": 0.674048373970888,
-        "defense": 1.132388165863075,
-        "games": 1
+        "attack": 0.8014162869314663,
+        "defense": 1.3277927705163048,
+        "games": 2
       },
       "thomas college terriers": {
         "attack": 0.7782954189808405,
@@ -7756,9 +7756,9 @@
         "games": 1
       },
       "dillard blue devils": {
-        "attack": 0.9198761178377284,
-        "defense": 1.1722744615120273,
-        "games": 1
+        "attack": 0.7813817853770051,
+        "defense": 1.0715366791153946,
+        "games": 2
       },
       "oklahoma city okies": {
         "attack": 0.5380490755739541,
@@ -8091,9 +8091,9 @@
         "games": 1
       },
       "jarvis christian bulldogs": {
-        "attack": 0.5114504455664965,
-        "defense": 1.1350423271317724,
-        "games": 1
+        "attack": 0.642582750519015,
+        "defense": 1.1055718204485432,
+        "games": 2
       },
       "augustana il vikings": {
         "attack": 0.688756854430696,
@@ -8169,9 +8169,44 @@
         "attack": 0.7634478828593569,
         "defense": 1.2600340827845742,
         "games": 1
+      },
+      "wheaton ma wheaton ma": {
+        "attack": 0.8719210200223391,
+        "defense": 1.2080852801170778,
+        "games": 1
+      },
+      "bryant stratton-syracuse bobcats": {
+        "attack": 1.1133484034668057,
+        "defense": 1.1054544279220524,
+        "games": 1
+      },
+      "cornerstone cornerstne": {
+        "attack": 0.7365199973953949,
+        "defense": 1.4104356867249113,
+        "games": 1
+      },
+      "barry buccaneers": {
+        "attack": 0.8607579596586566,
+        "defense": 1.0452176808534497,
+        "games": 1
+      },
+      "hardin simmons cowboys": {
+        "attack": 0.7899829143397203,
+        "defense": 1.1179742362118854,
+        "games": 1
+      },
+      "western oregon wolves": {
+        "attack": 0.8534048889993803,
+        "defense": 1.165724294529904,
+        "games": 1
+      },
+      "hawai\u02bbi hilo vulcans": {
+        "attack": 1.0553894136529118,
+        "defense": 1.1839805761265116,
+        "games": 1
       }
     },
-    "last_updated": "2026-12-08"
+    "last_updated": "2026-12-09"
   },
   "ncaaw": {
     "league_avg": {
@@ -8180,9 +8215,9 @@
     },
     "teams": {
       "umass lowell river hawks": {
-        "attack": 0.8057155556104015,
-        "defense": 0.9855434391234655,
-        "games": 96
+        "attack": 0.8056719501253944,
+        "defense": 0.9856629553354557,
+        "games": 97
       },
       "illinois": {
         "attack": 1.1473404649842105,
@@ -8195,9 +8230,9 @@
         "games": 107
       },
       "nc state": {
-        "attack": 1.1592538858991688,
-        "defense": 0.9755792647286463,
-        "games": 116
+        "attack": 1.1592887837432218,
+        "defense": 0.9737535023924807,
+        "games": 117
       },
       "florida": {
         "attack": 1.1308031656483695,
@@ -8240,9 +8275,9 @@
         "games": 105
       },
       "denver pioneers": {
-        "attack": 0.9511709018279934,
-        "defense": 1.0360172308471822,
-        "games": 100
+        "attack": 0.9509944159971222,
+        "defense": 1.034725161785514,
+        "games": 101
       },
       "tennessee tech golden eagles": {
         "attack": 1.0631537488265657,
@@ -8285,9 +8320,9 @@
         "games": 115
       },
       "unc greensboro spartans": {
-        "attack": 0.9543718245253164,
-        "defense": 0.8523091680983306,
-        "games": 105
+        "attack": 0.9527964339485108,
+        "defense": 0.8535277881575313,
+        "games": 106
       },
       "utah tech trailblazers": {
         "attack": 1.023174878631534,
@@ -8300,9 +8335,9 @@
         "games": 102
       },
       "hofstra pride": {
-        "attack": 0.8684560851999673,
-        "defense": 0.9239580818410443,
-        "games": 103
+        "attack": 0.8706746534192595,
+        "defense": 0.9213216827810068,
+        "games": 104
       },
       "cal poly mustangs": {
         "attack": 0.8770504390672252,
@@ -8325,14 +8360,14 @@
         "games": 102
       },
       "pepperdine waves": {
-        "attack": 0.9338299011491848,
-        "defense": 1.0229216751270966,
-        "games": 103
+        "attack": 0.93447141879017,
+        "defense": 1.022431935764596,
+        "games": 104
       },
       "nevada wolf pack": {
-        "attack": 0.9328407773503719,
-        "defense": 0.9917345498753566,
-        "games": 105
+        "attack": 0.9317322618259907,
+        "defense": 0.9915592174502142,
+        "games": 106
       },
       "uc santa barbara gauchos": {
         "attack": 0.9960953458861325,
@@ -8340,9 +8375,9 @@
         "games": 102
       },
       "utah valley wolverines": {
-        "attack": 0.9580610706376462,
-        "defense": 0.9547857061002679,
-        "games": 100
+        "attack": 0.9565990525740419,
+        "defense": 0.9546276744079971,
+        "games": 101
       },
       "rutgers": {
         "attack": 1.0072767713137585,
@@ -8370,9 +8405,9 @@
         "games": 8
       },
       "san diego state aztecs": {
-        "attack": 1.0429770754954668,
-        "defense": 0.9488401108618383,
-        "games": 113
+        "attack": 1.0465993152853634,
+        "defense": 0.9485289248873368,
+        "games": 114
       },
       "northern arizona lumberjacks": {
         "attack": 1.1358254578224651,
@@ -8425,14 +8460,14 @@
         "games": 128
       },
       "south carolina state lady bulldogs": {
-        "attack": 0.7878439557995098,
-        "defense": 1.0764833107934457,
-        "games": 101
+        "attack": 0.7907758231644916,
+        "defense": 1.0760904782049212,
+        "games": 102
       },
       "iowa state": {
-        "attack": 1.1788174728684748,
-        "defense": 1.0105716831739422,
-        "games": 112
+        "attack": 1.175594446539687,
+        "defense": 1.0083299563682075,
+        "games": 113
       },
       "high point panthers": {
         "attack": 1.0459983288121095,
@@ -8455,9 +8490,9 @@
         "games": 104
       },
       "uconn": {
-        "attack": 1.2606611409220034,
-        "defense": 0.8151714555627236,
-        "games": 128
+        "attack": 1.2600758400956293,
+        "defense": 0.8155415270248204,
+        "games": 129
       },
       "chapman panthers": {
         "attack": 0.589341581615329,
@@ -8465,14 +8500,14 @@
         "games": 6
       },
       "ohio state": {
-        "attack": 1.2173456778715526,
-        "defense": 0.9745644366069112,
-        "games": 110
+        "attack": 1.2184962393014191,
+        "defense": 0.9741262518260013,
+        "games": 111
       },
       "little rock trojans": {
-        "attack": 0.9039368045432211,
-        "defense": 0.9672218641739563,
-        "games": 101
+        "attack": 0.9023770246685189,
+        "defense": 0.9675803603395775,
+        "games": 102
       },
       "evansville purple aces": {
         "attack": 0.9623719394553905,
@@ -8540,14 +8575,14 @@
         "games": 5
       },
       "notre dame": {
-        "attack": 1.2402919950093385,
-        "defense": 0.9594523708935863,
-        "games": 115
+        "attack": 1.2409181650631917,
+        "defense": 0.9589569938093989,
+        "games": 116
       },
       "south dakota state jackrabbits": {
-        "attack": 1.1482166165337704,
-        "defense": 0.9434904438142765,
-        "games": 111
+        "attack": 1.1516528686747605,
+        "defense": 0.9410130014059979,
+        "games": 112
       },
       "warren wilson owls": {
         "attack": 0.49491666666666667,
@@ -8560,9 +8595,9 @@
         "games": 8
       },
       "long island university sharks": {
-        "attack": 0.924876711078283,
-        "defense": 1.0142932857352736,
-        "games": 101
+        "attack": 0.9244924923732528,
+        "defense": 1.0155345731351124,
+        "games": 102
       },
       "louisiana christian wildcats": {
         "attack": 0.7329018570976038,
@@ -8625,9 +8660,9 @@
         "games": 102
       },
       "smu mustangs": {
-        "attack": 1.000081145006491,
-        "defense": 1.0601529987032559,
-        "games": 102
+        "attack": 0.999074643517249,
+        "defense": 1.0597196043936103,
+        "games": 103
       },
       "coastal carolina chanticleers": {
         "attack": 1.0961664866273815,
@@ -8655,9 +8690,9 @@
         "games": 101
       },
       "saint marys gaels": {
-        "attack": 0.9342556893740486,
-        "defense": 0.9707008123691456,
-        "games": 104
+        "attack": 0.9339230234764354,
+        "defense": 0.9743610002566248,
+        "games": 105
       },
       "cal state bakersfield roadrunners": {
         "attack": 0.8593710438189003,
@@ -8675,9 +8710,9 @@
         "games": 102
       },
       "mcneese cowgirls": {
-        "attack": 0.9823787473132887,
-        "defense": 1.0152683387038997,
-        "games": 108
+        "attack": 0.9830776732628721,
+        "defense": 1.0181889796661907,
+        "games": 109
       },
       "johnson wales-charlotte wildcats": {
         "attack": 0.7223,
@@ -8715,9 +8750,9 @@
         "games": 123
       },
       "jacksonville dolphins": {
-        "attack": 1.0659487619386598,
-        "defense": 1.0691804206768702,
-        "games": 103
+        "attack": 1.0637045155522142,
+        "defense": 1.0692166302626602,
+        "games": 104
       },
       "erskine flying fleet": {
         "attack": 0.6763520000265404,
@@ -8725,9 +8760,9 @@
         "games": 10
       },
       "louisville": {
-        "attack": 1.1669276136922353,
-        "defense": 0.9531425545837924,
-        "games": 117
+        "attack": 1.1661678935978566,
+        "defense": 0.952361144855316,
+        "games": 118
       },
       "navy midshipmen": {
         "attack": 1.0079432580680854,
@@ -8740,9 +8775,9 @@
         "games": 103
       },
       "california baptist lancers": {
-        "attack": 1.11598427010982,
-        "defense": 1.0715378366886092,
-        "games": 106
+        "attack": 1.1154649558293954,
+        "defense": 1.072253317350456,
+        "games": 107
       },
       "richmond spiders": {
         "attack": 1.1165753919998422,
@@ -8765,19 +8800,19 @@
         "games": 108
       },
       "kentucky": {
-        "attack": 1.108743343068173,
-        "defense": 0.9801349807423836,
-        "games": 109
+        "attack": 1.1077682607041661,
+        "defense": 0.9794504626867674,
+        "games": 110
       },
       "virginia": {
-        "attack": 1.1147838625994337,
-        "defense": 1.0168156719782269,
-        "games": 109
+        "attack": 1.116970734031145,
+        "defense": 1.0160144255318255,
+        "games": 110
       },
       "presbyterian blue hose": {
-        "attack": 0.8530194157346247,
-        "defense": 1.0082928263088864,
-        "games": 106
+        "attack": 0.8530898005145275,
+        "defense": 1.007820865463112,
+        "games": 107
       },
       "drake bulldogs": {
         "attack": 1.1497711529642778,
@@ -8800,9 +8835,9 @@
         "games": 102
       },
       "yale bulldogs": {
-        "attack": 0.9027364975785995,
-        "defense": 1.0344302753407761,
-        "games": 92
+        "attack": 0.9048324479203792,
+        "defense": 1.0357290342852437,
+        "games": 93
       },
       "ut arlington mavericks": {
         "attack": 1.042394476518914,
@@ -8810,9 +8845,9 @@
         "games": 106
       },
       "idaho vandals": {
-        "attack": 1.0480378838189939,
-        "defense": 0.930274807204373,
-        "games": 105
+        "attack": 1.0494928290978773,
+        "defense": 0.9279617073044206,
+        "games": 106
       },
       "delaware blue hens": {
         "attack": 0.9834427258696503,
@@ -8835,9 +8870,9 @@
         "games": 111
       },
       "coppin state eagles": {
-        "attack": 0.897000338503419,
-        "defense": 0.9961114212596228,
-        "games": 108
+        "attack": 0.8980275859657648,
+        "defense": 0.9957241847886156,
+        "games": 109
       },
       "toledo rockets": {
         "attack": 1.0507691471382414,
@@ -8890,9 +8925,9 @@
         "games": 104
       },
       "duquesne dukes": {
-        "attack": 1.0654252976322243,
-        "defense": 1.0124488324365715,
-        "games": 110
+        "attack": 1.0648481631271247,
+        "defense": 1.014043912419695,
+        "games": 111
       },
       "oregon": {
         "attack": 1.0609898766000232,
@@ -8910,14 +8945,14 @@
         "games": 7
       },
       "indiana": {
-        "attack": 1.128286044807779,
-        "defense": 1.0000972922287938,
-        "games": 108
+        "attack": 1.1270475053179725,
+        "defense": 0.9951968693537779,
+        "games": 109
       },
       "eastern michigan eagles": {
-        "attack": 0.9422910009799784,
-        "defense": 1.0832473265246294,
-        "games": 95
+        "attack": 0.9440075103183432,
+        "defense": 1.0825688522157637,
+        "games": 96
       },
       "alaska anchorage seawolves": {
         "attack": 0.9054430321169805,
@@ -8995,9 +9030,9 @@
         "games": 7
       },
       "saint peters peacocks": {
-        "attack": 0.7874566413208756,
-        "defense": 0.9486866038751439,
-        "games": 98
+        "attack": 0.7883853975355049,
+        "defense": 0.950755746891993,
+        "games": 99
       },
       "st. bonaventure bonnies": {
         "attack": 0.8765476161888216,
@@ -9005,19 +9040,19 @@
         "games": 103
       },
       "virginia lynchburg dragons": {
-        "attack": 0.5958283379056312,
-        "defense": 1.4694791773920373,
-        "games": 11
+        "attack": 0.6033535186644116,
+        "defense": 1.4480523096106348,
+        "games": 12
       },
       "iowa": {
-        "attack": 1.2414475564028409,
-        "defense": 1.0169951852250778,
-        "games": 117
+        "attack": 1.238810372754566,
+        "defense": 1.0143324215621026,
+        "games": 118
       },
       "texas southern tigers": {
-        "attack": 0.9573748626983131,
-        "defense": 1.0889569855393026,
-        "games": 103
+        "attack": 0.9568526691310727,
+        "defense": 1.0923023404399195,
+        "games": 104
       },
       "hawaii rainbow wahine": {
         "attack": 0.9335084149750871,
@@ -9095,14 +9130,14 @@
         "games": 104
       },
       "southern wesleyan warriors": {
-        "attack": 0.6784060531564126,
-        "defense": 1.3445335510544387,
-        "games": 10
+        "attack": 0.6753171798169618,
+        "defense": 1.3456127029477514,
+        "games": 11
       },
       "tulsa golden hurricane": {
-        "attack": 1.0539114674353893,
-        "defense": 0.996682110061828,
-        "games": 108
+        "attack": 1.0535043408005365,
+        "defense": 0.9957342448764276,
+        "games": 109
       },
       "maryland": {
         "attack": 1.2403642269054502,
@@ -9115,9 +9150,9 @@
         "games": 105
       },
       "vanderbilt": {
-        "attack": 1.2105121736387245,
-        "defense": 0.9838113882611589,
-        "games": 111
+        "attack": 1.2137595816043862,
+        "defense": 0.9839535117708725,
+        "games": 112
       },
       "columbia koalas": {
         "attack": 0.7336622767349773,
@@ -9135,9 +9170,9 @@
         "games": 109
       },
       "eastern illinois panthers": {
-        "attack": 0.930723874582769,
-        "defense": 1.0224753339580492,
-        "games": 105
+        "attack": 0.930697154464071,
+        "defense": 1.020173977578824,
+        "games": 106
       },
       "army black knights": {
         "attack": 0.9665208244866467,
@@ -9190,9 +9225,9 @@
         "games": 115
       },
       "new haven chargers": {
-        "attack": 0.9075881748122178,
-        "defense": 0.9757022754327517,
-        "games": 39
+        "attack": 0.9071802538492063,
+        "defense": 0.975426394821889,
+        "games": 40
       },
       "furman paladins": {
         "attack": 1.0406013609604847,
@@ -9200,14 +9235,14 @@
         "games": 106
       },
       "milwaukee panthers": {
-        "attack": 0.9596552409796807,
-        "defense": 1.0164090110049162,
-        "games": 107
+        "attack": 0.9550273161290403,
+        "defense": 1.016307138410099,
+        "games": 108
       },
       "southern illinois salukis": {
-        "attack": 0.9797714286519088,
-        "defense": 1.0904577283089671,
-        "games": 101
+        "attack": 0.9801345762536815,
+        "defense": 1.0885760989624451,
+        "games": 102
       },
       "marist red foxes": {
         "attack": 0.8841692907138331,
@@ -9220,9 +9255,9 @@
         "games": 101
       },
       "kansas city roos": {
-        "attack": 1.0138955349537806,
-        "defense": 1.0541019010358026,
-        "games": 106
+        "attack": 1.013654541155531,
+        "defense": 1.0535664958249302,
+        "games": 107
       },
       "alcorn state lady braves": {
         "attack": 0.8671558391304789,
@@ -9245,9 +9280,9 @@
         "games": 102
       },
       "north carolina": {
-        "attack": 1.0902676033987655,
-        "defense": 0.9123688113051335,
-        "games": 117
+        "attack": 1.092286230511692,
+        "defense": 0.9124982485148376,
+        "games": 118
       },
       "youngstown state penguins": {
         "attack": 0.9686209265629229,
@@ -9270,14 +9305,14 @@
         "games": 105
       },
       "ball state cardinals": {
-        "attack": 1.133128140817193,
-        "defense": 0.9699363453930018,
-        "games": 111
+        "attack": 1.1322343086404791,
+        "defense": 0.9694240552170917,
+        "games": 112
       },
       "southeast missouri state redhawks": {
-        "attack": 0.9681871933250098,
-        "defense": 1.054646800980526,
-        "games": 103
+        "attack": 0.9665629461120513,
+        "defense": 1.0552302980567037,
+        "games": 104
       },
       "providence": {
         "attack": 0.8911353456653353,
@@ -9315,9 +9350,9 @@
         "games": 89
       },
       "se louisiana lady lions": {
-        "attack": 0.9535196119544607,
-        "defense": 0.9595056275548653,
-        "games": 101
+        "attack": 0.9519974392130637,
+        "defense": 0.9591647029814893,
+        "games": 102
       },
       "jackson state lady tigers": {
         "attack": 0.9677413736067034,
@@ -9325,9 +9360,9 @@
         "games": 102
       },
       "arizona": {
-        "attack": 1.063330661685621,
-        "defense": 1.0162026780733953,
-        "games": 106
+        "attack": 1.0639024687852483,
+        "defense": 1.0145456773682766,
+        "games": 107
       },
       "southern new orleans knights": {
         "attack": 0.5942,
@@ -9350,14 +9385,14 @@
         "games": 105
       },
       "utah state aggies": {
-        "attack": 0.9170496330411617,
-        "defense": 1.124347749854366,
-        "games": 102
+        "attack": 0.9169007945452567,
+        "defense": 1.1226652913992656,
+        "games": 103
       },
       "michigan state": {
-        "attack": 1.2371282035096094,
-        "defense": 0.9891297877938668,
-        "games": 105
+        "attack": 1.2370018691568372,
+        "defense": 0.98426972109141,
+        "games": 106
       },
       "william mary tribe": {
         "attack": 0.940039138009711,
@@ -9370,9 +9405,9 @@
         "games": 108
       },
       "davidson wildcats": {
-        "attack": 0.9548158316430223,
-        "defense": 0.8461537837319159,
-        "games": 105
+        "attack": 0.9549615740195606,
+        "defense": 0.8485522253335733,
+        "games": 106
       },
       "vcu rams": {
         "attack": 0.9221214492122564,
@@ -9385,14 +9420,14 @@
         "games": 105
       },
       "louisiana ragin cajuns": {
-        "attack": 0.925728141613429,
-        "defense": 0.9973894166901346,
-        "games": 101
+        "attack": 0.928573959610239,
+        "defense": 0.9981477205882957,
+        "games": 102
       },
       "indiana state sycamores": {
-        "attack": 1.0432662830433737,
-        "defense": 1.184607392407335,
-        "games": 106
+        "attack": 1.040940076374317,
+        "defense": 1.184573701395465,
+        "games": 107
       },
       "fisk bulldogs": {
         "attack": 0.753488301225868,
@@ -9405,9 +9440,9 @@
         "games": 98
       },
       "njit highlanders": {
-        "attack": 0.9492671666838232,
-        "defense": 0.9663779807907236,
-        "games": 102
+        "attack": 0.9488441982115183,
+        "defense": 0.9635470552381737,
+        "games": 103
       },
       "northeastern huskies": {
         "attack": 0.8408105729874342,
@@ -9430,9 +9465,9 @@
         "games": 109
       },
       "columbia lions": {
-        "attack": 1.1189527813068425,
-        "defense": 0.9213208411526761,
-        "games": 105
+        "attack": 1.1193811915840117,
+        "defense": 0.9206197491799323,
+        "games": 106
       },
       "lehigh mountain hawks": {
         "attack": 1.0242214868479445,
@@ -9465,9 +9500,9 @@
         "games": 109
       },
       "northern kentucky norse": {
-        "attack": 1.0110181524771809,
-        "defense": 1.0774963303932839,
-        "games": 105
+        "attack": 1.005924012281598,
+        "defense": 1.0762800685727378,
+        "games": 106
       },
       "alabama": {
         "attack": 1.1502287308806332,
@@ -9480,9 +9515,9 @@
         "games": 103
       },
       "fairfield stags": {
-        "attack": 1.1193817664080778,
-        "defense": 0.8557260420213544,
-        "games": 108
+        "attack": 1.119268377629801,
+        "defense": 0.8523660661319107,
+        "games": 109
       },
       "miami": {
         "attack": 1.0589094452420702,
@@ -9515,9 +9550,9 @@
         "games": 116
       },
       "boston university terriers": {
-        "attack": 0.9145563134288294,
-        "defense": 0.9659781852160693,
-        "games": 104
+        "attack": 0.9144578023658038,
+        "defense": 0.9658127891382332,
+        "games": 105
       },
       "stetson hatters": {
         "attack": 0.9881900896110536,
@@ -9530,9 +9565,9 @@
         "games": 104
       },
       "brown bears": {
-        "attack": 0.9506931013973636,
-        "defense": 0.9414775683749164,
-        "games": 93
+        "attack": 0.9524701158915805,
+        "defense": 0.944093672795337,
+        "games": 94
       },
       "murray state racers": {
         "attack": 1.3096928892356536,
@@ -9570,9 +9605,9 @@
         "games": 101
       },
       "winthrop eagles": {
-        "attack": 0.9281040474900535,
-        "defense": 0.9580549529651654,
-        "games": 104
+        "attack": 0.9282520189934587,
+        "defense": 0.960048406528035,
+        "games": 105
       },
       "dillard blue devils": {
         "attack": 0.7665911559409174,
@@ -9580,9 +9615,9 @@
         "games": 6
       },
       "southern utah thunderbirds": {
-        "attack": 1.017759665441913,
-        "defense": 1.052922870904696,
-        "games": 102
+        "attack": 1.0168528009802393,
+        "defense": 1.0520218512052988,
+        "games": 103
       },
       "north carolina central eagles": {
         "attack": 0.9466358523813855,
@@ -9600,14 +9635,14 @@
         "games": 108
       },
       "dartmouth big green": {
-        "attack": 0.8308391371459658,
-        "defense": 0.9383515176934488,
-        "games": 89
+        "attack": 0.830947728992891,
+        "defense": 0.93829678407524,
+        "games": 90
       },
       "app state mountaineers": {
-        "attack": 1.0298799931792617,
-        "defense": 1.0349830027509024,
-        "games": 101
+        "attack": 1.0280075911739166,
+        "defense": 1.0367593754300337,
+        "games": 102
       },
       "wright state raiders": {
         "attack": 1.0143172477709501,
@@ -9640,9 +9675,9 @@
         "games": 115
       },
       "green bay phoenix": {
-        "attack": 1.079402853011809,
-        "defense": 0.8937564711794892,
-        "games": 112
+        "attack": 1.0826497208706514,
+        "defense": 0.892172341678404,
+        "games": 113
       },
       "florida state": {
         "attack": 1.2006134290933792,
@@ -9665,9 +9700,9 @@
         "games": 7
       },
       "air force falcons": {
-        "attack": 0.9721178885022302,
-        "defense": 0.9863878110180192,
-        "games": 110
+        "attack": 0.9716419183372254,
+        "defense": 0.9861618044023933,
+        "games": 111
       },
       "unc wilmington seahawks": {
         "attack": 0.9081450366480661,
@@ -9680,9 +9715,9 @@
         "games": 102
       },
       "tulane green wave": {
-        "attack": 1.0166134500574435,
-        "defense": 0.997135534692497,
-        "games": 101
+        "attack": 1.0162522343471903,
+        "defense": 0.9955437346798303,
+        "games": 102
       },
       "jacksonville state gamecocks": {
         "attack": 0.9269973563447991,
@@ -9790,9 +9825,9 @@
         "games": 104
       },
       "iu indianapolis jaguars": {
-        "attack": 0.9968459775337826,
-        "defense": 1.0920546739212655,
-        "games": 100
+        "attack": 0.9962621326165719,
+        "defense": 1.0910994218452157,
+        "games": 101
       },
       "oklahoma state": {
         "attack": 1.1767499878088385,
@@ -9830,9 +9865,9 @@
         "games": 102
       },
       "oklahoma": {
-        "attack": 1.2746539135111075,
-        "defense": 1.040275732731908,
-        "games": 112
+        "attack": 1.2752905419446716,
+        "defense": 1.0372958048081518,
+        "games": 113
       },
       "stanford": {
         "attack": 1.1162931463138996,
@@ -9885,14 +9920,14 @@
         "games": 104
       },
       "virginia tech": {
-        "attack": 1.1416525000363225,
-        "defense": 0.9681971349226024,
-        "games": 108
+        "attack": 1.143486116388529,
+        "defense": 0.9665499212324488,
+        "games": 109
       },
       "baylor": {
-        "attack": 1.157543306181818,
-        "defense": 0.9173851830660625,
-        "games": 115
+        "attack": 1.1607314952664287,
+        "defense": 0.9169365651962756,
+        "games": 116
       },
       "texas state bobcats": {
         "attack": 0.9808411401574895,
@@ -9905,9 +9940,9 @@
         "games": 109
       },
       "austin peay governors": {
-        "attack": 0.9593457417286915,
-        "defense": 0.9192100978941169,
-        "games": 104
+        "attack": 0.9592433784339544,
+        "defense": 0.9153187420340695,
+        "games": 105
       },
       "south carolina upstate spartans": {
         "attack": 0.8795885276740832,
@@ -9920,9 +9955,9 @@
         "games": 114
       },
       "siu edwardsville cougars": {
-        "attack": 0.9928386068833023,
-        "defense": 1.0633027276980087,
-        "games": 103
+        "attack": 0.9897484462683193,
+        "defense": 1.063879754226334,
+        "games": 104
       },
       "southern miss lady eagles": {
         "attack": 1.0425435940840773,
@@ -9960,14 +9995,14 @@
         "games": 103
       },
       "saint josephs hawks": {
-        "attack": 1.0245267245616014,
-        "defense": 0.8649762997120403,
-        "games": 108
+        "attack": 1.023768554278731,
+        "defense": 0.8652983559353994,
+        "games": 109
       },
       "long beach state beach": {
-        "attack": 0.9711150018684922,
-        "defense": 1.0809166962498666,
-        "games": 101
+        "attack": 0.9686056620011962,
+        "defense": 1.0824761323969394,
+        "games": 102
       },
       "temple owls": {
         "attack": 1.0647034627309548,
@@ -10000,9 +10035,9 @@
         "games": 107
       },
       "fairleigh dickinson knights": {
-        "attack": 0.9859287957481124,
-        "defense": 0.8609096590029263,
-        "games": 110
+        "attack": 0.9832487560957784,
+        "defense": 0.8605537070637349,
+        "games": 111
       },
       "marshall thundering herd": {
         "attack": 1.1353343003104455,
@@ -10010,14 +10045,14 @@
         "games": 116
       },
       "new hampshire wildcats": {
-        "attack": 0.8526331405759078,
-        "defense": 0.9010631174682975,
-        "games": 100
+        "attack": 0.8548381669403275,
+        "defense": 0.9026306346896505,
+        "games": 101
       },
       "colorado state rams": {
-        "attack": 1.0326576080508616,
-        "defense": 0.8967373878814847,
-        "games": 107
+        "attack": 1.0323017039657845,
+        "defense": 0.8998890946568977,
+        "games": 108
       },
       "illinois state redbirds": {
         "attack": 1.1384536511218526,
@@ -10060,14 +10095,14 @@
         "games": 113
       },
       "maine black bears": {
-        "attack": 0.9455084111986858,
-        "defense": 0.9097806041316179,
-        "games": 107
+        "attack": 0.9417615332101691,
+        "defense": 0.9096875937848078,
+        "games": 108
       },
       "bellarmine knights": {
-        "attack": 0.9630328164815543,
-        "defense": 1.16446993986459,
-        "games": 104
+        "attack": 0.958955942867547,
+        "defense": 1.1643456895818376,
+        "games": 105
       },
       "saint louis billikens": {
         "attack": 1.0297336698258979,
@@ -10150,9 +10185,9 @@
         "games": 6
       },
       "kent state golden flashes": {
-        "attack": 1.067387315683477,
-        "defense": 0.9874170835950201,
-        "games": 105
+        "attack": 1.067256193249446,
+        "defense": 0.9912474026514603,
+        "games": 106
       },
       "le moyne dolphins": {
         "attack": 0.8576062240696993,
@@ -10185,14 +10220,14 @@
         "games": 100
       },
       "byu": {
-        "attack": 1.0544635258253974,
-        "defense": 1.0017020561118293,
-        "games": 112
+        "attack": 1.053641040666473,
+        "defense": 1.0008884869207342,
+        "games": 113
       },
       "minnesota": {
-        "attack": 1.1158720111812543,
-        "defense": 0.9429939288533904,
-        "games": 115
+        "attack": 1.1163387212562699,
+        "defense": 0.9408166833652077,
+        "games": 116
       },
       "robert morris colonials": {
         "attack": 0.9225530510894391,
@@ -10255,14 +10290,14 @@
         "games": 111
       },
       "american university eagles": {
-        "attack": 0.8745929506359781,
-        "defense": 1.0457695009101509,
-        "games": 97
+        "attack": 0.8738193862500088,
+        "defense": 1.0480721892357594,
+        "games": 98
       },
       "northern iowa panthers": {
-        "attack": 1.0822744235950705,
-        "defense": 1.0383592441399425,
-        "games": 106
+        "attack": 1.0795654167064175,
+        "defense": 1.0388300638514258,
+        "games": 107
       },
       "lawrence tech blue devils": {
         "attack": 0.5924598815791189,
@@ -10525,9 +10560,9 @@
         "games": 2
       },
       "hiram terriers": {
-        "attack": 0.4546535199417527,
-        "defense": 1.4964245616936656,
-        "games": 1
+        "attack": 0.5481275014370065,
+        "defense": 1.4866817196311235,
+        "games": 2
       },
       "talladega tornadoes": {
         "attack": 1.0018956808122912,
@@ -11318,8 +11353,28 @@
         "attack": 0.6378576474310091,
         "defense": 1.7704559614360011,
         "games": 1
+      },
+      "grand valley state lakers": {
+        "attack": 0.9500920525580357,
+        "defense": 1.1049104794444897,
+        "games": 1
+      },
+      "wilmington de wildcats": {
+        "attack": 0.7032489810602971,
+        "defense": 1.2656796339371257,
+        "games": 1
+      },
+      "wisconsin stout blue devils": {
+        "attack": 0.799714307649824,
+        "defense": 1.339906520559458,
+        "games": 1
+      },
+      "dakota state trojans": {
+        "attack": 0.7059074084466012,
+        "defense": 1.3351808659177122,
+        "games": 1
       }
     },
-    "last_updated": "2026-12-08"
+    "last_updated": "2026-12-09"
   }
 }
