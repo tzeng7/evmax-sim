@@ -218,6 +218,29 @@ def parse_prop_description(description: str) -> Optional[tuple[str, str]]:
     return None
 
 
+def market_max_stake(market: dict) -> Optional[float]:
+    """The market's maximum stake in dollars, or None when the feed has none.
+
+    Pinnacle's straight markets carry ``limits: [{"amount": 250, "type":
+    "maxRiskStake"}]`` (one entry per market on every sport checked
+    2026-12-09). Reads the ``maxRiskStake`` entry; a list without one, a
+    missing or non-numeric amount, or an amount <= 0 gives None. Never raises:
+    the limit is measurement data and must not cost a priced market.
+    """
+    limits = market.get("limits")
+    if not isinstance(limits, list):
+        return None
+    for entry in limits:
+        if not isinstance(entry, dict) or entry.get("type") != "maxRiskStake":
+            continue
+        try:
+            amount = float(entry.get("amount"))
+        except (TypeError, ValueError):
+            return None
+        return amount if amount > 0 and amount == amount else None
+    return None
+
+
 def classify_pinnacle_error(exc: BaseException) -> tuple[Optional[int], str]:
     """Classify a Pinnacle fetch failure into ``(status_code, reason)``.
 
@@ -610,6 +633,7 @@ class PinnacleGuestClient(BaseAPIClient):
             event_date=event_date,
             prop_player_name=player_norm,
             prop_stat_type=stat_type,
+            max_stake=market_max_stake(ou_market),
         )
 
     async def get_odds(
@@ -948,6 +972,8 @@ class PinnacleGuestClient(BaseAPIClient):
             true_prob_b=prob_b,
             margin=ml_odds.margin,
             event_date=ml_odds.event_date,
+            # The limit of the regulation 3-way this record is derived from.
+            max_stake=ml_odds.max_stake,
         )
 
     def _parse_moneyline(
@@ -996,6 +1022,7 @@ class PinnacleGuestClient(BaseAPIClient):
             true_prob_draw=prob_draw,
             margin=margin,
             event_date=event_date,
+            max_stake=market_max_stake(market),
         )
 
     def _parse_spread(
@@ -1059,6 +1086,7 @@ class PinnacleGuestClient(BaseAPIClient):
             margin=margin,
             is_alternate=is_alternate,
             event_date=event_date,
+            max_stake=market_max_stake(market),
         )
 
     def _parse_totals(
@@ -1102,6 +1130,7 @@ class PinnacleGuestClient(BaseAPIClient):
             total_line=total_line,
             margin=margin,
             event_date=event_date,
+            max_stake=market_max_stake(market),
         )
 
     @staticmethod
