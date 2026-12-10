@@ -180,6 +180,15 @@ cs2:
   status: shipped
   notes: "Shadow 2026-05-06: all esports demoted pending validation. sharp_weight bumped to 1.00 in model_config.json — predictions are pure sharp. Elo/form gated out (esports rosters churn too fast for team-level Elo to track real strength; Pinnacle prices in roster moves immediately). 2026-09-24: Kalshi's short '{Team} wins' titles (from 2026-08-23) left the parser keying events off ticker codes, which never match Pinnacle's names (0 matched from 09-21); teams now come from the per-event yes_sub_title / event-title join (_esports_event_teams in kalshi.py) and the series is winner-only (moneyline). 2026-10-18: DISABLED (scope cut after the fee-net audit): sharp-only esports with no model and no path to one. Would-bet population (ev_pct>=2%, 103 games): ROI -10.4% (CI -26..+5), median CLV 0, 37% of games positive, ~-0.8pp net of fee. Re-enable by flipping mode back to shadow; nothing else changed."
 
+tennis_minor:
+  display_name: "Tennis lower tiers (ATP Challenger, WTA 125, ITF)"
+  market_types: [moneyline]
+  models: [sharp]
+  mode: shadow
+  resolver: kalshi_settlement
+  status: shipped
+  notes: "Added 2026-12-09 as a SHADOW-ONLY measurement lane, separate from live `tennis` so these matches can never size live Kelly. Kalshi series KXATPCHALLENGERMATCH / KXWTACHALLENGERMATCH / KXITFMATCH / KXITFWMATCH (same '{Name} wins' + event-title format as the tour series; ITF men+women had ~4.8M contracts traded in open markets on 2026-12-09). Pinnacle sport 33, routed by league name (ATP Challenger / WTA Challenger / WTA 125 / ITF Men / ITF Women) ahead of the bare ATP/WTA keywords; Pinnacle limits these at ~$100-1,900 vs $1,500+ on the tour (archived_sharp_odds.max_stake). Sharp-only: the tennis models return None off-sector and generic elo/form/poisson are zeroed in the ensemble. Question it answers: do LOW-LIMIT Pinnacle lines leave a Kalshi edge? Judge on `evmax cleanup eval -s tennis_minor --venue kalshi` CLV net of fees AND by Pinnacle limit band; promotion would also need the tennis models to cover these players, which they mostly do not."
+
 ufc:
   display_name: "UFC / MMA"
   market_types: [moneyline]

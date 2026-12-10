@@ -199,6 +199,14 @@ class EnsembleModelAgent(Agent):
         # zeroes make that intent explicit. UFC has no REQUIRED_BLEND_MODELS
         # entry, so a zero weight here can't shadow-demote plays (see the
         # tennis full-blend gotcha in CLAUDE.md).
+        # Lower-tier tennis (2026-12-09) is a sharp-only measurement lane: no
+        # model has state for it (the tennis agents return None off-sector).
+        # Zero the generic agents explicitly rather than rely on omission.
+        "tennis_minor": {
+            "elo":     0.0,
+            "form":    0.0,
+            "poisson": 0.0,
+        },
         "ufc": {
             "ufc_rating": 1.0,
             "elo":        0.0,

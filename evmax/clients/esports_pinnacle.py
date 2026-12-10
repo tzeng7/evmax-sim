@@ -75,6 +75,7 @@ SECTOR_SPORT_LEAGUES: dict[str, tuple[int, list[int]]] = {
     "lol":      (12, []),
     "valorant": (12, []),
     "tennis":   (33, []),       # ATP/WTA — matched by league name (ATP Miami, WTA Miami, etc.)
+    "tennis_minor": (33, []),   # ATP Challenger / WTA 125 / ITF — matched by league name
 }
 
 # Sectors that use league-name matching instead of league IDs
@@ -87,6 +88,15 @@ NAME_MATCHED_LEAGUE_MAP: list[tuple[str, str]] = [
     ("Bellator", "ufc"),      # Bellator MMA also captured under ufc sector
     ("Formula 1", "f1"),
     ("Formula One", "f1"),
+    # Lower-tier tennis must come BEFORE the bare "ATP"/"WTA" keywords: the
+    # first matching keyword wins, and "ATP Challenger Trnava" / "WTA 125k
+    # Colina" contain them. Kalshi lists these tiers in separate series
+    # (KXATPCHALLENGERMATCH etc.), so tour-level tennis never matched them.
+    ("ATP Challenger", "tennis_minor"),
+    ("WTA Challenger", "tennis_minor"),
+    ("WTA 125", "tennis_minor"),
+    ("ITF Men", "tennis_minor"),
+    ("ITF Women", "tennis_minor"),
     ("ATP", "tennis"),
     ("WTA", "tennis"),
 ]
@@ -94,7 +104,7 @@ NAME_MATCHED_LEAGUE_MAP: list[tuple[str, str]] = [
 # All sectors this client can handle
 ALL_SECTORS = set(SECTOR_SPORT_LEAGUES.keys())
 # Sectors resolved by league name (not league ID list)
-NAME_MATCHED_SECTORS = {"cs2", "lol", "valorant", "ufc", "f1", "tennis"}
+NAME_MATCHED_SECTORS = {"cs2", "lol", "valorant", "ufc", "f1", "tennis", "tennis_minor"}
 ESPORTS_SECTORS = {"cs2", "lol", "valorant"}  # kept for backward compat
 # Scoring team sports that publish a Pinnacle game-total market. Anything
 # outside this set will have its `type == "total"` Pinnacle markets ignored,
