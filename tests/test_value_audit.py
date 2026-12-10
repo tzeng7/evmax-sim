@@ -239,7 +239,7 @@ class TestGameKey:
 
 
 def _prow(sector="nba", mt="moneyline", sources="efficiency+elo+form+matchup+possession_sim+shot_quality+sharp",
-          logged_at="2026-12-01 18:00:00", **kw):
+          logged_at="2026-12-15 18:00:00", **kw):
     r = {"sector": sector, "market_type": mt, "model_sources": sources, "line": None,
          "logged_at": logged_at, "venue": "kalshi", "league": None}
     r.update(kw)
