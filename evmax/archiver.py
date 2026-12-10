@@ -93,6 +93,10 @@ CREATE TABLE IF NOT EXISTS archived_sharp_odds (
     derived              INTEGER,
     anchor_line          REAL,
     anchor_prob_over     REAL,
+    -- The book's maximum stake on the market, in dollars (2026-12-09,
+    -- SharpOdds.max_stake). NULL = the feed gave none, or the row predates
+    -- the column.
+    max_stake            REAL,
     UNIQUE(session_id, event_id, book)
 );
 
@@ -188,6 +192,8 @@ _MIGRATIONS = [
     "ALTER TABLE archived_sharp_odds ADD COLUMN derived INTEGER",
     "ALTER TABLE archived_sharp_odds ADD COLUMN anchor_line REAL",
     "ALTER TABLE archived_sharp_odds ADD COLUMN anchor_prob_over REAL",
+    # Book max-stake limit added 2026-12-09 (SharpOdds.max_stake).
+    "ALTER TABLE archived_sharp_odds ADD COLUMN max_stake REAL",
 ]
 
 # Suffix appended to the book label of a derived record (SharpOdds.derived).
@@ -274,6 +280,7 @@ class DataArchiver:
                 int(o.derived),
                 o.anchor_line,
                 o.anchor_prob_over,
+                o.max_stake,
             )
             for o in odds
         ]
@@ -286,8 +293,8 @@ class DataArchiver:
                 " margin, spread_line, event_date, "
                 " true_prob_over, true_prob_under, total_line, "
                 " prop_player_name, prop_stat_type, "
-                " derived, anchor_line, anchor_prob_over) "
-                "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                " derived, anchor_line, anchor_prob_over, max_stake) "
+                "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                 rows,
             )
         return len(rows)
