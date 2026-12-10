@@ -10,7 +10,7 @@ from evmax.sectors.worldcup import WorldCupHandler
 from evmax.sectors.lol import LoLHandler
 from evmax.sectors.cs2 import CS2Handler
 from evmax.sectors.valorant import ValorantHandler
-from evmax.sectors.tennis import TennisHandler
+from evmax.sectors.tennis import TennisHandler, TennisMinorHandler
 from evmax.sectors.ufc import UFCHandler
 from evmax.sectors.baseball import BaseballHandler
 from evmax.sectors.ncaaw import NCAAWHandler
@@ -29,6 +29,7 @@ _REGISTRY: dict[str, SectorHandler] = {
     "cs2": CS2Handler(),
     "valorant": ValorantHandler(),
     "tennis": TennisHandler(),
+    "tennis_minor": TennisMinorHandler(),
     "ufc": UFCHandler(),
     "baseball": BaseballHandler(),
     "nhl": NHLHandler(),

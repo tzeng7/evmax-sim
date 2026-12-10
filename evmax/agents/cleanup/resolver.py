@@ -154,7 +154,7 @@ ESPN_SPORT_MAP: dict[str, tuple[str, str, dict]] = {
 # ground truth; result="scalar" → void — cancelled bout / walkover). Tennis
 # because ESPN doesn't return usable completed-match results; UFC because
 # fight outcomes aren't score-shaped.
-KALSHI_SETTLEMENT_SECTORS = {"tennis", "ufc"}
+KALSHI_SETTLEMENT_SECTORS = {"tennis", "tennis_minor", "ufc"}
 
 # Soccer league slugs for ESPN
 ESPN_SOCCER_LEAGUES = [
