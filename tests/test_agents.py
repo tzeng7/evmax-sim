@@ -1509,8 +1509,7 @@ class TestEnsembleModelAgent:
         """FLB correction should suppress model inflation at extreme probs.
 
         Uses sector='nfl' because:
-          - FLB is skipped for NBA/WNBA (their advanced models produce
-            already-well-calibrated extremes)
+          - NBA/WNBA carry SECTOR_WEIGHT_OVERRIDES that would confound it
           - tennis has sharp_weight=1.00 which makes FLB a no-op
           - baseball was in this slot historically but now has both a
             SECTOR_WEIGHT_OVERRIDES entry AND an isotonic calibration that

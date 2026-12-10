@@ -748,11 +748,14 @@ class EnsembleModelAgent(Agent):
         # models systematically compress toward 50/50 vs sharp. Scale model
         # weight down when sharp prob is far from 50% so the blend trusts
         # sharp more at the tails.
-        # Skip for NBA: our NBA-specific models (efficiency, possession_sim,
-        # shot_quality, matchup) use actual ORTG/DRTG ratings and produce
-        # well-calibrated extreme probabilities — FLB suppresses legitimate
-        # model signal on favorites and biases edge-finding toward underdogs.
-        if has_models and has_sharp and sector.lower() != "nba":
+        # Every sector, NBA included. NBA used to skip this (and blend at
+        # sharp_weight 0.70) on the claim that its rating-based stack was
+        # well calibrated at the extremes; the 2026-27 point-in-time walk-
+        # forward (318 games vs Pinnacle, 2026-12-09) refuted it: every NBA
+        # model and the stack blend are worse than Pinnacle (blend +16/1000,
+        # z 2.4), the model-vs-Pinnacle gap does not predict the line move
+        # (slope -0.01, t -0.6), and betting it lost -1.4pp CLV.
+        if has_models and has_sharp:
             prob_a, prob_b, prob_draw = self._flb_correct(
                 prob_a, prob_b, prob_draw, sharp, sharp_weight,
             )

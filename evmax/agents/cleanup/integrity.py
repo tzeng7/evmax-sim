@@ -693,15 +693,17 @@ def check_close_capture(days: int = 7) -> list[dict]:
 # the models barely disagree with sharp — i.e. they are absent or silent.
 PASSTHROUGH_IMPLIED_PP = 2.0
 # Sectors whose blend skips the favorite-longshot re-blend (ensemble_agent).
-_NO_FLB_SECTORS = frozenset({"nba"})
+# Empty since 2026-12-09: NBA used to skip it.
+_NO_FLB_SECTORS: frozenset[str] = frozenset()
 
 
 def _nominal_model_share(sector: str, sharp_weight: float) -> float:
     """Model share of the final blend at a 50/50 line with no disagreement ramp.
 
-    ``EnsembleModelAgent`` blends at ``sharp_weight``; every sector except NBA
-    then re-blends toward sharp (``_flb_correct``), which squares the model
-    share: (1 − sw)² = 0.0225 at sw 0.85, 0.36 at sw 0.40. NBA keeps 1 − sw.
+    ``EnsembleModelAgent`` blends at ``sharp_weight``; every sector then
+    re-blends toward sharp (``_flb_correct``), which squares the model share:
+    (1 − sw)² = 0.0225 at sw 0.85, 0.36 at sw 0.40. A sector in
+    ``_NO_FLB_SECTORS`` would keep 1 − sw (none since NBA joined, 2026-12-09).
     """
     model = max(0.0, 1.0 - float(sharp_weight))
     if (sector or "").lower() in _NO_FLB_SECTORS:

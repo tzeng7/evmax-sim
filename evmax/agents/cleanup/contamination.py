@@ -272,6 +272,13 @@ CONTAMINATION_RULES: dict[str, list[RowRule]] = {
 DASHBOARD_WEIGHT_FIX_UTC = "2026-09-23 07:26:33"      # PR #315
 SOCCER_TIER_WEIGHT_FIX_UTC = "2026-09-23 07:44:00"    # PR #318 (MLS + unmapped)
 POLYUS_SOCCER_LEAGUE_FIX_UTC = "2026-09-06 05:19:48"  # PR #253 (PolyUS league lookup)
+# NBA moneyline blended at sharp_weight 0.70 with no FLB re-blend (≈30% model
+# share, a 2-4pp model pull at the ask) until this change; since then 0.85 + FLB
+# like every sector (≈2%). The old rows are a different product: their EV was
+# mostly the models' pull, which the 2026-27 walk-forward found worse than
+# Pinnacle. Set when the change was written; if it merges much later, move
+# this to the merge time so 0.70 rows logged in between are dated out too.
+NBA_SHARP_WEIGHT_FIX_UTC = "2026-12-10 05:45:00"
 
 # Sectors without a sharp_weight_by_sector entry when #315 merged: the
 # dashboard blended them at the coordinator's 0.40 default.
@@ -313,6 +320,8 @@ def blend_weight_regime_contaminated(
     sec = (sector or "").lower()
     if sec in _DASHBOARD_WEIGHT_SECTORS:
         return ts < DASHBOARD_WEIGHT_FIX_UTC
+    if sec == "nba":
+        return ts < NBA_SHARP_WEIGHT_FIX_UTC
     if sec == "soccer":
         lg = (league or "").lower() or None
         if lg in _SOCCER_LOW_TIER_LEAGUES and ts < SOCCER_TIER_WEIGHT_FIX_UTC:

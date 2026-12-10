@@ -118,10 +118,11 @@ def test_flb_double_blend_effective_model_share_is_pinned(sw):
     assert pa == pytest.approx(s + (1 - sw) ** 2 * (m - s))
 
 
-@pytest.mark.parametrize("sector,sw,share", [("nfl", 0.85, 0.15 ** 2), ("nba", 0.70, 0.30)])
+@pytest.mark.parametrize("sector,sw,share", [("nfl", 0.85, 0.15 ** 2), ("nba", 0.85, 0.15 ** 2)])
 def test_blend_pipeline_effective_share_is_pinned(sector, sw, share):
     """Pins the FULL ``_blend`` path, not just ``_flb_correct``: dropping the FLB
-    call, passing it a different weight, or running it for NBA all fail here.
+    call, passing it a different weight, or skipping it for NBA (as before
+    2026-12-09) all fail here.
     A 2pp model/sharp gap keeps the disagreement ramp inactive."""
     from evmax.agents.models.base import ModelAgentPrediction
     from evmax.agents.models.ensemble_agent import EnsembleModelAgent

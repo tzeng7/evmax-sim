@@ -78,7 +78,7 @@ def stamped_sharp_weight(
     """The BASE sharp weight the coordinator blended ``gap`` at.
 
     This is the weight handed to the ensemble, not the final sharp share: the
-    disagreement ramp and the FLB re-blend (non-NBA) push the true share toward
+    disagreement ramp and the FLB re-blend push the true share toward
     1 − (1 − sw)². Mirrors ``AgentCoordinator.run_cycle``: soccer takes its league-tier weight
     (``soccer_tiers.sharp_weight_for_market`` — league first, Kalshi ticker
     series as the fallback); every other sector takes its

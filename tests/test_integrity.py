@@ -320,7 +320,8 @@ class TestPassthroughScaling:
 
     def test_nominal_share(self):
         assert abs(ig._nominal_model_share("ncaab", 0.85) - 0.0225) < 1e-9
-        assert abs(ig._nominal_model_share("nba", 0.70) - 0.30) < 1e-9   # no FLB
+        # NBA runs the FLB re-blend like every sector since 2026-12-09.
+        assert abs(ig._nominal_model_share("nba", 0.85) - 0.0225) < 1e-9
         assert ig._nominal_model_share("lol", 1.0) == 0.0
 
     def test_low_share_lanes_with_firing_models_are_quiet(self):
