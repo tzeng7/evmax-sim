@@ -23,6 +23,7 @@ runs.
 
 from __future__ import annotations
 
+import json
 import sqlite3
 from datetime import datetime, timezone
 from pathlib import Path
@@ -166,6 +167,40 @@ CREATE TABLE IF NOT EXISTS archived_orderbook_depth (
 
 CREATE INDEX IF NOT EXISTS idx_orderbook_depth_ticker
     ON archived_orderbook_depth(ticker);
+
+-- The models' own probability for every game-level (moneyline-style) event
+-- the scan blended, next to the sharp line the blend used (2026-12-11).
+-- One row per (scan session, event). All probabilities are on the sharp
+-- record's orientation (outcome_a / outcome_b / draw). model_prob_* is the
+-- model side BEFORE sharp blending (BlendedPrediction.model_prob_*), NULL when
+-- no model fired; per_model is a JSON map {model: [prob_a, confidence]} of
+-- every model that predicted, gated ones included. Read by
+-- evmax/agents/cleanup/model_information.py.
+CREATE TABLE IF NOT EXISTS archived_model_forecasts (
+    id                     INTEGER PRIMARY KEY AUTOINCREMENT,
+    session_id             TEXT    NOT NULL,
+    fetched_at             TEXT    NOT NULL,
+    sector                 TEXT    NOT NULL,
+    event_id               TEXT    NOT NULL,
+    event_date             TEXT,
+    book                   TEXT,
+    outcome_a_label        TEXT,
+    outcome_b_label        TEXT,
+    sharp_prob_a           REAL,
+    sharp_prob_b           REAL,
+    sharp_prob_draw        REAL,
+    model_prob_a           REAL,
+    model_prob_b           REAL,
+    model_prob_draw        REAL,
+    blended_prob_a         REAL,
+    effective_sharp_weight REAL,
+    model_sources          TEXT,
+    per_model              TEXT,
+    UNIQUE(session_id, event_id)
+);
+
+CREATE INDEX IF NOT EXISTS idx_model_forecasts_sector_event
+    ON archived_model_forecasts(sector, event_id);
 """
 
 
@@ -919,6 +954,73 @@ class DataArchiver:
         if not row:
             return None
         return row["true_prob_over"] if side == "over" else row["true_prob_under"]
+
+    def archive_model_forecasts(
+        self,
+        session_id: str,
+        sector: str,
+        blended_preds: dict,
+        sharp_odds: list["SharpOdds"],
+    ) -> int:
+        """Archive the models' own probability for each game-level event.
+
+        Only moneyline-style event ids (``sector::date::a_vs_b``) are kept:
+        spread / total / advance / prop records carry a fourth segment.
+        Events with no model output are kept too (model_prob_* NULL), so the
+        report can count coverage. Never raises into the scan.
+        """
+        if not blended_preds:
+            return 0
+        sharp_by_id = {}
+        for o in sharp_odds or []:
+            if getattr(o, "prop_player_name", None) is None and o.event_id not in sharp_by_id:
+                sharp_by_id[o.event_id] = o
+        now = datetime.now(timezone.utc).isoformat()
+        rows = []
+        for event_id, blend in blended_preds.items():
+            if len(str(event_id).split("::")) != 3:
+                continue
+            sharp = sharp_by_id.get(event_id)
+            per_model = {}
+            for name, pred in (getattr(blend, "per_model", None) or {}).items():
+                try:
+                    per_model[name] = [round(float(pred.true_prob_a), 5),
+                                       round(float(pred.confidence), 3)]
+                except (TypeError, ValueError, AttributeError):
+                    continue
+            rows.append((
+                session_id,
+                _fmt(getattr(sharp, "fetched_at", None)) or now,
+                sector,
+                event_id,
+                _fmt(getattr(sharp, "event_date", None)),
+                archive_book_label(sharp) if sharp is not None else None,
+                getattr(sharp, "outcome_a_label", None),
+                getattr(sharp, "outcome_b_label", None),
+                getattr(sharp, "true_prob_a", None),
+                getattr(sharp, "true_prob_b", None),
+                getattr(sharp, "true_prob_draw", None),
+                getattr(blend, "model_prob_a", None),
+                getattr(blend, "model_prob_b", None),
+                getattr(blend, "model_prob_draw", None),
+                getattr(blend, "true_prob_a", None),
+                getattr(blend, "effective_sharp_weight", None),
+                getattr(blend, "model_sources", None),
+                json.dumps(per_model, sort_keys=True) if per_model else None,
+            ))
+        if not rows:
+            return 0
+        with _get_connection() as conn:
+            conn.executemany(
+                """INSERT OR IGNORE INTO archived_model_forecasts
+                   (session_id, fetched_at, sector, event_id, event_date, book,
+                    outcome_a_label, outcome_b_label, sharp_prob_a, sharp_prob_b,
+                    sharp_prob_draw, model_prob_a, model_prob_b, model_prob_draw,
+                    blended_prob_a, effective_sharp_weight, model_sources, per_model)
+                   VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                rows,
+            )
+        return len(rows)
 
     def close_session(
         self,

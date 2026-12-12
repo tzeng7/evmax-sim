@@ -1070,6 +1070,19 @@ class AgentCoordinator:
                 sector,
                 list(sr.get("sharp_odds", [])) + list(sr.get("prop_anchor_odds", [])),
             )
+            # The models' own probability per game, for the model-information
+            # report (does the models' disagreement with Pinnacle predict
+            # results / line moves?). Archive-only; a failure never costs the
+            # scan.
+            try:
+                self._archiver.archive_model_forecasts(
+                    correlation_id,
+                    sector,
+                    sr.get("blended_predictions") or {},
+                    list(sr.get("sharp_odds", [])),
+                )
+            except Exception as exc:  # noqa: BLE001
+                self.log.warning("model_forecast_archive_failed", sector=sector, error=str(exc))
         self._archiver.close_session(
             correlation_id,
             int(result.cycle_duration_s * 1000),

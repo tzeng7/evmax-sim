@@ -38,6 +38,10 @@ from evmax.models.market import PredictionMarket
 from evmax.models.odds import SharpOdds
 
 
+def _round_opt(x: Optional[float], nd: int = 5) -> Optional[float]:
+    return None if x is None else round(x, nd)
+
+
 @dataclass
 class BlendedPrediction:
     event_id: str
@@ -67,6 +71,15 @@ class BlendedPrediction:
     # missed instead of double-counting news sharp has already priced. Defaults
     # to 1.0 (sharp-only → model share 0 → those layers are suppressed).
     effective_sharp_weight: float = 1.0
+    # The models' own probability (confidence-weighted model average after the
+    # per-sector calibration curve, BEFORE any sharp blending, disagreement
+    # ramp or FLB re-blend). None when no model fired. Archived per game by
+    # the scan (archiver.archive_model_forecasts) so the model-information
+    # report can test whether the models' disagreement with Pinnacle carries
+    # information Pinnacle lacks (evmax/agents/cleanup/model_information.py).
+    model_prob_a: Optional[float] = None
+    model_prob_b: Optional[float] = None
+    model_prob_draw: Optional[float] = None
 
 
 class EnsembleModelAgent(Agent):
@@ -692,6 +705,7 @@ class EnsembleModelAgent(Agent):
         # value in the mixed branch below. Persisted on BlendedPrediction so the
         # downstream adjustment layers can scale to the model's share.
         effective_sharp_weight = 1.0
+        model_side: tuple[Optional[float], Optional[float], Optional[float]] = (None, None, None)
 
         if not has_models:
             # No models — just use sharp directly
@@ -711,6 +725,7 @@ class EnsembleModelAgent(Agent):
             prob_a, prob_b, prob_draw = self._apply_sector_calibration(
                 sector, prob_a, prob_b, prob_draw,
             )
+            model_side = (prob_a, prob_b, prob_draw)
         else:
             # Blend: true sharp_weight fraction from Pinnacle, rest from models
             total_mw = sum(c[0] for c in model_contribs)
@@ -725,6 +740,7 @@ class EnsembleModelAgent(Agent):
             model_a, model_b, model_draw_val = self._apply_sector_calibration(
                 sector, model_a, model_b, model_draw_val,
             )
+            model_side = (model_a, model_b, model_draw_val)
 
             # Defer to sharp when the stat blend visibly disagrees with it —
             # walk-forward showed sharp wins 41.6% vs stat 30.6% on argmax
@@ -795,4 +811,7 @@ class EnsembleModelAgent(Agent):
                 "missing": missing,
             },
             effective_sharp_weight=round(effective_sharp_weight, 4),
+            model_prob_a=_round_opt(model_side[0]),
+            model_prob_b=_round_opt(model_side[1]),
+            model_prob_draw=_round_opt(model_side[2]),
         )
