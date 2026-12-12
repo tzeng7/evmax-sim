@@ -28,8 +28,9 @@ _COMMON = dict(base_kelly=0.5, max_kelly=0.05, bankroll=1000.0, min_ev=0.02, min
 
 
 def test_live_edge_survives_is_live_with_stake():
-    # Fair 0.60 vs a 0.50 ask → ~20% edge, well above threshold.
-    rc = recompute_at_price(blended_prob=0.60, price=0.50, **_COMMON)
+    # Fair 0.60 vs a 0.56 ask → ~4% EV net of fee, above threshold and inside
+    # the oversized-gap cap (a 0.50 ask would be capped: tests/test_gap_cap.py).
+    rc = recompute_at_price(blended_prob=0.60, price=0.56, **_COMMON)
     assert rc["is_live"] is True
     assert rc["ev"] > 0.02
     assert rc["stake"] > 0
