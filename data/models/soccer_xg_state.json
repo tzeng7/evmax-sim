@@ -7347,6 +7347,16 @@
     "sevilla": {
       "matches": [
         {
+          "date": "2026-12-11",
+          "goals_for": 0,
+          "goals_against": 0,
+          "sot": 3,
+          "shots": 9,
+          "xg": 1.08,
+          "xga": 0.96,
+          "is_home": false
+        },
+        {
           "date": "2026-12-07",
           "goals_for": 6,
           "goals_against": 1,
@@ -7534,16 +7544,6 @@
           "shots": 21,
           "xg": 2.25,
           "xga": 1.65,
-          "is_home": true
-        },
-        {
-          "date": "2026-05-04",
-          "goals_for": 1,
-          "goals_against": 0,
-          "sot": 5,
-          "shots": 19,
-          "xg": 1.92,
-          "xga": 0.18,
           "is_home": true
         }
       ]
@@ -7959,6 +7959,16 @@
     "elche": {
       "matches": [
         {
+          "date": "2026-12-11",
+          "goals_for": 0,
+          "goals_against": 0,
+          "sot": 2,
+          "shots": 14,
+          "xg": 0.96,
+          "xga": 1.08,
+          "is_home": true
+        },
+        {
           "date": "2026-12-06",
           "goals_for": 0,
           "goals_against": 2,
@@ -8147,16 +8157,6 @@
           "xg": 1.83,
           "xga": 1.44,
           "is_home": true
-        },
-        {
-          "date": "2026-05-03",
-          "goals_for": 1,
-          "goals_against": 3,
-          "sot": 4,
-          "shots": 15,
-          "xg": 1.53,
-          "xga": 1.26,
-          "is_home": false
         }
       ]
     },
@@ -12705,6 +12705,16 @@
     "hamburg": {
       "matches": [
         {
+          "date": "2026-12-11",
+          "goals_for": 1,
+          "goals_against": 3,
+          "sot": 7,
+          "shots": 15,
+          "xg": 2.34,
+          "xga": 1.05,
+          "is_home": true
+        },
+        {
           "date": "2026-12-05",
           "goals_for": 2,
           "goals_against": 1,
@@ -12893,16 +12903,6 @@
           "xg": 1.62,
           "xga": 1.35,
           "is_home": true
-        },
-        {
-          "date": "2026-03-21",
-          "goals_for": 2,
-          "goals_against": 3,
-          "sot": 4,
-          "shots": 4,
-          "xg": 1.2,
-          "xga": 2.88,
-          "is_home": false
         }
       ]
     },
@@ -13156,6 +13156,16 @@
     },
     "schalke 04": {
       "matches": [
+        {
+          "date": "2026-12-11",
+          "goals_for": 3,
+          "goals_against": 1,
+          "sot": 3,
+          "shots": 8,
+          "xg": 1.05,
+          "xga": 2.34,
+          "is_home": false
+        },
         {
           "date": "2026-12-06",
           "goals_for": 0,
@@ -16545,6 +16555,16 @@
     "udinese": {
       "matches": [
         {
+          "date": "2026-12-11",
+          "goals_for": 2,
+          "goals_against": 3,
+          "sot": 5,
+          "shots": 19,
+          "xg": 1.92,
+          "xga": 3.54,
+          "is_home": true
+        },
+        {
           "date": "2026-12-06",
           "goals_for": 0,
           "goals_against": 4,
@@ -16733,16 +16753,6 @@
           "xg": 2.37,
           "xga": 1.74,
           "is_home": false
-        },
-        {
-          "date": "2026-04-18",
-          "goals_for": 0,
-          "goals_against": 1,
-          "sot": 3,
-          "shots": 16,
-          "xg": 1.29,
-          "xga": 0.57,
-          "is_home": true
         }
       ]
     },
@@ -17504,6 +17514,16 @@
     },
     "frosinone": {
       "matches": [
+        {
+          "date": "2026-12-11",
+          "goals_for": 3,
+          "goals_against": 2,
+          "sot": 11,
+          "shots": 19,
+          "xg": 3.54,
+          "xga": 1.92,
+          "is_home": false
+        },
         {
           "date": "2026-12-05",
           "goals_for": 4,
@@ -19221,6 +19241,16 @@
     "toulouse": {
       "matches": [
         {
+          "date": "2026-12-11",
+          "goals_for": 1,
+          "goals_against": 1,
+          "sot": 5,
+          "shots": 16,
+          "xg": 1.83,
+          "xga": 1.11,
+          "is_home": false
+        },
+        {
           "date": "2026-12-04",
           "goals_for": 0,
           "goals_against": 2,
@@ -19409,16 +19439,6 @@
           "xg": 0.42,
           "xga": 2.4,
           "is_home": false
-        },
-        {
-          "date": "2026-03-21",
-          "goals_for": 1,
-          "goals_against": 0,
-          "sot": 4,
-          "shots": 12,
-          "xg": 1.44,
-          "xga": 0.75,
-          "is_home": true
         }
       ]
     },
@@ -19833,6 +19853,16 @@
     "auxerre": {
       "matches": [
         {
+          "date": "2026-12-11",
+          "goals_for": 1,
+          "goals_against": 1,
+          "sot": 3,
+          "shots": 10,
+          "xg": 1.11,
+          "xga": 1.83,
+          "is_home": true
+        },
+        {
           "date": "2026-12-05",
           "goals_for": 1,
           "goals_against": 1,
@@ -20021,16 +20051,6 @@
           "xg": 0.15,
           "xga": 1.47,
           "is_home": true
-        },
-        {
-          "date": "2026-04-05",
-          "goals_for": 1,
-          "goals_against": 1,
-          "sot": 2,
-          "shots": 12,
-          "xg": 0.9,
-          "xga": 1.11,
-          "is_home": false
         }
       ]
     },
@@ -50691,6 +50711,16 @@
     "wrexham": {
       "matches": [
         {
+          "date": "2026-12-11",
+          "goals_for": 0,
+          "goals_against": 1,
+          "sot": 3,
+          "shots": 13,
+          "xg": 1.2,
+          "xga": 0.96,
+          "is_home": false
+        },
+        {
           "date": "2026-12-08",
           "goals_for": 2,
           "goals_against": 0,
@@ -50879,16 +50909,6 @@
           "xg": 0.9,
           "xga": 1.92,
           "is_home": true
-        },
-        {
-          "date": "2026-08-17",
-          "goals_for": 1,
-          "goals_against": 1,
-          "sot": 8,
-          "shots": 18,
-          "xg": 2.7,
-          "xga": 1.14,
-          "is_home": false
         }
       ]
     },
@@ -54159,6 +54179,16 @@
     "bolton wanderers": {
       "matches": [
         {
+          "date": "2026-12-11",
+          "goals_for": 1,
+          "goals_against": 0,
+          "sot": 3,
+          "shots": 5,
+          "xg": 0.96,
+          "xga": 1.2,
+          "is_home": true
+        },
+        {
           "date": "2026-12-08",
           "goals_for": 2,
           "goals_against": 1,
@@ -54347,16 +54377,6 @@
           "xg": 0.06,
           "xga": 2.94,
           "is_home": false
-        },
-        {
-          "date": "2026-08-15",
-          "goals_for": 2,
-          "goals_against": 1,
-          "sot": 6,
-          "shots": 15,
-          "xg": 2.07,
-          "xga": 1.11,
-          "is_home": true
         }
       ]
     },
