@@ -35,8 +35,12 @@ Cadence groups (``run_integrity(weekly=...)``):
                    format — all looked like an off-season); plus an ABSOLUTE
                    zero-match streak (matched 0 on each of the last 3 scan days
                    that fetched anything — no baseline needed, the UFC
-                   short-title break). Reads the ``scan_sector_stats`` ledger
-                   written by ``logger.log_scan_stats``
+                   short-title break). Same-day rules are silent when
+                   Pinnacle posted 0 game records today; the ratio rule also
+                   when Pinnacle's supply is under half its baseline (a late
+                   game-day scan; see ``_match_rate_issues``). Reads the
+                   ``scan_sector_stats`` ledger written by
+                   ``logger.log_scan_stats``
   fetch_errors   — scans today that ran on a PARTIAL Kalshi fetch: whole
                    series dropped by a fetch error (the 2026-11-20 429 storm
                    silently dropped the live NCAAB moneyline series), or an
