@@ -111,13 +111,19 @@ def recompute_at_price(
     from evmax.ev.sizing import SizingConfig, size_position
     from evmax.settings import get_settings
 
+    from evmax.ev.gap_cap import exceeds_gap_cap
+
     if price is None or not (0 < price < 0.99):
-        return {"ev": None, "is_live": False, "kelly_fraction": 0.0, "stake": 0.0}
+        return {"ev": None, "is_live": False, "kelly_fraction": 0.0, "stake": 0.0,
+                "gap_capped": False}
 
     eff_price = effective_price(price, venue)
     ev, _ = calculate_ev(eff_price, blended_prob)
     threshold = tiered_min_ev(blended_prob, min_ev=min_ev, min_prob=min_prob)
-    is_live = ev >= threshold and blended_prob >= min_prob
+    # A live price more than GAP_CAP_PP below our probability is the venue
+    # being right, not an edge (evmax/ev/gap_cap.py): never staked at pick.
+    gap_capped = exceeds_gap_cap(blended_prob, price, venue)
+    is_live = ev >= threshold and blended_prob >= min_prob and not gap_capped
     kelly_fraction = 0.0
     if is_live:
         # Route through the shared sizing entry point so the pruner re-sizes a
@@ -140,6 +146,7 @@ def recompute_at_price(
         "is_live": is_live,
         "kelly_fraction": kelly_fraction,
         "stake": bankroll * kelly_fraction,
+        "gap_capped": gap_capped,
     }
 
 
@@ -402,6 +409,7 @@ async def reprice_rows(
             "live_ev_real": rc["ev"],
             "event_start": event_start,
             "is_live": rc["is_live"],
+            "gap_capped": rc.get("gap_capped", False),
             "kelly_fraction_used": rc["kelly_fraction"],
             "stake": rc["stake"],
             "live_effective": live,

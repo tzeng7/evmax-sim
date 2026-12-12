@@ -207,7 +207,9 @@ class TestEVGapAgent:
     @pytest.mark.asyncio
     async def test_finds_positive_ev(self):
         agent = EVGapAgent()
-        market = make_market(yes_price=0.45, yes_team="lakers")
+        # A within-cap edge (~3pp net of fee). A 0.45 ask vs 0.58 would be an
+        # oversized gap, demoted by evmax/ev/gap_cap.py (tests/test_gap_cap.py).
+        market = make_market(yes_price=0.53, yes_team="lakers")
         sharp = make_sharp(prob_a=0.58, team_a="lakers")
 
         # Bypass matching engine — inject pre-matched data

@@ -190,7 +190,8 @@ class TestNbaGameCycle:
             team_home="Los Angeles Lakers",
             team_away="Golden State Warriors",
             yes_team="Los Angeles Lakers",
-            yes_price=0.45,
+            # Within the oversized-gap cap (evmax/ev/gap_cap.py): ~5pp net.
+            yes_price=0.48,
         ),
     ]
 
@@ -252,7 +253,7 @@ class TestNbaGameCycle:
 
         gap = result.ev_gaps[0]
         assert gap.sector == "nba"
-        assert gap.ev_pct > 0.05  # ~22% EV from 0.45 vs 0.55
+        assert gap.ev_pct > 0.05  # ~10% EV from 0.48 vs 0.55 (net of fee)
         assert gap.blended_true_prob >= 0.50
         assert gap.kelly_fraction > 0
 
@@ -951,7 +952,8 @@ class TestPolymarketUsVenueCycle:
             team_home="Los Angeles Lakers",
             team_away="Golden State Warriors",
             yes_team="Los Angeles Lakers",
-            yes_price=0.45,
+            # Both venues within the oversized-gap cap (evmax/ev/gap_cap.py).
+            yes_price=0.48,
         ),
     ]
 
@@ -962,7 +964,7 @@ class TestPolymarketUsVenueCycle:
             team_home="Los Angeles Lakers",
             team_away="Golden State Warriors",
             yes_team="Los Angeles Lakers",
-            yes_price=0.44,
+            yes_price=0.485,
             source=MarketSource.polymarket_us,
         ),
     ]

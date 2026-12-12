@@ -58,6 +58,7 @@ from evmax.models_ml.total_distribution import (
     total_rung_is_exact,
 )
 from evmax.ev.devig import derive_advance_prob
+from evmax.ev.gap_cap import GAP_CAP_TOKEN, apply_gap_cap
 from evmax.settings import get_settings
 
 ADVANCE_SUFFIX = "::advance"
@@ -323,6 +324,9 @@ _NON_MODEL_TOKENS = frozenset({
     # maker_pilot = sized by the maker-only pilot lane (evmax/ev/maker_pilot.py).
     # An execution/sizing tag, not a model.
     "maker_pilot",
+    # gap_cap = oversized venue-vs-probability gap (evmax/ev/gap_cap.py).
+    # A demotion tag, not a model.
+    "gap_cap",
 })
 
 # How much of the possession-sim cover probability to mix into the market-anchored
@@ -401,6 +405,10 @@ def has_full_blend(
     # A row anchored on our own model (no sharp line existed) is a measurement,
     # never a play: see evmax/agents/models/model_anchor.py.
     if "model_anchor" in contributing or "soft_anchor" in contributing:
+        return False
+
+    # Oversized gap vs the venue price (evmax/ev/gap_cap.py): never a play.
+    if GAP_CAP_TOKEN in contributing:
         return False
 
     required = REQUIRED_BLEND_MODELS.get(sec)
@@ -733,6 +741,13 @@ class EVGapAgent(Agent):
             )
             if gap is not None:
                 gaps.append(gap)
+
+        # Oversized-gap cap (evmax/ev/gap_cap.py): a price more than
+        # GAP_CAP_PP below our probability is the venue being right, not an
+        # edge. Tagged + demoted to shadow; still logged for measurement.
+        n_capped = apply_gap_cap(gaps, self._settings.fees_in_pricing)
+        if n_capped:
+            self.log.info("ev_gaps_gap_capped", sector=sector, count=n_capped)
 
         gaps.sort(key=lambda g: g.ev_pct, reverse=True)
 
