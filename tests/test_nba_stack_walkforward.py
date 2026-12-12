@@ -293,3 +293,12 @@ def test_frozen_sim_seed_restores_date():
     with nsw.frozen_sim_seed():
         assert psa.date.today() == date(2000, 1, 1)
     assert psa.date is original
+
+
+def test_current_season_2627_is_walkable():
+    # The 2026-27 season can be scored: opening night and its ESPN months exist.
+    from evmax.backtest.engine import WALKFORWARD_MONTHS
+
+    assert nsw.SEASON_START["2627"] == date(2026, 10, 20)
+    months = WALKFORWARD_MONTHS["2627"]["nba"]
+    assert months[0] == "202610" and "202704" in months

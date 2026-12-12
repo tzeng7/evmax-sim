@@ -101,6 +101,14 @@ WALKFORWARD_MONTHS: dict[str, dict[str, list[str]]] = {
         "nhl": [f"2025{m:02d}" for m in range(10, 13)] + [f"2026{m:02d}" for m in range(1, 7)],
         "nfl": [f"2025{m:02d}" for m in range(9, 13)] + [f"2026{m:02d}" for m in range(1, 3)],
     },
+    # Current season (2026-27). Months past today return no completed games.
+    "2627": {
+        "nba": [f"2026{m:02d}" for m in range(10, 13)] + [f"2027{m:02d}" for m in range(1, 7)],
+        "nhl": [f"2026{m:02d}" for m in range(10, 13)] + [f"2027{m:02d}" for m in range(1, 7)],
+        "ncaab": [f"2026{m:02d}" for m in range(11, 13)] + [f"2027{m:02d}" for m in range(1, 4)],
+        "ncaaw": [f"2026{m:02d}" for m in range(11, 13)] + [f"2027{m:02d}" for m in range(1, 4)],
+        "nfl": [f"2026{m:02d}" for m in range(9, 13)] + [f"2027{m:02d}" for m in range(1, 3)],
+    },
 }
 
 
