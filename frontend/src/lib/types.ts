@@ -72,6 +72,9 @@ export interface ScanGap {
   league_display?: string | null
   kalshi_price: number
   true_prob: number
+  // Devigged sharp line (Pinnacle) before the models are blended in. true_prob
+  // minus this is the models' pull. Absent on rows from earlier scans.
+  sharp_true_prob?: number | null
   ev_pct: number
   kelly_pct: number
   kelly_fraction: number

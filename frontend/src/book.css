@@ -27,7 +27,7 @@
 .book-group-head.bucket-late { color: var(--yellow); }
 /* Column labels, once per list instead of on every row */
 .mkt-head {
-  display: grid; grid-template-columns: minmax(0, 1fr) 64px 76px 132px; gap: 18px;
+  display: grid; grid-template-columns: minmax(0, 1fr) 64px 76px 76px 132px; gap: 18px;
   padding: 0 14px 6px; border-bottom: 1px solid var(--border);
   font-size: 12px; font-weight: 500; color: var(--muted);
 }
@@ -36,7 +36,7 @@
 
 /* One market row */
 .mkt, .order {
-  display: grid; grid-template-columns: minmax(0, 1fr) 64px 76px 132px;
+  display: grid; grid-template-columns: minmax(0, 1fr) 64px 76px 76px 132px;
   align-items: center; gap: 10px 18px;
   padding: 11px 14px; border: 1px solid transparent; border-bottom-color: var(--border-soft);
   border-radius: var(--radius-sm); cursor: pointer;
@@ -57,7 +57,15 @@
 .mkt-l { font: 500 11px/1 var(--sans); color: var(--muted); }
 .mkt .mkt-l { display: none; }
 .mkt-v { font-size: 14px; font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
-.mkt-x { font-size: 10.5px; color: var(--muted); }
+.mkt-x { font-size: 10.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.mkt-x.green { color: var(--green); }
+.mkt-x.red { color: var(--red); }
+/* Phone-only: Pinnacle vs models, since the number columns are hidden there */
+.mkt-src { display: none; margin-top: 3px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.tag-shadow {
+  padding: 0 6px; border: 1px solid currentColor; border-radius: 999px;
+  color: var(--yellow); font-size: 11px; font-weight: 600; line-height: 17px;
+}
 
 /* The action button: price on top, dollars below (Kalshi's Yes/No buttons) */
 .act {
@@ -167,6 +175,7 @@
   .mkt-head { display: none; }
   .mkt { grid-template-columns: minmax(0, 1fr) auto; }
   .mkt .mkt-num { display: none; }
+  .mkt-src { display: block; }
   .order { grid-template-columns: 1fr 1fr 1fr; }
   .order-main { grid-column: 1 / -1; }
   .order-acts { grid-column: 1 / -1; }
