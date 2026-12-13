@@ -899,6 +899,67 @@ def capture_types_for_sector(
     return type_set
 
 
+@app.command("watch-novig")
+def watch_novig(
+    sectors: str = typer.Option(
+        "all", "--sectors", "-s",
+        help="Comma-separated sectors, or 'all' (nfl, nba, ncaab, ncaaw, ncaaf, nhl, "
+             "baseball, wnba — the two-way team sports Novig is wired for).",
+    ),
+    budget: int = typer.Option(
+        300, "--budget", "-b",
+        help="Most order books to fetch per sweep. Novig's public book route allows "
+             "~2 requests/second, so 300 books take about 2.5 minutes.",
+    ),
+    interval: int = typer.Option(
+        300, "--interval", "-i",
+        help="Seconds to sleep between sweeps (default 5 min).",
+    ),
+    once: bool = typer.Option(False, "--once", help="Run one sweep and exit."),
+    no_archive: bool = typer.Option(
+        False, "--no-archive", help="Update the scan's price store only; write nothing to archive.db.",
+    ),
+) -> None:
+    """Capture Novig prices for the scan, the archive and Novig CLV.
+
+    Novig's order books are public (no account) but limited to ~2 requests per
+    second, so this runs in the background instead of inside a scan. Each sweep
+    selects moneylines and the spread/total rungs Pinnacle also posts, refreshes
+    each one on a schedule that tightens toward the start (5 min inside 2 h, 15 min
+    inside 24 h, hourly beyond), writes the prices to the store the scan reads
+    (data/novig/), and archives every snapshot to archive.db under its
+    ``novig:...`` id. The near-start refreshes are the Novig close for CLV.
+
+    Read-only toward Novig: no account, no orders.
+    """
+    import asyncio
+    import time
+
+    from evmax.agents.cleanup.novig_watch import default_sectors, run_sweep
+
+    chosen = default_sectors() if sectors.strip().lower() == "all" else [
+        s.strip().lower() for s in sectors.split(",") if s.strip()
+    ]
+    while True:
+        t0 = time.monotonic()
+        try:
+            stats = asyncio.run(run_sweep(chosen, budget=budget, archive=not no_archive))
+            per = "  ".join(
+                f"{sec} {v.get('priced', 0)}/{v['due']}/{v['selected']}"
+                for sec, v in stats.sectors.items() if v.get("selected")
+            )
+            console.print(
+                f"[dim]{datetime.now():%H:%M:%S}[/dim] novig sweep: {stats.books} books, "
+                f"{stats.priced} priced, {stats.archived} archived "
+                f"({time.monotonic() - t0:.0f}s)  [dim]priced/due/selected: {per or 'none'}[/dim]"
+            )
+        except Exception as e:  # noqa: BLE001 — the loop must survive one bad sweep
+            console.print(f"[yellow]novig sweep failed: {e}[/yellow]")
+        if once:
+            return
+        time.sleep(max(0.0, interval - (time.monotonic() - t0)))
+
+
 def resolve_watch_sectors(sectors: str) -> list[str]:
     """Expand the --sectors option: 'all' → every game sector in SECTOR_SERIES_MAP.
 

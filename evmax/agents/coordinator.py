@@ -42,6 +42,7 @@ import structlog
 from evmax.agents.base import Agent, AgentBus, AgentMessage, AgentRequest, AgentResponse
 from evmax.archiver import DataArchiver
 from evmax.agents.odds.kalshi_agent import KalshiOddsAgent
+from evmax.agents.odds.novig_agent import NovigOddsAgent
 from evmax.agents.odds.polymarket_us_agent import PolymarketUSOddsAgent
 from evmax.agents.odds.sharp_agent import SharpOddsAgent
 from evmax.agents.odds.ev_gap_agent import EVGapAgent, EVGap, zero_live_kelly
@@ -645,6 +646,7 @@ class AgentCoordinator:
         # Odds checker agents
         self.kalshi_agent = KalshiOddsAgent()
         self.polymarket_us_agent = PolymarketUSOddsAgent()
+        self.novig_agent = NovigOddsAgent()
         self.sharp_agent = SharpOddsAgent()
         self.ev_gap_agent = EVGapAgent()
 
@@ -811,7 +813,7 @@ class AgentCoordinator:
 
     def _all_agents(self) -> list[Agent]:
         return [
-            self.kalshi_agent, self.polymarket_us_agent,
+            self.kalshi_agent, self.polymarket_us_agent, self.novig_agent,
             self.sharp_agent, self.ev_gap_agent,
             self.injury_agent, self.standings_agent, self.playoff_agent,
             self.elo_agent, self.form_agent, self.poisson_agent,
@@ -1184,6 +1186,11 @@ class AgentCoordinator:
         fetch_polymarket = get_settings().polymarket_us_enabled
         if fetch_polymarket:
             fetch_tasks.append(self.polymarket_us_agent(req))
+        # Third venue: Novig, read from the watch-novig store (no network).
+        # Appended after Polymarket for the same index-stable unpacking.
+        fetch_novig = get_settings().novig_enabled
+        if fetch_novig:
+            fetch_tasks.append(self.novig_agent(req))
 
         prop_task = None
         if sector.lower() in self._PROP_SECTORS and self._props_enabled(sector):
@@ -1203,6 +1210,9 @@ class AgentCoordinator:
         playoff_resp = fetch_results[_idx]
         _idx += 1
         polymarket_resp = fetch_results[_idx] if fetch_polymarket else None
+        if fetch_polymarket:
+            _idx += 1
+        novig_resp = fetch_results[_idx] if fetch_novig else None
 
         markets: list[PredictionMarket] = (
             kalshi_resp.data if not isinstance(kalshi_resp, Exception) else []
@@ -1222,6 +1232,16 @@ class AgentCoordinator:
                 sector=sector,
                 count=len(polymarket_markets),
             )
+        novig_markets: list[PredictionMarket] = (
+            novig_resp.data
+            if novig_resp is not None and not isinstance(novig_resp, Exception)
+            else []
+        ) or []
+        if novig_markets:
+            markets = markets + novig_markets
+            self.log.info("novig_merged", sector=sector, count=len(novig_markets))
+        elif isinstance(novig_resp, Exception):
+            self.log.error("novig_failed", sector=sector, error=str(novig_resp))
         sharp_odds: list[SharpOdds] = (
             sharp_resp.data if not isinstance(sharp_resp, Exception) else []
         ) or []

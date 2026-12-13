@@ -2682,12 +2682,16 @@ def clv_near_tip_ok(placed: Optional[int], ticker: Optional[str]) -> bool:
 
     Placed bets may (their fill anchors the close; a late fill relaxes the
     window to tipoff). Polymarket US rows may (that venue is only snapshotted
-    in the final ~30 min, so every PolyUS close is near-tip). UNPLACED Kalshi
+    in the final ~30 min, so every PolyUS close is near-tip). Novig rows may:
+    the watch-novig poller fetches PRE-GAME events only and refreshes every
+    5 min inside 2 h of the start, so its last snapshot is never in-play. UNPLACED Kalshi
     rows may not: a scan logged in the last hour otherwise scored against
     (T-30, T) prints, which in tennis — whose scheduled start is an estimate —
     were in-play. Shared by ``backfill_clv`` and the shadow staleness filter.
     """
-    return bool(placed) or bool(ticker and ticker.startswith("polymarket_us:"))
+    return bool(placed) or bool(
+        ticker and ticker.startswith(("polymarket_us:", "novig:"))
+    )
 
 
 def backfill_clv(

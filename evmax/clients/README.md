@@ -20,6 +20,15 @@ The file was originally written for esports but was extended to cover every spor
 - 3-way soccer markets are devigged with `devig_three_way()`
 - Used by: `SharpOddsAgent` (scan pipeline) and `evmax project slate` (standalone projections)
 
+### `novig.py` — `NovigClient`
+- Novig's public catalog + order-book routes (`api.novig.com/v3/public/...`) — no key, no account
+- `get_catalog(sector)` → events + markets; `build_stubs()` turns them into `PredictionMarket`s
+  (moneyline per side, spread YES = home at its handicap, total YES = over)
+- `get_book(market_id)` / `price_stub()` — every order buys one outcome, so YES ask = 1 − best bid on the other
+- The book route allows ~2 req/s, so books are fetched by the `evmax cleanup watch-novig` poller,
+  which writes `data/novig/latest_<sector>.json`; `load_latest()` is what the scan reads
+- Used by: `NovigOddsAgent` (store only, no network), `evmax venues compare`
+
 ### `mlb_statsapi.py` — `MLBStatsClient`
 - Official MLB Stats API (`statsapi.mlb.com`) — free, no credentials
 - `probable_starters(date)` — today's probable starters keyed by **stable team id**

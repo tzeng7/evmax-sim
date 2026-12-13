@@ -74,15 +74,19 @@ class Settings(BaseSettings):
     # UNLESS the venue's master switch is on OR its sector is in the venue's
     # allowlist. Enforced through the shared ``venue_sector_live`` below at the
     # same three sites as PolyUS (coordinator run_cycle, logger.log_gaps,
-    # web/playlist). No market-data CLIENT is wired for either venue yet — both
-    # require an authenticated account (docs.prophetx.co Market Data API,
-    # docs.novig.com), so ``*_enabled`` stays False until a client lands and the
-    # coordinator gates its fetch on it (parity with ``polymarket_us_enabled``).
-    # The firewall, fee models (evmax/fees.py) and MarketSource enum are ready
-    # so that plugging a client in is a bounded change behind these switches.
-    novig_enabled: bool = False       # kill-switch for the (pending) Novig fetch
+    # web/playlist).
+    #
+    # Novig (2026-12-12): read from its PUBLIC catalog/book routes, no account
+    # (evmax/clients/novig.py). The book route allows ~2 req/s, so the
+    # ``evmax cleanup watch-novig`` poller fetches books in the background and
+    # the scan reads its store; a price older than ``novig_max_age_secs`` is
+    # ignored. ``novig_enabled`` gates the scan read (an absent store = []).
+    # ProphetX: every route needs a key (a KYC'd trading account, or a
+    # market-data key ProphetX issues on request), so its client is not wired.
+    novig_enabled: bool = True        # scan reads the watch-novig store
     novig_live: bool = False          # master firewall switch (all sectors)
     novig_live_sectors: str = ""      # per-sector allowlist, e.g. "wnba,tennis"
+    novig_max_age_secs: int = 900     # oldest Novig snapshot a scan may price
     prophetx_enabled: bool = False    # kill-switch for the (pending) ProphetX fetch
     prophetx_live: bool = False       # master firewall switch (all sectors)
     prophetx_live_sectors: str = ""   # per-sector allowlist

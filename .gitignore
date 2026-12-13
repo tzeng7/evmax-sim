@@ -28,6 +28,7 @@ secrets/
 
 # Runtime caches
 data/cache/
+data/novig/
 data/*_cache.json
 
 # Backtest raw data (reproducible via scripts/fetch_*.py)
