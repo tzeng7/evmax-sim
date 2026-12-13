@@ -168588,6 +168588,14 @@
     ],
     "murray state racers": [
       {
+        "date": "2026-12-12",
+        "won": true,
+        "opp": "santa clara",
+        "home": true,
+        "drew": false,
+        "margin": 18.0
+      },
+      {
         "date": "2026-12-09",
         "won": true,
         "opp": "arkansas-pine bluff",
@@ -168738,14 +168746,6 @@
         "home": true,
         "drew": false,
         "margin": -29.0
-      },
-      {
-        "date": "2026-02-07",
-        "won": true,
-        "opp": "southern illinois",
-        "home": false,
-        "drew": false,
-        "margin": 10.0
       }
     ],
     "midway eagles": [
@@ -197320,6 +197320,14 @@
     ],
     "santa clara": [
       {
+        "date": "2026-12-12",
+        "won": false,
+        "opp": "murray state",
+        "home": false,
+        "drew": false,
+        "margin": -18.0
+      },
+      {
         "date": "2026-12-05",
         "won": false,
         "opp": "grand canyon",
@@ -197470,14 +197478,6 @@
         "home": true,
         "drew": false,
         "margin": -8.0
-      },
-      {
-        "date": "2026-02-12",
-        "won": true,
-        "opp": "seattle u redhawks",
-        "home": true,
-        "drew": false,
-        "margin": 12.0
       }
     ],
     "utah tech trailblazers": [
