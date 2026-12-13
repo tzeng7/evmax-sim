@@ -291,3 +291,14 @@ def test_novig_rows_may_take_a_near_tip_close():
     assert clv_near_tip_ok(0, "novig:m-ml:home") is True
     assert clv_near_tip_ok(0, "polymarket_us:slug") is True
     assert clv_near_tip_ok(0, "KXNBAGAME-X") is False
+
+
+@pytest.mark.parametrize("sector", ["ncaab", "ncaaw"])
+@pytest.mark.parametrize("novig_name,canonical", [
+    ("Southeastern Louisiana", "se louisiana"),
+    ("Maryland-Eastern Shore", "maryland eastern shore"),
+])
+def test_novig_college_spellings_resolve(sector, novig_name, canonical):
+    from evmax.matching.engine import MatchingEngine
+
+    assert MatchingEngine().normalizer_for(sector).normalize(novig_name) == canonical
