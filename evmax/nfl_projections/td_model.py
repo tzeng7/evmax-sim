@@ -8,8 +8,8 @@ happen, not from his past TDs:
    A bucket's league TD rate (point-in-time, from games before the cutoff)
    turns a player's touches into expected TDs (xTD).
 2. A player's share of his team's rushing / receiving xTD is recency-weighted
-   and shrunk toward his position's mean share (``player_model`` does the same
-   for targets and carries).
+   and shrunk toward a prior: by default his own carry / target share times his
+   position's xTD-per-usage ratio (``PlayerModelConfig.td_share_prior``).
 3. Team rushing and receiving TDs per game are projected like any other team
    volume (``player_model.VOLUME_STATS``): opponent-adjusted ratings plus the
    game model's projected script.
