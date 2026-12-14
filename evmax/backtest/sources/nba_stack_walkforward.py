@@ -71,6 +71,7 @@ SEASON_START: dict[str, date] = {
     "2324": date(2023, 10, 24),
     "2425": date(2024, 10, 22),
     "2526": date(2025, 10, 21),
+    "2627": date(2026, 10, 20),
 }
 
 # Regular season ends mid-April; the sim has no playoff flag from ESPN's
