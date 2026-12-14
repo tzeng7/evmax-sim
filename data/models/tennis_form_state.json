@@ -918,6 +918,14 @@
         "tourney_level": "M"
       },
       {
+        "date": "2025-04-14",
+        "won": false,
+        "opp_rank": 148,
+        "surface": "clay",
+        "minutes": 96,
+        "tourney_level": "C"
+      },
+      {
         "date": "2025-04-23",
         "won": false,
         "opp_rank": 76,
@@ -5198,6 +5206,14 @@
         "surface": "hard",
         "minutes": 92,
         "tourney_level": "M"
+      },
+      {
+        "date": "2024-04-08",
+        "won": false,
+        "opp_rank": 368,
+        "surface": "clay",
+        "minutes": 101,
+        "tourney_level": "C"
       },
       {
         "date": "2024-04-22",
@@ -27292,6 +27308,14 @@
         "surface": "hard",
         "minutes": 77,
         "tourney_level": "A"
+      },
+      {
+        "date": "2024-02-19",
+        "won": false,
+        "opp_rank": 207,
+        "surface": "hard",
+        "minutes": 146,
+        "tourney_level": "C"
       },
       {
         "date": "2024-04-01",
@@ -53586,6 +53610,14 @@
         "tourney_level": "M"
       },
       {
+        "date": "2025-03-24",
+        "won": false,
+        "opp_rank": 156,
+        "surface": "clay",
+        "minutes": 59,
+        "tourney_level": "C"
+      },
+      {
         "date": "2025-04-07",
         "won": false,
         "opp_rank": 36,
@@ -53735,6 +53767,14 @@
         "opp_rank": 188,
         "surface": "clay",
         "minutes": 28,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-11-09",
+        "won": false,
+        "opp_rank": 269,
+        "surface": "hard",
+        "minutes": 37,
         "tourney_level": "C"
       }
     ],
@@ -54129,6 +54169,14 @@
         "opp_rank": 233,
         "surface": "clay",
         "minutes": 104,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2025-11-17",
+        "won": false,
+        "opp_rank": 551,
+        "surface": "clay",
+        "minutes": 155,
         "tourney_level": "C"
       },
       {
@@ -57659,6 +57707,14 @@
         "date": "2025-09-29",
         "won": false,
         "opp_rank": 289,
+        "surface": "clay",
+        "minutes": 101,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-03-30",
+        "won": false,
+        "opp_rank": 326,
         "surface": "clay",
         "minutes": 101,
         "tourney_level": "C"
@@ -61986,6 +62042,14 @@
         "tourney_level": "G"
       },
       {
+        "date": "2024-03-18",
+        "won": false,
+        "opp_rank": 421,
+        "surface": "clay",
+        "minutes": 172,
+        "tourney_level": "C"
+      },
+      {
         "date": "2024-07-01",
         "won": false,
         "opp_rank": 159,
@@ -62468,6 +62532,14 @@
         "surface": "clay",
         "minutes": null,
         "tourney_level": "G"
+      },
+      {
+        "date": "2025-07-07",
+        "won": false,
+        "opp_rank": 117,
+        "surface": "clay",
+        "minutes": 106,
+        "tourney_level": "C"
       },
       {
         "date": "2025-07-20",
@@ -67006,6 +67078,22 @@
         "tourney_level": "C"
       },
       {
+        "date": "2024-09-30",
+        "won": false,
+        "opp_rank": 231,
+        "surface": "clay",
+        "minutes": 102,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2024-11-04",
+        "won": false,
+        "opp_rank": 172,
+        "surface": "clay",
+        "minutes": 69,
+        "tourney_level": "C"
+      },
+      {
         "date": "2024-12-30",
         "won": false,
         "opp_rank": 116,
@@ -69286,6 +69374,14 @@
         "tourney_level": "G"
       },
       {
+        "date": "2024-09-30",
+        "won": false,
+        "opp_rank": 231,
+        "surface": "clay",
+        "minutes": 80,
+        "tourney_level": "C"
+      },
+      {
         "date": "2024-10-07",
         "won": false,
         "opp_rank": 375,
@@ -70546,6 +70642,14 @@
         "tourney_level": "C"
       },
       {
+        "date": "2026-01-05",
+        "won": false,
+        "opp_rank": 441,
+        "surface": "hard",
+        "minutes": 105,
+        "tourney_level": "C"
+      },
+      {
         "date": "2026-03-23",
         "won": false,
         "opp_rank": 199,
@@ -71356,6 +71460,14 @@
         "tourney_level": "A"
       },
       {
+        "date": "2025-03-24",
+        "won": false,
+        "opp_rank": 156,
+        "surface": "clay",
+        "minutes": 95,
+        "tourney_level": "C"
+      },
+      {
         "date": "2025-08-04",
         "won": false,
         "opp_rank": 342,
@@ -71393,6 +71505,14 @@
         "opp_rank": 343,
         "surface": "clay",
         "minutes": 104,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-09-21",
+        "won": false,
+        "opp_rank": 355,
+        "surface": "clay",
+        "minutes": 86,
         "tourney_level": "C"
       },
       {
@@ -72648,6 +72768,14 @@
         "tourney_level": "C"
       },
       {
+        "date": "2026-04-06",
+        "won": false,
+        "opp_rank": 361,
+        "surface": "hard",
+        "minutes": 67,
+        "tourney_level": "C"
+      },
+      {
         "date": "2026-11-23",
         "won": false,
         "opp_rank": 143,
@@ -72833,6 +72961,14 @@
         "opp_rank": 204,
         "surface": "hard",
         "minutes": 142,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2025-01-20",
+        "won": false,
+        "opp_rank": 160,
+        "surface": "hard",
+        "minutes": 66,
         "tourney_level": "C"
       },
       {
@@ -75467,6 +75603,14 @@
       },
       {
         "date": "2024-06-24",
+        "won": false,
+        "opp_rank": 281,
+        "surface": "clay",
+        "minutes": 86,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2024-06-24",
         "won": true,
         "opp_rank": 402,
         "surface": "clay",
@@ -75815,6 +75959,14 @@
         "opp_rank": 344,
         "surface": "clay",
         "minutes": 98,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-01-19",
+        "won": false,
+        "opp_rank": 279,
+        "surface": "clay",
+        "minutes": 127,
         "tourney_level": "C"
       },
       {
@@ -76309,6 +76461,22 @@
         "opp_rank": 201,
         "surface": "clay",
         "minutes": 107,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2024-09-30",
+        "won": false,
+        "opp_rank": 231,
+        "surface": "clay",
+        "minutes": 117,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2024-10-07",
+        "won": false,
+        "opp_rank": 231,
+        "surface": "clay",
+        "minutes": 113,
         "tourney_level": "C"
       },
       {
@@ -80608,6 +80776,14 @@
         "tourney_level": "C"
       },
       {
+        "date": "2026-09-21",
+        "won": false,
+        "opp_rank": 355,
+        "surface": "clay",
+        "minutes": 95,
+        "tourney_level": "C"
+      },
+      {
         "date": "2026-10-12",
         "won": false,
         "opp_rank": 174,
@@ -80671,6 +80847,14 @@
         "opp_rank": 422,
         "surface": "hard",
         "minutes": 142,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2025-06-16",
+        "won": false,
+        "opp_rank": 670,
+        "surface": "clay",
+        "minutes": 117,
         "tourney_level": "C"
       },
       {
@@ -82903,6 +83087,14 @@
         "opp_rank": 271,
         "surface": "clay",
         "minutes": 139,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2024-09-23",
+        "won": false,
+        "opp_rank": 250,
+        "surface": "clay",
+        "minutes": 144,
         "tourney_level": "C"
       },
       {
@@ -86262,6 +86454,14 @@
         "tourney_level": "A"
       },
       {
+        "date": "2025-04-14",
+        "won": false,
+        "opp_rank": 148,
+        "surface": "clay",
+        "minutes": 71,
+        "tourney_level": "C"
+      },
+      {
         "date": "2025-04-23",
         "won": false,
         "opp_rank": 21,
@@ -86742,6 +86942,14 @@
         "surface": "hard",
         "minutes": 51,
         "tourney_level": "C"
+      },
+      {
+        "date": "2026-12-07",
+        "won": false,
+        "opp_rank": 310,
+        "surface": "clay",
+        "minutes": 58,
+        "tourney_level": "C"
       }
     ],
     "denis kudla": [
@@ -86828,6 +87036,14 @@
         "surface": "clay",
         "minutes": 111,
         "tourney_level": "A"
+      },
+      {
+        "date": "2024-07-29",
+        "won": false,
+        "opp_rank": 283,
+        "surface": "clay",
+        "minutes": 156,
+        "tourney_level": "C"
       },
       {
         "date": "2024-10-28",
@@ -89166,6 +89382,14 @@
         "tourney_level": "A"
       },
       {
+        "date": "2024-03-11",
+        "won": false,
+        "opp_rank": 200,
+        "surface": "clay",
+        "minutes": 76,
+        "tourney_level": "C"
+      },
+      {
         "date": "2024-04-01",
         "won": false,
         "opp_rank": 63,
@@ -89220,6 +89444,14 @@
         "surface": "hard",
         "minutes": 97,
         "tourney_level": "A"
+      },
+      {
+        "date": "2025-05-19",
+        "won": false,
+        "opp_rank": 485,
+        "surface": "clay",
+        "minutes": 123,
+        "tourney_level": "C"
       },
       {
         "date": "2025-07-21",
@@ -89670,6 +89902,14 @@
         "tourney_level": "A"
       },
       {
+        "date": "2025-04-14",
+        "won": false,
+        "opp_rank": 148,
+        "surface": "clay",
+        "minutes": 157,
+        "tourney_level": "C"
+      },
+      {
         "date": "2025-05-26",
         "won": false,
         "opp_rank": 86,
@@ -89742,6 +89982,14 @@
         "tourney_level": "C"
       },
       {
+        "date": "2026-05-18",
+        "won": false,
+        "opp_rank": 269,
+        "surface": "clay",
+        "minutes": 77,
+        "tourney_level": "C"
+      },
+      {
         "date": "2026-08-03",
         "won": false,
         "opp_rank": 185,
@@ -89771,6 +90019,14 @@
         "opp_rank": 233,
         "surface": "clay",
         "minutes": 188,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-10-05",
+        "won": false,
+        "opp_rank": 181,
+        "surface": "clay",
+        "minutes": 193,
         "tourney_level": "C"
       },
       {
@@ -91391,6 +91647,14 @@
       },
       {
         "date": "2026-03-02",
+        "won": false,
+        "opp_rank": 441,
+        "surface": "clay",
+        "minutes": 156,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-03-02",
         "won": true,
         "opp_rank": 307,
         "surface": "clay",
@@ -91707,6 +91971,14 @@
         "opp_rank": 262,
         "surface": "clay",
         "minutes": 82,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-10-05",
+        "won": false,
+        "opp_rank": 346,
+        "surface": "clay",
+        "minutes": 134,
         "tourney_level": "C"
       },
       {
@@ -92087,6 +92359,14 @@
         "opp_rank": 411,
         "surface": "clay",
         "minutes": 168,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2024-09-30",
+        "won": false,
+        "opp_rank": 231,
+        "surface": "clay",
+        "minutes": null,
         "tourney_level": "C"
       },
       {
@@ -95166,6 +95446,38 @@
         "surface": "hard",
         "minutes": 185,
         "tourney_level": "A"
+      },
+      {
+        "date": "2026-12-09",
+        "won": true,
+        "opp_rank": 150,
+        "surface": "hard",
+        "minutes": 90,
+        "tourney_level": "F"
+      },
+      {
+        "date": "2026-12-09",
+        "won": true,
+        "opp_rank": 169,
+        "surface": "hard",
+        "minutes": 67,
+        "tourney_level": "F"
+      },
+      {
+        "date": "2026-12-09",
+        "won": true,
+        "opp_rank": 142,
+        "surface": "hard",
+        "minutes": 82,
+        "tourney_level": "F"
+      },
+      {
+        "date": "2026-12-09",
+        "won": true,
+        "opp_rank": 139,
+        "surface": "hard",
+        "minutes": 100,
+        "tourney_level": "F"
       }
     ],
     "kei nishikori": [
@@ -96124,6 +96436,14 @@
         "surface": "hard",
         "minutes": 151,
         "tourney_level": "C"
+      },
+      {
+        "date": "2026-12-09",
+        "won": false,
+        "opp_rank": 71,
+        "surface": "hard",
+        "minutes": 90,
+        "tourney_level": "F"
       }
     ],
     "matteo berrettini": [
@@ -97479,6 +97799,14 @@
       },
       {
         "date": "2024-11-04",
+        "won": false,
+        "opp_rank": 172,
+        "surface": "clay",
+        "minutes": 91,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2024-11-04",
         "won": true,
         "opp_rank": 103,
         "surface": "clay",
@@ -97691,6 +98019,14 @@
         "opp_rank": 239,
         "surface": "clay",
         "minutes": 157,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2025-09-29",
+        "won": false,
+        "opp_rank": 122,
+        "surface": "clay",
+        "minutes": 151,
         "tourney_level": "C"
       },
       {
@@ -98015,6 +98351,14 @@
       },
       {
         "date": "2026-10-19",
+        "won": false,
+        "opp_rank": 163,
+        "surface": "clay",
+        "minutes": 89,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-10-19",
         "won": true,
         "opp_rank": 236,
         "surface": "clay",
@@ -98280,6 +98624,14 @@
         "surface": "clay",
         "minutes": 95,
         "tourney_level": "A"
+      },
+      {
+        "date": "2026-03-02",
+        "won": false,
+        "opp_rank": 441,
+        "surface": "clay",
+        "minutes": 112,
+        "tourney_level": "C"
       },
       {
         "date": "2026-03-16",
@@ -100184,6 +100536,14 @@
         "tourney_level": "C"
       },
       {
+        "date": "2025-07-07",
+        "won": false,
+        "opp_rank": 117,
+        "surface": "clay",
+        "minutes": 93,
+        "tourney_level": "C"
+      },
+      {
         "date": "2025-07-21",
         "won": true,
         "opp_rank": 269,
@@ -100272,6 +100632,14 @@
         "tourney_level": "C"
       },
       {
+        "date": "2025-09-08",
+        "won": false,
+        "opp_rank": 419,
+        "surface": "clay",
+        "minutes": 177,
+        "tourney_level": "C"
+      },
+      {
         "date": "2025-09-16",
         "won": true,
         "opp_rank": 538,
@@ -100285,6 +100653,14 @@
         "opp_rank": 424,
         "surface": "clay",
         "minutes": 70,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2025-09-16",
+        "won": false,
+        "opp_rank": 408,
+        "surface": "clay",
+        "minutes": 111,
         "tourney_level": "C"
       },
       {
@@ -100605,6 +100981,30 @@
         "opp_rank": 737,
         "surface": "hard",
         "minutes": 79,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-12-07",
+        "won": true,
+        "opp_rank": 311,
+        "surface": "hard",
+        "minutes": 88,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-12-07",
+        "won": true,
+        "opp_rank": 533,
+        "surface": "hard",
+        "minutes": 75,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-12-07",
+        "won": true,
+        "opp_rank": 576,
+        "surface": "hard",
+        "minutes": 105,
         "tourney_level": "C"
       }
     ],
@@ -101314,6 +101714,14 @@
         "tourney_level": "C"
       },
       {
+        "date": "2026-10-05",
+        "won": false,
+        "opp_rank": 343,
+        "surface": "clay",
+        "minutes": 195,
+        "tourney_level": "C"
+      },
+      {
         "date": "2026-11-09",
         "won": true,
         "opp_rank": 380,
@@ -101626,6 +102034,14 @@
         "tourney_level": "C"
       },
       {
+        "date": "2024-05-20",
+        "won": false,
+        "opp_rank": 293,
+        "surface": "clay",
+        "minutes": 110,
+        "tourney_level": "C"
+      },
+      {
         "date": "2025-09-08",
         "won": false,
         "opp_rank": 386,
@@ -101682,6 +102098,14 @@
         "tourney_level": "A"
       },
       {
+        "date": "2026-07-27",
+        "won": false,
+        "opp_rank": 190,
+        "surface": "clay",
+        "minutes": 99,
+        "tourney_level": "C"
+      },
+      {
         "date": "2026-08-31",
         "won": false,
         "opp_rank": 431,
@@ -101697,6 +102121,14 @@
         "opp_rank": 563,
         "surface": "hard",
         "minutes": 100,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2024-05-20",
+        "won": false,
+        "opp_rank": 293,
+        "surface": "clay",
+        "minutes": 198,
         "tourney_level": "C"
       },
       {
@@ -101785,6 +102217,14 @@
         "opp_rank": 200,
         "surface": "clay",
         "minutes": 89,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-08-03",
+        "won": false,
+        "opp_rank": 184,
+        "surface": "clay",
+        "minutes": 139,
         "tourney_level": "C"
       },
       {
@@ -102400,6 +102840,14 @@
         "tourney_level": "C"
       },
       {
+        "date": "2024-07-15",
+        "won": false,
+        "opp_rank": 278,
+        "surface": "clay",
+        "minutes": 131,
+        "tourney_level": "C"
+      },
+      {
         "date": "2024-07-29",
         "won": false,
         "opp_rank": 18,
@@ -102437,6 +102885,22 @@
         "opp_rank": 434,
         "surface": "hard",
         "minutes": 98,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2025-03-24",
+        "won": false,
+        "opp_rank": 156,
+        "surface": "clay",
+        "minutes": 111,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2025-03-31",
+        "won": false,
+        "opp_rank": 139,
+        "surface": "clay",
+        "minutes": 88,
         "tourney_level": "C"
       },
       {
@@ -103886,6 +104350,14 @@
         "tourney_level": "C"
       },
       {
+        "date": "2026-02-02",
+        "won": false,
+        "opp_rank": 443,
+        "surface": "hard",
+        "minutes": 99,
+        "tourney_level": "C"
+      },
+      {
         "date": "2026-02-23",
         "won": false,
         "opp_rank": 180,
@@ -104684,6 +105156,14 @@
         "tourney_level": "A"
       },
       {
+        "date": "2026-04-13",
+        "won": false,
+        "opp_rank": 307,
+        "surface": "clay",
+        "minutes": 94,
+        "tourney_level": "C"
+      },
+      {
         "date": "2026-04-22",
         "won": false,
         "opp_rank": 84,
@@ -105430,6 +105910,14 @@
         "surface": "hard",
         "minutes": 104,
         "tourney_level": "A"
+      },
+      {
+        "date": "2025-04-14",
+        "won": false,
+        "opp_rank": 148,
+        "surface": "clay",
+        "minutes": null,
+        "tourney_level": "C"
       },
       {
         "date": "2025-09-29",
@@ -110158,6 +110646,14 @@
         "tourney_level": "C"
       },
       {
+        "date": "2025-09-29",
+        "won": false,
+        "opp_rank": 122,
+        "surface": "clay",
+        "minutes": 15,
+        "tourney_level": "C"
+      },
+      {
         "date": "2025-10-13",
         "won": false,
         "opp_rank": 23,
@@ -110417,6 +110913,14 @@
         "opp_rank": 204,
         "surface": "clay",
         "minutes": 128,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2025-07-07",
+        "won": false,
+        "opp_rank": 117,
+        "surface": "clay",
+        "minutes": 148,
         "tourney_level": "C"
       },
       {
@@ -110986,6 +111490,14 @@
         "tourney_level": "A"
       },
       {
+        "date": "2024-09-23",
+        "won": false,
+        "opp_rank": 250,
+        "surface": "clay",
+        "minutes": 82,
+        "tourney_level": "C"
+      },
+      {
         "date": "2024-10-07",
         "won": false,
         "opp_rank": 411,
@@ -111553,6 +112065,14 @@
         "opp_rank": 328,
         "surface": "hard",
         "minutes": 141,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2024-03-18",
+        "won": false,
+        "opp_rank": 421,
+        "surface": "clay",
+        "minutes": 147,
         "tourney_level": "C"
       },
       {
@@ -113068,6 +113588,14 @@
         "surface": "hard",
         "minutes": 80,
         "tourney_level": "D"
+      },
+      {
+        "date": "2026-12-09",
+        "won": false,
+        "opp_rank": 71,
+        "surface": "hard",
+        "minutes": 67,
+        "tourney_level": "F"
       }
     ],
     "andrea collarini": [
@@ -113221,6 +113749,14 @@
         "opp_rank": 309,
         "surface": "clay",
         "minutes": 80,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-01-12",
+        "won": false,
+        "opp_rank": 335,
+        "surface": "clay",
+        "minutes": 159,
         "tourney_level": "C"
       },
       {
@@ -114294,6 +114830,14 @@
         "tourney_level": "C"
       },
       {
+        "date": "2026-11-09",
+        "won": false,
+        "opp_rank": 303,
+        "surface": "hard",
+        "minutes": 94,
+        "tourney_level": "C"
+      },
+      {
         "date": "2026-11-16",
         "won": false,
         "opp_rank": 175,
@@ -114333,6 +114877,14 @@
         "opp_rank": 449,
         "surface": "clay",
         "minutes": 148,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2025-03-31",
+        "won": false,
+        "opp_rank": 589,
+        "surface": "clay",
+        "minutes": 78,
         "tourney_level": "C"
       }
     ],
@@ -114399,6 +114951,14 @@
         "opp_rank": 350,
         "surface": "clay",
         "minutes": 46,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-04-27",
+        "won": false,
+        "opp_rank": 357,
+        "surface": "clay",
+        "minutes": 55,
         "tourney_level": "C"
       },
       {
@@ -118276,6 +118836,14 @@
         "tourney_level": "G"
       },
       {
+        "date": "2026-06-15",
+        "won": false,
+        "opp_rank": 260,
+        "surface": "clay",
+        "minutes": 93,
+        "tourney_level": "C"
+      },
+      {
         "date": "2026-06-21",
         "won": false,
         "opp_rank": 68,
@@ -120112,6 +120680,14 @@
         "tourney_level": "C"
       },
       {
+        "date": "2026-06-29",
+        "won": false,
+        "opp_rank": 147,
+        "surface": "clay",
+        "minutes": 113,
+        "tourney_level": "C"
+      },
+      {
         "date": "2026-07-27",
         "won": false,
         "opp_rank": 160,
@@ -121777,6 +122353,14 @@
       },
       {
         "date": "2026-10-05",
+        "won": false,
+        "opp_rank": 181,
+        "surface": "clay",
+        "minutes": 134,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-10-05",
         "won": true,
         "opp_rank": 209,
         "surface": "clay",
@@ -122132,6 +122716,14 @@
     ],
     "oleksii krutykh": [
       {
+        "date": "2024-03-18",
+        "won": false,
+        "opp_rank": 421,
+        "surface": "clay",
+        "minutes": 152,
+        "tourney_level": "C"
+      },
+      {
         "date": "2026-03-23",
         "won": false,
         "opp_rank": 244,
@@ -122302,6 +122894,14 @@
         "tourney_level": "C"
       },
       {
+        "date": "2024-11-04",
+        "won": false,
+        "opp_rank": 172,
+        "surface": "clay",
+        "minutes": 123,
+        "tourney_level": "C"
+      },
+      {
         "date": "2024-11-18",
         "won": false,
         "opp_rank": 437,
@@ -122436,6 +123036,14 @@
         "surface": "hard",
         "minutes": 88,
         "tourney_level": "D"
+      },
+      {
+        "date": "2026-10-05",
+        "won": false,
+        "opp_rank": 181,
+        "surface": "clay",
+        "minutes": 169,
+        "tourney_level": "C"
       },
       {
         "date": "2026-10-19",
@@ -122905,6 +123513,14 @@
       },
       {
         "date": "2026-04-27",
+        "won": false,
+        "opp_rank": 357,
+        "surface": "clay",
+        "minutes": 150,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-04-27",
         "won": true,
         "opp_rank": 641,
         "surface": "clay",
@@ -123196,11 +123812,147 @@
     ],
     "elmer moller": [
       {
+        "date": "2024-01-08",
+        "won": true,
+        "opp_rank": 285,
+        "surface": "hard",
+        "minutes": 67,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2024-01-08",
+        "won": true,
+        "opp_rank": 715,
+        "surface": "hard",
+        "minutes": 57,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2024-04-08",
+        "won": true,
+        "opp_rank": 290,
+        "surface": "clay",
+        "minutes": 74,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2024-04-08",
+        "won": true,
+        "opp_rank": 118,
+        "surface": "clay",
+        "minutes": 101,
+        "tourney_level": "C"
+      },
+      {
         "date": "2024-04-08",
         "won": false,
         "opp_rank": 420,
         "surface": "clay",
         "minutes": 69,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2024-05-06",
+        "won": true,
+        "opp_rank": 379,
+        "surface": "clay",
+        "minutes": 142,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2024-05-06",
+        "won": true,
+        "opp_rank": 352,
+        "surface": "clay",
+        "minutes": 66,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2024-05-20",
+        "won": true,
+        "opp_rank": 313,
+        "surface": "clay",
+        "minutes": 198,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2024-05-20",
+        "won": true,
+        "opp_rank": 527,
+        "surface": "clay",
+        "minutes": 42,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2024-05-20",
+        "won": true,
+        "opp_rank": 361,
+        "surface": "clay",
+        "minutes": 110,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2024-05-20",
+        "won": true,
+        "opp_rank": 378,
+        "surface": "clay",
+        "minutes": 126,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2024-06-24",
+        "won": true,
+        "opp_rank": 162,
+        "surface": "clay",
+        "minutes": 86,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2024-06-24",
+        "won": true,
+        "opp_rank": 280,
+        "surface": "clay",
+        "minutes": 146,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2024-07-15",
+        "won": true,
+        "opp_rank": 166,
+        "surface": "clay",
+        "minutes": 131,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2024-07-29",
+        "won": true,
+        "opp_rank": 388,
+        "surface": "clay",
+        "minutes": 73,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2024-07-29",
+        "won": true,
+        "opp_rank": 237,
+        "surface": "clay",
+        "minutes": 59,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2024-07-29",
+        "won": true,
+        "opp_rank": 342,
+        "surface": "clay",
+        "minutes": 81,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2024-07-29",
+        "won": true,
+        "opp_rank": 142,
+        "surface": "clay",
+        "minutes": 156,
         "tourney_level": "C"
       },
       {
@@ -123212,11 +123964,139 @@
         "tourney_level": "C"
       },
       {
+        "date": "2024-09-02",
+        "won": true,
+        "opp_rank": 322,
+        "surface": "hard",
+        "minutes": 103,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2024-09-02",
+        "won": true,
+        "opp_rank": 896,
+        "surface": "hard",
+        "minutes": 59,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2024-09-23",
+        "won": true,
+        "opp_rank": 97,
+        "surface": "clay",
+        "minutes": 144,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2024-09-23",
+        "won": true,
+        "opp_rank": 160,
+        "surface": "clay",
+        "minutes": 59,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2024-09-23",
+        "won": true,
+        "opp_rank": 209,
+        "surface": "clay",
+        "minutes": 82,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2024-09-30",
+        "won": true,
+        "opp_rank": 127,
+        "surface": "clay",
+        "minutes": 102,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2024-09-30",
+        "won": true,
+        "opp_rank": 142,
+        "surface": "clay",
+        "minutes": 80,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2024-09-30",
+        "won": true,
+        "opp_rank": 111,
+        "surface": "clay",
+        "minutes": null,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2024-09-30",
+        "won": true,
+        "opp_rank": 427,
+        "surface": "clay",
+        "minutes": 87,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2024-09-30",
+        "won": true,
+        "opp_rank": 134,
+        "surface": "clay",
+        "minutes": 117,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2024-10-07",
+        "won": true,
+        "opp_rank": 134,
+        "surface": "clay",
+        "minutes": 113,
+        "tourney_level": "C"
+      },
+      {
         "date": "2024-10-28",
         "won": false,
         "opp_rank": 244,
         "surface": "clay",
         "minutes": 158,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2024-11-04",
+        "won": true,
+        "opp_rank": 193,
+        "surface": "clay",
+        "minutes": 123,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2024-11-04",
+        "won": true,
+        "opp_rank": 122,
+        "surface": "clay",
+        "minutes": 69,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2024-11-04",
+        "won": true,
+        "opp_rank": 285,
+        "surface": "clay",
+        "minutes": 97,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2024-11-04",
+        "won": true,
+        "opp_rank": 173,
+        "surface": "clay",
+        "minutes": 91,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2024-11-11",
+        "won": true,
+        "opp_rank": 219,
+        "surface": "clay",
+        "minutes": 83,
         "tourney_level": "C"
       },
       {
@@ -123236,12 +124116,36 @@
         "tourney_level": "C"
       },
       {
+        "date": "2025-01-20",
+        "won": true,
+        "opp_rank": 177,
+        "surface": "hard",
+        "minutes": 66,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2025-01-20",
+        "won": true,
+        "opp_rank": 355,
+        "surface": "hard",
+        "minutes": 103,
+        "tourney_level": "C"
+      },
+      {
         "date": "2025-01-31",
         "won": false,
         "opp_rank": 55,
         "surface": "hard",
         "minutes": null,
         "tourney_level": "D"
+      },
+      {
+        "date": "2025-03-17",
+        "won": true,
+        "opp_rank": 434,
+        "surface": "clay",
+        "minutes": 170,
+        "tourney_level": "C"
       },
       {
         "date": "2025-03-17",
@@ -123252,11 +124156,99 @@
         "tourney_level": "C"
       },
       {
+        "date": "2025-03-24",
+        "won": true,
+        "opp_rank": 207,
+        "surface": "clay",
+        "minutes": 111,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2025-03-24",
+        "won": true,
+        "opp_rank": 306,
+        "surface": "clay",
+        "minutes": 67,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2025-03-24",
+        "won": true,
+        "opp_rank": 124,
+        "surface": "clay",
+        "minutes": 95,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2025-03-24",
+        "won": true,
+        "opp_rank": 108,
+        "surface": "clay",
+        "minutes": 59,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2025-03-31",
+        "won": true,
+        "opp_rank": 209,
+        "surface": "clay",
+        "minutes": 88,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2025-03-31",
+        "won": true,
+        "opp_rank": 447,
+        "surface": "clay",
+        "minutes": 85,
+        "tourney_level": "C"
+      },
+      {
         "date": "2025-03-31",
         "won": false,
         "opp_rank": 208,
         "surface": "clay",
         "minutes": 92,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2025-04-14",
+        "won": true,
+        "opp_rank": 62,
+        "surface": "clay",
+        "minutes": 71,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2025-04-14",
+        "won": true,
+        "opp_rank": 292,
+        "surface": "clay",
+        "minutes": 93,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2025-04-14",
+        "won": true,
+        "opp_rank": 167,
+        "surface": "clay",
+        "minutes": null,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2025-04-14",
+        "won": true,
+        "opp_rank": 93,
+        "surface": "clay",
+        "minutes": 157,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2025-04-14",
+        "won": true,
+        "opp_rank": 73,
+        "surface": "clay",
+        "minutes": 96,
         "tourney_level": "C"
       },
       {
@@ -123284,12 +124276,60 @@
         "tourney_level": "G"
       },
       {
+        "date": "2025-07-07",
+        "won": true,
+        "opp_rank": 194,
+        "surface": "clay",
+        "minutes": 148,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2025-07-07",
+        "won": true,
+        "opp_rank": 237,
+        "surface": "clay",
+        "minutes": 126,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2025-07-07",
+        "won": true,
+        "opp_rank": 318,
+        "surface": "clay",
+        "minutes": 82,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2025-07-07",
+        "won": true,
+        "opp_rank": 203,
+        "surface": "clay",
+        "minutes": 93,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2025-07-07",
+        "won": true,
+        "opp_rank": 153,
+        "surface": "clay",
+        "minutes": 106,
+        "tourney_level": "C"
+      },
+      {
         "date": "2025-07-20",
         "won": false,
         "opp_rank": 143,
         "surface": "clay",
         "minutes": 110,
         "tourney_level": "A"
+      },
+      {
+        "date": "2025-08-04",
+        "won": true,
+        "opp_rank": 371,
+        "surface": "clay",
+        "minutes": 92,
+        "tourney_level": "C"
       },
       {
         "date": "2025-08-25",
@@ -123316,11 +124356,83 @@
         "tourney_level": "C"
       },
       {
+        "date": "2025-09-29",
+        "won": true,
+        "opp_rank": 163,
+        "surface": "clay",
+        "minutes": 151,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2025-09-29",
+        "won": true,
+        "opp_rank": 234,
+        "surface": "clay",
+        "minutes": 15,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2025-11-17",
+        "won": true,
+        "opp_rank": 417,
+        "surface": "clay",
+        "minutes": 89,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2025-11-17",
+        "won": true,
+        "opp_rank": 260,
+        "surface": "clay",
+        "minutes": 135,
+        "tourney_level": "C"
+      },
+      {
         "date": "2025-11-17",
         "won": false,
         "opp_rank": 222,
         "surface": "clay",
         "minutes": 76,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2025-11-24",
+        "won": true,
+        "opp_rank": 393,
+        "surface": "clay",
+        "minutes": 76,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2025-11-24",
+        "won": true,
+        "opp_rank": 551,
+        "surface": "clay",
+        "minutes": 100,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2025-11-24",
+        "won": true,
+        "opp_rank": 258,
+        "surface": "clay",
+        "minutes": 160,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2025-11-24",
+        "won": true,
+        "opp_rank": 594,
+        "surface": "clay",
+        "minutes": 91,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2025-11-24",
+        "won": true,
+        "opp_rank": 170,
+        "surface": "clay",
+        "minutes": 83,
         "tourney_level": "C"
       },
       {
@@ -123373,10 +124485,90 @@
       },
       {
         "date": "2026-05-11",
+        "won": true,
+        "opp_rank": 215,
+        "surface": "clay",
+        "minutes": 91,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-05-11",
+        "won": true,
+        "opp_rank": 202,
+        "surface": "clay",
+        "minutes": 98,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-05-11",
+        "won": true,
+        "opp_rank": 235,
+        "surface": "clay",
+        "minutes": 134,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-05-11",
         "won": false,
         "opp_rank": 163,
         "surface": "clay",
         "minutes": 134,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-06-22",
+        "won": true,
+        "opp_rank": 425,
+        "surface": "clay",
+        "minutes": 124,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-06-29",
+        "won": true,
+        "opp_rank": 364,
+        "surface": "clay",
+        "minutes": 113,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-07-27",
+        "won": true,
+        "opp_rank": 348,
+        "surface": "clay",
+        "minutes": 99,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-08-03",
+        "won": true,
+        "opp_rank": 409,
+        "surface": "clay",
+        "minutes": 139,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-08-03",
+        "won": true,
+        "opp_rank": 237,
+        "surface": "clay",
+        "minutes": 127,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-08-03",
+        "won": true,
+        "opp_rank": 573,
+        "surface": "clay",
+        "minutes": 72,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-08-17",
+        "won": true,
+        "opp_rank": 542,
+        "surface": "hard",
+        "minutes": 76,
         "tourney_level": "C"
       },
       {
@@ -123385,6 +124577,38 @@
         "opp_rank": 258,
         "surface": "hard",
         "minutes": 139,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-10-05",
+        "won": true,
+        "opp_rank": 339,
+        "surface": "clay",
+        "minutes": 140,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-10-05",
+        "won": true,
+        "opp_rank": 114,
+        "surface": "clay",
+        "minutes": 134,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-10-05",
+        "won": true,
+        "opp_rank": 235,
+        "surface": "clay",
+        "minutes": 193,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-10-05",
+        "won": true,
+        "opp_rank": 141,
+        "surface": "clay",
+        "minutes": 169,
         "tourney_level": "C"
       },
       {
@@ -123401,6 +124625,38 @@
         "opp_rank": 180,
         "surface": "clay",
         "minutes": 129,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-10-19",
+        "won": true,
+        "opp_rank": 105,
+        "surface": "clay",
+        "minutes": 89,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-10-19",
+        "won": true,
+        "opp_rank": 132,
+        "surface": "clay",
+        "minutes": 139,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-10-19",
+        "won": true,
+        "opp_rank": 200,
+        "surface": "clay",
+        "minutes": 90,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-11-02",
+        "won": true,
+        "opp_rank": 206,
+        "surface": "clay",
+        "minutes": 87,
         "tourney_level": "C"
       },
       {
@@ -123421,10 +124677,58 @@
       },
       {
         "date": "2026-11-16",
+        "won": true,
+        "opp_rank": 200,
+        "surface": "clay",
+        "minutes": 97,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-11-16",
+        "won": true,
+        "opp_rank": 184,
+        "surface": "clay",
+        "minutes": 94,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-11-16",
+        "won": true,
+        "opp_rank": 601,
+        "surface": "clay",
+        "minutes": 80,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-11-16",
         "won": false,
         "opp_rank": 101,
         "surface": "clay",
         "minutes": 71,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-11-23",
+        "won": true,
+        "opp_rank": 350,
+        "surface": "clay",
+        "minutes": 182,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-12-07",
+        "won": true,
+        "opp_rank": 796,
+        "surface": "hard",
+        "minutes": 108,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-12-07",
+        "won": true,
+        "opp_rank": 432,
+        "surface": "hard",
+        "minutes": 67,
         "tourney_level": "C"
       }
     ],
@@ -124020,6 +125324,14 @@
         "surface": "hard",
         "minutes": 97,
         "tourney_level": "C"
+      },
+      {
+        "date": "2026-12-07",
+        "won": true,
+        "opp_rank": 514,
+        "surface": "hard",
+        "minutes": 161,
+        "tourney_level": "C"
       }
     ],
     "philip hjorth": [
@@ -124055,6 +125367,14 @@
         "opp_rank": 171,
         "surface": "hard",
         "minutes": 173,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2025-03-24",
+        "won": false,
+        "opp_rank": 156,
+        "surface": "clay",
+        "minutes": 67,
         "tourney_level": "C"
       },
       {
@@ -124933,6 +126253,14 @@
         "opp_rank": 237,
         "surface": "hard",
         "minutes": 126,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2025-04-14",
+        "won": false,
+        "opp_rank": 148,
+        "surface": "clay",
+        "minutes": 93,
         "tourney_level": "C"
       },
       {
@@ -126243,6 +127571,14 @@
       },
       {
         "date": "2026-11-16",
+        "won": false,
+        "opp_rank": 149,
+        "surface": "clay",
+        "minutes": 94,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-11-16",
         "won": true,
         "opp_rank": 197,
         "surface": "clay",
@@ -126289,6 +127625,14 @@
       }
     ],
     "nerman fatic": [
+      {
+        "date": "2024-03-11",
+        "won": false,
+        "opp_rank": 200,
+        "surface": "clay",
+        "minutes": 156,
+        "tourney_level": "C"
+      },
       {
         "date": "2024-04-08",
         "won": false,
@@ -126383,6 +127727,14 @@
         "opp_rank": 182,
         "surface": "clay",
         "minutes": 76,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-05-11",
+        "won": false,
+        "opp_rank": 153,
+        "surface": "clay",
+        "minutes": 134,
         "tourney_level": "C"
       },
       {
@@ -126484,6 +127836,14 @@
         "tourney_level": "C"
       },
       {
+        "date": "2026-04-27",
+        "won": false,
+        "opp_rank": 357,
+        "surface": "clay",
+        "minutes": 82,
+        "tourney_level": "C"
+      },
+      {
         "date": "2026-05-18",
         "won": false,
         "opp_rank": 239,
@@ -126540,6 +127900,14 @@
         "surface": "clay",
         "minutes": 86,
         "tourney_level": "C"
+      },
+      {
+        "date": "2026-12-07",
+        "won": false,
+        "opp_rank": 198,
+        "surface": "hard",
+        "minutes": 161,
+        "tourney_level": "C"
       }
     ],
     "petr nesterov": [
@@ -126568,6 +127936,14 @@
         "tourney_level": "C"
       },
       {
+        "date": "2026-05-18",
+        "won": false,
+        "opp_rank": 280,
+        "surface": "clay",
+        "minutes": 99,
+        "tourney_level": "C"
+      },
+      {
         "date": "2026-06-08",
         "won": false,
         "opp_rank": 172,
@@ -126591,6 +127967,14 @@
         "opp_rank": 268,
         "surface": "clay",
         "minutes": 121,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-03-16",
+        "won": false,
+        "opp_rank": 344,
+        "surface": "clay",
+        "minutes": 86,
         "tourney_level": "C"
       },
       {
@@ -126681,6 +128065,14 @@
         "opp_rank": 284,
         "surface": "hard",
         "minutes": 65,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-04-06",
+        "won": false,
+        "opp_rank": 282,
+        "surface": "clay",
+        "minutes": 130,
         "tourney_level": "C"
       }
     ],
@@ -127356,6 +128748,14 @@
         "tourney_level": "C"
       },
       {
+        "date": "2026-05-11",
+        "won": false,
+        "opp_rank": 153,
+        "surface": "clay",
+        "minutes": 91,
+        "tourney_level": "C"
+      },
+      {
         "date": "2026-06-29",
         "won": false,
         "opp_rank": 284,
@@ -127695,6 +129095,14 @@
         "opp_rank": 204,
         "surface": "hard",
         "minutes": 174,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-04-27",
+        "won": false,
+        "opp_rank": 357,
+        "surface": "clay",
+        "minutes": 78,
         "tourney_level": "C"
       },
       {
@@ -128284,6 +129692,14 @@
         "tourney_level": "C"
       },
       {
+        "date": "2026-03-02",
+        "won": false,
+        "opp_rank": 441,
+        "surface": "clay",
+        "minutes": 91,
+        "tourney_level": "C"
+      },
+      {
         "date": "2026-03-16",
         "won": true,
         "opp_rank": 211,
@@ -128645,6 +130061,14 @@
       },
       {
         "date": "2026-11-23",
+        "won": false,
+        "opp_rank": 408,
+        "surface": "clay",
+        "minutes": 97,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-11-23",
         "won": true,
         "opp_rank": 386,
         "surface": "clay",
@@ -128750,6 +130174,14 @@
         "tourney_level": "C"
       },
       {
+        "date": "2026-01-12",
+        "won": false,
+        "opp_rank": 335,
+        "surface": "clay",
+        "minutes": 112,
+        "tourney_level": "C"
+      },
+      {
         "date": "2026-03-16",
         "won": false,
         "opp_rank": 173,
@@ -128782,6 +130214,14 @@
         "tourney_level": "C"
       },
       {
+        "date": "2026-05-11",
+        "won": false,
+        "opp_rank": 407,
+        "surface": "clay",
+        "minutes": 95,
+        "tourney_level": "C"
+      },
+      {
         "date": "2026-09-21",
         "won": false,
         "opp_rank": 196,
@@ -128811,6 +130251,14 @@
         "opp_rank": 270,
         "surface": "clay",
         "minutes": 84,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-12-07",
+        "won": false,
+        "opp_rank": 200,
+        "surface": "clay",
+        "minutes": 124,
         "tourney_level": "C"
       }
     ],
@@ -129006,6 +130454,14 @@
         "tourney_level": "C"
       },
       {
+        "date": "2026-03-02",
+        "won": false,
+        "opp_rank": 382,
+        "surface": "hard",
+        "minutes": 142,
+        "tourney_level": "C"
+      },
+      {
         "date": "2026-03-09",
         "won": false,
         "opp_rank": 204,
@@ -129150,6 +130606,14 @@
         "tourney_level": "C"
       },
       {
+        "date": "2026-05-18",
+        "won": false,
+        "opp_rank": 280,
+        "surface": "clay",
+        "minutes": 87,
+        "tourney_level": "C"
+      },
+      {
         "date": "2026-05-25",
         "won": false,
         "opp_rank": 197,
@@ -129269,6 +130733,14 @@
         "opp_rank": 190,
         "surface": "clay",
         "minutes": 128,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-05-18",
+        "won": false,
+        "opp_rank": 280,
+        "surface": "clay",
+        "minutes": 89,
         "tourney_level": "C"
       },
       {
@@ -134430,6 +135902,14 @@
         "tourney_level": "I"
       },
       {
+        "date": "2024-12-27",
+        "won": false,
+        "opp_rank": 54,
+        "surface": "hard",
+        "minutes": 72,
+        "tourney_level": "I"
+      },
+      {
         "date": "2025-01-06",
         "won": false,
         "opp_rank": 7,
@@ -134540,6 +136020,14 @@
         "surface": "clay",
         "minutes": 92,
         "tourney_level": "P"
+      },
+      {
+        "date": "2025-04-14",
+        "won": false,
+        "opp_rank": 73,
+        "surface": "clay",
+        "minutes": 104,
+        "tourney_level": "I"
       },
       {
         "date": "2025-04-22",
@@ -135546,6 +137034,14 @@
         "tourney_level": "D"
       },
       {
+        "date": "2025-04-10",
+        "won": false,
+        "opp_rank": 69,
+        "surface": "hard",
+        "minutes": null,
+        "tourney_level": "D"
+      },
+      {
         "date": "2025-04-14",
         "won": false,
         "opp_rank": 11,
@@ -135666,11 +137162,27 @@
         "tourney_level": "P"
       },
       {
+        "date": "2026-03-04",
+        "won": false,
+        "opp_rank": 50,
+        "surface": "hard",
+        "minutes": 135,
+        "tourney_level": "PM"
+      },
+      {
         "date": "2026-03-17",
         "won": false,
         "opp_rank": 83,
         "surface": "hard",
         "minutes": 85,
+        "tourney_level": "PM"
+      },
+      {
+        "date": "2026-04-21",
+        "won": false,
+        "opp_rank": 50,
+        "surface": "clay",
+        "minutes": 74,
         "tourney_level": "PM"
       },
       {
@@ -136337,6 +137849,14 @@
         "opp_rank": 45,
         "surface": "hard",
         "minutes": 75,
+        "tourney_level": "PM"
+      },
+      {
+        "date": "2025-08-07",
+        "won": false,
+        "opp_rank": 42,
+        "surface": "hard",
+        "minutes": 81,
         "tourney_level": "PM"
       },
       {
@@ -137197,6 +138717,14 @@
         "opp_rank": 107,
         "surface": "hard",
         "minutes": 145,
+        "tourney_level": "G"
+      },
+      {
+        "date": "2024-08-26",
+        "won": false,
+        "opp_rank": 74,
+        "surface": "hard",
+        "minutes": 105,
         "tourney_level": "G"
       },
       {
@@ -140804,6 +142332,14 @@
         "surface": "grass",
         "minutes": 63,
         "tourney_level": "P"
+      },
+      {
+        "date": "2024-07-01",
+        "won": false,
+        "opp_rank": 83,
+        "surface": "grass",
+        "minutes": 67,
+        "tourney_level": "G"
       },
       {
         "date": "2025-01-06",
@@ -145932,6 +147468,14 @@
         "tourney_level": "D"
       },
       {
+        "date": "2025-04-10",
+        "won": false,
+        "opp_rank": 69,
+        "surface": "hard",
+        "minutes": null,
+        "tourney_level": "D"
+      },
+      {
         "date": "2025-04-14",
         "won": true,
         "opp_rank": 76,
@@ -150996,6 +152540,14 @@
         "tourney_level": "P"
       },
       {
+        "date": "2026-06-29",
+        "won": false,
+        "opp_rank": 52,
+        "surface": "grass",
+        "minutes": 77,
+        "tourney_level": "G"
+      },
+      {
         "date": "2026-07-27",
         "won": true,
         "opp_rank": 664,
@@ -151115,6 +152667,14 @@
         "opp_rank": 51,
         "surface": "clay",
         "minutes": 81,
+        "tourney_level": "PM"
+      },
+      {
+        "date": "2025-07-27",
+        "won": false,
+        "opp_rank": 51,
+        "surface": "hard",
+        "minutes": 137,
         "tourney_level": "PM"
       },
       {
@@ -154638,6 +156198,14 @@
         "tourney_level": "O"
       },
       {
+        "date": "2024-08-12",
+        "won": false,
+        "opp_rank": 91,
+        "surface": "hard",
+        "minutes": 170,
+        "tourney_level": "PM"
+      },
+      {
         "date": "2024-08-26",
         "won": false,
         "opp_rank": 2,
@@ -155167,6 +156735,14 @@
         "opp_rank": 57,
         "surface": "grass",
         "minutes": 193,
+        "tourney_level": "G"
+      },
+      {
+        "date": "2024-07-01",
+        "won": false,
+        "opp_rank": 83,
+        "surface": "grass",
+        "minutes": 110,
         "tourney_level": "G"
       },
       {
@@ -158147,6 +159723,14 @@
       },
       {
         "date": "2024-07-22",
+        "won": false,
+        "opp_rank": 57,
+        "surface": "clay",
+        "minutes": 125,
+        "tourney_level": "I"
+      },
+      {
+        "date": "2024-07-22",
         "won": true,
         "opp_rank": 142,
         "surface": "clay",
@@ -158159,14 +159743,6 @@
         "opp_rank": 125,
         "surface": "clay",
         "minutes": 183,
-        "tourney_level": "I"
-      },
-      {
-        "date": "2024-07-22",
-        "won": false,
-        "opp_rank": 57,
-        "surface": "clay",
-        "minutes": 125,
         "tourney_level": "I"
       },
       {
@@ -162002,6 +163578,14 @@
         "tourney_level": "I"
       },
       {
+        "date": "2025-06-30",
+        "won": false,
+        "opp_rank": 62,
+        "surface": "grass",
+        "minutes": 80,
+        "tourney_level": "G"
+      },
+      {
         "date": "2025-07-21",
         "won": false,
         "opp_rank": 97,
@@ -164294,6 +165878,14 @@
         "tourney_level": "G"
       },
       {
+        "date": "2025-07-27",
+        "won": false,
+        "opp_rank": 51,
+        "surface": "hard",
+        "minutes": 96,
+        "tourney_level": "PM"
+      },
+      {
         "date": "2025-08-07",
         "won": true,
         "opp_rank": 267,
@@ -165999,18 +167591,18 @@
       },
       {
         "date": "2025-08-25",
-        "won": true,
-        "opp_rank": 115,
-        "surface": "hard",
-        "minutes": 68,
-        "tourney_level": "G"
-      },
-      {
-        "date": "2025-08-25",
         "won": false,
         "opp_rank": 33,
         "surface": "hard",
         "minutes": 160,
+        "tourney_level": "G"
+      },
+      {
+        "date": "2025-08-25",
+        "won": true,
+        "opp_rank": 115,
+        "surface": "hard",
+        "minutes": 68,
         "tourney_level": "G"
       },
       {
@@ -169912,6 +171504,14 @@
         "tourney_level": "G"
       },
       {
+        "date": "2025-06-30",
+        "won": false,
+        "opp_rank": 62,
+        "surface": "grass",
+        "minutes": 81,
+        "tourney_level": "G"
+      },
+      {
         "date": "2025-07-14",
         "won": true,
         "opp_rank": 111,
@@ -169973,6 +171573,14 @@
         "opp_rank": 102,
         "surface": "hard",
         "minutes": 127,
+        "tourney_level": "PM"
+      },
+      {
+        "date": "2025-09-24",
+        "won": false,
+        "opp_rank": 48,
+        "surface": "hard",
+        "minutes": 94,
         "tourney_level": "PM"
       },
       {
@@ -170189,6 +171797,14 @@
         "opp_rank": 228,
         "surface": "grass",
         "minutes": 145,
+        "tourney_level": "G"
+      },
+      {
+        "date": "2026-06-29",
+        "won": false,
+        "opp_rank": 52,
+        "surface": "grass",
+        "minutes": 124,
         "tourney_level": "G"
       },
       {
@@ -172902,6 +174518,14 @@
         "tourney_level": "I"
       },
       {
+        "date": "2026-01-05",
+        "won": false,
+        "opp_rank": 42,
+        "surface": "hard",
+        "minutes": 133,
+        "tourney_level": "I"
+      },
+      {
         "date": "2026-01-19",
         "won": true,
         "opp_rank": 93,
@@ -175482,6 +177106,14 @@
         "tourney_level": "I"
       },
       {
+        "date": "2025-05-26",
+        "won": false,
+        "opp_rank": 68,
+        "surface": "clay",
+        "minutes": null,
+        "tourney_level": "G"
+      },
+      {
         "date": "2025-06-09",
         "won": false,
         "opp_rank": 15,
@@ -176582,6 +178214,14 @@
         "tourney_level": "PM"
       },
       {
+        "date": "2024-08-19",
+        "won": false,
+        "opp_rank": 80,
+        "surface": "hard",
+        "minutes": 132,
+        "tourney_level": "I"
+      },
+      {
         "date": "2024-08-26",
         "won": false,
         "opp_rank": 3,
@@ -176662,6 +178302,14 @@
         "tourney_level": "P"
       },
       {
+        "date": "2025-04-14",
+        "won": false,
+        "opp_rank": 73,
+        "surface": "clay",
+        "minutes": 82,
+        "tourney_level": "I"
+      },
+      {
         "date": "2025-05-06",
         "won": false,
         "opp_rank": 6,
@@ -176692,6 +178340,14 @@
         "surface": "clay",
         "minutes": 77,
         "tourney_level": "I"
+      },
+      {
+        "date": "2025-10-06",
+        "won": false,
+        "opp_rank": 47,
+        "surface": "hard",
+        "minutes": 82,
+        "tourney_level": "PM"
       },
       {
         "date": "2025-10-13",
@@ -176854,6 +178510,14 @@
         "surface": "clay",
         "minutes": null,
         "tourney_level": "O"
+      },
+      {
+        "date": "2024-08-26",
+        "won": false,
+        "opp_rank": 74,
+        "surface": "hard",
+        "minutes": 64,
+        "tourney_level": "G"
       },
       {
         "date": "2024-10-21",
@@ -178365,18 +180029,18 @@
       },
       {
         "date": "2026-02-23",
-        "won": true,
-        "opp_rank": 59,
-        "surface": "hard",
-        "minutes": 96,
-        "tourney_level": "P"
-      },
-      {
-        "date": "2026-02-23",
         "won": false,
         "opp_rank": 57,
         "surface": "hard",
         "minutes": 178,
+        "tourney_level": "P"
+      },
+      {
+        "date": "2026-02-23",
+        "won": true,
+        "opp_rank": 59,
+        "surface": "hard",
+        "minutes": 96,
         "tourney_level": "P"
       },
       {
@@ -178804,14 +180468,6 @@
         "surface": "grass",
         "minutes": 80,
         "tourney_level": "G"
-      },
-      {
-        "date": "2026-02-01",
-        "won": false,
-        "opp_rank": 281,
-        "surface": "hard",
-        "minutes": 60,
-        "tourney_level": "I"
       }
     ],
     "lulu sun": [
@@ -182273,18 +183929,18 @@
       },
       {
         "date": "2025-01-13",
-        "won": true,
-        "opp_rank": 124,
-        "surface": "hard",
-        "minutes": 152,
-        "tourney_level": "G"
-      },
-      {
-        "date": "2025-01-13",
         "won": false,
         "opp_rank": 26,
         "surface": "hard",
         "minutes": 95,
+        "tourney_level": "G"
+      },
+      {
+        "date": "2025-01-13",
+        "won": true,
+        "opp_rank": 124,
+        "surface": "hard",
+        "minutes": 152,
         "tourney_level": "G"
       },
       {
@@ -182864,14 +184520,6 @@
         "surface": "hard",
         "minutes": 92,
         "tourney_level": "PM"
-      },
-      {
-        "date": "2025-04-14",
-        "won": false,
-        "opp_rank": 376,
-        "surface": "clay",
-        "minutes": 176,
-        "tourney_level": "I"
       },
       {
         "date": "2025-04-22",
@@ -184896,6 +186544,14 @@
         "tourney_level": "G"
       },
       {
+        "date": "2025-09-24",
+        "won": false,
+        "opp_rank": 48,
+        "surface": "hard",
+        "minutes": 67,
+        "tourney_level": "PM"
+      },
+      {
         "date": "2025-10-06",
         "won": false,
         "opp_rank": 9,
@@ -185511,18 +187167,18 @@
       },
       {
         "date": "2024-08-12",
-        "won": false,
-        "opp_rank": 7,
-        "surface": "hard",
-        "minutes": 114,
-        "tourney_level": "PM"
-      },
-      {
-        "date": "2024-08-12",
         "won": true,
         "opp_rank": 38,
         "surface": "hard",
         "minutes": 134,
+        "tourney_level": "PM"
+      },
+      {
+        "date": "2024-08-12",
+        "won": false,
+        "opp_rank": 7,
+        "surface": "hard",
+        "minutes": 114,
         "tourney_level": "PM"
       },
       {
@@ -185671,14 +187327,6 @@
       },
       {
         "date": "2025-01-13",
-        "won": false,
-        "opp_rank": 15,
-        "surface": "hard",
-        "minutes": 117,
-        "tourney_level": "G"
-      },
-      {
-        "date": "2025-01-13",
         "won": true,
         "opp_rank": 57,
         "surface": "hard",
@@ -185691,6 +187339,14 @@
         "opp_rank": 73,
         "surface": "hard",
         "minutes": 95,
+        "tourney_level": "G"
+      },
+      {
+        "date": "2025-01-13",
+        "won": false,
+        "opp_rank": 15,
+        "surface": "hard",
+        "minutes": 117,
         "tourney_level": "G"
       },
       {
@@ -185751,14 +187407,6 @@
       },
       {
         "date": "2025-04-22",
-        "won": false,
-        "opp_rank": 7,
-        "surface": "clay",
-        "minutes": 101,
-        "tourney_level": "PM"
-      },
-      {
-        "date": "2025-04-22",
         "won": true,
         "opp_rank": 69,
         "surface": "clay",
@@ -185766,11 +187414,11 @@
         "tourney_level": "PM"
       },
       {
-        "date": "2025-05-06",
+        "date": "2025-04-22",
         "won": false,
-        "opp_rank": 8,
+        "opp_rank": 7,
         "surface": "clay",
-        "minutes": 89,
+        "minutes": 101,
         "tourney_level": "PM"
       },
       {
@@ -185779,6 +187427,14 @@
         "opp_rank": 54,
         "surface": "clay",
         "minutes": 126,
+        "tourney_level": "PM"
+      },
+      {
+        "date": "2025-05-06",
+        "won": false,
+        "opp_rank": 8,
+        "surface": "clay",
+        "minutes": 89,
         "tourney_level": "PM"
       },
       {
@@ -185903,18 +187559,18 @@
       },
       {
         "date": "2025-09-08",
-        "won": false,
-        "opp_rank": 228,
-        "surface": "hard",
-        "minutes": 98,
-        "tourney_level": "P"
-      },
-      {
-        "date": "2025-09-08",
         "won": true,
         "opp_rank": 148,
         "surface": "hard",
         "minutes": 131,
+        "tourney_level": "P"
+      },
+      {
+        "date": "2025-09-08",
+        "won": false,
+        "opp_rank": 228,
+        "surface": "hard",
+        "minutes": 98,
         "tourney_level": "P"
       },
       {
@@ -186183,18 +187839,18 @@
       },
       {
         "date": "2026-09-30",
-        "won": false,
-        "opp_rank": 34,
-        "surface": "hard",
-        "minutes": 72,
-        "tourney_level": "PM"
-      },
-      {
-        "date": "2026-09-30",
         "won": true,
         "opp_rank": 165,
         "surface": "hard",
         "minutes": 163,
+        "tourney_level": "PM"
+      },
+      {
+        "date": "2026-09-30",
+        "won": false,
+        "opp_rank": 34,
+        "surface": "hard",
+        "minutes": 72,
         "tourney_level": "PM"
       },
       {
@@ -187582,6 +189238,14 @@
         "surface": "hard",
         "minutes": 108,
         "tourney_level": "P"
+      },
+      {
+        "date": "2025-08-07",
+        "won": false,
+        "opp_rank": 42,
+        "surface": "hard",
+        "minutes": 81,
+        "tourney_level": "PM"
       },
       {
         "date": "2025-08-07",
@@ -189238,6 +190902,14 @@
         "surface": "clay",
         "minutes": 101,
         "tourney_level": "P"
+      },
+      {
+        "date": "2024-04-22",
+        "won": false,
+        "opp_rank": 93,
+        "surface": "clay",
+        "minutes": 125,
+        "tourney_level": "PM"
       },
       {
         "date": "2024-05-06",
@@ -191806,6 +193478,14 @@
         "tourney_level": "PM"
       },
       {
+        "date": "2025-04-22",
+        "won": false,
+        "opp_rank": 69,
+        "surface": "clay",
+        "minutes": 72,
+        "tourney_level": "PM"
+      },
+      {
         "date": "2025-05-06",
         "won": false,
         "opp_rank": 53,
@@ -193550,14 +195230,6 @@
         "tourney_level": "I"
       },
       {
-        "date": "2024-05-20",
-        "won": true,
-        "opp_rank": 101,
-        "surface": "clay",
-        "minutes": 88,
-        "tourney_level": "I"
-      },
-      {
         "date": "2024-05-27",
         "won": false,
         "opp_rank": 63,
@@ -193566,27 +195238,11 @@
         "tourney_level": "G"
       },
       {
-        "date": "2025-04-14",
-        "won": true,
-        "opp_rank": 43,
-        "surface": "clay",
-        "minutes": 176,
-        "tourney_level": "I"
-      },
-      {
         "date": "2026-02-01",
         "won": false,
         "opp_rank": 108,
         "surface": "hard",
         "minutes": 120,
-        "tourney_level": "I"
-      },
-      {
-        "date": "2026-02-01",
-        "won": true,
-        "opp_rank": 1311,
-        "surface": "hard",
-        "minutes": 60,
         "tourney_level": "I"
       },
       {
@@ -193599,10 +195255,10 @@
       },
       {
         "date": "2026-05-18",
-        "won": true,
-        "opp_rank": null,
+        "won": false,
+        "opp_rank": 51,
         "surface": "clay",
-        "minutes": 75,
+        "minutes": 131,
         "tourney_level": "I"
       },
       {
@@ -194948,6 +196604,14 @@
         "tourney_level": "PM"
       },
       {
+        "date": "2025-10-13",
+        "won": false,
+        "opp_rank": 40,
+        "surface": "hard",
+        "minutes": 81,
+        "tourney_level": "I"
+      },
+      {
         "date": "2025-10-20",
         "won": true,
         "opp_rank": 129,
@@ -195113,6 +196777,14 @@
         "opp_rank": 67,
         "surface": "grass",
         "minutes": 113,
+        "tourney_level": "I"
+      },
+      {
+        "date": "2026-06-15",
+        "won": false,
+        "opp_rank": 55,
+        "surface": "grass",
+        "minutes": 68,
         "tourney_level": "I"
       },
       {
@@ -196493,6 +198165,14 @@
     "anastasia zakharova": [
       {
         "date": "2024-01-15",
+        "won": false,
+        "opp_rank": 69,
+        "surface": "hard",
+        "minutes": 170,
+        "tourney_level": "G"
+      },
+      {
+        "date": "2024-01-15",
         "won": true,
         "opp_rank": 64,
         "surface": "hard",
@@ -196505,14 +198185,6 @@
         "opp_rank": 109,
         "surface": "hard",
         "minutes": 49,
-        "tourney_level": "G"
-      },
-      {
-        "date": "2024-01-15",
-        "won": false,
-        "opp_rank": 69,
-        "surface": "hard",
-        "minutes": 170,
         "tourney_level": "G"
       },
       {
@@ -197491,18 +199163,18 @@
       },
       {
         "date": "2024-09-25",
-        "won": true,
-        "opp_rank": 403,
-        "surface": "hard",
-        "minutes": 116,
-        "tourney_level": "PM"
-      },
-      {
-        "date": "2024-09-25",
         "won": false,
         "opp_rank": 31,
         "surface": "hard",
         "minutes": 170,
+        "tourney_level": "PM"
+      },
+      {
+        "date": "2024-09-25",
+        "won": true,
+        "opp_rank": 403,
+        "surface": "hard",
+        "minutes": 116,
         "tourney_level": "PM"
       },
       {
@@ -200368,6 +202040,14 @@
         "tourney_level": "P"
       },
       {
+        "date": "2025-06-30",
+        "won": false,
+        "opp_rank": 62,
+        "surface": "grass",
+        "minutes": 70,
+        "tourney_level": "G"
+      },
+      {
         "date": "2025-09-15",
         "won": false,
         "opp_rank": 11,
@@ -201414,14 +203094,6 @@
         "tourney_level": "P"
       },
       {
-        "date": "2024-05-20",
-        "won": false,
-        "opp_rank": 142,
-        "surface": "clay",
-        "minutes": 88,
-        "tourney_level": "I"
-      },
-      {
         "date": "2024-05-27",
         "won": false,
         "opp_rank": 2,
@@ -201656,6 +203328,14 @@
         "surface": "grass",
         "minutes": 129,
         "tourney_level": "G"
+      },
+      {
+        "date": "2026-02-23",
+        "won": false,
+        "opp_rank": 48,
+        "surface": "hard",
+        "minutes": 69,
+        "tourney_level": "P"
       }
     ],
     "alexandra eala": [
@@ -203780,6 +205460,14 @@
         "tourney_level": "PM"
       },
       {
+        "date": "2026-08-13",
+        "won": false,
+        "opp_rank": 90,
+        "surface": "hard",
+        "minutes": 96,
+        "tourney_level": "PM"
+      },
+      {
         "date": "2026-08-23",
         "won": false,
         "opp_rank": 40,
@@ -205451,6 +207139,14 @@
         "opp_rank": 4,
         "surface": "clay",
         "minutes": 66,
+        "tourney_level": "PM"
+      },
+      {
+        "date": "2025-05-06",
+        "won": false,
+        "opp_rank": 72,
+        "surface": "clay",
+        "minutes": 138,
         "tourney_level": "PM"
       },
       {
@@ -207560,6 +209256,14 @@
         "tourney_level": "PM"
       },
       {
+        "date": "2025-05-26",
+        "won": false,
+        "opp_rank": 68,
+        "surface": "clay",
+        "minutes": null,
+        "tourney_level": "G"
+      },
+      {
         "date": "2026-03-30",
         "won": false,
         "opp_rank": 99,
@@ -207624,6 +209328,14 @@
         "surface": "hard",
         "minutes": 73,
         "tourney_level": "P"
+      },
+      {
+        "date": "2025-08-07",
+        "won": false,
+        "opp_rank": 42,
+        "surface": "hard",
+        "minutes": 87,
+        "tourney_level": "PM"
       },
       {
         "date": "2025-08-25",
@@ -208679,14 +210391,6 @@
       },
       {
         "date": "2025-03-05",
-        "won": false,
-        "opp_rank": 83,
-        "surface": "hard",
-        "minutes": 84,
-        "tourney_level": "PM"
-      },
-      {
-        "date": "2025-03-05",
         "won": true,
         "opp_rank": 284,
         "surface": "hard",
@@ -208699,6 +210403,14 @@
         "opp_rank": 19,
         "surface": "hard",
         "minutes": 75,
+        "tourney_level": "PM"
+      },
+      {
+        "date": "2025-03-05",
+        "won": false,
+        "opp_rank": 83,
+        "surface": "hard",
+        "minutes": 84,
         "tourney_level": "PM"
       },
       {
@@ -209058,11 +210770,35 @@
         "tourney_level": "PM"
       },
       {
+        "date": "2024-04-22",
+        "won": true,
+        "opp_rank": 101,
+        "surface": "clay",
+        "minutes": 125,
+        "tourney_level": "PM"
+      },
+      {
         "date": "2024-07-01",
         "won": false,
         "opp_rank": 32,
         "surface": "grass",
         "minutes": 56,
+        "tourney_level": "G"
+      },
+      {
+        "date": "2024-07-01",
+        "won": true,
+        "opp_rank": 6,
+        "surface": "grass",
+        "minutes": 67,
+        "tourney_level": "G"
+      },
+      {
+        "date": "2024-07-01",
+        "won": true,
+        "opp_rank": 64,
+        "surface": "grass",
+        "minutes": 110,
         "tourney_level": "G"
       },
       {
@@ -209074,11 +210810,27 @@
         "tourney_level": "PM"
       },
       {
+        "date": "2024-08-12",
+        "won": true,
+        "opp_rank": 68,
+        "surface": "hard",
+        "minutes": 170,
+        "tourney_level": "PM"
+      },
+      {
         "date": "2024-08-19",
         "won": false,
         "opp_rank": 36,
         "surface": "hard",
         "minutes": 156,
+        "tourney_level": "I"
+      },
+      {
+        "date": "2024-08-19",
+        "won": true,
+        "opp_rank": 66,
+        "surface": "hard",
+        "minutes": 132,
         "tourney_level": "I"
       },
       {
@@ -209090,12 +210842,52 @@
         "tourney_level": "G"
       },
       {
+        "date": "2024-08-26",
+        "won": true,
+        "opp_rank": 98,
+        "surface": "hard",
+        "minutes": 64,
+        "tourney_level": "G"
+      },
+      {
+        "date": "2024-08-26",
+        "won": true,
+        "opp_rank": 33,
+        "surface": "hard",
+        "minutes": 105,
+        "tourney_level": "G"
+      },
+      {
         "date": "2024-09-25",
         "won": false,
         "opp_rank": 46,
         "surface": "hard",
         "minutes": 87,
         "tourney_level": "PM"
+      },
+      {
+        "date": "2024-10-21",
+        "won": true,
+        "opp_rank": 254,
+        "surface": "hard",
+        "minutes": 91,
+        "tourney_level": "I"
+      },
+      {
+        "date": "2024-10-21",
+        "won": true,
+        "opp_rank": 105,
+        "surface": "hard",
+        "minutes": 86,
+        "tourney_level": "I"
+      },
+      {
+        "date": "2024-10-28",
+        "won": true,
+        "opp_rank": 388,
+        "surface": "hard",
+        "minutes": 94,
+        "tourney_level": "I"
       },
       {
         "date": "2024-10-28",
@@ -209114,11 +210906,27 @@
         "tourney_level": "I"
       },
       {
+        "date": "2024-12-27",
+        "won": true,
+        "opp_rank": 32,
+        "surface": "hard",
+        "minutes": 72,
+        "tourney_level": "I"
+      },
+      {
         "date": "2025-01-13",
         "won": false,
         "opp_rank": 1,
         "surface": "hard",
         "minutes": 94,
+        "tourney_level": "G"
+      },
+      {
+        "date": "2025-01-13",
+        "won": true,
+        "opp_rank": 87,
+        "surface": "hard",
+        "minutes": 84,
         "tourney_level": "G"
       },
       {
@@ -209130,6 +210938,14 @@
         "tourney_level": "I"
       },
       {
+        "date": "2025-02-24",
+        "won": true,
+        "opp_rank": 310,
+        "surface": "hard",
+        "minutes": 155,
+        "tourney_level": "P"
+      },
+      {
         "date": "2025-03-05",
         "won": false,
         "opp_rank": 34,
@@ -209138,11 +210954,43 @@
         "tourney_level": "PM"
       },
       {
+        "date": "2025-04-10",
+        "won": true,
+        "opp_rank": 17,
+        "surface": "hard",
+        "minutes": null,
+        "tourney_level": "D"
+      },
+      {
+        "date": "2025-04-10",
+        "won": true,
+        "opp_rank": 33,
+        "surface": "hard",
+        "minutes": null,
+        "tourney_level": "D"
+      },
+      {
         "date": "2025-04-14",
         "won": false,
         "opp_rank": 18,
         "surface": "clay",
         "minutes": 80,
+        "tourney_level": "I"
+      },
+      {
+        "date": "2025-04-14",
+        "won": true,
+        "opp_rank": 67,
+        "surface": "clay",
+        "minutes": 82,
+        "tourney_level": "I"
+      },
+      {
+        "date": "2025-04-14",
+        "won": true,
+        "opp_rank": 82,
+        "surface": "clay",
+        "minutes": 104,
         "tourney_level": "I"
       },
       {
@@ -209154,6 +211002,14 @@
         "tourney_level": "PM"
       },
       {
+        "date": "2025-04-22",
+        "won": true,
+        "opp_rank": 50,
+        "surface": "clay",
+        "minutes": 72,
+        "tourney_level": "PM"
+      },
+      {
         "date": "2025-05-06",
         "won": false,
         "opp_rank": 14,
@@ -209162,9 +211018,49 @@
         "tourney_level": "PM"
       },
       {
+        "date": "2025-05-06",
+        "won": true,
+        "opp_rank": 59,
+        "surface": "clay",
+        "minutes": 138,
+        "tourney_level": "PM"
+      },
+      {
+        "date": "2025-05-19",
+        "won": true,
+        "opp_rank": 267,
+        "surface": "clay",
+        "minutes": 128,
+        "tourney_level": "I"
+      },
+      {
+        "date": "2025-05-19",
+        "won": true,
+        "opp_rank": 160,
+        "surface": "clay",
+        "minutes": 124,
+        "tourney_level": "I"
+      },
+      {
         "date": "2025-05-26",
         "won": false,
         "opp_rank": 70,
+        "surface": "clay",
+        "minutes": null,
+        "tourney_level": "G"
+      },
+      {
+        "date": "2025-05-26",
+        "won": true,
+        "opp_rank": 9,
+        "surface": "clay",
+        "minutes": null,
+        "tourney_level": "G"
+      },
+      {
+        "date": "2025-05-26",
+        "won": true,
+        "opp_rank": 115,
         "surface": "clay",
         "minutes": null,
         "tourney_level": "G"
@@ -209178,6 +211074,30 @@
         "tourney_level": "G"
       },
       {
+        "date": "2025-06-30",
+        "won": true,
+        "opp_rank": 109,
+        "surface": "grass",
+        "minutes": 70,
+        "tourney_level": "G"
+      },
+      {
+        "date": "2025-06-30",
+        "won": true,
+        "opp_rank": 42,
+        "surface": "grass",
+        "minutes": 81,
+        "tourney_level": "G"
+      },
+      {
+        "date": "2025-06-30",
+        "won": true,
+        "opp_rank": 28,
+        "surface": "grass",
+        "minutes": 80,
+        "tourney_level": "G"
+      },
+      {
         "date": "2025-07-27",
         "won": false,
         "opp_rank": 85,
@@ -209186,9 +211106,65 @@
         "tourney_level": "PM"
       },
       {
+        "date": "2025-07-27",
+        "won": true,
+        "opp_rank": 154,
+        "surface": "hard",
+        "minutes": 186,
+        "tourney_level": "PM"
+      },
+      {
+        "date": "2025-07-27",
+        "won": true,
+        "opp_rank": 493,
+        "surface": "hard",
+        "minutes": 137,
+        "tourney_level": "PM"
+      },
+      {
+        "date": "2025-07-27",
+        "won": true,
+        "opp_rank": 110,
+        "surface": "hard",
+        "minutes": 134,
+        "tourney_level": "PM"
+      },
+      {
+        "date": "2025-07-27",
+        "won": true,
+        "opp_rank": 29,
+        "surface": "hard",
+        "minutes": 96,
+        "tourney_level": "PM"
+      },
+      {
         "date": "2025-08-07",
         "won": false,
         "opp_rank": 1,
+        "surface": "hard",
+        "minutes": 81,
+        "tourney_level": "PM"
+      },
+      {
+        "date": "2025-08-07",
+        "won": true,
+        "opp_rank": 644,
+        "surface": "hard",
+        "minutes": 87,
+        "tourney_level": "PM"
+      },
+      {
+        "date": "2025-08-07",
+        "won": true,
+        "opp_rank": 125,
+        "surface": "hard",
+        "minutes": 81,
+        "tourney_level": "PM"
+      },
+      {
+        "date": "2025-08-07",
+        "won": true,
+        "opp_rank": 26,
         "surface": "hard",
         "minutes": 81,
         "tourney_level": "PM"
@@ -209226,6 +211202,22 @@
         "tourney_level": "PM"
       },
       {
+        "date": "2025-09-24",
+        "won": true,
+        "opp_rank": 42,
+        "surface": "hard",
+        "minutes": 67,
+        "tourney_level": "PM"
+      },
+      {
+        "date": "2025-09-24",
+        "won": true,
+        "opp_rank": 31,
+        "surface": "hard",
+        "minutes": 94,
+        "tourney_level": "PM"
+      },
+      {
         "date": "2025-10-06",
         "won": false,
         "opp_rank": 39,
@@ -209234,11 +211226,35 @@
         "tourney_level": "PM"
       },
       {
+        "date": "2025-10-06",
+        "won": true,
+        "opp_rank": 82,
+        "surface": "hard",
+        "minutes": 82,
+        "tourney_level": "PM"
+      },
+      {
         "date": "2025-10-13",
         "won": false,
         "opp_rank": 47,
         "surface": "hard",
         "minutes": 117,
+        "tourney_level": "I"
+      },
+      {
+        "date": "2025-10-13",
+        "won": true,
+        "opp_rank": 95,
+        "surface": "hard",
+        "minutes": 81,
+        "tourney_level": "I"
+      },
+      {
+        "date": "2026-01-05",
+        "won": true,
+        "opp_rank": 4,
+        "surface": "hard",
+        "minutes": 133,
         "tourney_level": "I"
       },
       {
@@ -209274,11 +211290,27 @@
         "tourney_level": "P"
       },
       {
+        "date": "2026-02-23",
+        "won": true,
+        "opp_rank": 281,
+        "surface": "hard",
+        "minutes": 69,
+        "tourney_level": "P"
+      },
+      {
         "date": "2026-03-04",
         "won": false,
         "opp_rank": 14,
         "surface": "hard",
         "minutes": 71,
+        "tourney_level": "PM"
+      },
+      {
+        "date": "2026-03-04",
+        "won": true,
+        "opp_rank": 67,
+        "surface": "hard",
+        "minutes": 135,
         "tourney_level": "PM"
       },
       {
@@ -209290,11 +211322,27 @@
         "tourney_level": "PM"
       },
       {
+        "date": "2026-03-30",
+        "won": true,
+        "opp_rank": 131,
+        "surface": "clay",
+        "minutes": 72,
+        "tourney_level": "I"
+      },
+      {
         "date": "2026-04-21",
         "won": false,
         "opp_rank": 19,
         "surface": "clay",
         "minutes": 122,
+        "tourney_level": "PM"
+      },
+      {
+        "date": "2026-04-21",
+        "won": true,
+        "opp_rank": 69,
+        "surface": "clay",
+        "minutes": 74,
         "tourney_level": "PM"
       },
       {
@@ -209304,6 +211352,22 @@
         "surface": "clay",
         "minutes": 120,
         "tourney_level": "PM"
+      },
+      {
+        "date": "2026-05-18",
+        "won": true,
+        "opp_rank": 200,
+        "surface": "clay",
+        "minutes": 131,
+        "tourney_level": "I"
+      },
+      {
+        "date": "2026-05-18",
+        "won": true,
+        "opp_rank": 335,
+        "surface": "clay",
+        "minutes": 82,
+        "tourney_level": "I"
       },
       {
         "date": "2026-05-25",
@@ -209322,6 +211386,22 @@
         "tourney_level": "I"
       },
       {
+        "date": "2026-06-15",
+        "won": true,
+        "opp_rank": 102,
+        "surface": "grass",
+        "minutes": 68,
+        "tourney_level": "I"
+      },
+      {
+        "date": "2026-06-15",
+        "won": true,
+        "opp_rank": 125,
+        "surface": "grass",
+        "minutes": 87,
+        "tourney_level": "I"
+      },
+      {
         "date": "2026-06-22",
         "won": false,
         "opp_rank": 27,
@@ -209330,11 +211410,35 @@
         "tourney_level": "I"
       },
       {
+        "date": "2026-06-22",
+        "won": true,
+        "opp_rank": 246,
+        "surface": "grass",
+        "minutes": 71,
+        "tourney_level": "I"
+      },
+      {
         "date": "2026-06-29",
         "won": false,
         "opp_rank": 4,
         "surface": "grass",
         "minutes": 52,
+        "tourney_level": "G"
+      },
+      {
+        "date": "2026-06-29",
+        "won": true,
+        "opp_rank": 28,
+        "surface": "grass",
+        "minutes": 77,
+        "tourney_level": "G"
+      },
+      {
+        "date": "2026-06-29",
+        "won": true,
+        "opp_rank": 67,
+        "surface": "grass",
+        "minutes": 124,
         "tourney_level": "G"
       },
       {
@@ -209362,11 +211466,27 @@
         "tourney_level": "PM"
       },
       {
+        "date": "2026-08-02",
+        "won": true,
+        "opp_rank": 352,
+        "surface": "hard",
+        "minutes": 78,
+        "tourney_level": "PM"
+      },
+      {
         "date": "2026-08-13",
         "won": false,
         "opp_rank": 44,
         "surface": "hard",
         "minutes": 135,
+        "tourney_level": "PM"
+      },
+      {
+        "date": "2026-08-13",
+        "won": true,
+        "opp_rank": 76,
+        "surface": "hard",
+        "minutes": 96,
         "tourney_level": "PM"
       },
       {
@@ -209378,11 +211498,27 @@
         "tourney_level": "G"
       },
       {
+        "date": "2026-08-31",
+        "won": true,
+        "opp_rank": 75,
+        "surface": "hard",
+        "minutes": 77,
+        "tourney_level": "G"
+      },
+      {
         "date": "2026-09-22",
         "won": false,
         "opp_rank": 8,
         "surface": "hard",
         "minutes": 100,
+        "tourney_level": "D"
+      },
+      {
+        "date": "2026-09-22",
+        "won": true,
+        "opp_rank": 384,
+        "surface": "hard",
+        "minutes": 62,
         "tourney_level": "D"
       }
     ],
@@ -209550,6 +211686,14 @@
         "surface": "hard",
         "minutes": 74,
         "tourney_level": "PM"
+      },
+      {
+        "date": "2024-10-21",
+        "won": false,
+        "opp_rank": 60,
+        "surface": "hard",
+        "minutes": 86,
+        "tourney_level": "I"
       },
       {
         "date": "2025-01-13",
@@ -212250,6 +214394,14 @@
         "tourney_level": "I"
       },
       {
+        "date": "2025-01-13",
+        "won": false,
+        "opp_rank": 54,
+        "surface": "hard",
+        "minutes": 84,
+        "tourney_level": "G"
+      },
+      {
         "date": "2025-02-03",
         "won": false,
         "opp_rank": 68,
@@ -212579,6 +214731,14 @@
       },
       {
         "date": "2026-09-30",
+        "won": false,
+        "opp_rank": 118,
+        "surface": "hard",
+        "minutes": 91,
+        "tourney_level": "PM"
+      },
+      {
+        "date": "2026-09-30",
         "won": true,
         "opp_rank": 137,
         "surface": "hard",
@@ -212591,14 +214751,6 @@
         "opp_rank": 38,
         "surface": "hard",
         "minutes": 79,
-        "tourney_level": "PM"
-      },
-      {
-        "date": "2026-09-30",
-        "won": false,
-        "opp_rank": 118,
-        "surface": "hard",
-        "minutes": 91,
         "tourney_level": "PM"
       },
       {
@@ -213324,6 +215476,14 @@
         "tourney_level": "I"
       },
       {
+        "date": "2025-02-24",
+        "won": false,
+        "opp_rank": 66,
+        "surface": "hard",
+        "minutes": 155,
+        "tourney_level": "P"
+      },
+      {
         "date": "2025-04-10",
         "won": false,
         "opp_rank": 86,
@@ -213376,6 +215536,14 @@
         "surface": "clay",
         "minutes": 83,
         "tourney_level": "P"
+      },
+      {
+        "date": "2025-07-27",
+        "won": false,
+        "opp_rank": 51,
+        "surface": "hard",
+        "minutes": 186,
+        "tourney_level": "PM"
       }
     ],
     "julia grabher": [
@@ -213452,6 +215620,14 @@
         "tourney_level": "PM"
       },
       {
+        "date": "2025-05-19",
+        "won": false,
+        "opp_rank": 71,
+        "surface": "clay",
+        "minutes": 124,
+        "tourney_level": "I"
+      },
+      {
         "date": "2026-01-05",
         "won": false,
         "opp_rank": 108,
@@ -213524,14 +215700,6 @@
         "surface": "hard",
         "minutes": 51,
         "tourney_level": "G"
-      },
-      {
-        "date": "2026-05-18",
-        "won": false,
-        "opp_rank": 200,
-        "surface": "clay",
-        "minutes": 75,
-        "tourney_level": "I"
       },
       {
         "date": "2026-05-25",
@@ -214199,14 +216367,6 @@
       },
       {
         "date": "2025-09-24",
-        "won": false,
-        "opp_rank": 81,
-        "surface": "hard",
-        "minutes": 72,
-        "tourney_level": "PM"
-      },
-      {
-        "date": "2025-09-24",
         "won": true,
         "opp_rank": 109,
         "surface": "hard",
@@ -214219,6 +216379,14 @@
         "opp_rank": 19,
         "surface": "hard",
         "minutes": 84,
+        "tourney_level": "PM"
+      },
+      {
+        "date": "2025-09-24",
+        "won": false,
+        "opp_rank": 81,
+        "surface": "hard",
+        "minutes": 72,
         "tourney_level": "PM"
       },
       {
@@ -216156,6 +218324,14 @@
         "tourney_level": "PM"
       },
       {
+        "date": "2024-10-28",
+        "won": false,
+        "opp_rank": 56,
+        "surface": "hard",
+        "minutes": 94,
+        "tourney_level": "I"
+      },
+      {
         "date": "2026-01-19",
         "won": false,
         "opp_rank": 26,
@@ -216191,6 +218367,14 @@
       }
     ],
     "han shi": [
+      {
+        "date": "2024-10-21",
+        "won": false,
+        "opp_rank": 60,
+        "surface": "hard",
+        "minutes": 91,
+        "tourney_level": "I"
+      },
       {
         "date": "2026-09-30",
         "won": false,
@@ -216352,6 +218536,14 @@
         "surface": "hard",
         "minutes": 56,
         "tourney_level": "I"
+      },
+      {
+        "date": "2025-07-27",
+        "won": false,
+        "opp_rank": 51,
+        "surface": "hard",
+        "minutes": 134,
+        "tourney_level": "PM"
       },
       {
         "date": "2025-08-07",
@@ -218306,11 +220498,27 @@
         "tourney_level": "C"
       },
       {
+        "date": "2026-10-19",
+        "won": false,
+        "opp_rank": 163,
+        "surface": "clay",
+        "minutes": 90,
+        "tourney_level": "C"
+      },
+      {
         "date": "2026-11-09",
         "won": false,
         "opp_rank": 131,
         "surface": "clay",
         "minutes": 151,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-11-16",
+        "won": false,
+        "opp_rank": 149,
+        "surface": "clay",
+        "minutes": 97,
         "tourney_level": "C"
       }
     ],
@@ -218387,6 +220595,14 @@
         "opp_rank": 248,
         "surface": "clay",
         "minutes": 171,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2024-05-20",
+        "won": false,
+        "opp_rank": 356,
+        "surface": "clay",
+        "minutes": 69,
         "tourney_level": "C"
       },
       {
@@ -220862,6 +223078,14 @@
         "surface": "hard",
         "minutes": 83,
         "tourney_level": "A"
+      },
+      {
+        "date": "2026-12-09",
+        "won": false,
+        "opp_rank": 71,
+        "surface": "hard",
+        "minutes": 82,
+        "tourney_level": "F"
       }
     ],
     "clement tabur": [
@@ -222410,6 +224634,14 @@
         "tourney_level": "C"
       },
       {
+        "date": "2026-01-05",
+        "won": false,
+        "opp_rank": 441,
+        "surface": "hard",
+        "minutes": 121,
+        "tourney_level": "C"
+      },
+      {
         "date": "2026-03-16",
         "won": false,
         "opp_rank": 329,
@@ -222589,6 +224821,14 @@
         "opp_rank": 485,
         "surface": "clay",
         "minutes": 94,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2024-07-01",
+        "won": false,
+        "opp_rank": 352,
+        "surface": "clay",
+        "minutes": 101,
         "tourney_level": "C"
       },
       {
@@ -222780,6 +225020,14 @@
         "surface": "hard",
         "minutes": 75,
         "tourney_level": "A"
+      },
+      {
+        "date": "2026-12-09",
+        "won": false,
+        "opp_rank": 71,
+        "surface": "hard",
+        "minutes": 100,
+        "tourney_level": "F"
       }
     ],
     "bernard tomic": [
@@ -223760,6 +226008,14 @@
         "tourney_level": "C"
       },
       {
+        "date": "2025-07-07",
+        "won": false,
+        "opp_rank": 117,
+        "surface": "clay",
+        "minutes": 126,
+        "tourney_level": "C"
+      },
+      {
         "date": "2025-09-22",
         "won": false,
         "opp_rank": 257,
@@ -224206,6 +226462,14 @@
         "tourney_level": "C"
       },
       {
+        "date": "2026-08-17",
+        "won": false,
+        "opp_rank": 172,
+        "surface": "hard",
+        "minutes": 76,
+        "tourney_level": "C"
+      },
+      {
         "date": "2026-09-01",
         "won": false,
         "opp_rank": 152,
@@ -224448,11 +226712,27 @@
         "tourney_level": "C"
       },
       {
+        "date": "2024-09-02",
+        "won": false,
+        "opp_rank": 319,
+        "surface": "clay",
+        "minutes": 128,
+        "tourney_level": "C"
+      },
+      {
         "date": "2025-10-06",
         "won": false,
         "opp_rank": 289,
         "surface": "clay",
         "minutes": 71,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2025-11-24",
+        "won": false,
+        "opp_rank": 147,
+        "surface": "clay",
+        "minutes": 83,
         "tourney_level": "C"
       },
       {
@@ -224824,6 +227104,14 @@
         "surface": "hard",
         "minutes": 63,
         "tourney_level": "M"
+      },
+      {
+        "date": "2026-11-09",
+        "won": false,
+        "opp_rank": 303,
+        "surface": "hard",
+        "minutes": 133,
+        "tourney_level": "C"
       }
     ],
     "adolfo daniel vallejo": [
@@ -225780,6 +228068,14 @@
     ],
     "thomas faurel": [
       {
+        "date": "2025-09-16",
+        "won": false,
+        "opp_rank": 408,
+        "surface": "clay",
+        "minutes": 66,
+        "tourney_level": "C"
+      },
+      {
         "date": "2026-03-09",
         "won": false,
         "opp_rank": 201,
@@ -226489,6 +228785,14 @@
         "opp_rank": 346,
         "surface": "hard",
         "minutes": 86,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-01-12",
+        "won": false,
+        "opp_rank": 335,
+        "surface": "clay",
+        "minutes": 98,
         "tourney_level": "C"
       },
       {
@@ -227260,12 +229564,12 @@
     ],
     "william rejchtman vinciguerra": [
       {
-        "date": "2025-07-14",
+        "date": "2026-12-07",
         "won": false,
-        "opp_rank": 106,
-        "surface": "clay",
-        "minutes": 82,
-        "tourney_level": "A"
+        "opp_rank": 295,
+        "surface": "hard",
+        "minutes": 81,
+        "tourney_level": "C"
       }
     ],
     "patrick zahraj": [
@@ -229881,6 +232185,14 @@
       },
       {
         "date": "2026-05-11",
+        "won": false,
+        "opp_rank": 153,
+        "surface": "clay",
+        "minutes": 98,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-05-11",
         "won": true,
         "opp_rank": 221,
         "surface": "clay",
@@ -230232,6 +232544,14 @@
         "tourney_level": "C"
       },
       {
+        "date": "2026-03-23",
+        "won": false,
+        "opp_rank": 359,
+        "surface": "clay",
+        "minutes": 35,
+        "tourney_level": "C"
+      },
+      {
         "date": "2026-03-30",
         "won": false,
         "opp_rank": 242,
@@ -230339,6 +232659,14 @@
       }
     ],
     "tom gentzsch": [
+      {
+        "date": "2024-05-20",
+        "won": false,
+        "opp_rank": 293,
+        "surface": "clay",
+        "minutes": 42,
+        "tourney_level": "C"
+      },
       {
         "date": "2024-05-20",
         "won": true,
@@ -231249,6 +233577,14 @@
       },
       {
         "date": "2026-05-25",
+        "won": false,
+        "opp_rank": 258,
+        "surface": "clay",
+        "minutes": 92,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-05-25",
         "won": true,
         "opp_rank": 128,
         "surface": "clay",
@@ -231505,6 +233841,14 @@
         "opp_rank": 87,
         "surface": "hard",
         "minutes": 107,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2024-03-11",
+        "won": false,
+        "opp_rank": 200,
+        "surface": "clay",
+        "minutes": 137,
         "tourney_level": "C"
       },
       {
@@ -232124,6 +234468,14 @@
         "tourney_level": "C"
       },
       {
+        "date": "2026-11-02",
+        "won": false,
+        "opp_rank": 150,
+        "surface": "clay",
+        "minutes": 87,
+        "tourney_level": "C"
+      },
+      {
         "date": "2026-11-09",
         "won": false,
         "opp_rank": 190,
@@ -232315,6 +234667,14 @@
         "opp_rank": 437,
         "surface": "clay",
         "minutes": 98,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2025-09-16",
+        "won": false,
+        "opp_rank": 408,
+        "surface": "clay",
+        "minutes": 105,
         "tourney_level": "C"
       },
       {
@@ -232994,6 +235354,14 @@
         "tourney_level": "C"
       },
       {
+        "date": "2025-09-01",
+        "won": false,
+        "opp_rank": 473,
+        "surface": "clay",
+        "minutes": 68,
+        "tourney_level": "C"
+      },
+      {
         "date": "2025-09-16",
         "won": false,
         "opp_rank": 426,
@@ -233183,6 +235551,14 @@
         "opp_rank": 455,
         "surface": "hard",
         "minutes": 174,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-03-16",
+        "won": false,
+        "opp_rank": 344,
+        "surface": "clay",
+        "minutes": 95,
         "tourney_level": "C"
       },
       {
@@ -234974,6 +237350,14 @@
         "tourney_level": "C"
       },
       {
+        "date": "2025-02-17",
+        "won": false,
+        "opp_rank": 391,
+        "surface": "clay",
+        "minutes": 91,
+        "tourney_level": "C"
+      },
+      {
         "date": "2025-04-07",
         "won": false,
         "opp_rank": 246,
@@ -235658,6 +238042,14 @@
         "tourney_level": "C"
       },
       {
+        "date": "2026-11-23",
+        "won": false,
+        "opp_rank": 149,
+        "surface": "clay",
+        "minutes": 182,
+        "tourney_level": "C"
+      },
+      {
         "date": "2026-11-30",
         "won": true,
         "opp_rank": 259,
@@ -235687,6 +238079,14 @@
         "opp_rank": 332,
         "surface": "hard",
         "minutes": 103,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-12-07",
+        "won": true,
+        "opp_rank": 2007,
+        "surface": "clay",
+        "minutes": 76,
         "tourney_level": "C"
       }
     ],
@@ -236868,11 +239268,27 @@
         "tourney_level": "C"
       },
       {
+        "date": "2025-10-20",
+        "won": false,
+        "opp_rank": 603,
+        "surface": "hard",
+        "minutes": 85,
+        "tourney_level": "C"
+      },
+      {
         "date": "2025-10-27",
         "won": false,
         "opp_rank": 245,
         "surface": "hard",
         "minutes": 67,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-09-21",
+        "won": false,
+        "opp_rank": 433,
+        "surface": "clay",
+        "minutes": 129,
         "tourney_level": "C"
       },
       {
@@ -236939,6 +239355,14 @@
         "opp_rank": 470,
         "surface": "clay",
         "minutes": 68,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2024-05-06",
+        "won": false,
+        "opp_rank": 234,
+        "surface": "clay",
+        "minutes": 188,
         "tourney_level": "C"
       },
       {
@@ -237862,6 +240286,14 @@
         "surface": "clay",
         "minutes": 108,
         "tourney_level": "C"
+      },
+      {
+        "date": "2026-12-07",
+        "won": false,
+        "opp_rank": 310,
+        "surface": "clay",
+        "minutes": 197,
+        "tourney_level": "C"
       }
     ],
     "felix gill": [
@@ -238178,6 +240610,14 @@
         "tourney_level": "C"
       },
       {
+        "date": "2026-09-21",
+        "won": false,
+        "opp_rank": 433,
+        "surface": "clay",
+        "minutes": 99,
+        "tourney_level": "C"
+      },
+      {
         "date": "2026-10-12",
         "won": true,
         "opp_rank": 271,
@@ -238479,6 +240919,14 @@
         "opp_rank": 376,
         "surface": "clay",
         "minutes": 112,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2024-05-06",
+        "won": false,
+        "opp_rank": 234,
+        "surface": "clay",
+        "minutes": 76,
         "tourney_level": "C"
       },
       {
@@ -239239,10 +241687,42 @@
       },
       {
         "date": "2024-02-19",
+        "won": true,
+        "opp_rank": 313,
+        "surface": "hard",
+        "minutes": 146,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2024-02-19",
         "won": false,
         "opp_rank": 240,
         "surface": "hard",
         "minutes": 75,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2024-03-11",
+        "won": true,
+        "opp_rank": 236,
+        "surface": "clay",
+        "minutes": 137,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2024-03-11",
+        "won": true,
+        "opp_rank": 194,
+        "surface": "clay",
+        "minutes": 156,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2024-03-11",
+        "won": true,
+        "opp_rank": 230,
+        "surface": "clay",
+        "minutes": 76,
         "tourney_level": "C"
       },
       {
@@ -239255,10 +241735,66 @@
       },
       {
         "date": "2024-04-01",
+        "won": true,
+        "opp_rank": 452,
+        "surface": "clay",
+        "minutes": 139,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2024-04-01",
         "won": false,
         "opp_rank": 260,
         "surface": "clay",
         "minutes": 111,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2024-04-15",
+        "won": true,
+        "opp_rank": 218,
+        "surface": "clay",
+        "minutes": 160,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2024-04-22",
+        "won": true,
+        "opp_rank": 511,
+        "surface": "clay",
+        "minutes": 182,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2024-05-06",
+        "won": true,
+        "opp_rank": 463,
+        "surface": "clay",
+        "minutes": 84,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2024-05-06",
+        "won": true,
+        "opp_rank": 328,
+        "surface": "clay",
+        "minutes": 188,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2024-05-06",
+        "won": true,
+        "opp_rank": 186,
+        "surface": "clay",
+        "minutes": 76,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2024-06-10",
+        "won": true,
+        "opp_rank": 410,
+        "surface": "clay",
+        "minutes": 138,
         "tourney_level": "C"
       },
       {
@@ -239270,11 +241806,75 @@
         "tourney_level": "C"
       },
       {
+        "date": "2024-08-12",
+        "won": true,
+        "opp_rank": 414,
+        "surface": "clay",
+        "minutes": 103,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2024-09-02",
+        "won": true,
+        "opp_rank": 419,
+        "surface": "clay",
+        "minutes": 128,
+        "tourney_level": "C"
+      },
+      {
         "date": "2025-02-17",
         "won": false,
         "opp_rank": 190,
         "surface": "clay",
         "minutes": 111,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2025-02-17",
+        "won": true,
+        "opp_rank": 583,
+        "surface": "clay",
+        "minutes": 91,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2025-02-17",
+        "won": true,
+        "opp_rank": 581,
+        "surface": "clay",
+        "minutes": 162,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2025-03-03",
+        "won": true,
+        "opp_rank": 328,
+        "surface": "clay",
+        "minutes": 178,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2025-05-19",
+        "won": true,
+        "opp_rank": 277,
+        "surface": "clay",
+        "minutes": 123,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2025-08-18",
+        "won": true,
+        "opp_rank": 364,
+        "surface": "clay",
+        "minutes": 128,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2025-08-18",
+        "won": true,
+        "opp_rank": 264,
+        "surface": "clay",
+        "minutes": 125,
         "tourney_level": "C"
       },
       {
@@ -239286,11 +241886,115 @@
         "tourney_level": "C"
       },
       {
+        "date": "2025-09-08",
+        "won": true,
+        "opp_rank": 210,
+        "surface": "clay",
+        "minutes": 177,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2025-09-08",
+        "won": true,
+        "opp_rank": 415,
+        "surface": "clay",
+        "minutes": 129,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2025-09-16",
+        "won": true,
+        "opp_rank": 194,
+        "surface": "clay",
+        "minutes": 105,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2025-09-16",
+        "won": true,
+        "opp_rank": 209,
+        "surface": "clay",
+        "minutes": 111,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2025-09-16",
+        "won": true,
+        "opp_rank": 263,
+        "surface": "clay",
+        "minutes": 90,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2025-09-16",
+        "won": true,
+        "opp_rank": 595,
+        "surface": "clay",
+        "minutes": 66,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2025-09-16",
+        "won": true,
+        "opp_rank": 274,
+        "surface": "clay",
+        "minutes": 65,
+        "tourney_level": "C"
+      },
+      {
         "date": "2025-11-17",
         "won": false,
         "opp_rank": 303,
         "surface": "clay",
         "minutes": 68,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-01-12",
+        "won": true,
+        "opp_rank": 240,
+        "surface": "clay",
+        "minutes": 159,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-01-12",
+        "won": true,
+        "opp_rank": 433,
+        "surface": "clay",
+        "minutes": 149,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-01-12",
+        "won": true,
+        "opp_rank": 297,
+        "surface": "clay",
+        "minutes": 98,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-01-12",
+        "won": true,
+        "opp_rank": 531,
+        "surface": "clay",
+        "minutes": 78,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-01-12",
+        "won": true,
+        "opp_rank": 251,
+        "surface": "clay",
+        "minutes": 112,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-01-19",
+        "won": true,
+        "opp_rank": 244,
+        "surface": "clay",
+        "minutes": 127,
         "tourney_level": "C"
       },
       {
@@ -239319,6 +242023,14 @@
       },
       {
         "date": "2026-03-09",
+        "won": true,
+        "opp_rank": 279,
+        "surface": "clay",
+        "minutes": 182,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-03-09",
         "won": false,
         "opp_rank": 213,
         "surface": "clay",
@@ -239334,11 +242046,75 @@
         "tourney_level": "C"
       },
       {
+        "date": "2026-04-06",
+        "won": true,
+        "opp_rank": 146,
+        "surface": "clay",
+        "minutes": 130,
+        "tourney_level": "C"
+      },
+      {
         "date": "2026-05-11",
         "won": false,
         "opp_rank": 172,
         "surface": "clay",
         "minutes": 159,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-05-18",
+        "won": true,
+        "opp_rank": 284,
+        "surface": "clay",
+        "minutes": 77,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-05-18",
+        "won": true,
+        "opp_rank": 462,
+        "surface": "clay",
+        "minutes": 99,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-05-18",
+        "won": true,
+        "opp_rank": 645,
+        "surface": "clay",
+        "minutes": 81,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-05-25",
+        "won": true,
+        "opp_rank": 206,
+        "surface": "clay",
+        "minutes": 92,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-05-25",
+        "won": true,
+        "opp_rank": 252,
+        "surface": "clay",
+        "minutes": 121,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-06-08",
+        "won": true,
+        "opp_rank": 285,
+        "surface": "clay",
+        "minutes": 170,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-06-22",
+        "won": true,
+        "opp_rank": 360,
+        "surface": "clay",
+        "minutes": 135,
         "tourney_level": "C"
       },
       {
@@ -239366,6 +242142,14 @@
         "tourney_level": "C"
       },
       {
+        "date": "2026-08-03",
+        "won": true,
+        "opp_rank": 485,
+        "surface": "clay",
+        "minutes": 174,
+        "tourney_level": "C"
+      },
+      {
         "date": "2026-09-07",
         "won": false,
         "opp_rank": 254,
@@ -239375,10 +242159,42 @@
       },
       {
         "date": "2026-11-30",
+        "won": true,
+        "opp_rank": 1345,
+        "surface": "clay",
+        "minutes": 76,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-11-30",
+        "won": true,
+        "opp_rank": 926,
+        "surface": "clay",
+        "minutes": 87,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-11-30",
         "won": false,
         "opp_rank": 271,
         "surface": "clay",
         "minutes": 103,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-12-07",
+        "won": true,
+        "opp_rank": 651,
+        "surface": "clay",
+        "minutes": 113,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-12-07",
+        "won": true,
+        "opp_rank": 792,
+        "surface": "clay",
+        "minutes": 97,
         "tourney_level": "C"
       }
     ],
@@ -239397,6 +242213,30 @@
         "opp_rank": 172,
         "surface": "hard",
         "minutes": 105,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2024-04-08",
+        "won": false,
+        "opp_rank": 368,
+        "surface": "clay",
+        "minutes": 74,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2024-06-24",
+        "won": false,
+        "opp_rank": 281,
+        "surface": "clay",
+        "minutes": 146,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2024-07-01",
+        "won": false,
+        "opp_rank": 352,
+        "surface": "clay",
+        "minutes": 106,
         "tourney_level": "C"
       },
       {
@@ -239546,6 +242386,14 @@
         "tourney_level": "C"
       },
       {
+        "date": "2024-07-29",
+        "won": false,
+        "opp_rank": 283,
+        "surface": "clay",
+        "minutes": 81,
+        "tourney_level": "C"
+      },
+      {
         "date": "2024-08-12",
         "won": false,
         "opp_rank": 226,
@@ -239629,6 +242477,14 @@
         "date": "2024-09-30",
         "won": true,
         "opp_rank": 205,
+        "surface": "clay",
+        "minutes": 97,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2024-11-04",
+        "won": false,
+        "opp_rank": 172,
         "surface": "clay",
         "minutes": 97,
         "tourney_level": "C"
@@ -240745,6 +243601,14 @@
       },
       {
         "date": "2026-08-03",
+        "won": false,
+        "opp_rank": 184,
+        "surface": "clay",
+        "minutes": 127,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-08-03",
         "won": true,
         "opp_rank": 154,
         "surface": "clay",
@@ -240831,6 +243695,14 @@
         "opp_rank": 233,
         "surface": "clay",
         "minutes": 138,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2024-05-20",
+        "won": false,
+        "opp_rank": 293,
+        "surface": "clay",
+        "minutes": 126,
         "tourney_level": "C"
       }
     ],
@@ -241809,6 +244681,14 @@
         "opp_rank": 372,
         "surface": "clay",
         "minutes": 91,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2024-08-12",
+        "won": false,
+        "opp_rank": 330,
+        "surface": "clay",
+        "minutes": 103,
         "tourney_level": "C"
       },
       {
@@ -242878,6 +245758,14 @@
         "tourney_level": "C"
       },
       {
+        "date": "2025-11-24",
+        "won": false,
+        "opp_rank": 147,
+        "surface": "clay",
+        "minutes": 160,
+        "tourney_level": "C"
+      },
+      {
         "date": "2026-01-19",
         "won": false,
         "opp_rank": 275,
@@ -243104,11 +245992,43 @@
         "tourney_level": "C"
       },
       {
+        "date": "2024-08-26",
+        "won": false,
+        "opp_rank": 328,
+        "surface": "clay",
+        "minutes": 154,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2024-09-23",
+        "won": false,
+        "opp_rank": 250,
+        "surface": "clay",
+        "minutes": 59,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2024-11-11",
+        "won": false,
+        "opp_rank": 154,
+        "surface": "clay",
+        "minutes": 83,
+        "tourney_level": "C"
+      },
+      {
         "date": "2025-05-12",
         "won": false,
         "opp_rank": 204,
         "surface": "clay",
         "minutes": 87,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2025-07-07",
+        "won": false,
+        "opp_rank": 117,
+        "surface": "clay",
+        "minutes": 82,
         "tourney_level": "C"
       },
       {
@@ -243215,6 +246135,14 @@
         "opp_rank": 302,
         "surface": "clay",
         "minutes": 155,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2025-09-16",
+        "won": false,
+        "opp_rank": 408,
+        "surface": "clay",
+        "minutes": 65,
         "tourney_level": "C"
       },
       {
@@ -243370,6 +246298,22 @@
         "surface": "clay",
         "minutes": 89,
         "tourney_level": "C"
+      },
+      {
+        "date": "2026-10-05",
+        "won": false,
+        "opp_rank": 343,
+        "surface": "clay",
+        "minutes": 106,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-10-12",
+        "won": false,
+        "opp_rank": 271,
+        "surface": "clay",
+        "minutes": 125,
+        "tourney_level": "C"
       }
     ],
     "alessandro giannessi": [
@@ -243387,6 +246331,14 @@
         "opp_rank": 217,
         "surface": "clay",
         "minutes": 126,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2024-05-06",
+        "won": false,
+        "opp_rank": 310,
+        "surface": "clay",
+        "minutes": 66,
         "tourney_level": "C"
       },
       {
@@ -243421,6 +246373,14 @@
         "opp_rank": 285,
         "surface": "clay",
         "minutes": 159,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2024-05-06",
+        "won": false,
+        "opp_rank": 310,
+        "surface": "clay",
+        "minutes": 142,
         "tourney_level": "C"
       },
       {
@@ -244306,6 +247266,14 @@
         "tourney_level": "C"
       },
       {
+        "date": "2026-06-15",
+        "won": false,
+        "opp_rank": 381,
+        "surface": "clay",
+        "minutes": 55,
+        "tourney_level": "C"
+      },
+      {
         "date": "2026-09-21",
         "won": false,
         "opp_rank": 164,
@@ -244553,6 +247521,14 @@
         "opp_rank": 287,
         "surface": "clay",
         "minutes": 90,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2025-08-04",
+        "won": false,
+        "opp_rank": 111,
+        "surface": "clay",
+        "minutes": 92,
         "tourney_level": "C"
       },
       {
@@ -244938,6 +247914,38 @@
         "surface": "hard",
         "minutes": 63,
         "tourney_level": "C"
+      },
+      {
+        "date": "2026-12-07",
+        "won": true,
+        "opp_rank": 462,
+        "surface": "clay",
+        "minutes": 197,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-12-07",
+        "won": true,
+        "opp_rank": 722,
+        "surface": "clay",
+        "minutes": 168,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-12-07",
+        "won": true,
+        "opp_rank": 620,
+        "surface": "clay",
+        "minutes": 80,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-12-07",
+        "won": true,
+        "opp_rank": 258,
+        "surface": "clay",
+        "minutes": 58,
+        "tourney_level": "C"
       }
     ],
     "miguel damas": [
@@ -244963,6 +247971,14 @@
         "opp_rank": 266,
         "surface": "clay",
         "minutes": 99,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2025-03-17",
+        "won": false,
+        "opp_rank": 156,
+        "surface": "clay",
+        "minutes": 170,
         "tourney_level": "C"
       },
       {
@@ -245203,6 +248219,14 @@
         "opp_rank": 352,
         "surface": "clay",
         "minutes": 126,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2025-08-18",
+        "won": false,
+        "opp_rank": 670,
+        "surface": "clay",
+        "minutes": 191,
         "tourney_level": "C"
       },
       {
@@ -245518,6 +248542,38 @@
         "tourney_level": "C"
       },
       {
+        "date": "2025-03-31",
+        "won": true,
+        "opp_rank": 275,
+        "surface": "clay",
+        "minutes": 78,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2025-03-31",
+        "won": true,
+        "opp_rank": 428,
+        "surface": "clay",
+        "minutes": 91,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2025-04-28",
+        "won": true,
+        "opp_rank": 420,
+        "surface": "clay",
+        "minutes": 121,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2025-04-28",
+        "won": true,
+        "opp_rank": 600,
+        "surface": "clay",
+        "minutes": 92,
+        "tourney_level": "C"
+      },
+      {
         "date": "2025-04-28",
         "won": false,
         "opp_rank": 330,
@@ -245542,11 +248598,75 @@
         "tourney_level": "C"
       },
       {
+        "date": "2025-11-17",
+        "won": true,
+        "opp_rank": 226,
+        "surface": "clay",
+        "minutes": 155,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2025-11-17",
+        "won": true,
+        "opp_rank": 268,
+        "surface": "clay",
+        "minutes": 79,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2025-11-24",
+        "won": true,
+        "opp_rank": 374,
+        "surface": "hard",
+        "minutes": 104,
+        "tourney_level": "C"
+      },
+      {
         "date": "2025-11-24",
         "won": false,
         "opp_rank": 221,
         "surface": "hard",
         "minutes": 97,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-01-19",
+        "won": true,
+        "opp_rank": 455,
+        "surface": "clay",
+        "minutes": 74,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-03-02",
+        "won": true,
+        "opp_rank": 301,
+        "surface": "clay",
+        "minutes": 156,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-03-02",
+        "won": true,
+        "opp_rank": 163,
+        "surface": "clay",
+        "minutes": 112,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-03-02",
+        "won": true,
+        "opp_rank": 333,
+        "surface": "clay",
+        "minutes": 91,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-03-23",
+        "won": true,
+        "opp_rank": 300,
+        "surface": "clay",
+        "minutes": 35,
         "tourney_level": "C"
       },
       {
@@ -245567,10 +248687,42 @@
       },
       {
         "date": "2026-05-11",
+        "won": true,
+        "opp_rank": 317,
+        "surface": "clay",
+        "minutes": 95,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-05-11",
+        "won": true,
+        "opp_rank": 733,
+        "surface": "clay",
+        "minutes": 98,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-05-11",
         "won": false,
         "opp_rank": 263,
         "surface": "clay",
         "minutes": 130,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-06-08",
+        "won": true,
+        "opp_rank": 631,
+        "surface": "clay",
+        "minutes": 91,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-06-15",
+        "won": true,
+        "opp_rank": 459,
+        "surface": "clay",
+        "minutes": 55,
         "tourney_level": "C"
       },
       {
@@ -245582,11 +248734,35 @@
         "tourney_level": "C"
       },
       {
+        "date": "2026-06-29",
+        "won": true,
+        "opp_rank": 883,
+        "surface": "clay",
+        "minutes": 75,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-07-06",
+        "won": true,
+        "opp_rank": 562,
+        "surface": "clay",
+        "minutes": 63,
+        "tourney_level": "C"
+      },
+      {
         "date": "2026-07-06",
         "won": false,
         "opp_rank": 397,
         "surface": "clay",
         "minutes": 74,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-08-10",
+        "won": true,
+        "opp_rank": 176,
+        "surface": "clay",
+        "minutes": 80,
         "tourney_level": "C"
       },
       {
@@ -245599,10 +248775,42 @@
       },
       {
         "date": "2026-09-21",
+        "won": true,
+        "opp_rank": 902,
+        "surface": "clay",
+        "minutes": 86,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-09-21",
+        "won": true,
+        "opp_rank": 131,
+        "surface": "clay",
+        "minutes": 95,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-09-21",
         "won": false,
         "opp_rank": 284,
         "surface": "clay",
         "minutes": 101,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-10-05",
+        "won": true,
+        "opp_rank": 116,
+        "surface": "clay",
+        "minutes": 134,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-10-05",
+        "won": true,
+        "opp_rank": 634,
+        "surface": "clay",
+        "minutes": 82,
         "tourney_level": "C"
       },
       {
@@ -245623,6 +248831,14 @@
       },
       {
         "date": "2026-11-02",
+        "won": true,
+        "opp_rank": 547,
+        "surface": "clay",
+        "minutes": 86,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-11-02",
         "won": false,
         "opp_rank": 198,
         "surface": "clay",
@@ -245631,10 +248847,42 @@
       },
       {
         "date": "2026-11-23",
+        "won": true,
+        "opp_rank": 210,
+        "surface": "clay",
+        "minutes": 97,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-11-23",
+        "won": true,
+        "opp_rank": 131,
+        "surface": "clay",
+        "minutes": 97,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-11-23",
+        "won": true,
+        "opp_rank": 374,
+        "surface": "clay",
+        "minutes": 89,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-11-23",
         "won": false,
         "opp_rank": 212,
         "surface": "clay",
         "minutes": 80,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-12-07",
+        "won": true,
+        "opp_rank": 832,
+        "surface": "clay",
+        "minutes": 94,
         "tourney_level": "C"
       }
     ],
@@ -246486,6 +249734,14 @@
         "tourney_level": "C"
       },
       {
+        "date": "2026-01-12",
+        "won": false,
+        "opp_rank": 335,
+        "surface": "clay",
+        "minutes": 78,
+        "tourney_level": "C"
+      },
+      {
         "date": "2026-04-06",
         "won": false,
         "opp_rank": 219,
@@ -246925,6 +250181,14 @@
         "opp_rank": 334,
         "surface": "clay",
         "minutes": 80,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2025-08-18",
+        "won": false,
+        "opp_rank": 433,
+        "surface": "clay",
+        "minutes": 125,
         "tourney_level": "C"
       },
       {
@@ -247748,6 +251012,14 @@
         "tourney_level": "C"
       },
       {
+        "date": "2026-03-09",
+        "won": false,
+        "opp_rank": 269,
+        "surface": "clay",
+        "minutes": 182,
+        "tourney_level": "C"
+      },
+      {
         "date": "2026-03-16",
         "won": false,
         "opp_rank": 206,
@@ -248434,6 +251706,14 @@
         "surface": "clay",
         "minutes": 153,
         "tourney_level": "C"
+      },
+      {
+        "date": "2025-04-28",
+        "won": false,
+        "opp_rank": 538,
+        "surface": "clay",
+        "minutes": 92,
+        "tourney_level": "C"
       }
     ],
     "benjamin ignacio torres fernandez": [
@@ -248974,6 +252254,22 @@
         "surface": "clay",
         "minutes": 157,
         "tourney_level": "C"
+      },
+      {
+        "date": "2026-12-07",
+        "won": true,
+        "opp_rank": 667,
+        "surface": "clay",
+        "minutes": 55,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-12-07",
+        "won": true,
+        "opp_rank": 471,
+        "surface": "clay",
+        "minutes": 124,
+        "tourney_level": "C"
       }
     ],
     "lautaro agustin falabella": [
@@ -249076,6 +252372,14 @@
         "tourney_level": "C"
       },
       {
+        "date": "2024-05-06",
+        "won": false,
+        "opp_rank": 234,
+        "surface": "clay",
+        "minutes": 84,
+        "tourney_level": "C"
+      },
+      {
         "date": "2025-08-04",
         "won": false,
         "opp_rank": 220,
@@ -249139,6 +252443,14 @@
         "opp_rank": 196,
         "surface": "clay",
         "minutes": 112,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2024-06-10",
+        "won": false,
+        "opp_rank": 226,
+        "surface": "clay",
+        "minutes": 138,
         "tourney_level": "C"
       },
       {
@@ -249372,6 +252684,14 @@
         "tourney_level": "C"
       },
       {
+        "date": "2025-03-31",
+        "won": false,
+        "opp_rank": 589,
+        "surface": "clay",
+        "minutes": 91,
+        "tourney_level": "C"
+      },
+      {
         "date": "2025-04-21",
         "won": true,
         "opp_rank": 323,
@@ -249385,6 +252705,14 @@
         "opp_rank": 677,
         "surface": "clay",
         "minutes": 83,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2025-04-28",
+        "won": false,
+        "opp_rank": 538,
+        "surface": "clay",
+        "minutes": 121,
         "tourney_level": "C"
       },
       {
@@ -249529,6 +252857,14 @@
         "opp_rank": 162,
         "surface": "clay",
         "minutes": 98,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2025-11-17",
+        "won": false,
+        "opp_rank": 551,
+        "surface": "clay",
+        "minutes": 79,
         "tourney_level": "C"
       },
       {
@@ -250257,6 +253593,14 @@
       },
       {
         "date": "2026-10-05",
+        "won": false,
+        "opp_rank": 343,
+        "surface": "clay",
+        "minutes": 105,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-10-05",
         "won": true,
         "opp_rank": 320,
         "surface": "clay",
@@ -250279,6 +253623,14 @@
         "opp_rank": 119,
         "surface": "clay",
         "minutes": 139,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-05-18",
+        "won": false,
+        "opp_rank": 269,
+        "surface": "clay",
+        "minutes": 99,
         "tourney_level": "C"
       },
       {
@@ -250305,6 +253657,14 @@
         "opp_rank": 225,
         "surface": "clay",
         "minutes": 81,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-03-09",
+        "won": false,
+        "opp_rank": 356,
+        "surface": "clay",
+        "minutes": 60,
         "tourney_level": "C"
       }
     ],
@@ -250948,6 +254308,14 @@
         "tourney_level": "C"
       },
       {
+        "date": "2024-07-29",
+        "won": false,
+        "opp_rank": 283,
+        "surface": "clay",
+        "minutes": 73,
+        "tourney_level": "C"
+      },
+      {
         "date": "2024-08-26",
         "won": false,
         "opp_rank": 415,
@@ -250963,6 +254331,14 @@
         "opp_rank": 387,
         "surface": "clay",
         "minutes": 85,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2024-07-29",
+        "won": false,
+        "opp_rank": 283,
+        "surface": "clay",
+        "minutes": 59,
         "tourney_level": "C"
       },
       {
@@ -251038,6 +254414,14 @@
         "tourney_level": "C"
       },
       {
+        "date": "2025-09-16",
+        "won": false,
+        "opp_rank": 408,
+        "surface": "clay",
+        "minutes": 90,
+        "tourney_level": "C"
+      },
+      {
         "date": "2026-03-09",
         "won": false,
         "opp_rank": 197,
@@ -251057,6 +254441,14 @@
         "date": "2026-04-27",
         "won": false,
         "opp_rank": 182,
+        "surface": "clay",
+        "minutes": 121,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-05-25",
+        "won": false,
+        "opp_rank": 258,
         "surface": "clay",
         "minutes": 121,
         "tourney_level": "C"
@@ -251294,6 +254686,14 @@
     ],
     "nicolas alvarez varona": [
       {
+        "date": "2024-01-08",
+        "won": false,
+        "opp_rank": 397,
+        "surface": "hard",
+        "minutes": 57,
+        "tourney_level": "C"
+      },
+      {
         "date": "2024-06-03",
         "won": false,
         "opp_rank": 203,
@@ -251405,6 +254805,14 @@
       }
     ],
     "enrico dalla valle": [
+      {
+        "date": "2024-01-08",
+        "won": false,
+        "opp_rank": 397,
+        "surface": "hard",
+        "minutes": 67,
+        "tourney_level": "C"
+      },
       {
         "date": "2024-01-08",
         "won": true,
@@ -252031,6 +255439,14 @@
       },
       {
         "date": "2026-10-12",
+        "won": false,
+        "opp_rank": 271,
+        "surface": "clay",
+        "minutes": 111,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-10-12",
         "won": true,
         "opp_rank": 333,
         "surface": "clay",
@@ -252394,6 +255810,14 @@
         "tourney_level": "C"
       },
       {
+        "date": "2026-04-27",
+        "won": false,
+        "opp_rank": 297,
+        "surface": "clay",
+        "minutes": 129,
+        "tourney_level": "C"
+      },
+      {
         "date": "2026-05-18",
         "won": true,
         "opp_rank": 291,
@@ -252744,6 +256168,14 @@
         "surface": "clay",
         "minutes": 123,
         "tourney_level": "C"
+      },
+      {
+        "date": "2026-12-07",
+        "won": false,
+        "opp_rank": 357,
+        "surface": "clay",
+        "minutes": 113,
+        "tourney_level": "C"
       }
     ],
     "johan alexander rodriguez rodriguez": [
@@ -253080,6 +256512,70 @@
     ],
     "jonas forejtek": [
       {
+        "date": "2024-03-18",
+        "won": true,
+        "opp_rank": 219,
+        "surface": "clay",
+        "minutes": 147,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2024-03-18",
+        "won": true,
+        "opp_rank": 173,
+        "surface": "clay",
+        "minutes": 172,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2024-03-18",
+        "won": true,
+        "opp_rank": 401,
+        "surface": "clay",
+        "minutes": 152,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2024-05-20",
+        "won": true,
+        "opp_rank": 515,
+        "surface": "clay",
+        "minutes": 69,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2024-07-01",
+        "won": true,
+        "opp_rank": 549,
+        "surface": "clay",
+        "minutes": 101,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2024-07-01",
+        "won": true,
+        "opp_rank": 290,
+        "surface": "clay",
+        "minutes": 106,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2024-07-29",
+        "won": true,
+        "opp_rank": 525,
+        "surface": "clay",
+        "minutes": 61,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2024-08-26",
+        "won": true,
+        "opp_rank": 156,
+        "surface": "clay",
+        "minutes": 154,
+        "tourney_level": "C"
+      },
+      {
         "date": "2024-09-02",
         "won": false,
         "opp_rank": 314,
@@ -253104,11 +256600,67 @@
         "tourney_level": "C"
       },
       {
+        "date": "2025-09-01",
+        "won": true,
+        "opp_rank": 296,
+        "surface": "clay",
+        "minutes": 68,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-01-05",
+        "won": true,
+        "opp_rank": null,
+        "surface": "hard",
+        "minutes": 121,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-01-05",
+        "won": true,
+        "opp_rank": 220,
+        "surface": "hard",
+        "minutes": 105,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-02-02",
+        "won": true,
+        "opp_rank": 430,
+        "surface": "hard",
+        "minutes": 73,
+        "tourney_level": "C"
+      },
+      {
         "date": "2026-02-23",
         "won": false,
         "opp_rank": 230,
         "surface": "hard",
         "minutes": 65,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-03-09",
+        "won": true,
+        "opp_rank": 625,
+        "surface": "clay",
+        "minutes": 60,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-03-16",
+        "won": true,
+        "opp_rank": 296,
+        "surface": "clay",
+        "minutes": 86,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-03-16",
+        "won": true,
+        "opp_rank": 202,
+        "surface": "clay",
+        "minutes": 95,
         "tourney_level": "C"
       },
       {
@@ -253120,11 +256672,43 @@
         "tourney_level": "C"
       },
       {
+        "date": "2026-03-30",
+        "won": true,
+        "opp_rank": 159,
+        "surface": "clay",
+        "minutes": 101,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-03-30",
+        "won": true,
+        "opp_rank": null,
+        "surface": "clay",
+        "minutes": 83,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-04-13",
+        "won": true,
+        "opp_rank": 78,
+        "surface": "clay",
+        "minutes": 94,
+        "tourney_level": "C"
+      },
+      {
         "date": "2026-04-20",
         "won": false,
         "opp_rank": 312,
         "surface": "clay",
         "minutes": 113,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-04-27",
+        "won": true,
+        "opp_rank": 279,
+        "surface": "clay",
+        "minutes": 129,
         "tourney_level": "C"
       },
       {
@@ -253169,10 +256753,74 @@
       },
       {
         "date": "2026-09-21",
+        "won": true,
+        "opp_rank": 211,
+        "surface": "clay",
+        "minutes": 99,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-09-21",
+        "won": true,
+        "opp_rank": 439,
+        "surface": "clay",
+        "minutes": 136,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-09-21",
+        "won": true,
+        "opp_rank": 605,
+        "surface": "clay",
+        "minutes": 124,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-09-21",
+        "won": true,
+        "opp_rank": 819,
+        "surface": "clay",
+        "minutes": 129,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-09-21",
         "won": false,
         "opp_rank": 163,
         "surface": "clay",
         "minutes": 84,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-10-05",
+        "won": true,
+        "opp_rank": 282,
+        "surface": "clay",
+        "minutes": 131,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-10-05",
+        "won": true,
+        "opp_rank": 257,
+        "surface": "clay",
+        "minutes": 105,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-10-05",
+        "won": true,
+        "opp_rank": 316,
+        "surface": "clay",
+        "minutes": 106,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-10-05",
+        "won": true,
+        "opp_rank": 233,
+        "surface": "clay",
+        "minutes": 195,
         "tourney_level": "C"
       },
       {
@@ -253181,6 +256829,30 @@
         "opp_rank": 225,
         "surface": "hard",
         "minutes": 85,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-11-09",
+        "won": true,
+        "opp_rank": 255,
+        "surface": "hard",
+        "minutes": 94,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-11-09",
+        "won": true,
+        "opp_rank": 132,
+        "surface": "hard",
+        "minutes": 133,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-11-09",
+        "won": true,
+        "opp_rank": 324,
+        "surface": "hard",
+        "minutes": 96,
         "tourney_level": "C"
       }
     ],
@@ -253268,11 +256940,11 @@
     ],
     "neil oberleitner": [
       {
-        "date": "2026-01-12",
+        "date": "2024-07-29",
         "won": false,
-        "opp_rank": 244,
-        "surface": "hard",
-        "minutes": 196,
+        "opp_rank": 340,
+        "surface": "clay",
+        "minutes": 61,
         "tourney_level": "C"
       }
     ],
@@ -253353,6 +257025,14 @@
         "opp_rank": 259,
         "surface": "clay",
         "minutes": 118,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2025-11-24",
+        "won": false,
+        "opp_rank": 147,
+        "surface": "clay",
+        "minutes": 100,
         "tourney_level": "C"
       }
     ],
@@ -253663,6 +257343,14 @@
         "opp_rank": 175,
         "surface": "hard",
         "minutes": 158,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2025-01-20",
+        "won": false,
+        "opp_rank": 160,
+        "surface": "hard",
+        "minutes": 103,
         "tourney_level": "C"
       },
       {
@@ -254126,6 +257814,14 @@
         "surface": "hard",
         "minutes": 114,
         "tourney_level": "C"
+      },
+      {
+        "date": "2026-03-30",
+        "won": false,
+        "opp_rank": 326,
+        "surface": "clay",
+        "minutes": 83,
+        "tourney_level": "C"
       }
     ],
     "michael geerts": [
@@ -254143,6 +257839,14 @@
         "opp_rank": 249,
         "surface": "hard",
         "minutes": 119,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2024-09-02",
+        "won": false,
+        "opp_rank": 251,
+        "surface": "hard",
+        "minutes": 103,
         "tourney_level": "C"
       },
       {
@@ -254183,6 +257887,14 @@
         "opp_rank": 249,
         "surface": "hard",
         "minutes": 76,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2025-10-20",
+        "won": false,
+        "opp_rank": 603,
+        "surface": "hard",
+        "minutes": 92,
         "tourney_level": "C"
       },
       {
@@ -254406,6 +258118,14 @@
         "tourney_level": "C"
       },
       {
+        "date": "2025-03-31",
+        "won": false,
+        "opp_rank": 139,
+        "surface": "clay",
+        "minutes": 85,
+        "tourney_level": "C"
+      },
+      {
         "date": "2025-06-23",
         "won": false,
         "opp_rank": 437,
@@ -254431,6 +258151,14 @@
       },
       {
         "date": "2025-09-08",
+        "won": false,
+        "opp_rank": 419,
+        "surface": "clay",
+        "minutes": 129,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2025-09-08",
         "won": true,
         "opp_rank": 614,
         "surface": "clay",
@@ -254443,6 +258171,14 @@
         "opp_rank": 284,
         "surface": "clay",
         "minutes": 101,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2025-11-17",
+        "won": false,
+        "opp_rank": 152,
+        "surface": "clay",
+        "minutes": 89,
         "tourney_level": "C"
       },
       {
@@ -254614,6 +258350,14 @@
         "tourney_level": "C"
       },
       {
+        "date": "2026-08-10",
+        "won": false,
+        "opp_rank": 378,
+        "surface": "clay",
+        "minutes": 80,
+        "tourney_level": "C"
+      },
+      {
         "date": "2026-08-31",
         "won": false,
         "opp_rank": 306,
@@ -254719,6 +258463,14 @@
       },
       {
         "date": "2026-10-19",
+        "won": false,
+        "opp_rank": 163,
+        "surface": "clay",
+        "minutes": 139,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-10-19",
         "won": true,
         "opp_rank": 224,
         "surface": "clay",
@@ -254755,6 +258507,14 @@
         "opp_rank": 193,
         "surface": "clay",
         "minutes": 129,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-11-23",
+        "won": false,
+        "opp_rank": 408,
+        "surface": "clay",
+        "minutes": 97,
         "tourney_level": "C"
       },
       {
@@ -254826,6 +258586,14 @@
         "tourney_level": "C"
       },
       {
+        "date": "2026-02-23",
+        "won": false,
+        "opp_rank": 420,
+        "surface": "hard",
+        "minutes": 68,
+        "tourney_level": "C"
+      },
+      {
         "date": "2026-03-09",
         "won": false,
         "opp_rank": 244,
@@ -254885,6 +258653,14 @@
       }
     ],
     "frederico ferreira silva": [
+      {
+        "date": "2024-09-30",
+        "won": false,
+        "opp_rank": 231,
+        "surface": "clay",
+        "minutes": 87,
+        "tourney_level": "C"
+      },
       {
         "date": "2025-01-20",
         "won": false,
@@ -255042,6 +258818,14 @@
         "tourney_level": "C"
       },
       {
+        "date": "2024-04-15",
+        "won": false,
+        "opp_rank": 214,
+        "surface": "clay",
+        "minutes": 160,
+        "tourney_level": "C"
+      },
+      {
         "date": "2024-04-22",
         "won": false,
         "opp_rank": 186,
@@ -255143,6 +258927,14 @@
         "opp_rank": 240,
         "surface": "clay",
         "minutes": 126,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-12-07",
+        "won": false,
+        "opp_rank": 295,
+        "surface": "hard",
+        "minutes": 83,
         "tourney_level": "C"
       }
     ],
@@ -255299,6 +259091,14 @@
         "opp_rank": 241,
         "surface": "hard",
         "minutes": 93,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-11-09",
+        "won": false,
+        "opp_rank": 303,
+        "surface": "hard",
+        "minutes": 96,
         "tourney_level": "C"
       }
     ],
@@ -255500,6 +259300,14 @@
         "tourney_level": "C"
       },
       {
+        "date": "2026-05-18",
+        "won": false,
+        "opp_rank": 269,
+        "surface": "clay",
+        "minutes": 81,
+        "tourney_level": "C"
+      },
+      {
         "date": "2026-11-30",
         "won": false,
         "opp_rank": 196,
@@ -255660,6 +259468,14 @@
         "surface": "clay",
         "minutes": 73,
         "tourney_level": "C"
+      },
+      {
+        "date": "2026-07-06",
+        "won": false,
+        "opp_rank": 375,
+        "surface": "clay",
+        "minutes": 63,
+        "tourney_level": "C"
       }
     ],
     "filip jeff planinsek": [
@@ -255728,6 +259544,14 @@
         "surface": "clay",
         "minutes": 159,
         "tourney_level": "C"
+      },
+      {
+        "date": "2026-12-07",
+        "won": false,
+        "opp_rank": 310,
+        "surface": "clay",
+        "minutes": 168,
+        "tourney_level": "C"
       }
     ],
     "naoki nakagawa": [
@@ -255767,10 +259591,26 @@
       },
       {
         "date": "2025-06-16",
+        "won": true,
+        "opp_rank": 503,
+        "surface": "clay",
+        "minutes": 117,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2025-06-16",
         "won": false,
         "opp_rank": 469,
         "surface": "clay",
         "minutes": 81,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2025-08-18",
+        "won": true,
+        "opp_rank": 365,
+        "surface": "clay",
+        "minutes": 191,
         "tourney_level": "C"
       },
       {
@@ -255787,6 +259627,54 @@
         "opp_rank": 256,
         "surface": "hard",
         "minutes": 130,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2025-10-20",
+        "won": true,
+        "opp_rank": 324,
+        "surface": "hard",
+        "minutes": 92,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2025-10-20",
+        "won": true,
+        "opp_rank": 791,
+        "surface": "hard",
+        "minutes": 85,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2025-11-17",
+        "won": true,
+        "opp_rank": 651,
+        "surface": "hard",
+        "minutes": 65,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-02-02",
+        "won": true,
+        "opp_rank": 276,
+        "surface": "hard",
+        "minutes": 99,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-02-23",
+        "won": true,
+        "opp_rank": 297,
+        "surface": "hard",
+        "minutes": 68,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-03-02",
+        "won": true,
+        "opp_rank": 324,
+        "surface": "hard",
+        "minutes": 142,
         "tourney_level": "C"
       },
       {
@@ -255807,10 +259695,82 @@
       },
       {
         "date": "2026-04-06",
+        "won": true,
+        "opp_rank": 444,
+        "surface": "hard",
+        "minutes": 67,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-04-06",
         "won": false,
         "opp_rank": 179,
         "surface": "hard",
         "minutes": 79,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-04-13",
+        "won": true,
+        "opp_rank": 693,
+        "surface": "hard",
+        "minutes": 81,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-04-13",
+        "won": true,
+        "opp_rank": 413,
+        "surface": "hard",
+        "minutes": 65,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-04-20",
+        "won": true,
+        "opp_rank": 341,
+        "surface": "clay",
+        "minutes": 136,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-04-27",
+        "won": true,
+        "opp_rank": 444,
+        "surface": "clay",
+        "minutes": 110,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-04-27",
+        "won": true,
+        "opp_rank": 313,
+        "surface": "clay",
+        "minutes": 55,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-04-27",
+        "won": true,
+        "opp_rank": 310,
+        "surface": "clay",
+        "minutes": 82,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-04-27",
+        "won": true,
+        "opp_rank": 428,
+        "surface": "clay",
+        "minutes": 78,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-04-27",
+        "won": true,
+        "opp_rank": 261,
+        "surface": "clay",
+        "minutes": 150,
         "tourney_level": "C"
       },
       {
@@ -255819,6 +259779,38 @@
         "opp_rank": 180,
         "surface": "clay",
         "minutes": 108,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-05-18",
+        "won": true,
+        "opp_rank": 386,
+        "surface": "clay",
+        "minutes": 99,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-05-18",
+        "won": true,
+        "opp_rank": 345,
+        "surface": "clay",
+        "minutes": 89,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-05-18",
+        "won": true,
+        "opp_rank": 373,
+        "surface": "clay",
+        "minutes": 87,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-05-18",
+        "won": true,
+        "opp_rank": 398,
+        "surface": "clay",
+        "minutes": 154,
         "tourney_level": "C"
       },
       {
@@ -255839,6 +259831,22 @@
       },
       {
         "date": "2026-06-15",
+        "won": true,
+        "opp_rank": 345,
+        "surface": "clay",
+        "minutes": 96,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-06-15",
+        "won": true,
+        "opp_rank": 105,
+        "surface": "clay",
+        "minutes": 93,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-06-15",
         "won": false,
         "opp_rank": 271,
         "surface": "clay",
@@ -255854,6 +259862,30 @@
         "tourney_level": "C"
       },
       {
+        "date": "2026-10-05",
+        "won": true,
+        "opp_rank": 542,
+        "surface": "clay",
+        "minutes": 113,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-10-12",
+        "won": true,
+        "opp_rank": 319,
+        "surface": "clay",
+        "minutes": 111,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-10-12",
+        "won": true,
+        "opp_rank": 316,
+        "surface": "clay",
+        "minutes": 125,
+        "tourney_level": "C"
+      },
+      {
         "date": "2026-10-12",
         "won": false,
         "opp_rank": 222,
@@ -255863,10 +259895,50 @@
       },
       {
         "date": "2026-11-02",
+        "won": true,
+        "opp_rank": 501,
+        "surface": "hard",
+        "minutes": 164,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-11-02",
         "won": false,
         "opp_rank": 228,
         "surface": "hard",
         "minutes": 121,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-11-09",
+        "won": true,
+        "opp_rank": 158,
+        "surface": "hard",
+        "minutes": 37,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-12-07",
+        "won": true,
+        "opp_rank": 539,
+        "surface": "hard",
+        "minutes": 162,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-12-07",
+        "won": true,
+        "opp_rank": 559,
+        "surface": "hard",
+        "minutes": 81,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-12-07",
+        "won": true,
+        "opp_rank": 431,
+        "surface": "hard",
+        "minutes": 83,
         "tourney_level": "C"
       }
     ],
@@ -256516,6 +260588,14 @@
         "surface": "clay",
         "minutes": 124,
         "tourney_level": "C"
+      },
+      {
+        "date": "2026-12-07",
+        "won": false,
+        "opp_rank": 310,
+        "surface": "clay",
+        "minutes": 80,
+        "tourney_level": "C"
       }
     ],
     "gilbert soares klier junior": [
@@ -256725,6 +260805,14 @@
         "opp_rank": 216,
         "surface": "clay",
         "minutes": 122,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-09-21",
+        "won": false,
+        "opp_rank": 433,
+        "surface": "clay",
+        "minutes": 136,
         "tourney_level": "C"
       }
     ],
@@ -257568,6 +261656,14 @@
     ],
     "gabriele pennaforti": [
       {
+        "date": "2024-04-22",
+        "won": false,
+        "opp_rank": 220,
+        "surface": "clay",
+        "minutes": 182,
+        "tourney_level": "C"
+      },
+      {
         "date": "2025-02-24",
         "won": false,
         "opp_rank": 211,
@@ -257647,6 +261743,14 @@
         "opp_rank": 274,
         "surface": "clay",
         "minutes": 123,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-06-08",
+        "won": false,
+        "opp_rank": 386,
+        "surface": "clay",
+        "minutes": 91,
         "tourney_level": "C"
       },
       {
@@ -259413,6 +263517,14 @@
       },
       {
         "date": "2026-01-12",
+        "won": false,
+        "opp_rank": 335,
+        "surface": "clay",
+        "minutes": 149,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-01-12",
         "won": true,
         "opp_rank": 227,
         "surface": "clay",
@@ -260096,6 +264208,14 @@
         "surface": "clay",
         "minutes": 103,
         "tourney_level": "C"
+      },
+      {
+        "date": "2026-11-02",
+        "won": false,
+        "opp_rank": 360,
+        "surface": "clay",
+        "minutes": 86,
+        "tourney_level": "C"
       }
     ],
     "bruno malacarne": [
@@ -260201,6 +264321,14 @@
         "opp_rank": 300,
         "surface": "clay",
         "minutes": 75,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2025-08-18",
+        "won": false,
+        "opp_rank": 433,
+        "surface": "clay",
+        "minutes": 128,
         "tourney_level": "C"
       },
       {
@@ -261504,6 +265632,14 @@
         "tourney_level": "C"
       },
       {
+        "date": "2026-06-15",
+        "won": false,
+        "opp_rank": 260,
+        "surface": "clay",
+        "minutes": 96,
+        "tourney_level": "C"
+      },
+      {
         "date": "2026-06-29",
         "won": false,
         "opp_rank": 261,
@@ -261562,6 +265698,14 @@
         "tourney_level": "C"
       },
       {
+        "date": "2025-11-17",
+        "won": false,
+        "opp_rank": 152,
+        "surface": "clay",
+        "minutes": 135,
+        "tourney_level": "C"
+      },
+      {
         "date": "2026-01-19",
         "won": false,
         "opp_rank": 274,
@@ -261583,6 +265727,14 @@
         "opp_rank": 223,
         "surface": "clay",
         "minutes": 74,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-10-05",
+        "won": false,
+        "opp_rank": 181,
+        "surface": "clay",
+        "minutes": 140,
         "tourney_level": "C"
       },
       {
@@ -261705,6 +265857,14 @@
         "opp_rank": 238,
         "surface": "clay",
         "minutes": 66,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-09-21",
+        "won": false,
+        "opp_rank": 433,
+        "surface": "clay",
+        "minutes": 124,
         "tourney_level": "C"
       }
     ],
@@ -261874,6 +266034,14 @@
     ],
     "pierluigi basile": [
       {
+        "date": "2025-11-17",
+        "won": false,
+        "opp_rank": 550,
+        "surface": "hard",
+        "minutes": 65,
+        "tourney_level": "C"
+      },
+      {
         "date": "2026-06-08",
         "won": false,
         "opp_rank": 237,
@@ -261903,6 +266071,14 @@
         "opp_rank": 254,
         "surface": "clay",
         "minutes": 81,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-11-02",
+        "won": false,
+        "opp_rank": 266,
+        "surface": "hard",
+        "minutes": 164,
         "tourney_level": "C"
       }
     ],
@@ -262138,6 +266314,14 @@
     ],
     "andrej martin": [
       {
+        "date": "2025-03-03",
+        "won": false,
+        "opp_rank": 392,
+        "surface": "clay",
+        "minutes": 178,
+        "tourney_level": "C"
+      },
+      {
         "date": "2025-07-28",
         "won": false,
         "opp_rank": 447,
@@ -262151,6 +266335,14 @@
         "opp_rank": 339,
         "surface": "clay",
         "minutes": 70,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2025-11-24",
+        "won": false,
+        "opp_rank": 147,
+        "surface": "clay",
+        "minutes": 76,
         "tourney_level": "C"
       },
       {
@@ -262302,6 +266494,14 @@
         "surface": "clay",
         "minutes": 74,
         "tourney_level": "C"
+      },
+      {
+        "date": "2026-12-07",
+        "won": false,
+        "opp_rank": 187,
+        "surface": "hard",
+        "minutes": 67,
+        "tourney_level": "C"
       }
     ],
     "jamie mackenzie": [
@@ -262319,6 +266519,14 @@
         "opp_rank": 255,
         "surface": "hard",
         "minutes": 114,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-08-03",
+        "won": false,
+        "opp_rank": 184,
+        "surface": "clay",
+        "minutes": 72,
         "tourney_level": "C"
       }
     ],
@@ -262490,6 +266698,14 @@
         "surface": "hard",
         "minutes": 164,
         "tourney_level": "C"
+      },
+      {
+        "date": "2026-11-30",
+        "won": false,
+        "opp_rank": 374,
+        "surface": "clay",
+        "minutes": 87,
+        "tourney_level": "C"
       }
     ],
     "kenta miyoshi": [
@@ -262519,6 +266735,14 @@
       }
     ],
     "luca potenza": [
+      {
+        "date": "2026-06-22",
+        "won": false,
+        "opp_rank": 149,
+        "surface": "clay",
+        "minutes": 124,
+        "tourney_level": "C"
+      },
       {
         "date": "2026-10-05",
         "won": false,
@@ -263360,6 +267584,14 @@
         "surface": "hard",
         "minutes": 92,
         "tourney_level": "C"
+      },
+      {
+        "date": "2026-02-02",
+        "won": false,
+        "opp_rank": 390,
+        "surface": "hard",
+        "minutes": 73,
+        "tourney_level": "C"
       }
     ],
     "alan wazny": [
@@ -263544,6 +267776,14 @@
         "surface": "clay",
         "minutes": 89,
         "tourney_level": "C"
+      },
+      {
+        "date": "2025-11-24",
+        "won": false,
+        "opp_rank": 147,
+        "surface": "clay",
+        "minutes": 91,
+        "tourney_level": "C"
       }
     ],
     "johannes ingildsen": [
@@ -263665,6 +267905,14 @@
         "opp_rank": 397,
         "surface": "clay",
         "minutes": 161,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-10-05",
+        "won": false,
+        "opp_rank": 346,
+        "surface": "clay",
+        "minutes": 82,
         "tourney_level": "C"
       },
       {
@@ -263974,6 +268222,14 @@
         "surface": "hard",
         "minutes": 89,
         "tourney_level": "C"
+      },
+      {
+        "date": "2026-06-22",
+        "won": false,
+        "opp_rank": 265,
+        "surface": "clay",
+        "minutes": 135,
+        "tourney_level": "C"
       }
     ],
     "aoran wang": [
@@ -264037,6 +268293,14 @@
         "opp_rank": 140,
         "surface": "clay",
         "minutes": 80,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-10-05",
+        "won": false,
+        "opp_rank": 271,
+        "surface": "clay",
+        "minutes": 113,
         "tourney_level": "C"
       },
       {
@@ -264366,6 +268630,14 @@
         "surface": "clay",
         "minutes": 137,
         "tourney_level": "C"
+      },
+      {
+        "date": "2026-12-07",
+        "won": false,
+        "opp_rank": 200,
+        "surface": "clay",
+        "minutes": 55,
+        "tourney_level": "C"
       }
     ],
     "luis david martinez": [
@@ -264479,6 +268751,14 @@
         "opp_rank": 419,
         "surface": "clay",
         "minutes": 58,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-12-07",
+        "won": false,
+        "opp_rank": 357,
+        "surface": "clay",
+        "minutes": 97,
         "tourney_level": "C"
       }
     ],
@@ -264950,6 +269230,14 @@
         "tourney_level": "C"
       },
       {
+        "date": "2026-01-19",
+        "won": false,
+        "opp_rank": 462,
+        "surface": "clay",
+        "minutes": 74,
+        "tourney_level": "C"
+      },
+      {
         "date": "2026-04-13",
         "won": false,
         "opp_rank": 156,
@@ -265134,6 +269422,14 @@
         "tourney_level": "C"
       },
       {
+        "date": "2025-11-24",
+        "won": false,
+        "opp_rank": 485,
+        "surface": "hard",
+        "minutes": 104,
+        "tourney_level": "C"
+      },
+      {
         "date": "2026-02-09",
         "won": false,
         "opp_rank": 236,
@@ -265275,6 +269571,14 @@
         "opp_rank": 250,
         "surface": "hard",
         "minutes": 99,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-04-27",
+        "won": false,
+        "opp_rank": 357,
+        "surface": "clay",
+        "minutes": 110,
         "tourney_level": "C"
       },
       {
@@ -265455,6 +269759,14 @@
         "opp_rank": 197,
         "surface": "clay",
         "minutes": 110,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-04-20",
+        "won": false,
+        "opp_rank": 357,
+        "surface": "clay",
+        "minutes": 136,
         "tourney_level": "C"
       },
       {
@@ -266258,6 +270570,14 @@
         "tourney_level": "C"
       },
       {
+        "date": "2026-11-16",
+        "won": false,
+        "opp_rank": 149,
+        "surface": "clay",
+        "minutes": 80,
+        "tourney_level": "C"
+      },
+      {
         "date": "2026-11-23",
         "won": false,
         "opp_rank": 212,
@@ -266273,6 +270593,14 @@
         "opp_rank": 361,
         "surface": "clay",
         "minutes": 78,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-06-29",
+        "won": false,
+        "opp_rank": 375,
+        "surface": "clay",
+        "minutes": 75,
         "tourney_level": "C"
       },
       {
@@ -266442,6 +270770,14 @@
         "tourney_level": "C"
       },
       {
+        "date": "2026-06-08",
+        "won": false,
+        "opp_rank": 246,
+        "surface": "clay",
+        "minutes": 170,
+        "tourney_level": "C"
+      },
+      {
         "date": "2026-06-15",
         "won": false,
         "opp_rank": 127,
@@ -266558,6 +270894,14 @@
         "won": false,
         "opp_rank": 312,
         "surface": "hard",
+        "minutes": 131,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-10-05",
+        "won": false,
+        "opp_rank": 343,
+        "surface": "clay",
         "minutes": 131,
         "tourney_level": "C"
       },
@@ -267800,11 +272144,11 @@
     ],
     "sada nahimana": [
       {
-        "date": "2026-05-18",
+        "date": "2025-05-19",
         "won": false,
-        "opp_rank": 68,
+        "opp_rank": 71,
         "surface": "clay",
-        "minutes": 84,
+        "minutes": 128,
         "tourney_level": "I"
       }
     ],
@@ -268637,6 +272981,14 @@
         "opp_rank": 49,
         "surface": "hard",
         "minutes": 76,
+        "tourney_level": "PM"
+      },
+      {
+        "date": "2026-08-02",
+        "won": false,
+        "opp_rank": 63,
+        "surface": "hard",
+        "minutes": 78,
         "tourney_level": "PM"
       }
     ],
@@ -269594,6 +273946,14 @@
         "tourney_level": "P"
       },
       {
+        "date": "2026-08-31",
+        "won": false,
+        "opp_rank": 105,
+        "surface": "hard",
+        "minutes": 77,
+        "tourney_level": "G"
+      },
+      {
         "date": "2026-09-13",
         "won": false,
         "opp_rank": 51,
@@ -270002,6 +274362,14 @@
         "tourney_level": "I"
       },
       {
+        "date": "2026-03-30",
+        "won": false,
+        "opp_rank": 48,
+        "surface": "clay",
+        "minutes": 72,
+        "tourney_level": "I"
+      },
+      {
         "date": "2026-04-13",
         "won": false,
         "opp_rank": 33,
@@ -270050,6 +274418,14 @@
         "surface": "hard",
         "minutes": 75,
         "tourney_level": "D"
+      },
+      {
+        "date": "2026-06-15",
+        "won": false,
+        "opp_rank": 55,
+        "surface": "grass",
+        "minutes": 87,
+        "tourney_level": "I"
       },
       {
         "date": "2026-08-31",
@@ -271536,6 +275912,14 @@
         "tourney_level": "I"
       },
       {
+        "date": "2026-06-22",
+        "won": false,
+        "opp_rank": 48,
+        "surface": "grass",
+        "minutes": 71,
+        "tourney_level": "I"
+      },
+      {
         "date": "2026-06-29",
         "won": false,
         "opp_rank": 81,
@@ -271714,6 +276098,14 @@
     ],
     "tommaso compagnucci": [
       {
+        "date": "2026-05-18",
+        "won": false,
+        "opp_rank": 280,
+        "surface": "clay",
+        "minutes": 154,
+        "tourney_level": "C"
+      },
+      {
         "date": "2026-07-27",
         "won": false,
         "opp_rank": 107,
@@ -271781,6 +276173,14 @@
         "opp_rank": 226,
         "surface": "clay",
         "minutes": 111,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-08-03",
+        "won": false,
+        "opp_rank": 262,
+        "surface": "clay",
+        "minutes": 174,
         "tourney_level": "C"
       }
     ],
@@ -272004,6 +276404,14 @@
         "tourney_level": "C"
       },
       {
+        "date": "2026-04-13",
+        "won": false,
+        "opp_rank": 360,
+        "surface": "hard",
+        "minutes": 65,
+        "tourney_level": "C"
+      },
+      {
         "date": "2026-06-01",
         "won": false,
         "opp_rank": 164,
@@ -272052,6 +276460,14 @@
         "surface": "hard",
         "minutes": 20,
         "tourney_level": "C"
+      },
+      {
+        "date": "2026-12-07",
+        "won": false,
+        "opp_rank": 295,
+        "surface": "hard",
+        "minutes": 162,
+        "tourney_level": "C"
       }
     ],
     "georgii kravchenko": [
@@ -272093,6 +276509,14 @@
         "opp_rank": 265,
         "surface": "hard",
         "minutes": 98,
+        "tourney_level": "C"
+      },
+      {
+        "date": "2026-12-07",
+        "won": false,
+        "opp_rank": 227,
+        "surface": "hard",
+        "minutes": 88,
         "tourney_level": "C"
       }
     ],
@@ -273124,6 +277548,14 @@
         "surface": "hard",
         "minutes": 112,
         "tourney_level": "C"
+      },
+      {
+        "date": "2026-12-07",
+        "won": false,
+        "opp_rank": 227,
+        "surface": "hard",
+        "minutes": 105,
+        "tourney_level": "C"
       }
     ],
     "lenny couturier": [
@@ -273478,6 +277910,14 @@
         "surface": "hard",
         "minutes": 72,
         "tourney_level": "C"
+      },
+      {
+        "date": "2026-12-07",
+        "won": false,
+        "opp_rank": 187,
+        "surface": "hard",
+        "minutes": 108,
+        "tourney_level": "C"
       }
     ],
     "billy blaydes": [
@@ -273577,6 +278017,14 @@
         "opp_rank": 130,
         "surface": "hard",
         "minutes": 108,
+        "tourney_level": "D"
+      },
+      {
+        "date": "2026-09-22",
+        "won": false,
+        "opp_rank": 93,
+        "surface": "hard",
+        "minutes": 62,
         "tourney_level": "D"
       }
     ],
@@ -274194,6 +278642,14 @@
         "surface": "hard",
         "minutes": 76,
         "tourney_level": "C"
+      },
+      {
+        "date": "2026-12-07",
+        "won": false,
+        "opp_rank": 227,
+        "surface": "hard",
+        "minutes": 75,
+        "tourney_level": "C"
       }
     ],
     "wojciech marek": [
@@ -274287,6 +278743,14 @@
       }
     ],
     "leo vithoontien": [
+      {
+        "date": "2026-04-13",
+        "won": false,
+        "opp_rank": 360,
+        "surface": "hard",
+        "minutes": 81,
+        "tourney_level": "C"
+      },
       {
         "date": "2026-05-18",
         "won": false,
@@ -274393,6 +278857,46 @@
         "opp_rank": 364,
         "surface": "hard",
         "minutes": 111,
+        "tourney_level": "C"
+      }
+    ],
+    "andrey chepelev": [
+      {
+        "date": "2026-11-23",
+        "won": false,
+        "opp_rank": 408,
+        "surface": "clay",
+        "minutes": 89,
+        "tourney_level": "C"
+      }
+    ],
+    "sergio luis hernandez ramirez": [
+      {
+        "date": "2026-11-30",
+        "won": false,
+        "opp_rank": 374,
+        "surface": "clay",
+        "minutes": 76,
+        "tourney_level": "C"
+      }
+    ],
+    "joao victor couto loureiro": [
+      {
+        "date": "2026-12-07",
+        "won": false,
+        "opp_rank": 379,
+        "surface": "clay",
+        "minutes": 94,
+        "tourney_level": "C"
+      }
+    ],
+    "carlos eduardo lino": [
+      {
+        "date": "2026-12-07",
+        "won": false,
+        "opp_rank": 293,
+        "surface": "clay",
+        "minutes": 76,
         "tourney_level": "C"
       }
     ]
