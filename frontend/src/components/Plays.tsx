@@ -6,7 +6,7 @@ import type { RestingOrder, VerifyRow } from '../lib/api'
 import { verifyBets, verifySummary } from '../lib/api'
 import { outcomeLabel, probToCents } from '../lib/odds'
 import { fmtAgo, fmtUsd, prettyOutcome } from '../lib/format'
-import { recommend } from '../lib/orderMath'
+import { evPctAt, pinnacleProb, recommend } from '../lib/orderMath'
 import {
   BUCKET_ORDER, formatTimeToTip, minutesToTip, tipBucket, useNow, type TipBucket,
 } from '../lib/tipTime'
@@ -164,6 +164,12 @@ export function Plays({ gaps, openBets, meta, scanAt, bankroll, kelly, scanKelly
     const active = selectedId === g.market_id
     const open = () => setSelectedId(active ? null : g.market_id)
     const btnKind = order ? 'resting' : rec.type
+    // Where the edge comes from: the sharp line alone vs the models' pull on it.
+    const pin = pinnacleProb(leg)
+    const pull = pin != null ? (leg.true_prob - pin) * 100 : null
+    const pinEdge = pin != null ? evPctAt(pin, rec.price, leg.venue, rec.type === 'limit') : null
+    const shadow = !!leg.mode && leg.mode !== 'live'
+    const signed = (x: number, digits = 1) => `${x >= 0 ? '+' : '−'}${Math.abs(x).toFixed(digits)}`
     return (
       <div key={g.market_id} role="button" tabIndex={0} aria-pressed={active}
         className={`mkt ${active ? 'is-active' : ''} ${gone ? 'is-gone' : ''}`}
@@ -182,14 +188,26 @@ export function Plays({ gaps, openBets, meta, scanAt, bankroll, kelly, scanKelly
             </span>
             {earlier && <><span className="sep" aria-hidden="true" /><span title="Found by an earlier scan. Refresh prices before betting.">earlier scan</span></>}
             {(g.sharp_only || g.model_diagnostics) && <><span className="sep" aria-hidden="true" /><ModelsPopover g={g} /></>}
+            {shadow && <><span className="sep" aria-hidden="true" /><span className="tag-shadow" title="Shadow: logged to measure this market type, not counted as a live bet. Its edge has not passed the promotion gate.">shadow</span></>}
           </div>
+          {pin != null && (
+            <div className="mkt-src" title="Pinnacle's devigged price, and how far our models move it">
+              Pinnacle {probToCents(pin)} · models {signed(pull!)}¢ · vs Pinnacle alone {pinEdge == null ? '—' : `${signed(pinEdge)}%`}
+            </div>
+          )}
         </div>
-        <div className="mkt-num" title="Fair price: devigged Pinnacle line blended with the models">
+        <div className="mkt-num" title="Pinnacle's devigged price: the sharp line before our models">
+          <span className="mkt-l">Pinnacle</span>
+          <span className="mkt-v">{pin == null ? '—' : probToCents(pin)}</span>
+        </div>
+        <div className="mkt-num" title="Fair price: the Pinnacle line blended with our models. The small number is the models' pull.">
           <span className="mkt-l">Fair</span><span className="mkt-v">{probToCents(leg.true_prob)}</span>
+          {pull != null && <span className="mkt-x">models {signed(pull)}¢</span>}
         </div>
-        <div className="mkt-num" title={rec.type === 'limit' ? 'Expected value if your limit order fills (after the maker fee)' : 'Expected value buying at the ask (after the taker fee)'}>
+        <div className="mkt-num" title={`${rec.type === 'limit' ? 'Expected value if your limit order fills (after the maker fee)' : 'Expected value buying at the ask (after the taker fee)'}. The small number is the edge against Pinnacle alone, without our models.`}>
           <span className="mkt-l">Edge</span>
           <span className={`mkt-v ${edge < 0 ? 'red' : 'green'}`}>{gone ? 'gone' : `${edge >= 0 ? '+' : ''}${edge.toFixed(1)}%`}</span>
+          {pinEdge != null && !gone && <span className={`mkt-x ${pinEdge < 0 ? 'red' : 'green'}`}>Pin {signed(pinEdge)}%</span>}
         </div>
         <button type="button" className={`act act-${btnKind}`} tabIndex={-1}
           onClick={e => { e.stopPropagation(); setSelectedId(g.market_id) }}
@@ -254,6 +272,7 @@ export function Plays({ gaps, openBets, meta, scanAt, bankroll, kelly, scanKelly
       {header}
       <p className="legend">
         <b className="buy">Buy</b> crosses the ask now. <b className="limit">Limit</b> rests an order below the ask: the edge only holds at the lower maker fee.
+        {' '}<b>Fair</b> is Pinnacle's price plus our models' pull. When the edge against Pinnacle alone is negative, the whole edge comes from the models.
       </p>
       {stale && (
         <div className="notice warn">
@@ -262,7 +281,7 @@ export function Plays({ gaps, openBets, meta, scanAt, bankroll, kelly, scanKelly
       )}
       <div className={`book ${selLeg ? 'has-ticket' : ''}`}>
         <div className="book-list">
-          <div className="mkt-head" aria-hidden="true"><span>Game and bet</span><span>Fair</span><span>Edge</span><span>Order</span></div>
+          <div className="mkt-head" aria-hidden="true"><span>Game and bet</span><span>Pinnacle</span><span>Fair</span><span>Edge</span><span>Order</span></div>
           {BUCKET_ORDER.map(b => {
             const rows = visible.filter(p => bucketOf(p.g) === b)
               .sort((x, y) => activeLeg(y.g).ev_pct - activeLeg(x.g).ev_pct)

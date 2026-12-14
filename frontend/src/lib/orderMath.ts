@@ -24,6 +24,32 @@ export function orderFee(venue: string | null | undefined, price: number, contra
   return Math.ceil(raw * 100 - 1e-9) / 100
 }
 
+/**
+ * Expected value, in percent, of buying at `price` when the true probability is
+ * `prob`: (prob − price − fee) / (price + fee), with the fee per contract
+ * unrounded. The same formula the scanner's ev_pct uses, so the Plays row can
+ * show the edge against the sharp line alone next to the blended edge.
+ */
+export function evPctAt(prob: number, price: number, venue: string | null | undefined, maker: boolean): number | null {
+  if (!(price > 0 && price < 1) || !(prob >= 0 && prob <= 1)) return null
+  const rate = venue === 'polymarket_us' ? (maker ? POLY_MAKER : POLY_TAKER) : (maker ? KALSHI_MAKER : KALSHI_TAKER)
+  const fee = rate * price * (1 - price)
+  return ((prob - price - fee) / (price + fee)) * 100
+}
+
+/**
+ * The sharp reference price of a play, or null when it has none we can call
+ * Pinnacle: rows anchored on a retail book or on our own models (ncaaw) carry
+ * that stand-in in sharp_true_prob, which must not be shown as Pinnacle.
+ */
+export function pinnacleProb(g: Pick<ScanGap, 'sharp_true_prob' | 'model_sources'>): number | null {
+  const p = g.sharp_true_prob
+  if (p == null || !(p > 0 && p < 1)) return null
+  const src = g.model_sources || ''
+  if (src.includes('soft_anchor') || src.includes('model_anchor')) return null
+  return p
+}
+
 export interface Recommendation {
   type: OrderType
   price: number      // prob 0-1, whole cents
