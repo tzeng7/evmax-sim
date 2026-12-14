@@ -124,3 +124,61 @@ def test_actual_td_share_blend_moves_share_toward_realized_tds():
     assert x_only.usage.loc["AAA-RB2", "rush_xtd_share"] == pytest.approx(0.0)
     assert blend.usage.loc["AAA-RB2", "rush_xtd_share"] > 0.1
     assert blend.usage.loc["AAA-RB", "rush_xtd_share"] < x_only.usage.loc["AAA-RB", "rush_xtd_share"]
+
+
+def test_expected_tds_by_position_shrinks_sparse_cells_to_the_pooled_rate():
+    # QB: 10 carries at the 1-2, 8 TDs. RB: 30 carries there, 12 TDs. Pooled = 20/40 = 0.5.
+    rz = pd.DataFrame([{"player_id": "qb", **{c: 0.0 for c in td_model.RZ_COLS}},
+                       {"player_id": "rb", **{c: 0.0 for c in td_model.RZ_COLS}}])
+    rz.loc[0, ["rush_b0", "rush_td_b0"]] = [10, 8]
+    rz.loc[1, ["rush_b0", "rush_td_b0"]] = [30, 12]
+    pos = pd.Series(["QB", "RB"])
+    raw_qb, _ = td_model.expected_tds_by_position(rz, pos, prior_touches=0.0)
+    assert raw_qb[0] == pytest.approx(10 * 0.8) and raw_qb[1] == pytest.approx(30 * 0.4)
+    pooled, _ = td_model.expected_tds_by_position(rz, pos, prior_touches=1e9)
+    assert pooled[0] == pytest.approx(10 * 0.5) and pooled[1] == pytest.approx(30 * 0.5)
+    mid, _ = td_model.expected_tds_by_position(rz, pos, prior_touches=10.0)
+    assert mid[0] == pytest.approx(10 * (8 + 10 * 0.5) / 20)                # halfway for the 10-carry QB
+    # a position with no carries in a bucket gets the pooled rate there
+    none, _ = td_model.expected_tds_by_position(rz.assign(rush_b4=[5.0, 0.0]), pos, prior_touches=10.0)
+    assert none[0] - mid[0] == pytest.approx(0.0)                             # pooled 21+ rate is 0
+
+
+def test_position_td_rates_change_xtd_shares():
+    pg, tg, rz = _td_league()
+    vol, cut = team_volume_rows(pg, tg), pd.Timestamp("2026-06-01")
+    # RB2 (relabelled TE) gets as many red-zone targets as the WR but never scores
+    rz = rz.copy()
+    rb2 = rz["player_id"].str.endswith("-RB2")
+    rz.loc[rb2, "tgt_b2"] = rz.loc[rz["player_id"].str.endswith("-WR"), "tgt_b2"].to_numpy()
+    pg = pg.copy()
+    pg.loc[pg["player_id"].str.endswith("-RB2"), "position"] = "TE"     # a second position with zero TDs
+    cfg = dict(td_share_prior_games=0.0, td_actual_weight=0.0)
+    pooled = fit_player_state(pg, vol, cut, PlayerModelConfig(**cfg), rz=rz).usage
+    by_pos = fit_player_state(pg, vol, cut, PlayerModelConfig(**cfg, td_rate_prior_touches=0.0), rz=rz).usage
+    # pooled rates credit the zero-TD TE with half the receiving xTD; per-position rates with none
+    assert pooled.loc["AAA-RB2", "rec_xtd_share"] == pytest.approx(0.5)
+    assert by_pos.loc["AAA-RB2", "rec_xtd_share"] == pytest.approx(0.0)
+    assert by_pos.loc["AAA-WR", "rec_xtd_share"] == pytest.approx(1.0)
+
+
+def test_usage_prior_keeps_a_backups_role():
+    pg, tg, rz = _td_league(n_games=3)
+    vol, cut = team_volume_rows(pg, tg), pd.Timestamp("2026-06-01")
+    by_pos = fit_player_state(pg, vol, cut, PlayerModelConfig(td_share_prior="position", td_actual_weight=0.0), rz=rz).usage
+    by_use = fit_player_state(pg, vol, cut, PlayerModelConfig(td_share_prior="usage", td_actual_weight=0.0), rz=rz).usage
+    # RB2 has never had a goal-line carry. The position prior pulls him toward the
+    # mean RB share (half of the goal-line work); the usage prior toward his own 25% carry share.
+    assert by_use.loc["AAA-RB2", "rush_xtd_share"] < by_pos.loc["AAA-RB2", "rush_xtd_share"]
+    assert by_use.loc["AAA-RB", "rush_xtd_share"] > by_pos.loc["AAA-RB", "rush_xtd_share"]
+    # with no prior weight the two agree exactly
+    a = fit_player_state(pg, vol, cut, PlayerModelConfig(td_share_prior="position", td_share_prior_games=0.0), rz=rz).usage
+    b = fit_player_state(pg, vol, cut, PlayerModelConfig(td_share_prior="usage", td_share_prior_games=0.0), rz=rz).usage
+    assert np.allclose(a["rush_xtd_share"], b["rush_xtd_share"]) and np.allclose(a["rec_xtd_share"], b["rec_xtd_share"])
+
+
+def test_usage_prior_rejects_unknown_mode():
+    pg, tg, rz = _td_league(n_games=2)
+    with pytest.raises(ValueError, match="td_share_prior"):
+        fit_player_state(pg, team_volume_rows(pg, tg), pd.Timestamp("2026-06-01"),
+                         PlayerModelConfig(td_share_prior="team"), rz=rz)
