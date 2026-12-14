@@ -116,8 +116,9 @@ def expected_tds(rz: pd.DataFrame, r_rush: np.ndarray, r_tgt: np.ndarray) -> tup
     return rz[RUSH_OPP].to_numpy() @ r_rush, rz[TGT_OPP].to_numpy() @ r_tgt
 
 
-def expected_tds_by_position(rz: pd.DataFrame, positions: pd.Series,
-                             prior_touches: float) -> tuple[np.ndarray, np.ndarray]:
+def expected_tds_by_position(rz: pd.DataFrame, positions: pd.Series, prior_touches: float,
+                             only: Optional[set[str]] = None,
+                             rush_only: bool = False) -> tuple[np.ndarray, np.ndarray]:
     """(rushing xTD, receiving xTD) per row at POSITION-specific bucket TD rates.
 
     Conversion inside a bucket differs by position: over 2019-25 a QB carry
@@ -126,6 +127,8 @@ def expected_tds_by_position(rz: pd.DataFrame, positions: pd.Series,
     RBs. Each position's rate is shrunk toward the pooled rate with
     ``prior_touches`` pseudo-touches per bucket, so a sparse cell (a WR carry
     inside the 5) stays near the league rate. ``positions`` aligns with ``rz``.
+    ``only`` limits position rates to those positions (others keep the pooled
+    rates); ``rush_only`` keeps the pooled receiving rates for everyone.
     """
     r_rush, r_tgt = bucket_td_rates(rz)
     pos = positions.fillna("").to_numpy()
@@ -134,8 +137,14 @@ def expected_tds_by_position(rz: pd.DataFrame, positions: pd.Series,
     for p in np.unique(pos):
         m = pos == p
         sub = rz[m]
+        if only is not None and p not in only:
+            x_rush[m], x_rec[m] = expected_tds(sub, r_rush, r_tgt)
+            continue
         rates = []
         for td_cols, opp_cols, pooled in ((RUSH_TD, RUSH_OPP, r_rush), (REC_TD, TGT_OPP, r_tgt)):
+            if rush_only and td_cols is REC_TD:
+                rates.append(pooled)
+                continue
             num = sub[td_cols].sum().to_numpy() + prior_touches * pooled
             den = sub[opp_cols].sum().to_numpy() + prior_touches
             # a bucket this position never touched keeps the pooled rate

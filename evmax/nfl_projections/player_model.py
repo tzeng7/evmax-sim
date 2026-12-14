@@ -59,6 +59,15 @@ class PlayerModelConfig:
     # TD6 REJECTED 2026-12-13 (50 pseudo-touches, on top of TD5): dev -0.88/1000
     # (z -3.0, 6/6) but holdout 2025 +0.83 (z +1.3) and 2026 +0.02.
     td_rate_prior_touches: float | None = None
+    # QB-only rushing TD rates per bucket (others pooled), shrunk with this many
+    # pseudo-touches: a QB carry inside the 2 is often a sneak and scores far more
+    # than the pooled rate (starting QBs scored 2.0x their projected rushing TDs in
+    # the lowest-rushing quartile). TD7 2026-12-13, on top of TD5: dev -0.28/1000
+    # (z -3.8; 2019 a tie), 2025 -0.16 and 2026 Weeks 1-14 -0.13 (n.s.; chosen after
+    # TD6 failed on those seasons, so they only show "not worse"). Ignored when
+    # td_rate_prior_touches is set. QB TD shares from starts only (H-QBS) was
+    # rejected the same day: dev -0.10 (z -1.2, 3/6), 2026 +0.51.
+    qb_rush_rate_prior_touches: float | None = 50.0
     min_start_attempts: float = 10.0   # a game counts as a start at >= this many attempts
     # Fraction of a ruled-out player's expected target/carry share that goes to the
     # teammates expected to play (the rest goes to call-ups and players with no
@@ -108,7 +117,8 @@ def fit_player_state(player_games: pd.DataFrame, volume_rows: pd.DataFrame, cuto
             for m in VOLUME_STATS if m in vr}
 
     pg = player_games[(player_games["gameday"] < cutoff) & (player_games["gameday"] >= lo)]
-    xtd = _xtd_shares(pg, rz, cfg.td_rate_prior_touches) if rz is not None else None
+    xtd = (_xtd_shares(pg, rz, cfg.td_rate_prior_touches, cfg.qb_rush_rate_prior_touches)
+           if rz is not None else None)
     pg = pg[pg["position"].isin(SKILL)]
     w = recency_weights(pg["gameday"], cutoff, cfg.half_life_days, cfg.offseason_days)
     t_share = np.where(pg["team_targets"] > 0, pg["targets"] / pg["team_targets"].clip(lower=1), 0.0)
@@ -187,20 +197,25 @@ def fit_player_state(player_games: pd.DataFrame, volume_rows: pd.DataFrame, cuto
                                         for st in ("receiving_yards", "rushing_yards") for q in QUANTILES})
 
 
-def _xtd_shares(window: pd.DataFrame, rz: pd.DataFrame, prior_touches: float | None = None) -> pd.DataFrame:
+def _xtd_shares(window: pd.DataFrame, rz: pd.DataFrame, prior_touches: float | None = None,
+                qb_rush_prior_touches: float | None = None) -> pd.DataFrame:
     """Per (game_id, player_id): the player's share of his team's rushing / receiving
     expected TDs in that game. Bucket TD rates come from the same window (leak-free);
-    with ``prior_touches`` they are per position (``td_model.expected_tds_by_position``)."""
+    with ``prior_touches`` they are per position (``td_model.expected_tds_by_position``),
+    else with ``qb_rush_prior_touches`` only QB rushing rates are."""
     from evmax.nfl_projections.td_model import (REC_TD, RUSH_TD, RZ_COLS, bucket_td_rates, expected_tds,
                                                 expected_tds_by_position)
 
     w = window[["game_id", "team", "player_id", "position"]].merge(rz, on=["game_id", "player_id"], how="left")
     w[RZ_COLS] = w[RZ_COLS].fillna(0.0)
-    if prior_touches is None:
+    if prior_touches is not None:
+        w["x_rush"], w["x_rec"] = expected_tds_by_position(w, w["position"], prior_touches)
+    elif qb_rush_prior_touches is not None:
+        w["x_rush"], w["x_rec"] = expected_tds_by_position(w, w["position"], qb_rush_prior_touches,
+                                                           only={"QB"}, rush_only=True)
+    else:
         r_rush, r_tgt = bucket_td_rates(w)
         w["x_rush"], w["x_rec"] = expected_tds(w, r_rush, r_tgt)
-    else:
-        w["x_rush"], w["x_rec"] = expected_tds_by_position(w, w["position"], prior_touches)
     w["a_rush"] = w[RUSH_TD].sum(axis=1)
     w["a_rec"] = w[REC_TD].sum(axis=1)
     tot = w.groupby(["game_id", "team"])[["x_rush", "x_rec", "a_rush", "a_rec"]].transform("sum")

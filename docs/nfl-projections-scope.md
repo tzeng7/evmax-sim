@@ -364,6 +364,7 @@ The first version compared against last-8 TD counts. The reviewer showed that co
 | TD2 blend 25% actual TD share | 0.98830 | kept (z −5.5, 6/6 seasons) |
 | TD5 shrink xTD share toward the player's usage share, not the position mean | **0.98544** | kept (z −7.7, 6/6 seasons) |
 | TD6 position-specific bucket TD rates (50 pseudo-touches), on top of TD5 | 0.98455 | rejected (dev z −3.0, 6/6; holdout 2025 +0.83/1000, 2026 +0.02) |
+| TD7 QB-only rushing TD rates per bucket (50 pseudo-touches), on top of TD5 | **0.98516** | kept (dev −0.28 to −0.30/1000, z −3.8 to −4.3, 5/6 + a 2019 tie; 2025 −0.16 to −0.19, 2026 −0.13, both n.s. and holdout-informed) |
 
 **Holdout 2025:** anytime 0.9939 (0.9870 after TD5), passing 0.9787. Calibration is within 1–3pp per bucket, except the sparse buckets above 50% (n=158 and 15).
 
@@ -384,9 +385,22 @@ The model is worse (game-clustered z +3.05). A 10% logit blend gains 0.0003. Tou
 
 TD5 fixes cause 1. The prior is now the player's own carry or target share × his position's xTD share per unit of usage share (`PlayerModelConfig.td_share_prior="usage"`). Anytime log loss: dev −2.80/1000 (z −7.7, 6/6 seasons), holdout 2025 −3.43 (z −3.8), 2026 Weeks 1–14 −3.63 (z −3.5). After TD5: RB2+ 0.79, WR1 1.06, TE1 1.05.
 
-TD6 (per-position rates, cause 2) helped on dev but not on 2025 or 2026; it stays off (`td_rate_prior_touches=None`). The starting-QB gap remains (1.44 after TD5): the projected xTD share runs 0.133 vs a realized 0.154, and QBs convert xTD into TDs at about 1.3×.
+TD6 (per-position rates, cause 2) helped on dev but not on 2025 or 2026; it stays off (`td_rate_prior_touches=None`). TD7 keeps only the QB rushing part (`qb_rush_rate_prior_touches=50`): QB carries inside the 2 are often sneaks. The starting-QB gap remains (1.44 after TD5): the projected xTD share runs 0.133 vs a realized 0.154, and QBs convert xTD into TDs at about 1.3×.
 
 Against Kalshi `KXNFLTD` 1+ for 2026 Weeks 1–13 (130 games, 2,553 player-games, mid price at T−60), TD5 barely moves the gap: 0.4504 → 0.4502 vs the market's 0.4345 (z +5.2). Kalshi lists mostly starters, where the QB gap matters and TD5 changes little.
+
+**Scheme features (2026-12-13).** Where the gap to Kalshi sits, 2026 Weeks 1–13: giving the model Kalshi's team-level TD total closes 3.0 of the 15.7/1000 gap; giving it Kalshi's split among teammates closes 9.2. So the gap is mostly in the split. Within a team the model sits lowest vs Kalshi on starting QBs (−0.26 log λ) and highest on backup RBs (+0.25). Tests (anytime log loss vs TD5; + = worse; keep rule as above):
+
+| Feature | Dev 2019–24 | 2025 | 2026 | Verdict |
+|---|---|---|---|---|
+| Defense vs position: opponent's TDs allowed to QB/RB/WR/TE (rush and rec) vs projected, shrunk, split re-scaled per team | −0.01 to +0.79 (best k=10) | −0.07 to +0.64 | +0.52 to +1.50 | rejected |
+| Same, from opportunity (realized xTD share vs projected share) | +0.94 to +1.68, worse 6/6 | +0.30 to +0.70 | +0.43 to +0.97 | rejected |
+| Offense by position (the team's own TD or xTD residuals by position) | +0.02 to +2.27 | +0.04 to +1.36 | +0.84 to +2.07 | rejected |
+| Player TD residual (his TDs over projected, shrunk) | +3.3 to +10.1 | +4.7 to +10.6 | +2.8 to +8.7 | rejected |
+| QB TD shares from starts only | −0.10 (z −1.2, 3/6) | −0.23 | +0.51 | rejected |
+| TD7 QB-only rushing rates | −0.28 to −0.30 (z −3.8 to −4.3; 2019 a tie) | −0.16 to −0.19 | −0.13 | kept |
+
+TD7 is the QB-rushing subset of the rejected TD6, chosen after TD6 failed on 2025/2026 and after a diagnostic over those seasons, so for TD7 2025/2026 show only "not worse" (z −0.9 and −0.6), not a confirmed gain. The gain sits on QB rows (dev −2.45/1000, 2025–26 −2.09), 2020 is the largest dev season. Its real out-of-sample check is 2026 Weeks 15+ and 2027. Opponent and offense tendencies by position are too weak to estimate from past games: every estimate added noise. The one real scheme effect is the QB sneak: starting QBs in the lowest-rushing quartile scored 2.0× their projected rushing TDs (1.2–1.6× in the others). TD7 moves starting-QB actual ÷ projected from 1.44 to 1.36; the rest is in the projected share (0.133 vs a realized 0.154), not conversion. Against Kalshi TD7 gains 0.14/1000 (gap +15.5, z +5.2). Kalshi does not lead on recent usage (correlation of its within-team gap with last-game opportunity 0.11, last-3 0.02; recent usage does not predict outcomes beyond the model), so its edge on the split is most likely news (inactives, roles). Coverage and personnel data (nflverse participation) end at 2025, so they cannot feed a 2026 model; FTN charting (2022+, with `is_qb_sneak`) does reach 2026 and is the one in-season scheme source left untested.
 
 **Product.** The CLI TD column; the dashboard "Anytime TD" column and sort; the Discord TD table. The values are stored with an additive migration, then graded and tracked (Brier).
 

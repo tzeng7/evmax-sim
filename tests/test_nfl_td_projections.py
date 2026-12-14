@@ -182,3 +182,36 @@ def test_usage_prior_rejects_unknown_mode():
     with pytest.raises(ValueError, match="td_share_prior"):
         fit_player_state(pg, team_volume_rows(pg, tg), pd.Timestamp("2026-06-01"),
                          PlayerModelConfig(td_share_prior="team"), rz=rz)
+
+
+def test_expected_tds_by_position_only_and_rush_only_keep_pooled_rates_elsewhere():
+    # QB: 10 carries at the 1-2 (8 TDs) and 10 targets there (0 TDs); RB: 30 carries (12 TDs), 10 targets (10 TDs)
+    rz = pd.DataFrame([{"player_id": "qb", **{c: 0.0 for c in td_model.RZ_COLS}},
+                       {"player_id": "rb", **{c: 0.0 for c in td_model.RZ_COLS}}])
+    rz.loc[0, ["rush_b0", "rush_td_b0", "tgt_b0", "rec_td_b0"]] = [10, 8, 10, 0]
+    rz.loc[1, ["rush_b0", "rush_td_b0", "tgt_b0", "rec_td_b0"]] = [30, 12, 10, 10]
+    pos = pd.Series(["QB", "RB"])
+    x_rush, x_rec = td_model.expected_tds_by_position(rz, pos, prior_touches=0.0, only={"QB"}, rush_only=True)
+    assert x_rush[0] == pytest.approx(10 * 0.8)          # QB rush at his own rate
+    assert x_rush[1] == pytest.approx(30 * 0.5)          # RB rush at the pooled rate (20/40)
+    assert x_rec[0] == pytest.approx(10 * 0.5)           # receiving stays pooled for the QB too (10/20)
+    assert x_rec[1] == pytest.approx(10 * 0.5)
+
+
+def test_qb_rush_rates_raise_a_sneaking_qbs_rush_xtd_share():
+    pg, tg, rz = _td_league()
+    vol, cut = team_volume_rows(pg, tg), pd.Timestamp("2026-06-01")
+    pg = pg.copy()
+    pg.loc[pg["player_id"].str.endswith("-RB2"), "position"] = "QB"
+    rz = rz.copy()
+    qb = rz["player_id"].str.endswith("-RB2")
+    rz.loc[qb, ["rush_b0", "rush_td_b0"]] = [2.0, 2.0]                # every QB carry at the 1-2 scores (sneaks)
+    rz.loc[rz["player_id"].str.endswith("-RB"), ["rush_b0", "rush_td_b0"]] = [2.0, 0.0]  # the RB's never do
+    cfg = dict(td_share_prior_games=0.0, td_actual_weight=0.0)
+    pooled = fit_player_state(pg, vol, cut, PlayerModelConfig(**cfg, qb_rush_rate_prior_touches=None), rz=rz).usage
+    qb_rates = fit_player_state(pg, vol, cut, PlayerModelConfig(**cfg, qb_rush_rate_prior_touches=0.0), rz=rz).usage
+    qbs = [p for p in pooled.index if p.endswith("-RB2")]
+    rbs = [p for p in pooled.index if p.endswith("-RB")]
+    assert (qb_rates.loc[qbs, "rush_xtd_share"] > pooled.loc[qbs, "rush_xtd_share"]).all()
+    assert (qb_rates.loc[rbs, "rush_xtd_share"] < pooled.loc[rbs, "rush_xtd_share"]).all()
+    assert qb_rates.loc[qbs, "rec_xtd_share"].to_numpy() == pytest.approx(pooled.loc[qbs, "rec_xtd_share"].to_numpy())
