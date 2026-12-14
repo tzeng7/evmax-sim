@@ -1624,7 +1624,7 @@ All settings live in `.env` (or environment variables):
 
 The full catalog — every bettable category, its models, mode, resolver, and status — lives in one registry: [`data/categories.yaml`](data/categories.yaml). Read it at runtime via `evmax.categories.all_categories()` or `evmax categories list`. The table below is a snapshot for orientation; the YAML is authoritative.
 
-All sectors draw sharp lines from the keyless **Pinnacle guest API** (`guest.api.arcadia.pinnacle.com/0.1`). 17 categories ship today:
+All sectors draw sharp lines from the keyless **Pinnacle guest API** (`guest.api.arcadia.pinnacle.com/0.1`). 18 categories ship today:
 
 | Category | Models | Market Types | Resolver | Mode |
 |----------|--------|--------------|----------|------|
@@ -1636,6 +1636,7 @@ All sectors draw sharp lines from the keyless **Pinnacle guest API** (`guest.api
 | `soccer` | Poisson + xG + Elo + Form | moneyline, total | espn_scoreboard | `live` |
 | `worldcup` | Poisson + xG + Elo + Form (national-team namespaces) | moneyline, advance | espn_scoreboard (`fifa.world`) | `disabled` (wip) |
 | `tennis` | Surface Elo + Serve/Return + Form + Advanced + H2H + Ranking Trend | moneyline | kalshi_settlement | `live` |
+| `tennis_minor` | sharp-only (ATP Challenger / WTA 125 / ITF; tennis agents return None off-sector) | moneyline | kalshi_settlement | `shadow` |
 | `baseball` | Pitcher + Elo + Form (probables via MLB Stats API) | moneyline, spread (`total` disabled) | espn_scoreboard | `shadow` |
 | `wnba` | WNBA Efficiency + WNBA PossessionSim + Elo | moneyline (`spread` + `total` **disabled** — owned by the anchored-entry trigger since 2026-07-19) | espn_scoreboard | `live` |
 | `nhl` | NHL xG (MoneyPuck) + Form | moneyline, spread, total | espn_scoreboard | `shadow` |
