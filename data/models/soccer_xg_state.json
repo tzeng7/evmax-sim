@@ -1635,6 +1635,16 @@
     "tottenham": {
       "matches": [
         {
+          "date": "2026-12-14",
+          "goals_for": 0,
+          "goals_against": 2,
+          "sot": 6,
+          "shots": 21,
+          "xg": 2.25,
+          "xga": 1.68,
+          "is_home": false
+        },
+        {
           "date": "2026-12-06",
           "goals_for": 1,
           "goals_against": 1,
@@ -1822,16 +1832,6 @@
           "shots": 11,
           "xg": 0.87,
           "xga": 2.85,
-          "is_home": false
-        },
-        {
-          "date": "2025-09-30",
-          "goals_for": 2,
-          "goals_against": 2,
-          "sot": 3,
-          "shots": 8,
-          "xg": 1.05,
-          "xga": 1.62,
           "is_home": false
         }
       ]
@@ -4287,6 +4287,16 @@
     "hull city": {
       "matches": [
         {
+          "date": "2026-12-14",
+          "goals_for": 2,
+          "goals_against": 0,
+          "sot": 5,
+          "shots": 11,
+          "xg": 1.68,
+          "xga": 2.25,
+          "is_home": true
+        },
+        {
           "date": "2026-12-05",
           "goals_for": 2,
           "goals_against": 0,
@@ -4475,16 +4485,6 @@
           "xg": 1.62,
           "xga": 2.34,
           "is_home": false
-        },
-        {
-          "date": "2026-04-06",
-          "goals_for": 0,
-          "goals_against": 0,
-          "sot": 5,
-          "shots": 13,
-          "xg": 1.74,
-          "xga": 0.45,
-          "is_home": true
         }
       ]
     },
@@ -6735,6 +6735,16 @@
     "celta vigo": {
       "matches": [
         {
+          "date": "2026-12-14",
+          "goals_for": 1,
+          "goals_against": 1,
+          "sot": 4,
+          "shots": 13,
+          "xg": 1.47,
+          "xga": 2.25,
+          "is_home": false
+        },
+        {
           "date": "2026-12-10",
           "goals_for": 1,
           "goals_against": 1,
@@ -6922,16 +6932,6 @@
           "shots": 4,
           "xg": 0.12,
           "xga": 2.28,
-          "is_home": false
-        },
-        {
-          "date": "2026-03-19",
-          "goals_for": 2,
-          "goals_against": 0,
-          "sot": 8,
-          "shots": 14,
-          "xg": 2.58,
-          "xga": 0.39,
           "is_home": false
         }
       ]
@@ -7551,6 +7551,16 @@
     "espanyol": {
       "matches": [
         {
+          "date": "2026-12-14",
+          "goals_for": 1,
+          "goals_against": 1,
+          "sot": 6,
+          "shots": 21,
+          "xg": 2.25,
+          "xga": 1.47,
+          "is_home": true
+        },
+        {
           "date": "2026-12-04",
           "goals_for": 2,
           "goals_against": 2,
@@ -7739,16 +7749,6 @@
           "xg": 1.65,
           "xga": 2.25,
           "is_home": false
-        },
-        {
-          "date": "2026-05-03",
-          "goals_for": 0,
-          "goals_against": 2,
-          "sot": 3,
-          "shots": 17,
-          "xg": 1.32,
-          "xga": 1.83,
-          "is_home": true
         }
       ]
     },
@@ -13341,6 +13341,16 @@
     "genoa": {
       "matches": [
         {
+          "date": "2026-12-14",
+          "goals_for": 0,
+          "goals_against": 3,
+          "sot": 3,
+          "shots": 12,
+          "xg": 1.17,
+          "xga": 2.76,
+          "is_home": false
+        },
+        {
           "date": "2026-12-06",
           "goals_for": 2,
           "goals_against": 2,
@@ -13529,16 +13539,6 @@
           "xg": 0.54,
           "xga": 0.78,
           "is_home": true
-        },
-        {
-          "date": "2026-04-19",
-          "goals_for": 2,
-          "goals_against": 1,
-          "sot": 5,
-          "shots": 13,
-          "xg": 1.74,
-          "xga": 1.44,
-          "is_home": false
         }
       ]
     },
@@ -15789,6 +15789,16 @@
     "atalanta": {
       "matches": [
         {
+          "date": "2026-12-14",
+          "goals_for": 3,
+          "goals_against": 0,
+          "sot": 8,
+          "shots": 20,
+          "xg": 2.76,
+          "xga": 1.17,
+          "is_home": true
+        },
+        {
           "date": "2026-12-06",
           "goals_for": 2,
           "goals_against": 2,
@@ -15976,16 +15986,6 @@
           "shots": 21,
           "xg": 2.52,
           "xga": 1.08,
-          "is_home": false
-        },
-        {
-          "date": "2025-11-05",
-          "goals_for": 1,
-          "goals_against": 0,
-          "sot": 3,
-          "shots": 8,
-          "xg": 1.05,
-          "xga": 1.53,
           "is_home": false
         }
       ]
@@ -16197,6 +16197,16 @@
     "juventus": {
       "matches": [
         {
+          "date": "2026-12-14",
+          "goals_for": 1,
+          "goals_against": 2,
+          "sot": 3,
+          "shots": 13,
+          "xg": 1.2,
+          "xga": 0.69,
+          "is_home": true
+        },
+        {
           "date": "2026-12-10",
           "goals_for": 5,
           "goals_against": 1,
@@ -16385,16 +16395,6 @@
           "xg": 3.27,
           "xga": 2.64,
           "is_home": true
-        },
-        {
-          "date": "2026-02-17",
-          "goals_for": 2,
-          "goals_against": 5,
-          "sot": 3,
-          "shots": 7,
-          "xg": 1.02,
-          "xga": 3.09,
-          "is_home": false
         }
       ]
     },
@@ -17420,6 +17420,16 @@
     },
     "monza": {
       "matches": [
+        {
+          "date": "2026-12-14",
+          "goals_for": 2,
+          "goals_against": 1,
+          "sot": 2,
+          "shots": 5,
+          "xg": 0.69,
+          "xga": 1.2,
+          "is_home": false
+        },
         {
           "date": "2026-12-05",
           "goals_for": 2,
