@@ -3702,9 +3702,9 @@
         "games": 12
       },
       "fresno state": {
-        "attack": 2.6897559709241956,
-        "defense": 2.6222766884531588,
-        "games": 12
+        "attack": 2.713620896237719,
+        "defense": 2.5701357466063346,
+        "games": 13
       },
       "purdue": {
         "attack": 2.955975089509103,
@@ -4222,9 +4222,9 @@
         "games": 2
       },
       "south alabama": {
-        "attack": 3.0,
+        "attack": 2.9403484665713346,
         "defense": 3.0,
-        "games": 12
+        "games": 13
       },
       "se louisiana": {
         "attack": 3.0,
@@ -4692,7 +4692,7 @@
         "games": 1
       }
     },
-    "last_updated": "2026-12-15"
+    "last_updated": "2026-12-16"
   },
   "ncaab": {
     "league_avg": {
