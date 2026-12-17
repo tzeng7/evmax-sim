@@ -39588,7 +39588,7 @@
       "florida international": 1432.48,
       "florida state": 1467.07,
       "fordham": 1420.01,
-      "fresno state": 1513.77,
+      "fresno state": 1552.62,
       "furman": 1460.45,
       "gardner-webb": 1382.96,
       "georgia": 2015.75,
@@ -39706,7 +39706,7 @@
       "san jos\u00e9 state": 1379.19,
       "se louisiana": 1415.36,
       "smu": 1617.8,
-      "south alabama": 1536.11,
+      "south alabama": 1497.26,
       "south carolina": 1591.77,
       "south carolina state": 1409.7,
       "south dakota": 1477.04,
@@ -39856,7 +39856,7 @@
       "florida international": 73,
       "florida state": 75,
       "fordham": 8,
-      "fresno state": 78,
+      "fresno state": 79,
       "furman": 7,
       "gardner-webb": 14,
       "georgia": 85,
@@ -39974,7 +39974,7 @@
       "san jos\u00e9 state": 75,
       "se louisiana": 13,
       "smu": 78,
-      "south alabama": 75,
+      "south alabama": 76,
       "south carolina": 75,
       "south carolina state": 9,
       "south dakota": 15,
@@ -40102,7 +40102,7 @@
       "miami": 13,
       "oklahoma": 12,
       "utep": 12,
-      "fresno state": 12,
+      "fresno state": 13,
       "purdue": 12,
       "indiana state": 1,
       "georgia state": 11,
@@ -40206,7 +40206,7 @@
       "eastern kentucky": 1,
       "georgia southern": 13,
       "charleston southern": 2,
-      "south alabama": 12,
+      "south alabama": 13,
       "se louisiana": 2,
       "troy": 12,
       "sam houston": 12,
@@ -44752,9 +44752,14 @@
         "a_wins": 0,
         "b_wins": 1,
         "games": 1
+      },
+      "fresno state::south alabama": {
+        "a_wins": 1,
+        "b_wins": 0,
+        "games": 1
       }
     },
-    "last_updated": "2026-12-15"
+    "last_updated": "2026-12-16"
   },
   "ncaab": {
     "ratings": {
