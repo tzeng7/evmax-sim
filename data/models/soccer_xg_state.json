@@ -38517,6 +38517,16 @@
     "machida zelvia": {
       "matches": [
         {
+          "date": "2026-12-16",
+          "goals_for": 0,
+          "goals_against": 1,
+          "sot": 7,
+          "shots": 20,
+          "xg": 2.49,
+          "xga": 0.48,
+          "is_home": false
+        },
+        {
           "date": "2026-12-12",
           "goals_for": 2,
           "goals_against": 1,
@@ -38705,21 +38715,21 @@
           "xg": 2.46,
           "xga": 1.83,
           "is_home": true
-        },
-        {
-          "date": "2026-05-30",
-          "goals_for": 2,
-          "goals_against": 2,
-          "sot": 8,
-          "shots": 17,
-          "xg": 2.67,
-          "xga": 2.25,
-          "is_home": false
         }
       ]
     },
     "kashima antlers": {
       "matches": [
+        {
+          "date": "2026-12-16",
+          "goals_for": 1,
+          "goals_against": 0,
+          "sot": 1,
+          "shots": 7,
+          "xg": 0.48,
+          "xga": 2.49,
+          "is_home": true
+        },
         {
           "date": "2026-12-13",
           "goals_for": 1,
@@ -38909,16 +38919,6 @@
           "xg": 3.0,
           "xga": 1.05,
           "is_home": true
-        },
-        {
-          "date": "2026-05-30",
-          "goals_for": 0,
-          "goals_against": 5,
-          "sot": 2,
-          "shots": 9,
-          "xg": 0.81,
-          "xga": 2.64,
-          "is_home": false
         }
       ]
     },
@@ -40353,6 +40353,16 @@
     "kashiwa reysol": {
       "matches": [
         {
+          "date": "2026-12-16",
+          "goals_for": 0,
+          "goals_against": 1,
+          "sot": 5,
+          "shots": 12,
+          "xg": 1.71,
+          "xga": 2.37,
+          "is_home": false
+        },
+        {
           "date": "2026-12-13",
           "goals_for": 0,
           "goals_against": 0,
@@ -40541,16 +40551,6 @@
           "xg": 0.15,
           "xga": 0.9,
           "is_home": true
-        },
-        {
-          "date": "2026-05-30",
-          "goals_for": 6,
-          "goals_against": 2,
-          "sot": 10,
-          "shots": 18,
-          "xg": 3.24,
-          "xga": 1.65,
-          "is_home": false
         }
       ]
     },
@@ -40965,6 +40965,16 @@
     "gamba osaka": {
       "matches": [
         {
+          "date": "2026-12-16",
+          "goals_for": 1,
+          "goals_against": 0,
+          "sot": 7,
+          "shots": 16,
+          "xg": 2.37,
+          "xga": 1.71,
+          "is_home": true
+        },
+        {
           "date": "2026-12-12",
           "goals_for": 1,
           "goals_against": 0,
@@ -41153,16 +41163,6 @@
           "xg": 2.58,
           "xga": 0.6,
           "is_home": false
-        },
-        {
-          "date": "2026-05-30",
-          "goals_for": 1,
-          "goals_against": 1,
-          "sot": 2,
-          "shots": 5,
-          "xg": 0.69,
-          "xga": 1.17,
-          "is_home": true
         }
       ]
     },
