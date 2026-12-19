@@ -450,3 +450,29 @@
     (z +0.6). Weeks 9+ gain ~1/1000 offset by weeks 1-8 loss.'
   revisit_if: A pre-registered week-conditional ramp clearing the blend on seasons after 2026, or the
     efficiency weight rising enough that standalone gains reach the blend.
+
+- id: open-to-close-slope-screen-for-nhl-xg-ufc-rating-20261125
+  idea: 'Open-to-close slope screen for NHL xG, UFC rating and the NBA stack against archived Pinnacle
+    ML trails (point-in-time replays), including the NBA no-FLB question. nhl_xg, ufc_rating and the NBA
+    stack each have a walk-forward harness that can produce point-in-time pre-game probabilities for 2026-27
+    games. archive.db holds Pinnacle ML trails for 367 NHL, 128 UFC and 244 NBA games with a span of at
+    least 12h. For each model, regress (Pinnacle devigged close - first Pinnacle snapshot at least 12h
+    before start) on (model - first snapshot). A slope with t >= 2 that is positive in both halves of
+    the sample means the model carries a CLV-shaped signal. A slope <= 0 means the model is passthrough,
+    and its blend weight can be frozen. NBA arm: NBA is the only sector that skips _flb_correct, so its
+    model share is about 0.30 against about 0.02 elsewhere. On 31 selected full-stack rows the slope was
+    -0.39 (t -0.73), with blend 0.454 vs realized 0.419. If the unselected NBA slope is <= 0, that is
+    the evidence to put NBA on 0.85 + FLB before NBA ML is promoted on gross CLV.'
+  lever: model
+  sectors:
+  - nhl
+  - ufc
+  - nba
+  verdict: REJECTED
+  date: '2026-11-25'
+  evidence: docs/opportunities/2026-11-25.md. open_close_slope = -0.0098 (threshold 0, z -0.44, n 358
+    games) via `EVMAX_DB_DIR=/Users/ktzeng/Projects/evmax/data EVMAX_DB_READONLY=1 PYTHONHASHSEED=0 uv
+    run python /Users/ktzeng/Projects/evmax/.claude/opportunity-scratch/2026-11-25/open-to-close-slope-screen-for-nhl-xg-ufc-rating-20261125/slope_screen.py
+    --sectors nhl,ufc,nba --since 2026-10-01`.
+  revisit_if: A full season of archived Pinnacle trails (at least 2x the current game count) for a sector
+    that read underpowered here.
