@@ -217004,6 +217004,14 @@
     ],
     "ball state cardinals": [
       {
+        "date": "2026-12-18",
+        "won": true,
+        "opp": "san francisco",
+        "home": true,
+        "drew": false,
+        "margin": 8.0
+      },
+      {
         "date": "2026-12-09",
         "won": true,
         "opp": "iu indianapolis",
@@ -217154,14 +217162,6 @@
         "home": false,
         "drew": false,
         "margin": 15.0
-      },
-      {
-        "date": "2026-02-07",
-        "won": true,
-        "opp": "troy trojans",
-        "home": true,
-        "drew": false,
-        "margin": 1.0
       }
     ],
     "tennessee tech golden eagles": [
@@ -263698,6 +263698,14 @@
     ],
     "san francisco dons": [
       {
+        "date": "2026-12-18",
+        "won": false,
+        "opp": "ball state",
+        "home": false,
+        "drew": false,
+        "margin": -8.0
+      },
+      {
         "date": "2026-12-12",
         "won": false,
         "opp": "colorado",
@@ -263848,14 +263856,6 @@
         "home": false,
         "drew": false,
         "margin": 1.0
-      },
-      {
-        "date": "2026-02-20",
-        "won": false,
-        "opp": "pacific tigers",
-        "home": false,
-        "drew": false,
-        "margin": -22.0
       }
     ],
     "lsu new orleans privateers": [
