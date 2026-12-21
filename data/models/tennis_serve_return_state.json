@@ -5408,6 +5408,12 @@
         "svpt": 155
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 55,
+        "svpt": 90
+      },
+      {
         "date": "2026-09-23",
         "surface": "hard",
         "won": 42,
@@ -5974,6 +5980,12 @@
         "surface": "hard",
         "won": 32,
         "svpt": 47
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 87,
+        "svpt": 139
       },
       {
         "date": "2026-09-19",
@@ -6602,10 +6614,10 @@
         "svpt": 76
       },
       {
-        "date": "2026-08-13",
+        "date": "2026-08-31",
         "surface": "hard",
-        "won": 52,
-        "svpt": 93
+        "won": 79,
+        "svpt": 134
       },
       {
         "date": "2026-09-30",
@@ -6978,6 +6990,12 @@
         "svpt": 101
       },
       {
+        "date": "2025-11-10",
+        "surface": "hard",
+        "won": 36,
+        "svpt": 65
+      },
+      {
         "date": "2026-01-04",
         "surface": "hard",
         "won": 35,
@@ -7144,6 +7162,12 @@
         "surface": "hard",
         "won": 49,
         "svpt": 74
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 76,
+        "svpt": 125
       },
       {
         "date": "2026-09-23",
@@ -7482,6 +7506,12 @@
         "surface": "hard",
         "won": 49,
         "svpt": 86
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 89,
+        "svpt": 150
       },
       {
         "date": "2026-09-23",
@@ -8086,6 +8116,12 @@
         "svpt": 59
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 65,
+        "svpt": 105
+      },
+      {
         "date": "2026-10-07",
         "surface": "hard",
         "won": 33,
@@ -8386,6 +8422,12 @@
         "surface": "hard",
         "won": 36,
         "svpt": 56
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 87,
+        "svpt": 135
       }
     ],
     "lukas klein": [
@@ -8448,6 +8490,12 @@
         "surface": "clay",
         "won": 31,
         "svpt": 58
+      },
+      {
+        "date": "2025-04-28",
+        "surface": "clay",
+        "won": 68,
+        "svpt": 111
       },
       {
         "date": "2025-07-07",
@@ -9130,6 +9178,12 @@
         "surface": "hard",
         "won": 27,
         "svpt": 53
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 35,
+        "svpt": 69
       },
       {
         "date": "2026-09-30",
@@ -9818,6 +9872,12 @@
         "svpt": 64
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 73,
+        "svpt": 126
+      },
+      {
         "date": "2026-09-19",
         "surface": "hard",
         "won": 31,
@@ -9950,6 +10010,12 @@
         "surface": "hard",
         "won": 47,
         "svpt": 69
+      },
+      {
+        "date": "2026-12-14",
+        "surface": "hard",
+        "won": 56,
+        "svpt": 108
       }
     ],
     "luca van assche": [
@@ -10224,6 +10290,18 @@
         "svpt": 61
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 73,
+        "svpt": 106
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 46,
+        "svpt": 89
+      },
+      {
         "date": "2026-09-30",
         "surface": "hard",
         "won": 33,
@@ -10380,6 +10458,12 @@
         "surface": "hard",
         "won": 55,
         "svpt": 96
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 51,
+        "svpt": 93
       },
       {
         "date": "2026-09-14",
@@ -10592,12 +10676,6 @@
         "surface": "hard",
         "won": 56,
         "svpt": 91
-      },
-      {
-        "date": "2026-03-18",
-        "surface": "hard",
-        "won": 60,
-        "svpt": 88
       }
     ],
     "ben shelton": [
@@ -11586,6 +11664,48 @@
         "svpt": 65
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 82,
+        "svpt": 122
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 103,
+        "svpt": 158
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 72,
+        "svpt": 104
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 57,
+        "svpt": 71
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 94,
+        "svpt": 140
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 98,
+        "svpt": 138
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 81,
+        "svpt": 114
+      },
+      {
         "date": "2026-09-18",
         "surface": "hard",
         "won": 61,
@@ -11676,6 +11796,12 @@
         "surface": "hard",
         "won": 80,
         "svpt": 133
+      },
+      {
+        "date": "2024-02-12",
+        "surface": "hard",
+        "won": 35,
+        "svpt": 52
       },
       {
         "date": "2024-02-26",
@@ -12098,6 +12224,12 @@
         "surface": "hard",
         "won": 6,
         "svpt": 14
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 52,
+        "svpt": 98
       }
     ],
     "sebastian baez": [
@@ -12594,6 +12726,12 @@
         "svpt": 48
       },
       {
+        "date": "2025-11-10",
+        "surface": "clay",
+        "won": 46,
+        "svpt": 96
+      },
+      {
         "date": "2026-01-05",
         "surface": "hard",
         "won": 50,
@@ -12850,6 +12988,12 @@
         "surface": "hard",
         "won": 48,
         "svpt": 81
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 26,
+        "svpt": 62
       },
       {
         "date": "2026-09-23",
@@ -13134,6 +13278,12 @@
         "svpt": 87
       },
       {
+        "date": "2026-03-10",
+        "surface": "hard",
+        "won": 55,
+        "svpt": 80
+      },
+      {
         "date": "2026-03-18",
         "surface": "hard",
         "won": 20,
@@ -13198,6 +13348,12 @@
         "surface": "hard",
         "won": 72,
         "svpt": 113
+      },
+      {
+        "date": "2026-10-26",
+        "surface": "hard",
+        "won": 39,
+        "svpt": 73
       }
     ],
     "ugo humbert": [
@@ -14872,6 +15028,36 @@
         "svpt": 60
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 59,
+        "svpt": 89
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 72,
+        "svpt": 102
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 66,
+        "svpt": 92
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 61,
+        "svpt": 81
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 100,
+        "svpt": 162
+      },
+      {
         "date": "2026-09-30",
         "surface": "hard",
         "won": 54,
@@ -15724,6 +15910,30 @@
         "surface": "hard",
         "won": 41,
         "svpt": 54
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 65,
+        "svpt": 98
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 53,
+        "svpt": 79
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 59,
+        "svpt": 82
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 72,
+        "svpt": 118
       },
       {
         "date": "2026-09-23",
@@ -17294,6 +17504,48 @@
         "svpt": 102
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 85,
+        "svpt": 116
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 58,
+        "svpt": 86
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 108,
+        "svpt": 155
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 64,
+        "svpt": 82
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 60,
+        "svpt": 87
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 108,
+        "svpt": 157
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 78,
+        "svpt": 111
+      },
+      {
         "date": "2026-09-19",
         "surface": "hard",
         "won": 36,
@@ -18076,6 +18328,18 @@
         "svpt": 95
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 93,
+        "svpt": 139
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 67,
+        "svpt": 111
+      },
+      {
         "date": "2026-09-23",
         "surface": "hard",
         "won": 58,
@@ -18588,6 +18852,12 @@
         "svpt": 113
       },
       {
+        "date": "2026-03-10",
+        "surface": "hard",
+        "won": 58,
+        "svpt": 96
+      },
+      {
         "date": "2026-03-18",
         "surface": "hard",
         "won": 52,
@@ -18724,6 +18994,18 @@
         "surface": "hard",
         "won": 30,
         "svpt": 60
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 32,
+        "svpt": 64
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 87,
+        "svpt": 136
       },
       {
         "date": "2026-09-23",
@@ -19920,6 +20202,18 @@
         "surface": "hard",
         "won": 38,
         "svpt": 64
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 48,
+        "svpt": 70
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 56,
+        "svpt": 96
       },
       {
         "date": "2026-09-19",
@@ -21962,6 +22256,12 @@
         "svpt": 111
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 94,
+        "svpt": 155
+      },
+      {
         "date": "2026-09-30",
         "surface": "hard",
         "won": 31,
@@ -22826,6 +23126,30 @@
         "surface": "hard",
         "won": 47,
         "svpt": 75
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 44,
+        "svpt": 71
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 91,
+        "svpt": 142
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 73,
+        "svpt": 109
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 93,
+        "svpt": 135
       },
       {
         "date": "2026-09-19",
@@ -26188,6 +26512,24 @@
         "svpt": 71
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 97,
+        "svpt": 158
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 57,
+        "svpt": 73
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 43,
+        "svpt": 56
+      },
+      {
         "date": "2026-09-30",
         "surface": "hard",
         "won": 71,
@@ -27024,6 +27366,12 @@
         "svpt": 81
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 58,
+        "svpt": 112
+      },
+      {
         "date": "2026-09-30",
         "surface": "hard",
         "won": 43,
@@ -27408,6 +27756,12 @@
         "surface": "hard",
         "won": 40,
         "svpt": 62
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 122,
+        "svpt": 189
       },
       {
         "date": "2026-09-23",
@@ -28268,6 +28622,24 @@
         "surface": "hard",
         "won": 72,
         "svpt": 96
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 76,
+        "svpt": 120
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 55,
+        "svpt": 81
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 60,
+        "svpt": 102
       },
       {
         "date": "2026-09-18",
@@ -29238,6 +29610,12 @@
         "surface": "hard",
         "won": 60,
         "svpt": 80
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 59,
+        "svpt": 99
       },
       {
         "date": "2026-09-18",
@@ -30268,6 +30646,18 @@
         "svpt": 55
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 110,
+        "svpt": 149
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 81,
+        "svpt": 133
+      },
+      {
         "date": "2026-09-23",
         "surface": "hard",
         "won": 70,
@@ -30440,6 +30830,12 @@
         "svpt": 71
       },
       {
+        "date": "2024-06-03",
+        "surface": "grass",
+        "won": 49,
+        "svpt": 78
+      },
+      {
         "date": "2024-06-24",
         "surface": "grass",
         "won": 63,
@@ -30564,6 +30960,12 @@
         "surface": "hard",
         "won": 50,
         "svpt": 86
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 83,
+        "svpt": 132
       },
       {
         "date": "2026-09-23",
@@ -31542,6 +31944,12 @@
         "svpt": 58
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 78,
+        "svpt": 125
+      },
+      {
         "date": "2026-09-30",
         "surface": "hard",
         "won": 46,
@@ -32450,6 +32858,42 @@
         "svpt": 75
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 74,
+        "svpt": 121
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 108,
+        "svpt": 181
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 103,
+        "svpt": 156
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 73,
+        "svpt": 116
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 62,
+        "svpt": 80
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 77,
+        "svpt": 118
+      },
+      {
         "date": "2026-09-30",
         "surface": "hard",
         "won": 41,
@@ -33114,6 +33558,12 @@
         "surface": "hard",
         "won": 49,
         "svpt": 71
+      },
+      {
+        "date": "2026-11-09",
+        "surface": "hard",
+        "won": 57,
+        "svpt": 107
       },
       {
         "date": "2026-11-16",
@@ -33900,6 +34350,12 @@
         "svpt": 55
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 63,
+        "svpt": 107
+      },
+      {
         "date": "2026-09-19",
         "surface": "hard",
         "won": 61,
@@ -34548,6 +35004,36 @@
         "surface": "hard",
         "won": 59,
         "svpt": 99
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 43,
+        "svpt": 79
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 65,
+        "svpt": 87
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 115,
+        "svpt": 199
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 98,
+        "svpt": 161
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 68,
+        "svpt": 104
       },
       {
         "date": "2026-09-18",
@@ -35216,6 +35702,18 @@
         "surface": "hard",
         "won": 69,
         "svpt": 113
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 102,
+        "svpt": 169
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 56,
+        "svpt": 77
       },
       {
         "date": "2026-09-30",
@@ -36258,6 +36756,30 @@
         "svpt": 63
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 81,
+        "svpt": 132
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 55,
+        "svpt": 88
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 87,
+        "svpt": 140
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 99,
+        "svpt": 152
+      },
+      {
         "date": "2026-09-19",
         "surface": "hard",
         "won": 35,
@@ -37238,6 +37760,12 @@
         "svpt": 56
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 58,
+        "svpt": 79
+      },
+      {
         "date": "2026-10-19",
         "surface": "hard",
         "won": 45,
@@ -38008,12 +38536,6 @@
         "svpt": 52
       },
       {
-        "date": "2026-03-18",
-        "surface": "hard",
-        "won": 38,
-        "svpt": 64
-      },
-      {
         "date": "2026-04-05",
         "surface": "clay",
         "won": 36,
@@ -38120,6 +38642,42 @@
         "surface": "hard",
         "won": 71,
         "svpt": 105
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 71,
+        "svpt": 100
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 51,
+        "svpt": 66
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 46,
+        "svpt": 63
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 105,
+        "svpt": 168
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 63,
+        "svpt": 94
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 85,
+        "svpt": 123
       },
       {
         "date": "2026-09-30",
@@ -38372,6 +38930,12 @@
         "surface": "clay",
         "won": 51,
         "svpt": 88
+      },
+      {
+        "date": "2025-06-09",
+        "surface": "grass",
+        "won": 26,
+        "svpt": 49
       },
       {
         "date": "2025-11-03",
@@ -38690,10 +39254,22 @@
         "svpt": 60
       },
       {
+        "date": "2026-07-27",
+        "surface": "hard",
+        "won": 31,
+        "svpt": 68
+      },
+      {
         "date": "2026-08-02",
         "surface": "hard",
         "won": 29,
         "svpt": 56
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 38,
+        "svpt": 80
       },
       {
         "date": "2026-11-09",
@@ -39058,12 +39634,6 @@
         "surface": "clay",
         "won": 28,
         "svpt": 49
-      },
-      {
-        "date": "2026-05-06",
-        "surface": "clay",
-        "won": 42,
-        "svpt": 70
       },
       {
         "date": "2026-06-08",
@@ -39988,6 +40558,12 @@
         "svpt": 105
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 50,
+        "svpt": 87
+      },
+      {
         "date": "2026-09-18",
         "surface": "hard",
         "won": 37,
@@ -40850,6 +41426,12 @@
         "svpt": 50
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 38,
+        "svpt": 75
+      },
+      {
         "date": "2026-09-30",
         "surface": "hard",
         "won": 42,
@@ -41260,6 +41842,24 @@
         "svpt": 77
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 46,
+        "svpt": 82
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 63,
+        "svpt": 86
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 61,
+        "svpt": 83
+      },
+      {
         "date": "2026-09-28",
         "surface": "hard",
         "won": 31,
@@ -41470,12 +42070,6 @@
         "surface": "hard",
         "won": 43,
         "svpt": 67
-      },
-      {
-        "date": "2026-08-13",
-        "surface": "hard",
-        "won": 47,
-        "svpt": 90
       }
     ],
     "alexander bublik": [
@@ -42282,6 +42876,24 @@
         "surface": "clay",
         "won": 55,
         "svpt": 85
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 63,
+        "svpt": 90
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 50,
+        "svpt": 62
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 90,
+        "svpt": 143
       },
       {
         "date": "2026-09-25",
@@ -43216,6 +43828,30 @@
         "svpt": 110
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 50,
+        "svpt": 89
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 75,
+        "svpt": 98
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 100,
+        "svpt": 141
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 73,
+        "svpt": 109
+      },
+      {
         "date": "2026-09-30",
         "surface": "hard",
         "won": 22,
@@ -43706,6 +44342,12 @@
         "surface": "clay",
         "won": 41,
         "svpt": 72
+      },
+      {
+        "date": "2026-06-08",
+        "surface": "clay",
+        "won": 77,
+        "svpt": 119
       },
       {
         "date": "2026-06-29",
@@ -44352,6 +44994,12 @@
         "svpt": 47
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 76,
+        "svpt": 126
+      },
+      {
         "date": "2026-09-07",
         "surface": "clay",
         "won": 35,
@@ -44450,6 +45098,12 @@
         "svpt": 110
       },
       {
+        "date": "2025-02-10",
+        "surface": "hard",
+        "won": 41,
+        "svpt": 70
+      },
+      {
         "date": "2025-02-17",
         "surface": "hard",
         "won": 32,
@@ -44472,6 +45126,18 @@
         "surface": "hard",
         "won": 45,
         "svpt": 78
+      },
+      {
+        "date": "2025-11-17",
+        "surface": "hard",
+        "won": 47,
+        "svpt": 77
+      },
+      {
+        "date": "2026-03-23",
+        "surface": "hard",
+        "won": 39,
+        "svpt": 70
       },
       {
         "date": "2026-04-27",
@@ -45170,6 +45836,24 @@
         "surface": "hard",
         "won": 77,
         "svpt": 114
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 51,
+        "svpt": 81
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 87,
+        "svpt": 115
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 78,
+        "svpt": 123
       },
       {
         "date": "2026-09-18",
@@ -46364,6 +47048,24 @@
         "surface": "hard",
         "won": 34,
         "svpt": 72
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 84,
+        "svpt": 114
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 84,
+        "svpt": 114
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 53,
+        "svpt": 99
       },
       {
         "date": "2026-09-19",
@@ -47872,6 +48574,18 @@
         "svpt": 62
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 87,
+        "svpt": 131
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 65,
+        "svpt": 116
+      },
+      {
         "date": "2026-09-18",
         "surface": "hard",
         "won": 67,
@@ -48094,6 +48808,12 @@
         "surface": "hard",
         "won": 73,
         "svpt": 123
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 58,
+        "svpt": 103
       }
     ],
     "denis shapovalov": [
@@ -48774,6 +49494,24 @@
         "surface": "hard",
         "won": 37,
         "svpt": 56
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 82,
+        "svpt": 130
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 70,
+        "svpt": 103
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 66,
+        "svpt": 104
       },
       {
         "date": "2026-09-23",
@@ -49574,12 +50312,6 @@
         "svpt": 86
       },
       {
-        "date": "2026-03-18",
-        "surface": "hard",
-        "won": 51,
-        "svpt": 80
-      },
-      {
         "date": "2026-04-22",
         "surface": "clay",
         "won": 80,
@@ -49632,6 +50364,12 @@
         "surface": "hard",
         "won": 55,
         "svpt": 88
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 88,
+        "svpt": 161
       },
       {
         "date": "2026-10-07",
@@ -49998,6 +50736,18 @@
         "svpt": 64
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 72,
+        "svpt": 125
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 99,
+        "svpt": 158
+      },
+      {
         "date": "2026-09-19",
         "surface": "hard",
         "won": 31,
@@ -50034,6 +50784,12 @@
         "surface": "grass",
         "won": 54,
         "svpt": 97
+      },
+      {
+        "date": "2026-02-09",
+        "surface": "hard",
+        "won": 60,
+        "svpt": 100
       },
       {
         "date": "2026-04-06",
@@ -50132,6 +50888,12 @@
         "surface": "clay",
         "won": 28,
         "svpt": 57
+      },
+      {
+        "date": "2025-05-13",
+        "surface": "clay",
+        "won": 40,
+        "svpt": 73
       },
       {
         "date": "2025-05-26",
@@ -50260,6 +51022,12 @@
         "svpt": 116
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 58,
+        "svpt": 103
+      },
+      {
         "date": "2026-10-19",
         "surface": "hard",
         "won": 30,
@@ -50332,12 +51100,6 @@
         "surface": "hard",
         "won": 32,
         "svpt": 60
-      },
-      {
-        "date": "2024-03-18",
-        "surface": "hard",
-        "won": 48,
-        "svpt": 79
       },
       {
         "date": "2024-04-01",
@@ -50868,6 +51630,18 @@
         "svpt": 73
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 61,
+        "svpt": 107
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 107,
+        "svpt": 156
+      },
+      {
         "date": "2026-09-07",
         "surface": "clay",
         "won": 58,
@@ -51256,6 +52030,12 @@
         "svpt": 70
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 61,
+        "svpt": 107
+      },
+      {
         "date": "2026-09-23",
         "surface": "hard",
         "won": 61,
@@ -51310,6 +52090,12 @@
         "surface": "hard",
         "won": 32,
         "svpt": 60
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 44,
+        "svpt": 83
       }
     ],
     "zizou bergs": [
@@ -51930,6 +52716,24 @@
         "surface": "hard",
         "won": 63,
         "svpt": 89
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 112,
+        "svpt": 185
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 69,
+        "svpt": 100
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 69,
+        "svpt": 118
       },
       {
         "date": "2026-09-18",
@@ -53328,6 +54132,12 @@
         "svpt": 53
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 77,
+        "svpt": 140
+      },
+      {
         "date": "2026-09-21",
         "surface": "hard",
         "won": 63,
@@ -54038,6 +54848,12 @@
         "surface": "hard",
         "won": 49,
         "svpt": 62
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 53,
+        "svpt": 89
       },
       {
         "date": "2026-10-07",
@@ -54980,6 +55796,24 @@
         "svpt": 80
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 67,
+        "svpt": 129
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 96,
+        "svpt": 162
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 78,
+        "svpt": 106
+      },
+      {
         "date": "2026-09-30",
         "surface": "hard",
         "won": 32,
@@ -55082,6 +55916,12 @@
         "surface": "clay",
         "won": 36,
         "svpt": 66
+      },
+      {
+        "date": "2024-10-28",
+        "surface": "clay",
+        "won": 26,
+        "svpt": 52
       },
       {
         "date": "2025-02-24",
@@ -55332,12 +56172,6 @@
       {
         "date": "2026-05-25",
         "surface": "clay",
-        "won": 68,
-        "svpt": 122
-      },
-      {
-        "date": "2026-05-25",
-        "surface": "clay",
         "won": 94,
         "svpt": 162
       },
@@ -55394,6 +56228,12 @@
         "surface": "hard",
         "won": 41,
         "svpt": 66
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 25,
+        "svpt": 62
       },
       {
         "date": "2026-09-23",
@@ -55896,6 +56736,18 @@
         "svpt": 104
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 123,
+        "svpt": 198
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 94,
+        "svpt": 138
+      },
+      {
         "date": "2026-09-18",
         "surface": "hard",
         "won": 69,
@@ -56016,6 +56868,12 @@
         "surface": "clay",
         "won": 25,
         "svpt": 53
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 100,
+        "svpt": 157
       },
       {
         "date": "2026-09-23",
@@ -57416,6 +58274,24 @@
         "svpt": 99
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 59,
+        "svpt": 95
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 70,
+        "svpt": 91
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 90,
+        "svpt": 137
+      },
+      {
         "date": "2026-09-18",
         "surface": "hard",
         "won": 62,
@@ -57638,6 +58514,12 @@
         "svpt": 115
       },
       {
+        "date": "2024-01-22",
+        "surface": "hard",
+        "won": 51,
+        "svpt": 77
+      },
+      {
         "date": "2024-01-29",
         "surface": "hard",
         "won": 33,
@@ -57772,6 +58654,18 @@
         "svpt": 76
       },
       {
+        "date": "2026-09-01",
+        "surface": "hard",
+        "won": 42,
+        "svpt": 65
+      },
+      {
+        "date": "2026-09-07",
+        "surface": "hard",
+        "won": 32,
+        "svpt": 61
+      },
+      {
         "date": "2026-11-02",
         "surface": "hard",
         "won": 23,
@@ -57826,12 +58720,6 @@
         "surface": "hard",
         "won": 67,
         "svpt": 101
-      },
-      {
-        "date": "2025-08-07",
-        "surface": "hard",
-        "won": 53,
-        "svpt": 90
       },
       {
         "date": "2025-10-27",
@@ -58868,6 +59756,30 @@
         "svpt": 71
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 58,
+        "svpt": 79
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 58,
+        "svpt": 77
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 59,
+        "svpt": 81
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 67,
+        "svpt": 113
+      },
+      {
         "date": "2026-09-23",
         "surface": "hard",
         "won": 48,
@@ -59332,6 +60244,12 @@
         "svpt": 76
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 113,
+        "svpt": 185
+      },
+      {
         "date": "2026-09-23",
         "surface": "hard",
         "won": 70,
@@ -59454,6 +60372,12 @@
         "surface": "hard",
         "won": 31,
         "svpt": 58
+      },
+      {
+        "date": "2026-03-23",
+        "surface": "hard",
+        "won": 50,
+        "svpt": 80
       },
       {
         "date": "2026-06-13",
@@ -59648,6 +60572,12 @@
         "surface": "clay",
         "won": 43,
         "svpt": 69
+      },
+      {
+        "date": "2024-10-14",
+        "surface": "clay",
+        "won": 43,
+        "svpt": 94
       },
       {
         "date": "2024-10-14",
@@ -59882,6 +60812,12 @@
         "surface": "hard",
         "won": 31,
         "svpt": 54
+      },
+      {
+        "date": "2026-02-16",
+        "surface": "clay",
+        "won": 45,
+        "svpt": 86
       },
       {
         "date": "2026-02-23",
@@ -60392,6 +61328,12 @@
         "svpt": 84
       },
       {
+        "date": "2025-10-06",
+        "surface": "hard",
+        "won": 47,
+        "svpt": 74
+      },
+      {
         "date": "2026-06-01",
         "surface": "clay",
         "won": 48,
@@ -60408,6 +61350,12 @@
         "surface": "hard",
         "won": 18,
         "svpt": 45
+      },
+      {
+        "date": "2026-07-27",
+        "surface": "hard",
+        "won": 31,
+        "svpt": 61
       }
     ],
     "sumit nagal": [
@@ -61924,6 +62872,36 @@
         "surface": "clay",
         "won": 41,
         "svpt": 67
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 109,
+        "svpt": 175
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 64,
+        "svpt": 100
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 60,
+        "svpt": 84
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 54,
+        "svpt": 86
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 74,
+        "svpt": 104
       },
       {
         "date": "2026-09-30",
@@ -63460,6 +64438,12 @@
         "svpt": 81
       },
       {
+        "date": "2024-04-08",
+        "surface": "clay",
+        "won": 42,
+        "svpt": 65
+      },
+      {
         "date": "2024-07-15",
         "surface": "grass",
         "won": 57,
@@ -63598,6 +64582,12 @@
         "svpt": 55
       },
       {
+        "date": "2024-05-06",
+        "surface": "clay",
+        "won": 25,
+        "svpt": 55
+      },
+      {
         "date": "2024-06-03",
         "surface": "clay",
         "won": 13,
@@ -63712,6 +64702,12 @@
         "svpt": 73
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 64,
+        "svpt": 129
+      },
+      {
         "date": "2026-09-23",
         "surface": "hard",
         "won": 48,
@@ -63790,6 +64786,12 @@
         "surface": "clay",
         "won": 48,
         "svpt": 87
+      },
+      {
+        "date": "2026-04-06",
+        "surface": "clay",
+        "won": 25,
+        "svpt": 50
       },
       {
         "date": "2026-06-01",
@@ -64472,12 +65474,6 @@
         "svpt": 94
       },
       {
-        "date": "2026-03-18",
-        "surface": "hard",
-        "won": 63,
-        "svpt": 100
-      },
-      {
         "date": "2026-03-30",
         "surface": "clay",
         "won": 38,
@@ -64674,6 +65670,30 @@
         "surface": "hard",
         "won": 52,
         "svpt": 79
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 60,
+        "svpt": 104
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 90,
+        "svpt": 150
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 61,
+        "svpt": 93
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 90,
+        "svpt": 163
       },
       {
         "date": "2026-09-30",
@@ -64902,6 +65922,12 @@
         "svpt": 77
       },
       {
+        "date": "2025-11-03",
+        "surface": "clay",
+        "won": 54,
+        "svpt": 108
+      },
+      {
         "date": "2026-02-09",
         "surface": "clay",
         "won": 74,
@@ -65038,6 +66064,12 @@
         "surface": "hard",
         "won": 58,
         "svpt": 90
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 31,
+        "svpt": 70
       }
     ],
     "thiago agustin tirante": [
@@ -65432,6 +66464,12 @@
         "svpt": 83
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 90,
+        "svpt": 151
+      },
+      {
         "date": "2026-09-19",
         "surface": "hard",
         "won": 39,
@@ -65718,6 +66756,12 @@
       {
         "date": "2024-10-14",
         "surface": "clay",
+        "won": 53,
+        "svpt": 92
+      },
+      {
+        "date": "2024-10-14",
+        "surface": "clay",
         "won": 28,
         "svpt": 39
       },
@@ -65930,6 +66974,12 @@
         "surface": "clay",
         "won": 42,
         "svpt": 60
+      },
+      {
+        "date": "2025-09-29",
+        "surface": "clay",
+        "won": 66,
+        "svpt": 107
       },
       {
         "date": "2025-10-13",
@@ -66288,6 +67338,12 @@
         "svpt": 115
       },
       {
+        "date": "2024-07-15",
+        "surface": "clay",
+        "won": 35,
+        "svpt": 71
+      },
+      {
         "date": "2024-09-16",
         "surface": "clay",
         "won": 18,
@@ -66574,6 +67630,12 @@
         "surface": "hard",
         "won": 55,
         "svpt": 76
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 74,
+        "svpt": 123
       },
       {
         "date": "2026-09-23",
@@ -67238,6 +68300,24 @@
         "svpt": 69
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 104,
+        "svpt": 156
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 89,
+        "svpt": 132
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 52,
+        "svpt": 84
+      },
+      {
         "date": "2026-09-30",
         "surface": "hard",
         "won": 37,
@@ -67444,6 +68524,12 @@
         "surface": "clay",
         "won": 67,
         "svpt": 117
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 52,
+        "svpt": 83
       },
       {
         "date": "2026-09-28",
@@ -67716,6 +68802,12 @@
         "surface": "hard",
         "won": 39,
         "svpt": 75
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 95,
+        "svpt": 155
       },
       {
         "date": "2026-10-05",
@@ -68304,6 +69396,18 @@
         "surface": "hard",
         "won": 54,
         "svpt": 85
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 57,
+        "svpt": 106
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 81,
+        "svpt": 112
       },
       {
         "date": "2026-10-07",
@@ -69710,6 +70814,12 @@
         "svpt": 64
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 52,
+        "svpt": 92
+      },
+      {
         "date": "2026-10-07",
         "surface": "hard",
         "won": 76,
@@ -69970,10 +71080,22 @@
         "svpt": 76
       },
       {
+        "date": "2025-06-23",
+        "surface": "clay",
+        "won": 49,
+        "svpt": 95
+      },
+      {
         "date": "2025-07-14",
         "surface": "hard",
         "won": 37,
         "svpt": 67
+      },
+      {
+        "date": "2025-09-29",
+        "surface": "clay",
+        "won": 38,
+        "svpt": 75
       },
       {
         "date": "2025-10-06",
@@ -70298,10 +71420,22 @@
         "svpt": 49
       },
       {
+        "date": "2024-06-10",
+        "surface": "grass",
+        "won": 65,
+        "svpt": 96
+      },
+      {
         "date": "2024-06-17",
         "surface": "grass",
         "won": 50,
         "svpt": 85
+      },
+      {
+        "date": "2024-08-12",
+        "surface": "hard",
+        "won": 42,
+        "svpt": 69
       },
       {
         "date": "2024-09-11",
@@ -70760,6 +71894,12 @@
         "surface": "clay",
         "won": 43,
         "svpt": 76
+      },
+      {
+        "date": "2024-11-04",
+        "surface": "clay",
+        "won": 37,
+        "svpt": 66
       },
       {
         "date": "2024-11-11",
@@ -71836,6 +72976,12 @@
         "svpt": 51
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 67,
+        "svpt": 114
+      },
+      {
         "date": "2026-09-07",
         "surface": "clay",
         "won": 21,
@@ -71980,6 +73126,12 @@
         "surface": "clay",
         "won": 25,
         "svpt": 52
+      },
+      {
+        "date": "2026-06-15",
+        "surface": "clay",
+        "won": 14,
+        "svpt": 35
       },
       {
         "date": "2026-06-29",
@@ -73128,6 +74280,18 @@
         "svpt": 68
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 51,
+        "svpt": 81
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 48,
+        "svpt": 64
+      },
+      {
         "date": "2026-09-30",
         "surface": "hard",
         "won": 32,
@@ -73780,6 +74944,12 @@
         "svpt": 60
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 70,
+        "svpt": 112
+      },
+      {
         "date": "2026-09-07",
         "surface": "hard",
         "won": 50,
@@ -73902,6 +75072,12 @@
         "svpt": 50
       },
       {
+        "date": "2026-06-01",
+        "surface": "grass",
+        "won": 72,
+        "svpt": 110
+      },
+      {
         "date": "2026-06-08",
         "surface": "grass",
         "won": 53,
@@ -73938,6 +75114,12 @@
         "svpt": 75
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 103,
+        "svpt": 157
+      },
+      {
         "date": "2026-09-23",
         "surface": "hard",
         "won": 51,
@@ -73962,12 +75144,6 @@
         "surface": "hard",
         "won": 35,
         "svpt": 54
-      },
-      {
-        "date": "2024-03-18",
-        "surface": "hard",
-        "won": 56,
-        "svpt": 98
       },
       {
         "date": "2024-04-22",
@@ -74000,12 +75176,6 @@
         "svpt": 121
       },
       {
-        "date": "2025-08-07",
-        "surface": "hard",
-        "won": 57,
-        "svpt": 82
-      },
-      {
         "date": "2025-10-27",
         "surface": "hard",
         "won": 29,
@@ -74030,30 +75200,6 @@
         "svpt": 91
       },
       {
-        "date": "2026-03-18",
-        "surface": "hard",
-        "won": 47,
-        "svpt": 64
-      },
-      {
-        "date": "2026-03-18",
-        "surface": "hard",
-        "won": 64,
-        "svpt": 99
-      },
-      {
-        "date": "2026-03-18",
-        "surface": "hard",
-        "won": 42,
-        "svpt": 61
-      },
-      {
-        "date": "2026-03-18",
-        "surface": "hard",
-        "won": 68,
-        "svpt": 98
-      },
-      {
         "date": "2026-04-13",
         "surface": "clay",
         "won": 33,
@@ -74072,52 +75218,16 @@
         "svpt": 107
       },
       {
-        "date": "2026-05-06",
-        "surface": "clay",
-        "won": 44,
-        "svpt": 65
-      },
-      {
-        "date": "2026-05-06",
-        "surface": "clay",
-        "won": 37,
-        "svpt": 44
-      },
-      {
-        "date": "2026-05-06",
-        "surface": "clay",
-        "won": 52,
-        "svpt": 78
-      },
-      {
         "date": "2026-05-25",
         "surface": "clay",
         "won": 129,
         "svpt": 199
       },
       {
-        "date": "2026-05-25",
-        "surface": "clay",
-        "won": 96,
-        "svpt": 161
-      },
-      {
-        "date": "2026-05-25",
-        "surface": "clay",
-        "won": 83,
-        "svpt": 150
-      },
-      {
         "date": "2026-06-08",
         "surface": "grass",
         "won": 80,
         "svpt": 116
-      },
-      {
-        "date": "2026-06-08",
-        "surface": "grass",
-        "won": 64,
-        "svpt": 100
       },
       {
         "date": "2026-06-15",
@@ -74144,28 +75254,16 @@
         "svpt": 90
       },
       {
-        "date": "2026-08-13",
-        "surface": "hard",
-        "won": 42,
-        "svpt": 69
-      },
-      {
-        "date": "2026-08-13",
-        "surface": "hard",
-        "won": 49,
-        "svpt": 85
-      },
-      {
         "date": "2026-08-23",
         "surface": "hard",
         "won": 53,
         "svpt": 92
       },
       {
-        "date": "2026-09-19",
-        "surface": "clay",
-        "won": 37,
-        "svpt": 48
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 83,
+        "svpt": 151
       },
       {
         "date": "2026-10-07",
@@ -74178,30 +75276,6 @@
         "surface": "hard",
         "won": 80,
         "svpt": 121
-      },
-      {
-        "date": "2026-12-09",
-        "surface": "hard",
-        "won": 46,
-        "svpt": 59
-      },
-      {
-        "date": "2026-12-09",
-        "surface": "hard",
-        "won": 32,
-        "svpt": 47
-      },
-      {
-        "date": "2026-12-09",
-        "surface": "hard",
-        "won": 42,
-        "svpt": 60
-      },
-      {
-        "date": "2026-12-09",
-        "surface": "hard",
-        "won": 52,
-        "svpt": 70
       }
     ],
     "kei nishikori": [
@@ -74308,6 +75382,12 @@
         "surface": "hard",
         "won": 50,
         "svpt": 95
+      },
+      {
+        "date": "2024-06-10",
+        "surface": "grass",
+        "won": 31,
+        "svpt": 46
       },
       {
         "date": "2024-09-14",
@@ -74466,6 +75546,12 @@
         "svpt": 94
       },
       {
+        "date": "2026-06-13",
+        "surface": "grass",
+        "won": 57,
+        "svpt": 89
+      },
+      {
         "date": "2026-07-27",
         "surface": "hard",
         "won": 42,
@@ -74494,6 +75580,12 @@
         "surface": "hard",
         "won": 53,
         "svpt": 88
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 75,
+        "svpt": 127
       },
       {
         "date": "2026-09-23",
@@ -74650,6 +75742,12 @@
       {
         "date": "2026-03-10",
         "surface": "hard",
+        "won": 84,
+        "svpt": 127
+      },
+      {
+        "date": "2026-03-10",
+        "surface": "hard",
         "won": 45,
         "svpt": 62
       },
@@ -74748,6 +75846,12 @@
         "surface": "hard",
         "won": 39,
         "svpt": 66
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 52,
+        "svpt": 90
       },
       {
         "date": "2026-09-14",
@@ -74868,12 +75972,6 @@
         "surface": "hard",
         "won": 55,
         "svpt": 92
-      },
-      {
-        "date": "2026-12-09",
-        "surface": "hard",
-        "won": 42,
-        "svpt": 69
       }
     ],
     "matteo berrettini": [
@@ -75448,6 +76546,18 @@
         "svpt": 81
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 82,
+        "svpt": 127
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 72,
+        "svpt": 106
+      },
+      {
         "date": "2026-09-30",
         "surface": "hard",
         "won": 63,
@@ -75614,6 +76724,12 @@
         "svpt": 51
       },
       {
+        "date": "2025-10-27",
+        "surface": "hard",
+        "won": 29,
+        "svpt": 45
+      },
+      {
         "date": "2026-02-02",
         "surface": "hard",
         "won": 48,
@@ -75654,6 +76770,12 @@
         "surface": "hard",
         "won": 85,
         "svpt": 124
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 53,
+        "svpt": 88
       }
     ],
     "henrique rocha": [
@@ -76316,6 +77438,12 @@
         "svpt": 118
       },
       {
+        "date": "2024-09-23",
+        "surface": "clay",
+        "won": 28,
+        "svpt": 53
+      },
+      {
         "date": "2024-10-14",
         "surface": "clay",
         "won": 19,
@@ -76544,6 +77672,18 @@
         "svpt": 85
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 56,
+        "svpt": 107
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 92,
+        "svpt": 154
+      },
+      {
         "date": "2026-09-23",
         "surface": "hard",
         "won": 64,
@@ -76764,6 +77904,12 @@
         "svpt": 108
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 54,
+        "svpt": 109
+      },
+      {
         "date": "2026-10-07",
         "surface": "hard",
         "won": 44,
@@ -76928,6 +78074,12 @@
         "surface": "hard",
         "won": 71,
         "svpt": 88
+      },
+      {
+        "date": "2026-08-10",
+        "surface": "hard",
+        "won": 53,
+        "svpt": 90
       },
       {
         "date": "2026-11-09",
@@ -77226,6 +78378,24 @@
         "svpt": 48
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 54,
+        "svpt": 92
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 60,
+        "svpt": 76
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 86,
+        "svpt": 139
+      },
+      {
         "date": "2026-09-18",
         "surface": "hard",
         "won": 52,
@@ -77490,6 +78660,18 @@
         "surface": "hard",
         "won": 48,
         "svpt": 68
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 61,
+        "svpt": 110
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 81,
+        "svpt": 139
       }
     ],
     "nick hardt": [
@@ -78118,6 +79300,18 @@
         "surface": "hard",
         "won": 50,
         "svpt": 65
+      },
+      {
+        "date": "2026-12-14",
+        "surface": "hard",
+        "won": 36,
+        "svpt": 46
+      },
+      {
+        "date": "2026-12-14",
+        "surface": "hard",
+        "won": 40,
+        "svpt": 58
       }
     ],
     "alejandro moro canas": [
@@ -79038,6 +80232,12 @@
         "svpt": 89
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 55,
+        "svpt": 97
+      },
+      {
         "date": "2026-09-07",
         "surface": "clay",
         "won": 47,
@@ -79400,12 +80600,6 @@
         "svpt": 98
       },
       {
-        "date": "2026-05-06",
-        "surface": "clay",
-        "won": 44,
-        "svpt": 76
-      },
-      {
         "date": "2026-05-25",
         "surface": "clay",
         "won": 54,
@@ -79442,6 +80636,12 @@
         "svpt": 99
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 50,
+        "svpt": 85
+      },
+      {
         "date": "2026-09-19",
         "surface": "hard",
         "won": 42,
@@ -79461,6 +80661,12 @@
       }
     ],
     "benjamin hassan": [
+      {
+        "date": "2024-02-26",
+        "surface": "hard",
+        "won": 59,
+        "svpt": 92
+      },
       {
         "date": "2024-04-08",
         "surface": "clay",
@@ -79630,6 +80836,12 @@
         "surface": "clay",
         "won": 36,
         "svpt": 66
+      },
+      {
+        "date": "2026-09-14",
+        "surface": "clay",
+        "won": 56,
+        "svpt": 85
       }
     ],
     "giovanni mpetshi perricard": [
@@ -80002,6 +81214,12 @@
         "surface": "clay",
         "won": 47,
         "svpt": 76
+      },
+      {
+        "date": "2024-07-08",
+        "surface": "clay",
+        "won": 23,
+        "svpt": 44
       },
       {
         "date": "2024-07-29",
@@ -80492,6 +81710,12 @@
         "svpt": 69
       },
       {
+        "date": "2024-08-05",
+        "surface": "clay",
+        "won": 21,
+        "svpt": 54
+      },
+      {
         "date": "2024-08-26",
         "surface": "clay",
         "won": 32,
@@ -80504,6 +81728,12 @@
         "surface": "hard",
         "won": 40,
         "svpt": 71
+      },
+      {
+        "date": "2024-04-22",
+        "surface": "clay",
+        "won": 32,
+        "svpt": 53
       },
       {
         "date": "2024-06-10",
@@ -80566,6 +81796,12 @@
         "surface": "grass",
         "won": 58,
         "svpt": 78
+      },
+      {
+        "date": "2025-04-28",
+        "surface": "clay",
+        "won": 33,
+        "svpt": 64
       },
       {
         "date": "2025-06-02",
@@ -80690,6 +81926,12 @@
         "svpt": 103
       },
       {
+        "date": "2024-06-03",
+        "surface": "clay",
+        "won": 59,
+        "svpt": 103
+      },
+      {
         "date": "2024-07-08",
         "surface": "clay",
         "won": 26,
@@ -80766,6 +82008,12 @@
         "surface": "hard",
         "won": 50,
         "svpt": 83
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 52,
+        "svpt": 104
       },
       {
         "date": "2026-10-19",
@@ -80860,12 +82108,6 @@
         "svpt": 72
       },
       {
-        "date": "2026-06-08",
-        "surface": "grass",
-        "won": 55,
-        "svpt": 89
-      },
-      {
         "date": "2026-09-28",
         "surface": "hard",
         "won": 48,
@@ -80902,6 +82144,12 @@
         "surface": "hard",
         "won": 39,
         "svpt": 69
+      },
+      {
+        "date": "2024-03-04",
+        "surface": "hard",
+        "won": 67,
+        "svpt": 99
       },
       {
         "date": "2024-04-29",
@@ -81189,12 +82437,6 @@
         "date": "2026-05-06",
         "surface": "clay",
         "won": 45,
-        "svpt": 80
-      },
-      {
-        "date": "2026-05-06",
-        "surface": "clay",
-        "won": 45,
         "svpt": 69
       },
       {
@@ -81274,6 +82516,18 @@
         "surface": "hard",
         "won": 62,
         "svpt": 93
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 32,
+        "svpt": 78
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 52,
+        "svpt": 71
       },
       {
         "date": "2026-09-23",
@@ -81638,6 +82892,12 @@
         "svpt": 46
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 64,
+        "svpt": 117
+      },
+      {
         "date": "2026-09-30",
         "surface": "hard",
         "won": 33,
@@ -81674,6 +82934,18 @@
         "surface": "clay",
         "won": 34,
         "svpt": 76
+      },
+      {
+        "date": "2024-06-03",
+        "surface": "grass",
+        "won": 77,
+        "svpt": 118
+      },
+      {
+        "date": "2024-06-10",
+        "surface": "grass",
+        "won": 15,
+        "svpt": 31
       },
       {
         "date": "2024-07-29",
@@ -82272,6 +83544,12 @@
         "svpt": 68
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 109,
+        "svpt": 185
+      },
+      {
         "date": "2026-09-18",
         "surface": "hard",
         "won": 80,
@@ -82506,6 +83784,12 @@
       {
         "date": "2024-06-03",
         "surface": "grass",
+        "won": 50,
+        "svpt": 77
+      },
+      {
+        "date": "2024-06-03",
+        "surface": "grass",
         "won": 64,
         "svpt": 100
       },
@@ -82656,6 +83940,12 @@
       {
         "date": "2025-02-10",
         "surface": "hard",
+        "won": 61,
+        "svpt": 101
+      },
+      {
+        "date": "2025-02-10",
+        "surface": "hard",
         "won": 66,
         "svpt": 120
       },
@@ -82670,6 +83960,12 @@
         "surface": "hard",
         "won": 42,
         "svpt": 64
+      },
+      {
+        "date": "2025-02-24",
+        "surface": "hard",
+        "won": 52,
+        "svpt": 85
       },
       {
         "date": "2025-02-24",
@@ -82976,6 +84272,12 @@
         "surface": "hard",
         "won": 70,
         "svpt": 110
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 70,
+        "svpt": 111
       },
       {
         "date": "2026-09-14",
@@ -83644,16 +84946,118 @@
     ],
     "billy harris": [
       {
+        "date": "2024-01-22",
+        "surface": "hard",
+        "won": 57,
+        "svpt": 81
+      },
+      {
+        "date": "2024-02-05",
+        "surface": "hard",
+        "won": 39,
+        "svpt": 49
+      },
+      {
         "date": "2024-02-05",
         "surface": "hard",
         "won": 45,
         "svpt": 68
       },
       {
+        "date": "2024-02-12",
+        "surface": "hard",
+        "won": 36,
+        "svpt": 50
+      },
+      {
+        "date": "2024-02-12",
+        "surface": "hard",
+        "won": 35,
+        "svpt": 50
+      },
+      {
+        "date": "2024-02-26",
+        "surface": "hard",
+        "won": 62,
+        "svpt": 105
+      },
+      {
+        "date": "2024-02-26",
+        "surface": "hard",
+        "won": 54,
+        "svpt": 81
+      },
+      {
+        "date": "2024-03-04",
+        "surface": "hard",
+        "won": 73,
+        "svpt": 106
+      },
+      {
+        "date": "2024-04-01",
+        "surface": "clay",
+        "won": 12,
+        "svpt": 16
+      },
+      {
+        "date": "2024-04-01",
+        "surface": "clay",
+        "won": 31,
+        "svpt": 41
+      },
+      {
+        "date": "2024-04-22",
+        "surface": "clay",
+        "won": 41,
+        "svpt": 53
+      },
+      {
+        "date": "2024-04-22",
+        "surface": "clay",
+        "won": 60,
+        "svpt": 102
+      },
+      {
         "date": "2024-04-22",
         "surface": "clay",
         "won": 59,
         "svpt": 96
+      },
+      {
+        "date": "2024-06-03",
+        "surface": "grass",
+        "won": 83,
+        "svpt": 129
+      },
+      {
+        "date": "2024-06-03",
+        "surface": "grass",
+        "won": 54,
+        "svpt": 70
+      },
+      {
+        "date": "2024-06-03",
+        "surface": "grass",
+        "won": 51,
+        "svpt": 66
+      },
+      {
+        "date": "2024-06-10",
+        "surface": "grass",
+        "won": 24,
+        "svpt": 30
+      },
+      {
+        "date": "2024-06-10",
+        "surface": "grass",
+        "won": 67,
+        "svpt": 94
+      },
+      {
+        "date": "2024-06-10",
+        "surface": "grass",
+        "won": 42,
+        "svpt": 53
       },
       {
         "date": "2024-06-17",
@@ -83668,10 +85072,34 @@
         "svpt": 147
       },
       {
+        "date": "2024-08-12",
+        "surface": "hard",
+        "won": 51,
+        "svpt": 80
+      },
+      {
         "date": "2024-10-02",
         "surface": "hard",
         "won": 30,
         "svpt": 51
+      },
+      {
+        "date": "2024-10-07",
+        "surface": "hard",
+        "won": 55,
+        "svpt": 85
+      },
+      {
+        "date": "2024-10-14",
+        "surface": "hard",
+        "won": 71,
+        "svpt": 115
+      },
+      {
+        "date": "2024-10-21",
+        "surface": "hard",
+        "won": 37,
+        "svpt": 52
       },
       {
         "date": "2024-12-27",
@@ -83690,6 +85118,90 @@
         "surface": "hard",
         "won": 55,
         "svpt": 90
+      },
+      {
+        "date": "2025-02-03",
+        "surface": "hard",
+        "won": 48,
+        "svpt": 82
+      },
+      {
+        "date": "2025-02-03",
+        "surface": "hard",
+        "won": 37,
+        "svpt": 54
+      },
+      {
+        "date": "2025-02-03",
+        "surface": "hard",
+        "won": 36,
+        "svpt": 64
+      },
+      {
+        "date": "2025-02-10",
+        "surface": "hard",
+        "won": 56,
+        "svpt": 86
+      },
+      {
+        "date": "2025-02-10",
+        "surface": "hard",
+        "won": 46,
+        "svpt": 68
+      },
+      {
+        "date": "2025-02-10",
+        "surface": "hard",
+        "won": 36,
+        "svpt": 48
+      },
+      {
+        "date": "2025-02-10",
+        "surface": "hard",
+        "won": 65,
+        "svpt": 91
+      },
+      {
+        "date": "2025-02-17",
+        "surface": "hard",
+        "won": 46,
+        "svpt": 66
+      },
+      {
+        "date": "2025-02-17",
+        "surface": "hard",
+        "won": 45,
+        "svpt": 74
+      },
+      {
+        "date": "2025-02-24",
+        "surface": "hard",
+        "won": 48,
+        "svpt": 78
+      },
+      {
+        "date": "2025-02-24",
+        "surface": "hard",
+        "won": 37,
+        "svpt": 47
+      },
+      {
+        "date": "2025-02-24",
+        "surface": "hard",
+        "won": 17,
+        "svpt": 24
+      },
+      {
+        "date": "2025-05-13",
+        "surface": "clay",
+        "won": 47,
+        "svpt": 71
+      },
+      {
+        "date": "2025-06-09",
+        "surface": "grass",
+        "won": 33,
+        "svpt": 47
       },
       {
         "date": "2025-06-23",
@@ -83716,16 +85228,118 @@
         "svpt": 110
       },
       {
+        "date": "2025-09-01",
+        "surface": "hard",
+        "won": 62,
+        "svpt": 87
+      },
+      {
+        "date": "2025-09-01",
+        "surface": "hard",
+        "won": 49,
+        "svpt": 84
+      },
+      {
+        "date": "2025-09-01",
+        "surface": "hard",
+        "won": 47,
+        "svpt": 69
+      },
+      {
+        "date": "2025-09-01",
+        "surface": "hard",
+        "won": 55,
+        "svpt": 83
+      },
+      {
+        "date": "2025-09-01",
+        "surface": "hard",
+        "won": 81,
+        "svpt": 124
+      },
+      {
+        "date": "2025-09-08",
+        "surface": "hard",
+        "won": 51,
+        "svpt": 81
+      },
+      {
+        "date": "2025-09-08",
+        "surface": "hard",
+        "won": 58,
+        "svpt": 95
+      },
+      {
+        "date": "2025-09-08",
+        "surface": "hard",
+        "won": 28,
+        "svpt": 33
+      },
+      {
         "date": "2025-09-17",
         "surface": "hard",
         "won": 39,
         "svpt": 71
       },
       {
+        "date": "2025-09-22",
+        "surface": "hard",
+        "won": 38,
+        "svpt": 57
+      },
+      {
+        "date": "2025-09-22",
+        "surface": "hard",
+        "won": 62,
+        "svpt": 89
+      },
+      {
+        "date": "2025-10-06",
+        "surface": "hard",
+        "won": 52,
+        "svpt": 84
+      },
+      {
+        "date": "2025-10-27",
+        "surface": "hard",
+        "won": 38,
+        "svpt": 49
+      },
+      {
         "date": "2026-01-05",
         "surface": "hard",
         "won": 57,
         "svpt": 83
+      },
+      {
+        "date": "2026-01-27",
+        "surface": "hard",
+        "won": 45,
+        "svpt": 60
+      },
+      {
+        "date": "2026-03-10",
+        "surface": "hard",
+        "won": 76,
+        "svpt": 123
+      },
+      {
+        "date": "2026-03-10",
+        "surface": "hard",
+        "won": 71,
+        "svpt": 102
+      },
+      {
+        "date": "2026-03-10",
+        "surface": "hard",
+        "won": 65,
+        "svpt": 98
+      },
+      {
+        "date": "2026-04-06",
+        "surface": "clay",
+        "won": 40,
+        "svpt": 52
       },
       {
         "date": "2026-04-13",
@@ -83740,6 +85354,30 @@
         "svpt": 93
       },
       {
+        "date": "2026-06-01",
+        "surface": "grass",
+        "won": 70,
+        "svpt": 104
+      },
+      {
+        "date": "2026-06-08",
+        "surface": "hard",
+        "won": 81,
+        "svpt": 129
+      },
+      {
+        "date": "2026-06-13",
+        "surface": "grass",
+        "won": 76,
+        "svpt": 106
+      },
+      {
+        "date": "2026-06-13",
+        "surface": "grass",
+        "won": 58,
+        "svpt": 83
+      },
+      {
         "date": "2026-06-13",
         "surface": "grass",
         "won": 57,
@@ -83750,6 +85388,102 @@
         "surface": "grass",
         "won": 65,
         "svpt": 112
+      },
+      {
+        "date": "2026-09-01",
+        "surface": "hard",
+        "won": 52,
+        "svpt": 79
+      },
+      {
+        "date": "2026-09-01",
+        "surface": "hard",
+        "won": 49,
+        "svpt": 67
+      },
+      {
+        "date": "2026-09-07",
+        "surface": "hard",
+        "won": 44,
+        "svpt": 76
+      },
+      {
+        "date": "2026-09-21",
+        "surface": "hard",
+        "won": 63,
+        "svpt": 103
+      },
+      {
+        "date": "2026-10-26",
+        "surface": "hard",
+        "won": 8,
+        "svpt": 10
+      },
+      {
+        "date": "2026-10-26",
+        "surface": "hard",
+        "won": 36,
+        "svpt": 55
+      },
+      {
+        "date": "2026-10-26",
+        "surface": "hard",
+        "won": 44,
+        "svpt": 72
+      },
+      {
+        "date": "2026-11-02",
+        "surface": "hard",
+        "won": 43,
+        "svpt": 65
+      },
+      {
+        "date": "2026-11-09",
+        "surface": "hard",
+        "won": 61,
+        "svpt": 86
+      },
+      {
+        "date": "2026-11-09",
+        "surface": "hard",
+        "won": 44,
+        "svpt": 64
+      },
+      {
+        "date": "2026-11-09",
+        "surface": "hard",
+        "won": 35,
+        "svpt": 44
+      },
+      {
+        "date": "2026-11-09",
+        "surface": "hard",
+        "won": 55,
+        "svpt": 96
+      },
+      {
+        "date": "2026-11-09",
+        "surface": "hard",
+        "won": 30,
+        "svpt": 45
+      },
+      {
+        "date": "2026-11-16",
+        "surface": "hard",
+        "won": 54,
+        "svpt": 82
+      },
+      {
+        "date": "2026-11-16",
+        "surface": "hard",
+        "won": 46,
+        "svpt": 56
+      },
+      {
+        "date": "2026-12-14",
+        "surface": "hard",
+        "won": 57,
+        "svpt": 91
       }
     ],
     "paul jubb": [
@@ -84192,6 +85926,18 @@
         "svpt": 64
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 72,
+        "svpt": 131
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 96,
+        "svpt": 155
+      },
+      {
         "date": "2026-10-19",
         "surface": "hard",
         "won": 37,
@@ -84442,6 +86188,12 @@
         "svpt": 39
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 49,
+        "svpt": 89
+      },
+      {
         "date": "2026-09-19",
         "surface": "hard",
         "won": 38,
@@ -84520,6 +86272,12 @@
         "surface": "clay",
         "won": 33,
         "svpt": 64
+      },
+      {
+        "date": "2024-09-02",
+        "surface": "clay",
+        "won": 34,
+        "svpt": 56
       },
       {
         "date": "2024-09-09",
@@ -84642,6 +86400,12 @@
         "surface": "hard",
         "won": 59,
         "svpt": 83
+      },
+      {
+        "date": "2024-05-13",
+        "surface": "clay",
+        "won": 75,
+        "svpt": 116
       },
       {
         "date": "2024-07-01",
@@ -85150,6 +86914,12 @@
     ],
     "elias ymer": [
       {
+        "date": "2025-02-10",
+        "surface": "hard",
+        "won": 60,
+        "svpt": 107
+      },
+      {
         "date": "2025-07-07",
         "surface": "clay",
         "won": 36,
@@ -85364,6 +87134,12 @@
         "surface": "hard",
         "won": 65,
         "svpt": 114
+      },
+      {
+        "date": "2024-07-08",
+        "surface": "clay",
+        "won": 39,
+        "svpt": 68
       },
       {
         "date": "2024-10-21",
@@ -85590,6 +87366,12 @@
         "svpt": 59
       },
       {
+        "date": "2025-02-03",
+        "surface": "hard",
+        "won": 47,
+        "svpt": 88
+      },
+      {
         "date": "2025-02-10",
         "surface": "hard",
         "won": 28,
@@ -85770,6 +87552,12 @@
         "surface": "hard",
         "won": 42,
         "svpt": 75
+      },
+      {
+        "date": "2025-09-08",
+        "surface": "hard",
+        "won": 31,
+        "svpt": 60
       },
       {
         "date": "2025-11-17",
@@ -86982,6 +88770,12 @@
       {
         "date": "2025-01-13",
         "surface": "clay",
+        "won": 30,
+        "svpt": 65
+      },
+      {
+        "date": "2025-01-13",
+        "surface": "clay",
         "won": 45,
         "svpt": 74
       },
@@ -87362,12 +89156,6 @@
         "surface": "hard",
         "won": 36,
         "svpt": 55
-      },
-      {
-        "date": "2026-12-09",
-        "surface": "hard",
-        "won": 25,
-        "svpt": 49
       }
     ],
     "andrea collarini": [
@@ -87412,6 +89200,12 @@
         "surface": "clay",
         "won": 49,
         "svpt": 77
+      },
+      {
+        "date": "2025-01-13",
+        "surface": "clay",
+        "won": 27,
+        "svpt": 51
       },
       {
         "date": "2025-03-03",
@@ -87492,6 +89286,12 @@
         "svpt": 85
       },
       {
+        "date": "2026-01-27",
+        "surface": "clay",
+        "won": 40,
+        "svpt": 81
+      },
+      {
         "date": "2026-02-02",
         "surface": "clay",
         "won": 57,
@@ -87522,6 +89322,12 @@
         "surface": "hard",
         "won": 41,
         "svpt": 65
+      },
+      {
+        "date": "2024-02-12",
+        "surface": "hard",
+        "won": 35,
+        "svpt": 68
       },
       {
         "date": "2024-04-22",
@@ -88316,6 +90122,12 @@
         "svpt": 92
       },
       {
+        "date": "2025-02-24",
+        "surface": "hard",
+        "won": 10,
+        "svpt": 29
+      },
+      {
         "date": "2025-03-24",
         "surface": "clay",
         "won": 66,
@@ -88594,6 +90406,12 @@
         "surface": "hard",
         "won": 47,
         "svpt": 81
+      },
+      {
+        "date": "2025-09-22",
+        "surface": "clay",
+        "won": 92,
+        "svpt": 160
       },
       {
         "date": "2025-10-06",
@@ -89248,6 +91066,30 @@
         "svpt": 61
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 94,
+        "svpt": 155
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 51,
+        "svpt": 72
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 103,
+        "svpt": 168
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 66,
+        "svpt": 96
+      },
+      {
         "date": "2026-09-18",
         "surface": "hard",
         "won": 35,
@@ -89360,6 +91202,12 @@
         "surface": "clay",
         "won": 29,
         "svpt": 59
+      },
+      {
+        "date": "2024-06-24",
+        "surface": "clay",
+        "won": 22,
+        "svpt": 56
       },
       {
         "date": "2025-01-20",
@@ -89738,6 +91586,18 @@
         "svpt": 85
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 46,
+        "svpt": 61
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 61,
+        "svpt": 107
+      },
+      {
         "date": "2026-09-23",
         "surface": "hard",
         "won": 76,
@@ -89792,6 +91652,12 @@
         "surface": "clay",
         "won": 65,
         "svpt": 115
+      },
+      {
+        "date": "2024-07-22",
+        "surface": "clay",
+        "won": 32,
+        "svpt": 65
       },
       {
         "date": "2024-08-12",
@@ -89992,6 +91858,12 @@
         "surface": "hard",
         "won": 44,
         "svpt": 61
+      },
+      {
+        "date": "2024-02-12",
+        "surface": "hard",
+        "won": 80,
+        "svpt": 130
       },
       {
         "date": "2024-02-19",
@@ -90798,6 +92670,12 @@
         "svpt": 83
       },
       {
+        "date": "2026-08-10",
+        "surface": "hard",
+        "won": 50,
+        "svpt": 82
+      },
+      {
         "date": "2026-08-31",
         "surface": "hard",
         "won": 36,
@@ -90856,6 +92734,12 @@
         "surface": "hard",
         "won": 56,
         "svpt": 94
+      },
+      {
+        "date": "2026-11-09",
+        "surface": "hard",
+        "won": 26,
+        "svpt": 52
       },
       {
         "date": "2026-11-09",
@@ -90920,6 +92804,12 @@
         "surface": "hard",
         "won": 37,
         "svpt": 55
+      },
+      {
+        "date": "2024-05-13",
+        "surface": "clay",
+        "won": 42,
+        "svpt": 67
       },
       {
         "date": "2024-09-18",
@@ -91282,6 +93172,12 @@
         "svpt": 84
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 48,
+        "svpt": 105
+      },
+      {
         "date": "2026-10-19",
         "surface": "hard",
         "won": 32,
@@ -91309,6 +93205,12 @@
       }
     ],
     "ramkumar ramanathan": [
+      {
+        "date": "2024-02-05",
+        "surface": "hard",
+        "won": 41,
+        "svpt": 59
+      },
       {
         "date": "2024-02-26",
         "surface": "hard",
@@ -91468,6 +93370,12 @@
         "surface": "hard",
         "won": 47,
         "svpt": 81
+      },
+      {
+        "date": "2025-09-01",
+        "surface": "hard",
+        "won": 69,
+        "svpt": 100
       },
       {
         "date": "2025-12-17",
@@ -92080,6 +93988,36 @@
         "surface": "hard",
         "won": 66,
         "svpt": 107
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 60,
+        "svpt": 80
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 86,
+        "svpt": 138
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 74,
+        "svpt": 98
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 73,
+        "svpt": 102
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 45,
+        "svpt": 74
       },
       {
         "date": "2026-09-30",
@@ -92786,6 +94724,12 @@
         "svpt": 91
       },
       {
+        "date": "2025-10-27",
+        "surface": "clay",
+        "won": 44,
+        "svpt": 79
+      },
+      {
         "date": "2025-11-03",
         "surface": "clay",
         "won": 29,
@@ -93012,6 +94956,18 @@
         "surface": "hard",
         "won": 46,
         "svpt": 65
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 95,
+        "svpt": 151
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 46,
+        "svpt": 83
       },
       {
         "date": "2026-09-18",
@@ -93702,6 +95658,12 @@
         "svpt": 65
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 44,
+        "svpt": 90
+      },
+      {
         "date": "2026-09-18",
         "surface": "hard",
         "won": 31,
@@ -93918,6 +95880,12 @@
         "surface": "hard",
         "won": 26,
         "svpt": 51
+      },
+      {
+        "date": "2026-11-09",
+        "surface": "hard",
+        "won": 64,
+        "svpt": 104
       }
     ],
     "tung lin wu": [
@@ -94006,6 +95974,12 @@
         "surface": "clay",
         "won": 34,
         "svpt": 58
+      },
+      {
+        "date": "2026-12-14",
+        "surface": "hard",
+        "won": 41,
+        "svpt": 66
       }
     ],
     "viacheslav bielinskyi": [
@@ -94034,6 +96008,12 @@
         "surface": "clay",
         "won": 15,
         "svpt": 42
+      },
+      {
+        "date": "2026-12-14",
+        "surface": "clay",
+        "won": 70,
+        "svpt": 106
       }
     ],
     "nerman fatic": [
@@ -94146,6 +96126,12 @@
         "surface": "clay",
         "won": 56,
         "svpt": 97
+      },
+      {
+        "date": "2025-07-07",
+        "surface": "clay",
+        "won": 45,
+        "svpt": 65
       },
       {
         "date": "2025-07-14",
@@ -94394,6 +96380,12 @@
     ],
     "adria soriano barrera": [
       {
+        "date": "2024-06-17",
+        "surface": "clay",
+        "won": 42,
+        "svpt": 69
+      },
+      {
         "date": "2025-05-12",
         "surface": "clay",
         "won": 35,
@@ -94434,10 +96426,28 @@
         "svpt": 55
       },
       {
+        "date": "2024-04-22",
+        "surface": "clay",
+        "won": 36,
+        "svpt": 57
+      },
+      {
+        "date": "2024-04-22",
+        "surface": "clay",
+        "won": 40,
+        "svpt": 63
+      },
+      {
         "date": "2024-04-29",
         "surface": "clay",
         "won": 63,
         "svpt": 114
+      },
+      {
+        "date": "2024-05-06",
+        "surface": "clay",
+        "won": 35,
+        "svpt": 66
       },
       {
         "date": "2024-05-06",
@@ -94452,10 +96462,118 @@
         "svpt": 49
       },
       {
+        "date": "2024-06-17",
+        "surface": "clay",
+        "won": 61,
+        "svpt": 99
+      },
+      {
+        "date": "2024-06-17",
+        "surface": "clay",
+        "won": 69,
+        "svpt": 109
+      },
+      {
+        "date": "2024-06-17",
+        "surface": "clay",
+        "won": 51,
+        "svpt": 82
+      },
+      {
+        "date": "2024-06-17",
+        "surface": "clay",
+        "won": 55,
+        "svpt": 89
+      },
+      {
+        "date": "2024-06-24",
+        "surface": "clay",
+        "won": 34,
+        "svpt": 46
+      },
+      {
+        "date": "2024-06-24",
+        "surface": "clay",
+        "won": 30,
+        "svpt": 46
+      },
+      {
+        "date": "2024-06-24",
+        "surface": "clay",
+        "won": 28,
+        "svpt": 36
+      },
+      {
+        "date": "2024-06-24",
+        "surface": "clay",
+        "won": 24,
+        "svpt": 31
+      },
+      {
+        "date": "2024-06-24",
+        "surface": "clay",
+        "won": 31,
+        "svpt": 58
+      },
+      {
+        "date": "2024-07-15",
+        "surface": "clay",
+        "won": 52,
+        "svpt": 90
+      },
+      {
+        "date": "2024-07-15",
+        "surface": "clay",
+        "won": 32,
+        "svpt": 38
+      },
+      {
         "date": "2024-07-15",
         "surface": "clay",
         "won": 26,
         "svpt": 53
+      },
+      {
+        "date": "2024-07-22",
+        "surface": "clay",
+        "won": 65,
+        "svpt": 104
+      },
+      {
+        "date": "2024-07-22",
+        "surface": "clay",
+        "won": 44,
+        "svpt": 70
+      },
+      {
+        "date": "2024-10-14",
+        "surface": "clay",
+        "won": 54,
+        "svpt": 106
+      },
+      {
+        "date": "2024-10-14",
+        "surface": "clay",
+        "won": 44,
+        "svpt": 69
+      },
+      {
+        "date": "2024-10-14",
+        "surface": "clay",
+        "won": 39,
+        "svpt": 55
+      },
+      {
+        "date": "2024-10-21",
+        "surface": "clay",
+        "won": 28,
+        "svpt": 34
+      },
+      {
+        "date": "2024-10-21",
+        "surface": "clay",
+        "won": 40,
+        "svpt": 69
       },
       {
         "date": "2024-11-18",
@@ -94464,10 +96582,70 @@
         "svpt": 53
       },
       {
+        "date": "2024-11-25",
+        "surface": "hard",
+        "won": 77,
+        "svpt": 110
+      },
+      {
+        "date": "2025-01-13",
+        "surface": "clay",
+        "won": 43,
+        "svpt": 64
+      },
+      {
+        "date": "2025-01-13",
+        "surface": "clay",
+        "won": 31,
+        "svpt": 44
+      },
+      {
+        "date": "2025-01-13",
+        "surface": "clay",
+        "won": 30,
+        "svpt": 45
+      },
+      {
+        "date": "2025-03-17",
+        "surface": "clay",
+        "won": 36,
+        "svpt": 61
+      },
+      {
+        "date": "2025-03-17",
+        "surface": "clay",
+        "won": 37,
+        "svpt": 54
+      },
+      {
         "date": "2025-03-24",
         "surface": "clay",
         "won": 20,
         "svpt": 47
+      },
+      {
+        "date": "2025-03-31",
+        "surface": "clay",
+        "won": 53,
+        "svpt": 90
+      },
+      {
+        "date": "2025-03-31",
+        "surface": "clay",
+        "won": 46,
+        "svpt": 74
+      },
+      {
+        "date": "2025-03-31",
+        "surface": "clay",
+        "won": 41,
+        "svpt": 59
+      },
+      {
+        "date": "2025-03-31",
+        "surface": "clay",
+        "won": 36,
+        "svpt": 56
       },
       {
         "date": "2025-04-28",
@@ -94476,10 +96654,64 @@
         "svpt": 75
       },
       {
+        "date": "2025-05-05",
+        "surface": "clay",
+        "won": 57,
+        "svpt": 84
+      },
+      {
+        "date": "2025-05-05",
+        "surface": "clay",
+        "won": 43,
+        "svpt": 66
+      },
+      {
+        "date": "2025-05-05",
+        "surface": "clay",
+        "won": 42,
+        "svpt": 88
+      },
+      {
+        "date": "2025-05-05",
+        "surface": "clay",
+        "won": 28,
+        "svpt": 55
+      },
+      {
+        "date": "2025-05-05",
+        "surface": "clay",
+        "won": 45,
+        "svpt": 77
+      },
+      {
+        "date": "2025-06-30",
+        "surface": "clay",
+        "won": 50,
+        "svpt": 78
+      },
+      {
+        "date": "2025-08-18",
+        "surface": "clay",
+        "won": 36,
+        "svpt": 64
+      },
+      {
+        "date": "2025-08-25",
+        "surface": "clay",
+        "won": 39,
+        "svpt": 60
+      },
+      {
         "date": "2025-08-25",
         "surface": "clay",
         "won": 23,
         "svpt": 46
+      },
+      {
+        "date": "2025-09-01",
+        "surface": "clay",
+        "won": 54,
+        "svpt": 85
       },
       {
         "date": "2025-09-22",
@@ -94488,10 +96720,46 @@
         "svpt": 44
       },
       {
+        "date": "2025-09-22",
+        "surface": "clay",
+        "won": 43,
+        "svpt": 88
+      },
+      {
+        "date": "2025-09-22",
+        "surface": "clay",
+        "won": 35,
+        "svpt": 53
+      },
+      {
+        "date": "2025-09-22",
+        "surface": "clay",
+        "won": 80,
+        "svpt": 128
+      },
+      {
+        "date": "2025-09-29",
+        "surface": "clay",
+        "won": 35,
+        "svpt": 52
+      },
+      {
+        "date": "2025-09-29",
+        "surface": "clay",
+        "won": 70,
+        "svpt": 110
+      },
+      {
         "date": "2025-09-29",
         "surface": "clay",
         "won": 50,
         "svpt": 95
+      },
+      {
+        "date": "2025-10-06",
+        "surface": "clay",
+        "won": 46,
+        "svpt": 79
       },
       {
         "date": "2025-10-06",
@@ -94506,10 +96774,88 @@
         "svpt": 54
       },
       {
+        "date": "2025-10-27",
+        "surface": "clay",
+        "won": 55,
+        "svpt": 85
+      },
+      {
+        "date": "2025-10-27",
+        "surface": "clay",
+        "won": 36,
+        "svpt": 52
+      },
+      {
+        "date": "2025-10-27",
+        "surface": "clay",
+        "won": 33,
+        "svpt": 57
+      },
+      {
+        "date": "2025-11-03",
+        "surface": "clay",
+        "won": 74,
+        "svpt": 135
+      },
+      {
+        "date": "2025-11-03",
+        "surface": "clay",
+        "won": 58,
+        "svpt": 81
+      },
+      {
+        "date": "2025-11-03",
+        "surface": "clay",
+        "won": 51,
+        "svpt": 91
+      },
+      {
+        "date": "2025-11-10",
+        "surface": "clay",
+        "won": 42,
+        "svpt": 80
+      },
+      {
+        "date": "2025-11-17",
+        "surface": "clay",
+        "won": 37,
+        "svpt": 49
+      },
+      {
+        "date": "2025-11-17",
+        "surface": "clay",
+        "won": 23,
+        "svpt": 31
+      },
+      {
+        "date": "2025-11-17",
+        "surface": "clay",
+        "won": 32,
+        "svpt": 40
+      },
+      {
+        "date": "2026-01-19",
+        "surface": "clay",
+        "won": 34,
+        "svpt": 56
+      },
+      {
+        "date": "2026-01-27",
+        "surface": "clay",
+        "won": 42,
+        "svpt": 73
+      },
+      {
         "date": "2026-01-27",
         "surface": "clay",
         "won": 27,
         "svpt": 52
+      },
+      {
+        "date": "2026-02-16",
+        "surface": "clay",
+        "won": 48,
+        "svpt": 80
       },
       {
         "date": "2026-02-16",
@@ -94520,14 +96866,56 @@
       {
         "date": "2026-02-23",
         "surface": "clay",
+        "won": 34,
+        "svpt": 49
+      },
+      {
+        "date": "2026-02-23",
+        "surface": "clay",
+        "won": 62,
+        "svpt": 117
+      },
+      {
+        "date": "2026-02-23",
+        "surface": "clay",
+        "won": 47,
+        "svpt": 82
+      },
+      {
+        "date": "2026-02-23",
+        "surface": "clay",
         "won": 48,
         "svpt": 98
       },
       {
         "date": "2026-03-23",
         "surface": "clay",
+        "won": 44,
+        "svpt": 68
+      },
+      {
+        "date": "2026-03-23",
+        "surface": "clay",
         "won": 52,
         "svpt": 105
+      },
+      {
+        "date": "2026-03-30",
+        "surface": "clay",
+        "won": 70,
+        "svpt": 118
+      },
+      {
+        "date": "2026-04-06",
+        "surface": "clay",
+        "won": 74,
+        "svpt": 131
+      },
+      {
+        "date": "2026-04-06",
+        "surface": "clay",
+        "won": 50,
+        "svpt": 76
       },
       {
         "date": "2026-04-06",
@@ -94544,14 +96932,32 @@
       {
         "date": "2026-06-08",
         "surface": "clay",
+        "won": 70,
+        "svpt": 116
+      },
+      {
+        "date": "2026-06-08",
+        "surface": "clay",
         "won": 69,
         "svpt": 101
+      },
+      {
+        "date": "2026-06-22",
+        "surface": "clay",
+        "won": 47,
+        "svpt": 85
       },
       {
         "date": "2026-06-29",
         "surface": "clay",
         "won": 53,
         "svpt": 97
+      },
+      {
+        "date": "2026-07-20",
+        "surface": "clay",
+        "won": 13,
+        "svpt": 17
       },
       {
         "date": "2026-09-19",
@@ -94564,6 +96970,48 @@
         "surface": "clay",
         "won": 31,
         "svpt": 59
+      },
+      {
+        "date": "2026-12-07",
+        "surface": "clay",
+        "won": 43,
+        "svpt": 72
+      },
+      {
+        "date": "2026-12-07",
+        "surface": "clay",
+        "won": 38,
+        "svpt": 61
+      },
+      {
+        "date": "2026-12-07",
+        "surface": "clay",
+        "won": 28,
+        "svpt": 62
+      },
+      {
+        "date": "2026-12-14",
+        "surface": "clay",
+        "won": 32,
+        "svpt": 61
+      },
+      {
+        "date": "2026-12-14",
+        "surface": "clay",
+        "won": 15,
+        "svpt": 28
+      },
+      {
+        "date": "2026-12-14",
+        "surface": "clay",
+        "won": 28,
+        "svpt": 33
+      },
+      {
+        "date": "2026-12-14",
+        "surface": "clay",
+        "won": 54,
+        "svpt": 107
       }
     ],
     "amr elsayed abdou ahmed mohamed": [
@@ -94780,6 +97228,12 @@
         "surface": "clay",
         "won": 24,
         "svpt": 56
+      },
+      {
+        "date": "2025-10-27",
+        "surface": "clay",
+        "won": 20,
+        "svpt": 42
       },
       {
         "date": "2025-10-27",
@@ -95154,6 +97608,12 @@
         "surface": "hard",
         "won": 45,
         "svpt": 64
+      },
+      {
+        "date": "2025-06-30",
+        "surface": "clay",
+        "won": 45,
+        "svpt": 81
       },
       {
         "date": "2026-03-23",
@@ -96626,6 +99086,12 @@
         "svpt": 52
       },
       {
+        "date": "2026-09-21",
+        "surface": "hard",
+        "won": 52,
+        "svpt": 87
+      },
+      {
         "date": "2026-10-12",
         "surface": "hard",
         "won": 51,
@@ -97198,6 +99664,18 @@
         "svpt": 74
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 80,
+        "svpt": 149
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 58,
+        "svpt": 74
+      },
+      {
         "date": "2026-09-19",
         "surface": "hard",
         "won": 30,
@@ -97374,6 +99852,12 @@
       {
         "date": "2025-05-05",
         "surface": "clay",
+        "won": 31,
+        "svpt": 65
+      },
+      {
+        "date": "2025-05-05",
+        "surface": "clay",
         "won": 34,
         "svpt": 53
       },
@@ -97472,6 +99956,12 @@
         "surface": "clay",
         "won": 26,
         "svpt": 58
+      },
+      {
+        "date": "2026-02-23",
+        "surface": "clay",
+        "won": 37,
+        "svpt": 73
       },
       {
         "date": "2026-03-02",
@@ -97776,6 +100266,12 @@
         "svpt": 60
       },
       {
+        "date": "2024-05-13",
+        "surface": "clay",
+        "won": 42,
+        "svpt": 89
+      },
+      {
         "date": "2025-01-13",
         "surface": "clay",
         "won": 26,
@@ -97792,6 +100288,12 @@
         "surface": "clay",
         "won": 54,
         "svpt": 96
+      },
+      {
+        "date": "2025-03-17",
+        "surface": "clay",
+        "won": 27,
+        "svpt": 56
       },
       {
         "date": "2025-04-21",
@@ -97816,6 +100318,12 @@
         "surface": "clay",
         "won": 24,
         "svpt": 47
+      },
+      {
+        "date": "2025-08-18",
+        "surface": "clay",
+        "won": 26,
+        "svpt": 54
       },
       {
         "date": "2025-11-03",
@@ -98604,6 +101112,12 @@
       {
         "date": "2025-03-31",
         "surface": "clay",
+        "won": 35,
+        "svpt": 67
+      },
+      {
+        "date": "2025-03-31",
+        "surface": "clay",
         "won": 46,
         "svpt": 83
       },
@@ -98720,6 +101234,12 @@
         "surface": "clay",
         "won": 32,
         "svpt": 37
+      },
+      {
+        "date": "2025-09-22",
+        "surface": "clay",
+        "won": 28,
+        "svpt": 61
       },
       {
         "date": "2025-09-22",
@@ -98930,12 +101450,6 @@
         "surface": "clay",
         "won": 47,
         "svpt": 80
-      },
-      {
-        "date": "2026-05-25",
-        "surface": "clay",
-        "won": 91,
-        "svpt": 165
       },
       {
         "date": "2026-07-13",
@@ -99298,6 +101812,12 @@
         "surface": "clay",
         "won": 52,
         "svpt": 86
+      },
+      {
+        "date": "2024-10-07",
+        "surface": "hard",
+        "won": 43,
+        "svpt": 60
       },
       {
         "date": "2024-11-25",
@@ -99862,6 +102382,12 @@
         "svpt": 115
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 36,
+        "svpt": 79
+      },
+      {
         "date": "2026-09-19",
         "surface": "clay",
         "won": 26,
@@ -100076,6 +102602,24 @@
         "svpt": 57
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 99,
+        "svpt": 174
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 58,
+        "svpt": 83
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 67,
+        "svpt": 99
+      },
+      {
         "date": "2026-09-14",
         "surface": "hard",
         "won": 60,
@@ -100182,6 +102726,12 @@
         "surface": "clay",
         "won": 36,
         "svpt": 49
+      },
+      {
+        "date": "2024-06-17",
+        "surface": "clay",
+        "won": 58,
+        "svpt": 102
       },
       {
         "date": "2024-06-17",
@@ -100780,6 +103330,12 @@
         "svpt": 55
       },
       {
+        "date": "2025-06-30",
+        "surface": "clay",
+        "won": 34,
+        "svpt": 70
+      },
+      {
         "date": "2025-07-07",
         "surface": "clay",
         "won": 54,
@@ -101148,6 +103704,12 @@
         "svpt": 58
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 70,
+        "svpt": 127
+      },
+      {
         "date": "2026-09-28",
         "surface": "hard",
         "won": 33,
@@ -101290,6 +103852,12 @@
         "svpt": 44
       },
       {
+        "date": "2025-11-17",
+        "surface": "hard",
+        "won": 23,
+        "svpt": 38
+      },
+      {
         "date": "2026-05-11",
         "surface": "clay",
         "won": 36,
@@ -101300,6 +103868,12 @@
         "surface": "hard",
         "won": 31,
         "svpt": 60
+      },
+      {
+        "date": "2026-06-01",
+        "surface": "hard",
+        "won": 52,
+        "svpt": 89
       },
       {
         "date": "2026-07-27",
@@ -101682,6 +104256,12 @@
         "svpt": 41
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 87,
+        "svpt": 145
+      },
+      {
         "date": "2026-09-23",
         "surface": "hard",
         "won": 64,
@@ -101800,6 +104380,12 @@
         "svpt": 93
       },
       {
+        "date": "2026-01-27",
+        "surface": "hard",
+        "won": 43,
+        "svpt": 73
+      },
+      {
         "date": "2026-03-16",
         "surface": "hard",
         "won": 36,
@@ -101844,6 +104430,12 @@
         "surface": "hard",
         "won": 36,
         "svpt": 54
+      },
+      {
+        "date": "2024-05-13",
+        "surface": "clay",
+        "won": 47,
+        "svpt": 81
       },
       {
         "date": "2024-07-08",
@@ -102194,6 +104786,12 @@
         "surface": "hard",
         "won": 80,
         "svpt": 112
+      },
+      {
+        "date": "2026-11-16",
+        "surface": "hard",
+        "won": 40,
+        "svpt": 63
       }
     ],
     "niels mcdonald": [
@@ -102252,6 +104850,12 @@
         "surface": "clay",
         "won": 39,
         "svpt": 71
+      },
+      {
+        "date": "2025-08-25",
+        "surface": "clay",
+        "won": 38,
+        "svpt": 73
       },
       {
         "date": "2025-11-17",
@@ -102370,6 +104974,12 @@
         "svpt": 98
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 41,
+        "svpt": 84
+      },
+      {
         "date": "2026-10-07",
         "surface": "hard",
         "won": 46,
@@ -102380,12 +104990,6 @@
         "surface": "hard",
         "won": 31,
         "svpt": 58
-      },
-      {
-        "date": "2026-12-09",
-        "surface": "hard",
-        "won": 35,
-        "svpt": 60
       }
     ],
     "jelle sels": [
@@ -102596,6 +105200,12 @@
         "surface": "clay",
         "won": 23,
         "svpt": 53
+      },
+      {
+        "date": "2025-04-28",
+        "surface": "clay",
+        "won": 30,
+        "svpt": 58
       },
       {
         "date": "2025-06-23",
@@ -103334,6 +105944,12 @@
         "svpt": 48
       },
       {
+        "date": "2026-06-08",
+        "surface": "hard",
+        "won": 73,
+        "svpt": 117
+      },
+      {
         "date": "2026-07-06",
         "surface": "grass",
         "won": 33,
@@ -103546,6 +106162,12 @@
         "svpt": 117
       },
       {
+        "date": "2024-04-22",
+        "surface": "clay",
+        "won": 62,
+        "svpt": 106
+      },
+      {
         "date": "2024-07-01",
         "surface": "clay",
         "won": 59,
@@ -103596,6 +106218,12 @@
         "svpt": 94
       },
       {
+        "date": "2024-10-14",
+        "surface": "hard",
+        "won": 59,
+        "svpt": 91
+      },
+      {
         "date": "2025-01-13",
         "surface": "hard",
         "won": 88,
@@ -103612,6 +106240,12 @@
         "surface": "hard",
         "won": 35,
         "svpt": 62
+      },
+      {
+        "date": "2026-03-30",
+        "surface": "hard",
+        "won": 40,
+        "svpt": 66
       },
       {
         "date": "2026-04-13",
@@ -103856,6 +106490,12 @@
         "svpt": 100
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 62,
+        "svpt": 99
+      },
+      {
         "date": "2026-09-30",
         "surface": "hard",
         "won": 55,
@@ -103874,10 +106514,16 @@
         "svpt": 72
       },
       {
-        "date": "2026-12-09",
+        "date": "2026-10-26",
         "surface": "hard",
-        "won": 46,
-        "svpt": 73
+        "won": 0,
+        "svpt": 5
+      },
+      {
+        "date": "2026-11-09",
+        "surface": "hard",
+        "won": 29,
+        "svpt": 40
       }
     ],
     "pedro araujo": [
@@ -104310,6 +106956,12 @@
         "surface": "hard",
         "won": 55,
         "svpt": 85
+      },
+      {
+        "date": "2025-09-22",
+        "surface": "hard",
+        "won": 32,
+        "svpt": 57
       },
       {
         "date": "2025-09-22",
@@ -106424,6 +109076,12 @@
         "svpt": 91
       },
       {
+        "date": "2024-11-25",
+        "surface": "hard",
+        "won": 72,
+        "svpt": 103
+      },
+      {
         "date": "2025-04-28",
         "surface": "clay",
         "won": 74,
@@ -106610,6 +109268,12 @@
         "surface": "clay",
         "won": 16,
         "svpt": 49
+      },
+      {
+        "date": "2026-12-07",
+        "surface": "clay",
+        "won": 41,
+        "svpt": 72
       }
     ],
     "juan pablo ficovich": [
@@ -107638,6 +110302,12 @@
         "surface": "clay",
         "won": 14,
         "svpt": 40
+      },
+      {
+        "date": "2025-02-03",
+        "surface": "hard",
+        "won": 26,
+        "svpt": 45
       },
       {
         "date": "2025-02-10",
@@ -109414,6 +112084,30 @@
         "svpt": 128
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 36,
+        "svpt": 47
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 56,
+        "svpt": 95
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 40,
+        "svpt": 52
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 43,
+        "svpt": 80
+      },
+      {
         "date": "2026-09-30",
         "surface": "hard",
         "won": 46,
@@ -110514,6 +113208,36 @@
         "svpt": 92
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 59,
+        "svpt": 94
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 49,
+        "svpt": 78
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 38,
+        "svpt": 58
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 55,
+        "svpt": 89
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 56,
+        "svpt": 97
+      },
+      {
         "date": "2026-09-22",
         "surface": "hard",
         "won": 39,
@@ -111226,6 +113950,18 @@
         "surface": "hard",
         "won": 54,
         "svpt": 97
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 49,
+        "svpt": 84
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 56,
+        "svpt": 95
       },
       {
         "date": "2026-09-21",
@@ -112506,6 +115242,24 @@
         "svpt": 74
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 46,
+        "svpt": 77
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 44,
+        "svpt": 64
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 33,
+        "svpt": 57
+      },
+      {
         "date": "2026-09-21",
         "surface": "hard",
         "won": 36,
@@ -113192,6 +115946,18 @@
         "surface": "hard",
         "won": 32,
         "svpt": 61
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 12,
+        "svpt": 41
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 57,
+        "svpt": 93
       },
       {
         "date": "2026-09-22",
@@ -114324,6 +117090,42 @@
         "svpt": 101
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 37,
+        "svpt": 60
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 58,
+        "svpt": 100
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 33,
+        "svpt": 40
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 33,
+        "svpt": 61
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 55,
+        "svpt": 93
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 33,
+        "svpt": 40
+      },
+      {
         "date": "2026-10-12",
         "surface": "hard",
         "won": 52,
@@ -115244,6 +118046,24 @@
         "svpt": 65
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 48,
+        "svpt": 79
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 28,
+        "svpt": 49
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 31,
+        "svpt": 68
+      },
+      {
         "date": "2026-09-22",
         "surface": "hard",
         "won": 21,
@@ -116124,6 +118944,18 @@
         "surface": "hard",
         "won": 60,
         "svpt": 100
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 74,
+        "svpt": 113
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 59,
+        "svpt": 103
       },
       {
         "date": "2026-09-21",
@@ -117366,6 +120198,48 @@
         "svpt": 18
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 62,
+        "svpt": 87
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 53,
+        "svpt": 73
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 40,
+        "svpt": 54
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 37,
+        "svpt": 51
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 40,
+        "svpt": 58
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 36,
+        "svpt": 57
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 51,
+        "svpt": 76
+      },
+      {
         "date": "2026-09-30",
         "surface": "hard",
         "won": 52,
@@ -118550,6 +121424,48 @@
         "svpt": 82
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 68,
+        "svpt": 95
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 35,
+        "svpt": 60
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 25,
+        "svpt": 46
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 47,
+        "svpt": 63
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 26,
+        "svpt": 37
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 42,
+        "svpt": 59
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 65,
+        "svpt": 106
+      },
+      {
         "date": "2026-09-30",
         "surface": "hard",
         "won": 32,
@@ -119544,6 +122460,36 @@
         "svpt": 49
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 78,
+        "svpt": 123
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 41,
+        "svpt": 72
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 68,
+        "svpt": 116
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 61,
+        "svpt": 95
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 44,
+        "svpt": 66
+      },
+      {
         "date": "2026-09-22",
         "surface": "hard",
         "won": 48,
@@ -120302,6 +123248,12 @@
         "svpt": 98
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 39,
+        "svpt": 74
+      },
+      {
         "date": "2026-09-21",
         "surface": "hard",
         "won": 26,
@@ -120986,6 +123938,12 @@
         "surface": "hard",
         "won": 24,
         "svpt": 56
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 36,
+        "svpt": 72
       },
       {
         "date": "2026-09-21",
@@ -121962,6 +124920,36 @@
         "svpt": 57
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 51,
+        "svpt": 86
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 33,
+        "svpt": 41
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 55,
+        "svpt": 96
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 41,
+        "svpt": 61
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 32,
+        "svpt": 51
+      },
+      {
         "date": "2026-09-21",
         "surface": "hard",
         "won": 27,
@@ -122724,6 +125712,30 @@
         "surface": "hard",
         "won": 17,
         "svpt": 44
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 44,
+        "svpt": 72
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 48,
+        "svpt": 87
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 56,
+        "svpt": 97
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 52,
+        "svpt": 96
       },
       {
         "date": "2026-09-30",
@@ -123534,6 +126546,12 @@
         "svpt": 51
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 47,
+        "svpt": 78
+      },
+      {
         "date": "2026-09-30",
         "surface": "hard",
         "won": 26,
@@ -123966,6 +126984,18 @@
         "surface": "hard",
         "won": 20,
         "svpt": 51
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 39,
+        "svpt": 68
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 53,
+        "svpt": 100
       }
     ],
     "clara burel": [
@@ -125196,6 +128226,24 @@
         "svpt": 86
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 43,
+        "svpt": 61
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 40,
+        "svpt": 61
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 64,
+        "svpt": 109
+      },
+      {
         "date": "2026-09-21",
         "surface": "hard",
         "won": 26,
@@ -126072,6 +129120,24 @@
         "svpt": 71
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 35,
+        "svpt": 71
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 51,
+        "svpt": 84
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 74,
+        "svpt": 129
+      },
+      {
         "date": "2026-09-13",
         "surface": "hard",
         "won": 32,
@@ -126926,6 +129992,30 @@
         "svpt": 116
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 56,
+        "svpt": 93
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 36,
+        "svpt": 53
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 35,
+        "svpt": 54
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 42,
+        "svpt": 65
+      },
+      {
         "date": "2026-09-13",
         "surface": "hard",
         "won": 55,
@@ -127648,6 +130738,30 @@
         "surface": "hard",
         "won": 37,
         "svpt": 54
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 27,
+        "svpt": 50
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 50,
+        "svpt": 79
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 66,
+        "svpt": 109
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 57,
+        "svpt": 94
       },
       {
         "date": "2026-09-30",
@@ -128902,6 +132016,30 @@
         "svpt": 79
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 38,
+        "svpt": 55
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 41,
+        "svpt": 76
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 58,
+        "svpt": 99
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 29,
+        "svpt": 54
+      },
+      {
         "date": "2026-09-30",
         "surface": "hard",
         "won": 51,
@@ -129756,6 +132894,24 @@
         "svpt": 109
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 36,
+        "svpt": 49
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 47,
+        "svpt": 70
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 29,
+        "svpt": 61
+      },
+      {
         "date": "2026-09-30",
         "surface": "hard",
         "won": 37,
@@ -130484,6 +133640,30 @@
         "svpt": 91
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 29,
+        "svpt": 70
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 36,
+        "svpt": 58
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 33,
+        "svpt": 50
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 50,
+        "svpt": 80
+      },
+      {
         "date": "2026-10-19",
         "surface": "hard",
         "won": 39,
@@ -130802,6 +133982,12 @@
         "surface": "hard",
         "won": 49,
         "svpt": 80
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 25,
+        "svpt": 46
       },
       {
         "date": "2026-09-21",
@@ -131574,6 +134760,12 @@
         "svpt": 115
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 39,
+        "svpt": 67
+      },
+      {
         "date": "2026-09-13",
         "surface": "hard",
         "won": 61,
@@ -131932,6 +135124,12 @@
         "surface": "hard",
         "won": 33,
         "svpt": 66
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 34,
+        "svpt": 65
       },
       {
         "date": "2026-09-13",
@@ -132524,6 +135722,12 @@
         "surface": "hard",
         "won": 19,
         "svpt": 32
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 23,
+        "svpt": 50
       },
       {
         "date": "2026-09-30",
@@ -133818,6 +137022,12 @@
         "svpt": 102
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 50,
+        "svpt": 95
+      },
+      {
         "date": "2026-09-13",
         "surface": "hard",
         "won": 30,
@@ -134075,6 +137285,12 @@
         "date": "2026-08-13",
         "surface": "hard",
         "won": 31,
+        "svpt": 75
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 36,
         "svpt": 75
       },
       {
@@ -134474,6 +137690,12 @@
         "surface": "hard",
         "won": 48,
         "svpt": 92
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 28,
+        "svpt": 52
       },
       {
         "date": "2026-09-13",
@@ -135840,6 +139062,24 @@
         "surface": "hard",
         "won": 37,
         "svpt": 57
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 32,
+        "svpt": 49
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 45,
+        "svpt": 68
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 51,
+        "svpt": 90
       },
       {
         "date": "2026-09-30",
@@ -137384,6 +140624,18 @@
         "svpt": 59
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 36,
+        "svpt": 50
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 40,
+        "svpt": 80
+      },
+      {
         "date": "2026-09-30",
         "surface": "hard",
         "won": 49,
@@ -137834,6 +141086,18 @@
         "surface": "hard",
         "won": 37,
         "svpt": 76
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 48,
+        "svpt": 86
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 60,
+        "svpt": 113
       },
       {
         "date": "2026-09-21",
@@ -138984,6 +142248,42 @@
         "svpt": 41
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 60,
+        "svpt": 103
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 45,
+        "svpt": 66
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 32,
+        "svpt": 50
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 36,
+        "svpt": 55
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 45,
+        "svpt": 70
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 57,
+        "svpt": 94
+      },
+      {
         "date": "2026-09-30",
         "surface": "hard",
         "won": 34,
@@ -139890,6 +143190,24 @@
         "surface": "hard",
         "won": 60,
         "svpt": 109
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 39,
+        "svpt": 81
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 34,
+        "svpt": 45
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 59,
+        "svpt": 98
       },
       {
         "date": "2026-09-22",
@@ -140894,6 +144212,36 @@
         "surface": "hard",
         "won": 37,
         "svpt": 72
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 73,
+        "svpt": 114
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 38,
+        "svpt": 58
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 44,
+        "svpt": 75
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 57,
+        "svpt": 95
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 60,
+        "svpt": 113
       }
     ],
     "xiyu wang": [
@@ -141232,6 +144580,12 @@
         "surface": "hard",
         "won": 41,
         "svpt": 66
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 30,
+        "svpt": 55
       },
       {
         "date": "2026-10-12",
@@ -142062,6 +145416,18 @@
         "svpt": 87
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 50,
+        "svpt": 86
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 36,
+        "svpt": 69
+      },
+      {
         "date": "2026-09-13",
         "surface": "hard",
         "won": 28,
@@ -142842,6 +146208,24 @@
         "surface": "hard",
         "won": 37,
         "svpt": 55
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 47,
+        "svpt": 82
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 30,
+        "svpt": 44
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 33,
+        "svpt": 45
       },
       {
         "date": "2026-09-22",
@@ -144138,6 +147522,18 @@
         "svpt": 82
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 54,
+        "svpt": 90
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 37,
+        "svpt": 56
+      },
+      {
         "date": "2026-09-21",
         "surface": "hard",
         "won": 44,
@@ -144938,6 +148334,24 @@
         "surface": "hard",
         "won": 58,
         "svpt": 95
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 37,
+        "svpt": 59
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 53,
+        "svpt": 84
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 24,
+        "svpt": 54
       }
     ],
     "emma raducanu": [
@@ -145780,6 +149194,12 @@
         "svpt": 83
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 37,
+        "svpt": 72
+      },
+      {
         "date": "2026-09-14",
         "surface": "hard",
         "won": 41,
@@ -146020,6 +149440,12 @@
         "surface": "hard",
         "won": 42,
         "svpt": 81
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 24,
+        "svpt": 51
       }
     ],
     "tereza martincova": [
@@ -146908,6 +150334,18 @@
         "surface": "hard",
         "won": 66,
         "svpt": 106
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 44,
+        "svpt": 76
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 57,
+        "svpt": 90
       },
       {
         "date": "2026-09-22",
@@ -148292,6 +151730,12 @@
         "svpt": 48
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 35,
+        "svpt": 75
+      },
+      {
         "date": "2026-09-13",
         "surface": "hard",
         "won": 23,
@@ -148860,6 +152304,12 @@
         "svpt": 51
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 44,
+        "svpt": 85
+      },
+      {
         "date": "2026-09-21",
         "surface": "hard",
         "won": 45,
@@ -149318,6 +152768,30 @@
         "surface": "hard",
         "won": 52,
         "svpt": 82
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 29,
+        "svpt": 67
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 31,
+        "svpt": 43
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 67,
+        "svpt": 107
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 28,
+        "svpt": 32
       },
       {
         "date": "2026-09-13",
@@ -149884,6 +153358,18 @@
         "svpt": 92
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 37,
+        "svpt": 58
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 18,
+        "svpt": 46
+      },
+      {
         "date": "2026-09-21",
         "surface": "hard",
         "won": 38,
@@ -150430,6 +153916,12 @@
         "surface": "hard",
         "won": 44,
         "svpt": 72
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 36,
+        "svpt": 70
       },
       {
         "date": "2026-09-21",
@@ -151088,6 +154580,18 @@
         "svpt": 89
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 48,
+        "svpt": 86
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 52,
+        "svpt": 82
+      },
+      {
         "date": "2026-09-14",
         "surface": "hard",
         "won": 36,
@@ -151672,6 +155176,18 @@
         "svpt": 45
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 48,
+        "svpt": 84
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 57,
+        "svpt": 95
+      },
+      {
         "date": "2026-09-13",
         "surface": "hard",
         "won": 62,
@@ -152190,6 +155706,12 @@
         "svpt": 48
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 35,
+        "svpt": 73
+      },
+      {
         "date": "2026-09-30",
         "surface": "hard",
         "won": 55,
@@ -152478,6 +156000,12 @@
         "surface": "hard",
         "won": 42,
         "svpt": 74
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 32,
+        "svpt": 66
       },
       {
         "date": "2026-10-12",
@@ -152888,6 +156416,12 @@
         "surface": "hard",
         "won": 37,
         "svpt": 54
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 30,
+        "svpt": 60
       },
       {
         "date": "2026-09-30",
@@ -153480,6 +157014,12 @@
         "svpt": 34
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 26,
+        "svpt": 51
+      },
+      {
         "date": "2026-09-22",
         "surface": "hard",
         "won": 19,
@@ -153606,6 +157146,12 @@
         "surface": "grass",
         "won": 19,
         "svpt": 39
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 28,
+        "svpt": 49
       },
       {
         "date": "2026-09-14",
@@ -154816,6 +158362,12 @@
         "svpt": 88
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 31,
+        "svpt": 69
+      },
+      {
         "date": "2026-09-21",
         "surface": "hard",
         "won": 29,
@@ -155590,6 +159142,18 @@
         "svpt": 53
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 33,
+        "svpt": 65
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 37,
+        "svpt": 63
+      },
+      {
         "date": "2026-09-30",
         "surface": "hard",
         "won": 45,
@@ -155760,6 +159324,12 @@
         "surface": "hard",
         "won": 34,
         "svpt": 58
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 33,
+        "svpt": 66
       },
       {
         "date": "2026-09-21",
@@ -156026,6 +159596,12 @@
         "surface": "hard",
         "won": 49,
         "svpt": 79
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 48,
+        "svpt": 89
       },
       {
         "date": "2026-09-21",
@@ -156420,6 +159996,12 @@
         "surface": "hard",
         "won": 54,
         "svpt": 84
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 43,
+        "svpt": 83
       },
       {
         "date": "2026-09-13",
@@ -156904,6 +160486,12 @@
         "svpt": 95
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 27,
+        "svpt": 50
+      },
+      {
         "date": "2026-09-13",
         "surface": "hard",
         "won": 37,
@@ -157098,6 +160686,12 @@
         "svpt": 102
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 22,
+        "svpt": 55
+      },
+      {
         "date": "2026-09-30",
         "surface": "hard",
         "won": 58,
@@ -157242,6 +160836,12 @@
         "surface": "hard",
         "won": 36,
         "svpt": 75
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 47,
+        "svpt": 85
       }
     ],
     "ons jabeur": [
@@ -157722,6 +161322,24 @@
         "svpt": 47
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 50,
+        "svpt": 91
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 37,
+        "svpt": 51
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 54,
+        "svpt": 94
+      },
+      {
         "date": "2026-09-30",
         "surface": "hard",
         "won": 48,
@@ -158186,6 +161804,24 @@
         "svpt": 59
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 39,
+        "svpt": 68
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 45,
+        "svpt": 79
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 33,
+        "svpt": 42
+      },
+      {
         "date": "2026-09-21",
         "surface": "hard",
         "won": 61,
@@ -158276,6 +161912,12 @@
         "surface": "hard",
         "won": 47,
         "svpt": 76
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 25,
+        "svpt": 49
       },
       {
         "date": "2026-09-30",
@@ -158538,6 +162180,12 @@
         "svpt": 127
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 35,
+        "svpt": 78
+      },
+      {
         "date": "2026-09-21",
         "surface": "hard",
         "won": 37,
@@ -158676,6 +162324,12 @@
         "surface": "hard",
         "won": 59,
         "svpt": 113
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 25,
+        "svpt": 51
       }
     ],
     "dalma galfi": [
@@ -158878,6 +162532,18 @@
         "surface": "hard",
         "won": 37,
         "svpt": 68
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 32,
+        "svpt": 55
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 68,
+        "svpt": 114
       },
       {
         "date": "2026-09-21",
@@ -159256,6 +162922,12 @@
         "svpt": 95
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 19,
+        "svpt": 41
+      },
+      {
         "date": "2026-09-30",
         "surface": "hard",
         "won": 44,
@@ -159438,6 +163110,12 @@
         "surface": "hard",
         "won": 33,
         "svpt": 63
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 26,
+        "svpt": 58
       },
       {
         "date": "2026-11-02",
@@ -159978,6 +163656,24 @@
         "svpt": 115
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 38,
+        "svpt": 57
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 32,
+        "svpt": 44
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 53,
+        "svpt": 109
+      },
+      {
         "date": "2026-10-19",
         "surface": "hard",
         "won": 29,
@@ -160248,6 +163944,18 @@
         "surface": "hard",
         "won": 31,
         "svpt": 62
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 28,
+        "svpt": 55
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 60,
+        "svpt": 104
       },
       {
         "date": "2026-09-30",
@@ -160632,6 +164340,12 @@
         "surface": "hard",
         "won": 15,
         "svpt": 40
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 35,
+        "svpt": 64
       },
       {
         "date": "2026-09-13",
@@ -161053,6 +164767,18 @@
         "date": "2026-08-23",
         "surface": "hard",
         "won": 40,
+        "svpt": 66
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 72,
+        "svpt": 129
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 38,
         "svpt": 66
       },
       {
@@ -161492,6 +165218,18 @@
         "svpt": 55
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 60,
+        "svpt": 109
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 46,
+        "svpt": 71
+      },
+      {
         "date": "2026-09-30",
         "surface": "hard",
         "won": 44,
@@ -161860,6 +165598,12 @@
         "svpt": 52
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 26,
+        "svpt": 43
+      },
+      {
         "date": "2026-09-22",
         "surface": "hard",
         "won": 34,
@@ -161920,6 +165664,12 @@
         "surface": "clay",
         "won": 32,
         "svpt": 74
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 23,
+        "svpt": 49
       }
     ],
     "jessika ponchet": [
@@ -162698,6 +166448,24 @@
         "surface": "hard",
         "won": 49,
         "svpt": 85
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 39,
+        "svpt": 64
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 82,
+        "svpt": 127
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 57,
+        "svpt": 106
       },
       {
         "date": "2026-09-30",
@@ -163556,6 +167324,24 @@
         "surface": "hard",
         "won": 68,
         "svpt": 112
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 42,
+        "svpt": 77
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 68,
+        "svpt": 113
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 63,
+        "svpt": 106
       }
     ],
     "rebecca sramkova": [
@@ -163818,6 +167604,12 @@
         "surface": "grass",
         "won": 52,
         "svpt": 90
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 56,
+        "svpt": 105
       },
       {
         "date": "2026-09-30",
@@ -164196,6 +167988,18 @@
         "surface": "grass",
         "won": 40,
         "svpt": 70
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 43,
+        "svpt": 80
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 44,
+        "svpt": 72
       }
     ],
     "yuliana monroy": [
@@ -164496,6 +168300,12 @@
         "surface": "clay",
         "won": 29,
         "svpt": 64
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 27,
+        "svpt": 58
       },
       {
         "date": "2026-09-13",
@@ -165416,6 +169226,18 @@
         "svpt": 68
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 25,
+        "svpt": 52
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 30,
+        "svpt": 43
+      },
+      {
         "date": "2026-09-22",
         "surface": "hard",
         "won": 35,
@@ -165810,6 +169632,12 @@
         "svpt": 51
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 16,
+        "svpt": 44
+      },
+      {
         "date": "2026-09-21",
         "surface": "hard",
         "won": 15,
@@ -166202,6 +170030,12 @@
         "surface": "hard",
         "won": 40,
         "svpt": 72
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 44,
+        "svpt": 85
       },
       {
         "date": "2026-09-13",
@@ -167420,6 +171254,24 @@
         "svpt": 94
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 30,
+        "svpt": 62
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 32,
+        "svpt": 39
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 24,
+        "svpt": 37
+      },
+      {
         "date": "2026-09-22",
         "surface": "hard",
         "won": 32,
@@ -168294,6 +172146,12 @@
         "svpt": 85
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 17,
+        "svpt": 37
+      },
+      {
         "date": "2026-11-02",
         "surface": "hard",
         "won": 24,
@@ -168506,6 +172364,12 @@
         "surface": "clay",
         "won": 4,
         "svpt": 16
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 20,
+        "svpt": 53
       }
     ],
     "danka kovinic": [
@@ -168552,6 +172416,12 @@
         "surface": "hard",
         "won": 20,
         "svpt": 45
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 68,
+        "svpt": 121
       },
       {
         "date": "2026-09-21",
@@ -168770,6 +172640,12 @@
         "surface": "grass",
         "won": 65,
         "svpt": 110
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 17,
+        "svpt": 39
       }
     ],
     "maya joint": [
@@ -169198,6 +173074,18 @@
         "surface": "hard",
         "won": 41,
         "svpt": 89
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 47,
+        "svpt": 96
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 61,
+        "svpt": 93
       },
       {
         "date": "2026-09-21",
@@ -169664,6 +173552,30 @@
         "svpt": 88
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 26,
+        "svpt": 59
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 41,
+        "svpt": 71
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 56,
+        "svpt": 105
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 38,
+        "svpt": 57
+      },
+      {
         "date": "2026-09-13",
         "surface": "hard",
         "won": 40,
@@ -170096,6 +174008,12 @@
         "svpt": 60
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 27,
+        "svpt": 59
+      },
+      {
         "date": "2026-10-19",
         "surface": "hard",
         "won": 44,
@@ -170284,6 +174202,18 @@
         "surface": "hard",
         "won": 42,
         "svpt": 73
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 20,
+        "svpt": 49
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 36,
+        "svpt": 58
       },
       {
         "date": "2026-09-21",
@@ -170866,6 +174796,12 @@
         "svpt": 61
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 28,
+        "svpt": 62
+      },
+      {
         "date": "2026-09-21",
         "surface": "hard",
         "won": 37,
@@ -171148,6 +175084,12 @@
         "surface": "clay",
         "won": 28,
         "svpt": 53
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 44,
+        "svpt": 88
       }
     ],
     "sofia costoulas": [
@@ -171212,6 +175154,12 @@
         "surface": "hard",
         "won": 45,
         "svpt": 94
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 63,
+        "svpt": 120
       }
     ],
     "anna lena friedsam": [
@@ -171494,6 +175442,12 @@
         "surface": "hard",
         "won": 43,
         "svpt": 78
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 32,
+        "svpt": 64
       }
     ],
     "alicia dudeney": [
@@ -171552,6 +175506,12 @@
         "surface": "grass",
         "won": 34,
         "svpt": 67
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 27,
+        "svpt": 50
       }
     ],
     "carson branstine": [
@@ -171676,6 +175636,12 @@
         "surface": "grass",
         "won": 37,
         "svpt": 72
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 74,
+        "svpt": 127
       },
       {
         "date": "2026-09-21",
@@ -171982,6 +175948,12 @@
         "svpt": 60
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 23,
+        "svpt": 48
+      },
+      {
         "date": "2026-09-13",
         "surface": "hard",
         "won": 49,
@@ -172072,6 +176044,12 @@
         "surface": "hard",
         "won": 15,
         "svpt": 44
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 15,
+        "svpt": 45
       },
       {
         "date": "2026-11-02",
@@ -172630,6 +176608,12 @@
         "surface": "hard",
         "won": 39,
         "svpt": 60
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 62,
+        "svpt": 111
       },
       {
         "date": "2026-09-30",
@@ -173544,6 +177528,12 @@
         "surface": "hard",
         "won": 59,
         "svpt": 99
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 66,
+        "svpt": 110
       }
     ],
     "eri shimizu": [
@@ -173782,6 +177772,24 @@
         "surface": "hard",
         "won": 37,
         "svpt": 58
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 39,
+        "svpt": 73
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 32,
+        "svpt": 41
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 60,
+        "svpt": 91
       },
       {
         "date": "2026-09-30",
@@ -174040,6 +178048,12 @@
         "svpt": 65
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 33,
+        "svpt": 64
+      },
+      {
         "date": "2026-09-13",
         "surface": "hard",
         "won": 42,
@@ -174268,6 +178282,12 @@
         "surface": "hard",
         "won": 61,
         "svpt": 104
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 57,
+        "svpt": 107
       },
       {
         "date": "2026-09-21",
@@ -174892,6 +178912,18 @@
         "svpt": 67
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 46,
+        "svpt": 87
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 39,
+        "svpt": 65
+      },
+      {
         "date": "2026-09-30",
         "surface": "hard",
         "won": 28,
@@ -175160,6 +179192,12 @@
         "svpt": 72
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 47,
+        "svpt": 76
+      },
+      {
         "date": "2026-09-14",
         "surface": "hard",
         "won": 51,
@@ -175378,6 +179416,12 @@
         "surface": "hard",
         "won": 35,
         "svpt": 65
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 23,
+        "svpt": 46
       },
       {
         "date": "2026-09-14",
@@ -175684,6 +179728,12 @@
         "svpt": 50
       },
       {
+        "date": "2024-02-12",
+        "surface": "hard",
+        "won": 37,
+        "svpt": 56
+      },
+      {
         "date": "2024-08-05",
         "surface": "hard",
         "won": 48,
@@ -175748,6 +179798,12 @@
         "surface": "clay",
         "won": 69,
         "svpt": 103
+      },
+      {
+        "date": "2025-11-03",
+        "surface": "clay",
+        "won": 49,
+        "svpt": 88
       },
       {
         "date": "2025-11-10",
@@ -176104,6 +180160,12 @@
         "surface": "clay",
         "won": 12,
         "svpt": 14
+      },
+      {
+        "date": "2026-09-21",
+        "surface": "clay",
+        "won": 25,
+        "svpt": 46
       },
       {
         "date": "2026-10-19",
@@ -176914,6 +180976,12 @@
         "svpt": 71
       },
       {
+        "date": "2024-07-22",
+        "surface": "clay",
+        "won": 58,
+        "svpt": 95
+      },
+      {
         "date": "2024-09-16",
         "surface": "clay",
         "won": 33,
@@ -177012,6 +181080,12 @@
     ],
     "arthur gea": [
       {
+        "date": "2024-02-26",
+        "surface": "hard",
+        "won": 46,
+        "svpt": 80
+      },
+      {
         "date": "2024-03-18",
         "surface": "clay",
         "won": 48,
@@ -177046,6 +181120,12 @@
         "surface": "clay",
         "won": 37,
         "svpt": 66
+      },
+      {
+        "date": "2025-09-08",
+        "surface": "hard",
+        "won": 52,
+        "svpt": 82
       },
       {
         "date": "2025-10-13",
@@ -177108,6 +181188,12 @@
         "svpt": 80
       },
       {
+        "date": "2026-06-13",
+        "surface": "grass",
+        "won": 78,
+        "svpt": 117
+      },
+      {
         "date": "2026-07-27",
         "surface": "hard",
         "won": 44,
@@ -177136,6 +181222,30 @@
         "surface": "hard",
         "won": 49,
         "svpt": 74
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 83,
+        "svpt": 134
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 95,
+        "svpt": 150
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 79,
+        "svpt": 123
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 124,
+        "svpt": 210
       },
       {
         "date": "2026-09-30",
@@ -177458,6 +181568,24 @@
         "surface": "hard",
         "won": 33,
         "svpt": 53
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 66,
+        "svpt": 109
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 50,
+        "svpt": 69
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 86,
+        "svpt": 128
       },
       {
         "date": "2026-09-19",
@@ -177966,6 +182094,12 @@
         "svpt": 59
       },
       {
+        "date": "2025-05-12",
+        "surface": "clay",
+        "won": 35,
+        "svpt": 62
+      },
+      {
         "date": "2025-06-30",
         "surface": "clay",
         "won": 50,
@@ -178392,6 +182526,12 @@
         "surface": "hard",
         "won": 36,
         "svpt": 69
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 84,
+        "svpt": 138
       },
       {
         "date": "2026-09-30",
@@ -178888,6 +183028,12 @@
         "svpt": 70
       },
       {
+        "date": "2024-10-21",
+        "surface": "clay",
+        "won": 38,
+        "svpt": 69
+      },
+      {
         "date": "2024-11-18",
         "surface": "hard",
         "won": 32,
@@ -178934,6 +183080,12 @@
         "surface": "clay",
         "won": 39,
         "svpt": 62
+      },
+      {
+        "date": "2025-03-17",
+        "surface": "clay",
+        "won": 26,
+        "svpt": 57
       },
       {
         "date": "2025-03-17",
@@ -179570,6 +183722,12 @@
     ],
     "gauthier onclin": [
       {
+        "date": "2024-07-29",
+        "surface": "clay",
+        "won": 72,
+        "svpt": 123
+      },
+      {
         "date": "2025-03-31",
         "surface": "clay",
         "won": 60,
@@ -179580,6 +183738,12 @@
         "surface": "clay",
         "won": 24,
         "svpt": 44
+      },
+      {
+        "date": "2025-09-08",
+        "surface": "hard",
+        "won": 41,
+        "svpt": 71
       },
       {
         "date": "2025-11-03",
@@ -180508,6 +184672,12 @@
         "svpt": 66
       },
       {
+        "date": "2025-05-05",
+        "surface": "clay",
+        "won": 32,
+        "svpt": 68
+      },
+      {
         "date": "2025-05-12",
         "surface": "clay",
         "won": 36,
@@ -180862,6 +185032,12 @@
         "svpt": 60
       },
       {
+        "date": "2026-08-31",
+        "surface": "clay",
+        "won": 14,
+        "svpt": 41
+      },
+      {
         "date": "2026-09-07",
         "surface": "clay",
         "won": 68,
@@ -180932,6 +185108,12 @@
         "surface": "clay",
         "won": 32,
         "svpt": 57
+      },
+      {
+        "date": "2026-11-16",
+        "surface": "clay",
+        "won": 28,
+        "svpt": 54
       },
       {
         "date": "2026-11-16",
@@ -182066,6 +186248,12 @@
         "svpt": 60
       },
       {
+        "date": "2024-07-08",
+        "surface": "clay",
+        "won": 43,
+        "svpt": 83
+      },
+      {
         "date": "2024-07-22",
         "surface": "clay",
         "won": 48,
@@ -182388,6 +186576,12 @@
         "surface": "clay",
         "won": 50,
         "svpt": 79
+      },
+      {
+        "date": "2025-10-27",
+        "surface": "clay",
+        "won": 34,
+        "svpt": 73
       },
       {
         "date": "2025-11-03",
@@ -182758,6 +186952,12 @@
         "svpt": 47
       },
       {
+        "date": "2025-05-05",
+        "surface": "clay",
+        "won": 34,
+        "svpt": 67
+      },
+      {
         "date": "2026-02-02",
         "surface": "clay",
         "won": 51,
@@ -182884,6 +187084,12 @@
         "surface": "clay",
         "won": 55,
         "svpt": 99
+      },
+      {
+        "date": "2026-04-06",
+        "surface": "clay",
+        "won": 59,
+        "svpt": 104
       },
       {
         "date": "2026-04-13",
@@ -183572,6 +187778,12 @@
       {
         "date": "2026-11-23",
         "surface": "hard",
+        "won": 13,
+        "svpt": 34
+      },
+      {
+        "date": "2026-11-23",
+        "surface": "hard",
         "won": 46,
         "svpt": 68
       },
@@ -183660,6 +187872,12 @@
         "surface": "hard",
         "won": 30,
         "svpt": 63
+      },
+      {
+        "date": "2026-11-09",
+        "surface": "hard",
+        "won": 45,
+        "svpt": 79
       }
     ],
     "maximilian neuchrist": [
@@ -183718,6 +187936,12 @@
         "surface": "clay",
         "won": 9,
         "svpt": 27
+      },
+      {
+        "date": "2025-11-17",
+        "surface": "clay",
+        "won": 11,
+        "svpt": 28
       },
       {
         "date": "2026-04-06",
@@ -183952,6 +188176,12 @@
       {
         "date": "2025-11-03",
         "surface": "clay",
+        "won": 70,
+        "svpt": 112
+      },
+      {
+        "date": "2025-11-03",
+        "surface": "clay",
         "won": 29,
         "svpt": 43
       },
@@ -183978,6 +188208,12 @@
         "surface": "hard",
         "won": 42,
         "svpt": 64
+      },
+      {
+        "date": "2026-01-19",
+        "surface": "clay",
+        "won": 28,
+        "svpt": 60
       },
       {
         "date": "2026-01-27",
@@ -184216,8 +188452,44 @@
       {
         "date": "2026-12-07",
         "surface": "clay",
+        "won": 37,
+        "svpt": 66
+      },
+      {
+        "date": "2026-12-07",
+        "surface": "clay",
         "won": 33,
         "svpt": 44
+      },
+      {
+        "date": "2026-12-14",
+        "surface": "clay",
+        "won": 53,
+        "svpt": 73
+      },
+      {
+        "date": "2026-12-14",
+        "surface": "clay",
+        "won": 70,
+        "svpt": 112
+      },
+      {
+        "date": "2026-12-14",
+        "surface": "clay",
+        "won": 37,
+        "svpt": 52
+      },
+      {
+        "date": "2026-12-14",
+        "surface": "clay",
+        "won": 44,
+        "svpt": 70
+      },
+      {
+        "date": "2026-12-14",
+        "surface": "clay",
+        "won": 46,
+        "svpt": 89
       }
     ],
     "gianluca mager": [
@@ -185354,6 +189626,12 @@
         "svpt": 63
       },
       {
+        "date": "2025-01-13",
+        "surface": "clay",
+        "won": 34,
+        "svpt": 68
+      },
+      {
         "date": "2025-01-20",
         "surface": "clay",
         "won": 34,
@@ -185460,6 +189738,12 @@
         "surface": "clay",
         "won": 71,
         "svpt": 116
+      },
+      {
+        "date": "2026-12-14",
+        "surface": "clay",
+        "won": 28,
+        "svpt": 65
       }
     ],
     "felix gill": [
@@ -186478,6 +190762,24 @@
         "surface": "hard",
         "won": 45,
         "svpt": 68
+      },
+      {
+        "date": "2026-12-14",
+        "surface": "hard",
+        "won": 47,
+        "svpt": 65
+      },
+      {
+        "date": "2026-12-14",
+        "surface": "hard",
+        "won": 66,
+        "svpt": 94
+      },
+      {
+        "date": "2026-12-14",
+        "surface": "hard",
+        "won": 38,
+        "svpt": 49
       }
     ],
     "jules marie": [
@@ -186590,6 +190892,12 @@
         "surface": "clay",
         "won": 50,
         "svpt": 86
+      },
+      {
+        "date": "2024-07-15",
+        "surface": "clay",
+        "won": 34,
+        "svpt": 66
       },
       {
         "date": "2024-07-29",
@@ -186912,6 +191220,12 @@
         "svpt": 51
       },
       {
+        "date": "2024-05-13",
+        "surface": "clay",
+        "won": 27,
+        "svpt": 47
+      },
+      {
         "date": "2024-06-24",
         "surface": "clay",
         "won": 54,
@@ -187058,6 +191372,12 @@
         "surface": "clay",
         "won": 54,
         "svpt": 86
+      },
+      {
+        "date": "2024-10-21",
+        "surface": "hard",
+        "won": 27,
+        "svpt": 45
       }
     ],
     "hamish stewart": [
@@ -188062,6 +192382,12 @@
         "svpt": 82
       },
       {
+        "date": "2025-03-31",
+        "surface": "clay",
+        "won": 33,
+        "svpt": 65
+      },
+      {
         "date": "2025-04-21",
         "surface": "clay",
         "won": 18,
@@ -188256,6 +192582,12 @@
         "svpt": 77
       },
       {
+        "date": "2024-07-29",
+        "surface": "clay",
+        "won": 25,
+        "svpt": 51
+      },
+      {
         "date": "2025-04-21",
         "surface": "clay",
         "won": 34,
@@ -188284,6 +192616,12 @@
         "surface": "clay",
         "won": 32,
         "svpt": 66
+      },
+      {
+        "date": "2026-12-14",
+        "surface": "clay",
+        "won": 21,
+        "svpt": 53
       }
     ],
     "roberto cid": [
@@ -188314,10 +192652,94 @@
         "svpt": 77
       },
       {
+        "date": "2024-02-05",
+        "surface": "hard",
+        "won": 49,
+        "svpt": 71
+      },
+      {
+        "date": "2024-02-12",
+        "surface": "hard",
+        "won": 75,
+        "svpt": 111
+      },
+      {
+        "date": "2024-02-12",
+        "surface": "hard",
+        "won": 46,
+        "svpt": 64
+      },
+      {
+        "date": "2024-02-12",
+        "surface": "hard",
+        "won": 44,
+        "svpt": 72
+      },
+      {
         "date": "2024-03-18",
         "surface": "clay",
         "won": 30,
         "svpt": 48
+      },
+      {
+        "date": "2024-04-08",
+        "surface": "clay",
+        "won": 53,
+        "svpt": 79
+      },
+      {
+        "date": "2024-05-06",
+        "surface": "clay",
+        "won": 44,
+        "svpt": 75
+      },
+      {
+        "date": "2024-05-13",
+        "surface": "clay",
+        "won": 49,
+        "svpt": 83
+      },
+      {
+        "date": "2024-05-13",
+        "surface": "clay",
+        "won": 48,
+        "svpt": 81
+      },
+      {
+        "date": "2024-05-13",
+        "surface": "clay",
+        "won": 39,
+        "svpt": 53
+      },
+      {
+        "date": "2024-05-13",
+        "surface": "clay",
+        "won": 71,
+        "svpt": 106
+      },
+      {
+        "date": "2024-05-13",
+        "surface": "clay",
+        "won": 47,
+        "svpt": 68
+      },
+      {
+        "date": "2024-06-03",
+        "surface": "clay",
+        "won": 34,
+        "svpt": 48
+      },
+      {
+        "date": "2024-06-03",
+        "surface": "clay",
+        "won": 48,
+        "svpt": 72
+      },
+      {
+        "date": "2024-06-03",
+        "surface": "clay",
+        "won": 53,
+        "svpt": 80
       },
       {
         "date": "2024-06-17",
@@ -188326,10 +192748,70 @@
         "svpt": 47
       },
       {
+        "date": "2024-07-01",
+        "surface": "clay",
+        "won": 45,
+        "svpt": 72
+      },
+      {
+        "date": "2024-07-01",
+        "surface": "clay",
+        "won": 47,
+        "svpt": 62
+      },
+      {
+        "date": "2024-07-08",
+        "surface": "clay",
+        "won": 39,
+        "svpt": 58
+      },
+      {
+        "date": "2024-07-08",
+        "surface": "clay",
+        "won": 57,
+        "svpt": 89
+      },
+      {
+        "date": "2024-07-08",
+        "surface": "clay",
+        "won": 40,
+        "svpt": 62
+      },
+      {
+        "date": "2024-07-29",
+        "surface": "clay",
+        "won": 65,
+        "svpt": 103
+      },
+      {
+        "date": "2024-07-29",
+        "surface": "clay",
+        "won": 34,
+        "svpt": 54
+      },
+      {
+        "date": "2024-08-05",
+        "surface": "clay",
+        "won": 29,
+        "svpt": 42
+      },
+      {
         "date": "2024-08-26",
         "surface": "clay",
         "won": 59,
         "svpt": 101
+      },
+      {
+        "date": "2024-09-02",
+        "surface": "clay",
+        "won": 43,
+        "svpt": 68
+      },
+      {
+        "date": "2024-09-02",
+        "surface": "clay",
+        "won": 38,
+        "svpt": 50
       },
       {
         "date": "2024-09-23",
@@ -188338,10 +192820,58 @@
         "svpt": 35
       },
       {
+        "date": "2024-09-23",
+        "surface": "clay",
+        "won": 41,
+        "svpt": 55
+      },
+      {
+        "date": "2024-10-28",
+        "surface": "clay",
+        "won": 37,
+        "svpt": 59
+      },
+      {
+        "date": "2024-10-28",
+        "surface": "clay",
+        "won": 31,
+        "svpt": 44
+      },
+      {
+        "date": "2024-11-04",
+        "surface": "clay",
+        "won": 42,
+        "svpt": 50
+      },
+      {
         "date": "2024-11-11",
         "surface": "clay",
         "won": 34,
         "svpt": 72
+      },
+      {
+        "date": "2025-04-28",
+        "surface": "clay",
+        "won": 49,
+        "svpt": 75
+      },
+      {
+        "date": "2025-04-28",
+        "surface": "clay",
+        "won": 68,
+        "svpt": 99
+      },
+      {
+        "date": "2025-04-28",
+        "surface": "clay",
+        "won": 43,
+        "svpt": 75
+      },
+      {
+        "date": "2025-05-12",
+        "surface": "clay",
+        "won": 34,
+        "svpt": 54
       },
       {
         "date": "2025-05-12",
@@ -188350,10 +192880,40 @@
         "svpt": 53
       },
       {
+        "date": "2025-05-19",
+        "surface": "clay",
+        "won": 79,
+        "svpt": 121
+      },
+      {
+        "date": "2025-06-16",
+        "surface": "clay",
+        "won": 36,
+        "svpt": 48
+      },
+      {
+        "date": "2025-06-23",
+        "surface": "clay",
+        "won": 46,
+        "svpt": 76
+      },
+      {
+        "date": "2025-06-30",
+        "surface": "clay",
+        "won": 36,
+        "svpt": 64
+      },
+      {
         "date": "2025-07-07",
         "surface": "clay",
         "won": 26,
         "svpt": 53
+      },
+      {
+        "date": "2025-07-07",
+        "surface": "clay",
+        "won": 57,
+        "svpt": 80
       },
       {
         "date": "2026-03-09",
@@ -188368,10 +192928,40 @@
         "svpt": 68
       },
       {
+        "date": "2026-04-06",
+        "surface": "clay",
+        "won": 41,
+        "svpt": 62
+      },
+      {
         "date": "2026-06-08",
         "surface": "clay",
         "won": 43,
         "svpt": 76
+      },
+      {
+        "date": "2026-06-08",
+        "surface": "clay",
+        "won": 75,
+        "svpt": 106
+      },
+      {
+        "date": "2026-06-08",
+        "surface": "clay",
+        "won": 47,
+        "svpt": 72
+      },
+      {
+        "date": "2026-06-15",
+        "surface": "clay",
+        "won": 33,
+        "svpt": 53
+      },
+      {
+        "date": "2026-08-10",
+        "surface": "clay",
+        "won": 29,
+        "svpt": 44
       },
       {
         "date": "2026-08-31",
@@ -188380,10 +192970,34 @@
         "svpt": 58
       },
       {
+        "date": "2026-08-31",
+        "surface": "clay",
+        "won": 41,
+        "svpt": 56
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "clay",
+        "won": 25,
+        "svpt": 39
+      },
+      {
         "date": "2026-09-14",
         "surface": "clay",
         "won": 44,
         "svpt": 74
+      },
+      {
+        "date": "2026-09-14",
+        "surface": "clay",
+        "won": 63,
+        "svpt": 97
+      },
+      {
+        "date": "2026-09-14",
+        "surface": "clay",
+        "won": 34,
+        "svpt": 47
       },
       {
         "date": "2026-09-21",
@@ -188392,10 +193006,34 @@
         "svpt": 93
       },
       {
+        "date": "2026-09-21",
+        "surface": "clay",
+        "won": 44,
+        "svpt": 67
+      },
+      {
         "date": "2026-10-19",
         "surface": "clay",
         "won": 42,
         "svpt": 74
+      },
+      {
+        "date": "2026-10-19",
+        "surface": "clay",
+        "won": 52,
+        "svpt": 81
+      },
+      {
+        "date": "2026-10-19",
+        "surface": "clay",
+        "won": 31,
+        "svpt": 49
+      },
+      {
+        "date": "2026-10-19",
+        "surface": "clay",
+        "won": 35,
+        "svpt": 46
       },
       {
         "date": "2026-11-02",
@@ -188404,10 +193042,94 @@
         "svpt": 53
       },
       {
+        "date": "2026-11-02",
+        "surface": "clay",
+        "won": 28,
+        "svpt": 41
+      },
+      {
+        "date": "2026-11-02",
+        "surface": "clay",
+        "won": 29,
+        "svpt": 44
+      },
+      {
+        "date": "2026-11-16",
+        "surface": "clay",
+        "won": 38,
+        "svpt": 56
+      },
+      {
+        "date": "2026-11-16",
+        "surface": "clay",
+        "won": 51,
+        "svpt": 77
+      },
+      {
         "date": "2026-11-16",
         "surface": "clay",
         "won": 73,
         "svpt": 108
+      },
+      {
+        "date": "2026-12-07",
+        "surface": "clay",
+        "won": 66,
+        "svpt": 99
+      },
+      {
+        "date": "2026-12-07",
+        "surface": "clay",
+        "won": 30,
+        "svpt": 43
+      },
+      {
+        "date": "2026-12-07",
+        "surface": "clay",
+        "won": 41,
+        "svpt": 61
+      },
+      {
+        "date": "2026-12-07",
+        "surface": "clay",
+        "won": 43,
+        "svpt": 64
+      },
+      {
+        "date": "2026-12-07",
+        "surface": "clay",
+        "won": 37,
+        "svpt": 54
+      },
+      {
+        "date": "2026-12-14",
+        "surface": "clay",
+        "won": 56,
+        "svpt": 93
+      },
+      {
+        "date": "2026-12-14",
+        "surface": "clay",
+        "won": 64,
+        "svpt": 93
+      },
+      {
+        "date": "2026-12-14",
+        "surface": "clay",
+        "won": 41,
+        "svpt": 72
+      },
+      {
+        "date": "2026-12-14",
+        "surface": "clay",
+        "won": 34,
+        "svpt": 46
+      },
+      {
+        "date": "2026-12-14",
+        "surface": "clay",
+        "won": 61,
+        "svpt": 110
       }
     ],
     "mathys erhard": [
@@ -188578,6 +193300,12 @@
         "svpt": 102
       },
       {
+        "date": "2024-02-12",
+        "surface": "hard",
+        "won": 39,
+        "svpt": 77
+      },
+      {
         "date": "2024-03-25",
         "surface": "clay",
         "won": 65,
@@ -188590,6 +193318,12 @@
         "svpt": 97
       },
       {
+        "date": "2024-06-03",
+        "surface": "clay",
+        "won": 52,
+        "svpt": 87
+      },
+      {
         "date": "2024-08-12",
         "surface": "clay",
         "won": 47,
@@ -188600,6 +193334,12 @@
         "surface": "clay",
         "won": 36,
         "svpt": 74
+      },
+      {
+        "date": "2024-10-28",
+        "surface": "clay",
+        "won": 17,
+        "svpt": 40
       },
       {
         "date": "2024-11-04",
@@ -188796,6 +193536,12 @@
         "surface": "clay",
         "won": 53,
         "svpt": 95
+      },
+      {
+        "date": "2025-03-31",
+        "surface": "clay",
+        "won": 27,
+        "svpt": 59
       },
       {
         "date": "2025-03-31",
@@ -189062,12 +193808,6 @@
         "svpt": 64
       },
       {
-        "date": "2026-09-19",
-        "surface": "clay",
-        "won": 28,
-        "svpt": 47
-      },
-      {
         "date": "2026-09-28",
         "surface": "clay",
         "won": 27,
@@ -189258,6 +193998,12 @@
         "surface": "clay",
         "won": 48,
         "svpt": 84
+      },
+      {
+        "date": "2026-12-14",
+        "surface": "clay",
+        "won": 21,
+        "svpt": 45
       }
     ],
     "gonzalo villanueva": [
@@ -189758,6 +194504,18 @@
         "surface": "clay",
         "won": 27,
         "svpt": 45
+      },
+      {
+        "date": "2026-12-07",
+        "surface": "clay",
+        "won": 65,
+        "svpt": 108
+      },
+      {
+        "date": "2026-12-14",
+        "surface": "clay",
+        "won": 26,
+        "svpt": 40
       }
     ],
     "miguel damas": [
@@ -189884,6 +194642,12 @@
         "surface": "clay",
         "won": 26,
         "svpt": 52
+      },
+      {
+        "date": "2024-07-01",
+        "surface": "clay",
+        "won": 47,
+        "svpt": 76
       },
       {
         "date": "2024-08-05",
@@ -190034,6 +194798,12 @@
         "surface": "hard",
         "won": 36,
         "svpt": 58
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 42,
+        "svpt": 76
       },
       {
         "date": "2026-09-28",
@@ -190332,6 +195102,24 @@
         "surface": "clay",
         "won": 36,
         "svpt": 51
+      },
+      {
+        "date": "2026-12-14",
+        "surface": "clay",
+        "won": 35,
+        "svpt": 54
+      },
+      {
+        "date": "2026-12-14",
+        "surface": "clay",
+        "won": 26,
+        "svpt": 39
+      },
+      {
+        "date": "2026-12-14",
+        "surface": "clay",
+        "won": 49,
+        "svpt": 80
       }
     ],
     "gerard campana lee": [
@@ -190408,6 +195196,18 @@
         "surface": "clay",
         "won": 50,
         "svpt": 77
+      },
+      {
+        "date": "2025-06-16",
+        "surface": "clay",
+        "won": 26,
+        "svpt": 54
+      },
+      {
+        "date": "2025-09-01",
+        "surface": "clay",
+        "won": 49,
+        "svpt": 81
       },
       {
         "date": "2025-09-08",
@@ -190530,6 +195330,12 @@
       {
         "date": "2024-06-17",
         "surface": "clay",
+        "won": 57,
+        "svpt": 101
+      },
+      {
+        "date": "2024-06-17",
+        "surface": "clay",
         "won": 44,
         "svpt": 65
       },
@@ -190544,6 +195350,12 @@
         "surface": "clay",
         "won": 36,
         "svpt": 54
+      },
+      {
+        "date": "2024-06-24",
+        "surface": "clay",
+        "won": 28,
+        "svpt": 57
       },
       {
         "date": "2024-06-24",
@@ -190718,6 +195530,12 @@
         "surface": "clay",
         "won": 61,
         "svpt": 97
+      },
+      {
+        "date": "2025-11-17",
+        "surface": "clay",
+        "won": 25,
+        "svpt": 45
       },
       {
         "date": "2025-11-17",
@@ -190996,6 +195814,12 @@
         "surface": "clay",
         "won": 29,
         "svpt": 61
+      },
+      {
+        "date": "2025-05-05",
+        "surface": "clay",
+        "won": 43,
+        "svpt": 85
       },
       {
         "date": "2025-06-23",
@@ -191506,6 +196330,12 @@
         "svpt": 64
       },
       {
+        "date": "2026-03-23",
+        "surface": "clay",
+        "won": 45,
+        "svpt": 80
+      },
+      {
         "date": "2026-03-30",
         "surface": "clay",
         "won": 42,
@@ -191736,6 +196566,12 @@
         "svpt": 65
       },
       {
+        "date": "2024-10-21",
+        "surface": "clay",
+        "won": 22,
+        "svpt": 49
+      },
+      {
         "date": "2025-05-05",
         "surface": "clay",
         "won": 30,
@@ -191964,6 +196800,12 @@
         "surface": "clay",
         "won": 51,
         "svpt": 88
+      },
+      {
+        "date": "2026-02-23",
+        "surface": "clay",
+        "won": 60,
+        "svpt": 108
       },
       {
         "date": "2026-02-23",
@@ -192434,6 +197276,12 @@
         "svpt": 55
       },
       {
+        "date": "2026-03-30",
+        "surface": "clay",
+        "won": 69,
+        "svpt": 118
+      },
+      {
         "date": "2026-04-06",
         "surface": "clay",
         "won": 60,
@@ -192477,6 +197325,12 @@
       }
     ],
     "leonardo aboian": [
+      {
+        "date": "2024-04-22",
+        "surface": "clay",
+        "won": 24,
+        "svpt": 51
+      },
       {
         "date": "2024-04-29",
         "surface": "clay",
@@ -192566,10 +197420,22 @@
         "svpt": 95
       },
       {
+        "date": "2024-05-06",
+        "surface": "clay",
+        "won": 34,
+        "svpt": 76
+      },
+      {
         "date": "2024-06-10",
         "surface": "clay",
         "won": 30,
         "svpt": 70
+      },
+      {
+        "date": "2024-06-24",
+        "surface": "clay",
+        "won": 26,
+        "svpt": 61
       },
       {
         "date": "2024-06-24",
@@ -192606,6 +197472,12 @@
         "surface": "clay",
         "won": 34,
         "svpt": 69
+      },
+      {
+        "date": "2024-10-14",
+        "surface": "clay",
+        "won": 34,
+        "svpt": 66
       },
       {
         "date": "2025-03-24",
@@ -192918,6 +197790,12 @@
         "surface": "clay",
         "won": 47,
         "svpt": 77
+      },
+      {
+        "date": "2026-12-14",
+        "surface": "clay",
+        "won": 34,
+        "svpt": 47
       }
     ],
     "lautaro agustin falabella": [
@@ -192940,6 +197818,18 @@
         "surface": "clay",
         "won": 25,
         "svpt": 54
+      },
+      {
+        "date": "2026-04-06",
+        "surface": "clay",
+        "won": 48,
+        "svpt": 81
+      },
+      {
+        "date": "2026-12-14",
+        "surface": "clay",
+        "won": 30,
+        "svpt": 61
       }
     ],
     "nicolas alvarez": [
@@ -193584,6 +198474,24 @@
         "surface": "clay",
         "won": 28,
         "svpt": 57
+      },
+      {
+        "date": "2026-12-14",
+        "surface": "clay",
+        "won": 42,
+        "svpt": 73
+      },
+      {
+        "date": "2026-12-14",
+        "surface": "clay",
+        "won": 37,
+        "svpt": 55
+      },
+      {
+        "date": "2026-12-14",
+        "surface": "clay",
+        "won": 58,
+        "svpt": 85
       }
     ],
     "mats rosenkranz": [
@@ -194088,6 +198996,12 @@
       {
         "date": "2025-09-01",
         "surface": "hard",
+        "won": 61,
+        "svpt": 87
+      },
+      {
+        "date": "2025-09-01",
+        "surface": "hard",
         "won": 69,
         "svpt": 94
       },
@@ -194458,6 +199372,12 @@
         "svpt": 46
       },
       {
+        "date": "2025-02-17",
+        "surface": "hard",
+        "won": 38,
+        "svpt": 65
+      },
+      {
         "date": "2025-07-07",
         "surface": "hard",
         "won": 27,
@@ -194474,6 +199394,12 @@
         "surface": "hard",
         "won": 62,
         "svpt": 100
+      },
+      {
+        "date": "2026-07-13",
+        "surface": "hard",
+        "won": 39,
+        "svpt": 73
       }
     ],
     "peter heller": [
@@ -194692,6 +199618,12 @@
       {
         "date": "2025-05-05",
         "surface": "clay",
+        "won": 48,
+        "svpt": 73
+      },
+      {
+        "date": "2025-05-05",
+        "surface": "clay",
         "won": 36,
         "svpt": 51
       },
@@ -194752,6 +199684,12 @@
       {
         "date": "2025-09-22",
         "surface": "clay",
+        "won": 44,
+        "svpt": 84
+      },
+      {
+        "date": "2025-09-22",
+        "surface": "clay",
         "won": 45,
         "svpt": 76
       },
@@ -194760,6 +199698,12 @@
         "surface": "clay",
         "won": 24,
         "svpt": 37
+      },
+      {
+        "date": "2025-10-06",
+        "surface": "clay",
+        "won": 32,
+        "svpt": 65
       },
       {
         "date": "2025-10-20",
@@ -195274,6 +200218,12 @@
         "surface": "clay",
         "won": 57,
         "svpt": 100
+      },
+      {
+        "date": "2025-11-10",
+        "surface": "hard",
+        "won": 38,
+        "svpt": 54
       }
     ],
     "enrico dalla valle": [
@@ -195362,6 +200312,12 @@
         "svpt": 56
       },
       {
+        "date": "2024-06-03",
+        "surface": "clay",
+        "won": 27,
+        "svpt": 54
+      },
+      {
         "date": "2024-06-17",
         "surface": "clay",
         "won": 32,
@@ -195396,6 +200352,12 @@
         "surface": "clay",
         "won": 48,
         "svpt": 81
+      },
+      {
+        "date": "2024-07-01",
+        "surface": "clay",
+        "won": 44,
+        "svpt": 73
       },
       {
         "date": "2024-07-08",
@@ -195702,6 +200664,12 @@
         "surface": "clay",
         "won": 40,
         "svpt": 56
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "clay",
+        "won": 32,
+        "svpt": 54
       },
       {
         "date": "2026-09-07",
@@ -196202,6 +201170,12 @@
         "svpt": 39
       },
       {
+        "date": "2024-06-17",
+        "surface": "clay",
+        "won": 43,
+        "svpt": 76
+      },
+      {
         "date": "2024-06-24",
         "surface": "clay",
         "won": 46,
@@ -196290,6 +201264,12 @@
         "svpt": 96
       },
       {
+        "date": "2024-06-24",
+        "surface": "clay",
+        "won": 15,
+        "svpt": 38
+      },
+      {
         "date": "2025-11-24",
         "surface": "hard",
         "won": 23,
@@ -196297,6 +201277,12 @@
       }
     ],
     "juan sebastian osorio": [
+      {
+        "date": "2024-06-24",
+        "surface": "clay",
+        "won": 15,
+        "svpt": 44
+      },
       {
         "date": "2026-07-06",
         "surface": "clay",
@@ -196342,6 +201328,12 @@
         "surface": "hard",
         "won": 53,
         "svpt": 96
+      },
+      {
+        "date": "2024-04-01",
+        "surface": "clay",
+        "won": 7,
+        "svpt": 21
       },
       {
         "date": "2024-06-24",
@@ -196430,10 +201422,22 @@
         "svpt": 84
       },
       {
+        "date": "2026-06-22",
+        "surface": "clay",
+        "won": 46,
+        "svpt": 86
+      },
+      {
         "date": "2026-07-06",
         "surface": "clay",
         "won": 30,
         "svpt": 59
+      },
+      {
+        "date": "2026-10-19",
+        "surface": "clay",
+        "won": 26,
+        "svpt": 54
       }
     ],
     "evgeny karlovskiy": [
@@ -196486,6 +201490,12 @@
         "surface": "hard",
         "won": 32,
         "svpt": 56
+      },
+      {
+        "date": "2026-08-10",
+        "surface": "hard",
+        "won": 52,
+        "svpt": 87
       },
       {
         "date": "2026-10-19",
@@ -196836,6 +201846,12 @@
         "surface": "clay",
         "won": 23,
         "svpt": 42
+      },
+      {
+        "date": "2025-05-19",
+        "surface": "clay",
+        "won": 66,
+        "svpt": 103
       }
     ],
     "dusan obradovic": [
@@ -197832,6 +202848,12 @@
         "svpt": 85
       },
       {
+        "date": "2026-11-16",
+        "surface": "clay",
+        "won": 35,
+        "svpt": 64
+      },
+      {
         "date": "2026-11-23",
         "surface": "clay",
         "won": 40,
@@ -197953,6 +202975,12 @@
       }
     ],
     "tristan mccormick": [
+      {
+        "date": "2024-04-01",
+        "surface": "clay",
+        "won": 23,
+        "svpt": 48
+      },
       {
         "date": "2025-11-10",
         "surface": "hard",
@@ -198346,6 +203374,12 @@
         "svpt": 69
       },
       {
+        "date": "2025-09-01",
+        "surface": "hard",
+        "won": 32,
+        "svpt": 62
+      },
+      {
         "date": "2026-09-07",
         "surface": "hard",
         "won": 7,
@@ -198704,6 +203738,12 @@
         "svpt": 99
       },
       {
+        "date": "2026-07-20",
+        "surface": "clay",
+        "won": 14,
+        "svpt": 29
+      },
+      {
         "date": "2026-09-28",
         "surface": "clay",
         "won": 44,
@@ -198768,6 +203808,18 @@
         "surface": "hard",
         "won": 36,
         "svpt": 50
+      },
+      {
+        "date": "2026-12-14",
+        "surface": "hard",
+        "won": 58,
+        "svpt": 95
+      },
+      {
+        "date": "2026-12-14",
+        "surface": "hard",
+        "won": 43,
+        "svpt": 64
       }
     ],
     "alexandre reco": [
@@ -199047,6 +204099,12 @@
       }
     ],
     "alastair gray": [
+      {
+        "date": "2024-02-05",
+        "surface": "hard",
+        "won": 41,
+        "svpt": 64
+      },
       {
         "date": "2024-11-11",
         "surface": "hard",
@@ -199328,6 +204386,12 @@
         "surface": "hard",
         "won": 49,
         "svpt": 91
+      },
+      {
+        "date": "2026-11-23",
+        "surface": "hard",
+        "won": 35,
+        "svpt": 69
       }
     ],
     "trey hilderbrand": [
@@ -199353,6 +204417,12 @@
       }
     ],
     "maxime chazal": [
+      {
+        "date": "2024-09-02",
+        "surface": "clay",
+        "won": 37,
+        "svpt": 66
+      },
       {
         "date": "2025-01-27",
         "surface": "clay",
@@ -199726,6 +204796,12 @@
         "svpt": 47
       },
       {
+        "date": "2026-06-08",
+        "surface": "clay",
+        "won": 73,
+        "svpt": 120
+      },
+      {
         "date": "2026-07-06",
         "surface": "clay",
         "won": 72,
@@ -199870,6 +204946,12 @@
         "surface": "hard",
         "won": 21,
         "svpt": 46
+      },
+      {
+        "date": "2025-02-24",
+        "surface": "hard",
+        "won": 40,
+        "svpt": 68
       },
       {
         "date": "2025-06-09",
@@ -200070,6 +205152,12 @@
         "surface": "clay",
         "won": 36,
         "svpt": 63
+      },
+      {
+        "date": "2026-12-14",
+        "surface": "clay",
+        "won": 30,
+        "svpt": 56
       }
     ],
     "keegan smith": [
@@ -201546,6 +206634,12 @@
         "surface": "clay",
         "won": 36,
         "svpt": 77
+      },
+      {
+        "date": "2026-12-14",
+        "surface": "clay",
+        "won": 24,
+        "svpt": 59
       }
     ],
     "arklon huertas del pino": [
@@ -201742,6 +206836,12 @@
         "svpt": 76
       },
       {
+        "date": "2025-09-01",
+        "surface": "hard",
+        "won": 36,
+        "svpt": 60
+      },
+      {
         "date": "2025-10-20",
         "surface": "hard",
         "won": 35,
@@ -201826,6 +206926,12 @@
         "surface": "hard",
         "won": 37,
         "svpt": 45
+      },
+      {
+        "date": "2025-09-22",
+        "surface": "hard",
+        "won": 53,
+        "svpt": 77
       },
       {
         "date": "2025-10-06",
@@ -202362,6 +207468,18 @@
         "surface": "hard",
         "won": 39,
         "svpt": 51
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 45,
+        "svpt": 84
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 57,
+        "svpt": 77
       },
       {
         "date": "2026-09-19",
@@ -203486,6 +208604,12 @@
         "surface": "hard",
         "won": 26,
         "svpt": 52
+      },
+      {
+        "date": "2026-12-14",
+        "surface": "hard",
+        "won": 30,
+        "svpt": 48
       }
     ],
     "luca potenza": [
@@ -203910,6 +209034,12 @@
         "surface": "hard",
         "won": 42,
         "svpt": 62
+      },
+      {
+        "date": "2026-09-01",
+        "surface": "hard",
+        "won": 40,
+        "svpt": 60
       },
       {
         "date": "2026-09-01",
@@ -204522,6 +209652,12 @@
         "surface": "hard",
         "won": 18,
         "svpt": 40
+      },
+      {
+        "date": "2026-11-23",
+        "surface": "hard",
+        "won": 56,
+        "svpt": 110
       }
     ],
     "luca castelnuovo": [
@@ -204714,6 +209850,12 @@
         "surface": "hard",
         "won": 60,
         "svpt": 105
+      },
+      {
+        "date": "2026-10-26",
+        "surface": "hard",
+        "won": 32,
+        "svpt": 65
       }
     ],
     "joaquin aguilar cardozo": [
@@ -204894,6 +210036,12 @@
     ],
     "emilio camacho": [
       {
+        "date": "2025-11-17",
+        "surface": "clay",
+        "won": 27,
+        "svpt": 53
+      },
+      {
         "date": "2026-10-26",
         "surface": "clay",
         "won": 43,
@@ -204950,6 +210098,12 @@
         "surface": "clay",
         "won": 27,
         "svpt": 60
+      },
+      {
+        "date": "2026-12-14",
+        "surface": "clay",
+        "won": 35,
+        "svpt": 66
       }
     ],
     "alberto garcia garcia": [
@@ -204961,6 +210115,12 @@
       }
     ],
     "filippo moroni": [
+      {
+        "date": "2025-09-01",
+        "surface": "hard",
+        "won": 67,
+        "svpt": 122
+      },
       {
         "date": "2025-11-17",
         "surface": "clay",
@@ -205076,6 +210236,12 @@
         "svpt": 83
       },
       {
+        "date": "2025-11-10",
+        "surface": "hard",
+        "won": 33,
+        "svpt": 53
+      },
+      {
         "date": "2025-11-24",
         "surface": "hard",
         "won": 38,
@@ -205086,6 +210252,12 @@
         "surface": "hard",
         "won": 83,
         "svpt": 121
+      },
+      {
+        "date": "2026-02-09",
+        "surface": "hard",
+        "won": 35,
+        "svpt": 54
       },
       {
         "date": "2026-10-26",
@@ -205176,10 +210348,88 @@
     ],
     "hayato matsuoka": [
       {
+        "date": "2025-11-10",
+        "surface": "hard",
+        "won": 39,
+        "svpt": 57
+      },
+      {
+        "date": "2025-11-10",
+        "surface": "hard",
+        "won": 42,
+        "svpt": 52
+      },
+      {
+        "date": "2025-11-10",
+        "surface": "hard",
+        "won": 36,
+        "svpt": 55
+      },
+      {
+        "date": "2025-11-17",
+        "surface": "hard",
+        "won": 54,
+        "svpt": 93
+      },
+      {
+        "date": "2025-11-17",
+        "surface": "hard",
+        "won": 73,
+        "svpt": 114
+      },
+      {
+        "date": "2025-11-17",
+        "surface": "hard",
+        "won": 22,
+        "svpt": 29
+      },
+      {
+        "date": "2025-11-17",
+        "surface": "hard",
+        "won": 45,
+        "svpt": 65
+      },
+      {
         "date": "2026-01-05",
         "surface": "hard",
         "won": 47,
         "svpt": 89
+      },
+      {
+        "date": "2026-02-09",
+        "surface": "hard",
+        "won": 61,
+        "svpt": 81
+      },
+      {
+        "date": "2026-02-09",
+        "surface": "hard",
+        "won": 41,
+        "svpt": 54
+      },
+      {
+        "date": "2026-03-23",
+        "surface": "hard",
+        "won": 53,
+        "svpt": 78
+      },
+      {
+        "date": "2026-03-23",
+        "surface": "hard",
+        "won": 41,
+        "svpt": 63
+      },
+      {
+        "date": "2026-03-23",
+        "surface": "hard",
+        "won": 65,
+        "svpt": 97
+      },
+      {
+        "date": "2026-03-30",
+        "surface": "hard",
+        "won": 48,
+        "svpt": 70
       },
       {
         "date": "2026-03-30",
@@ -205206,10 +210456,22 @@
         "svpt": 79
       },
       {
+        "date": "2026-06-01",
+        "surface": "hard",
+        "won": 49,
+        "svpt": 77
+      },
+      {
         "date": "2026-06-29",
         "surface": "hard",
         "won": 21,
         "svpt": 48
+      },
+      {
+        "date": "2026-07-13",
+        "surface": "hard",
+        "won": 44,
+        "svpt": 65
       },
       {
         "date": "2026-07-20",
@@ -205218,10 +210480,94 @@
         "svpt": 81
       },
       {
+        "date": "2026-07-20",
+        "surface": "hard",
+        "won": 37,
+        "svpt": 50
+      },
+      {
+        "date": "2026-07-27",
+        "surface": "hard",
+        "won": 32,
+        "svpt": 52
+      },
+      {
+        "date": "2026-07-27",
+        "surface": "hard",
+        "won": 33,
+        "svpt": 53
+      },
+      {
+        "date": "2026-08-10",
+        "surface": "hard",
+        "won": 53,
+        "svpt": 84
+      },
+      {
+        "date": "2026-08-10",
+        "surface": "hard",
+        "won": 46,
+        "svpt": 65
+      },
+      {
+        "date": "2026-08-10",
+        "surface": "hard",
+        "won": 33,
+        "svpt": 44
+      },
+      {
+        "date": "2026-08-10",
+        "surface": "hard",
+        "won": 40,
+        "svpt": 54
+      },
+      {
+        "date": "2026-08-10",
+        "surface": "hard",
+        "won": 49,
+        "svpt": 76
+      },
+      {
         "date": "2026-10-26",
         "surface": "hard",
         "won": 51,
         "svpt": 96
+      },
+      {
+        "date": "2026-11-23",
+        "surface": "hard",
+        "won": 30,
+        "svpt": 43
+      },
+      {
+        "date": "2026-11-23",
+        "surface": "hard",
+        "won": 46,
+        "svpt": 67
+      },
+      {
+        "date": "2026-11-23",
+        "surface": "hard",
+        "won": 69,
+        "svpt": 99
+      },
+      {
+        "date": "2026-11-23",
+        "surface": "hard",
+        "won": 45,
+        "svpt": 83
+      },
+      {
+        "date": "2026-12-14",
+        "surface": "hard",
+        "won": 49,
+        "svpt": 78
+      },
+      {
+        "date": "2026-12-14",
+        "surface": "hard",
+        "won": 29,
+        "svpt": 39
       }
     ],
     "tibo colson": [
@@ -205298,6 +210644,12 @@
         "surface": "clay",
         "won": 20,
         "svpt": 46
+      },
+      {
+        "date": "2026-02-23",
+        "surface": "clay",
+        "won": 22,
+        "svpt": 49
       },
       {
         "date": "2026-06-29",
@@ -205414,6 +210766,12 @@
         "svpt": 55
       },
       {
+        "date": "2026-09-14",
+        "surface": "clay",
+        "won": 20,
+        "svpt": 40
+      },
+      {
         "date": "2026-10-05",
         "surface": "hard",
         "won": 34,
@@ -205430,6 +210788,12 @@
         "surface": "clay",
         "won": 28,
         "svpt": 54
+      },
+      {
+        "date": "2026-12-14",
+        "surface": "hard",
+        "won": 45,
+        "svpt": 70
       }
     ],
     "izan almazan valiente": [
@@ -205504,6 +210868,12 @@
         "svpt": 76
       },
       {
+        "date": "2026-07-20",
+        "surface": "hard",
+        "won": 37,
+        "svpt": 64
+      },
+      {
         "date": "2026-09-28",
         "surface": "hard",
         "won": 45,
@@ -205563,6 +210933,12 @@
       }
     ],
     "manas dhamne": [
+      {
+        "date": "2025-02-17",
+        "surface": "hard",
+        "won": 41,
+        "svpt": 75
+      },
       {
         "date": "2025-02-24",
         "surface": "hard",
@@ -205968,6 +211344,12 @@
         "surface": "hard",
         "won": 42,
         "svpt": 79
+      },
+      {
+        "date": "2026-12-14",
+        "surface": "hard",
+        "won": 38,
+        "svpt": 71
       }
     ],
     "francesco forti": [
@@ -206006,6 +211388,12 @@
         "surface": "clay",
         "won": 66,
         "svpt": 117
+      },
+      {
+        "date": "2026-10-19",
+        "surface": "clay",
+        "won": 44,
+        "svpt": 90
       }
     ],
     "juan cruz martin manzano": [
@@ -206080,6 +211468,18 @@
         "surface": "clay",
         "won": 30,
         "svpt": 58
+      },
+      {
+        "date": "2026-12-07",
+        "surface": "clay",
+        "won": 36,
+        "svpt": 68
+      },
+      {
+        "date": "2026-12-14",
+        "surface": "clay",
+        "won": 29,
+        "svpt": 52
       }
     ],
     "victor braga": [
@@ -206107,6 +211507,12 @@
       }
     ],
     "tai sach": [
+      {
+        "date": "2025-11-17",
+        "surface": "hard",
+        "won": 53,
+        "svpt": 108
+      },
       {
         "date": "2026-04-13",
         "surface": "hard",
@@ -206142,6 +211548,12 @@
         "surface": "clay",
         "won": 56,
         "svpt": 90
+      },
+      {
+        "date": "2026-03-23",
+        "surface": "hard",
+        "won": 59,
+        "svpt": 89
       },
       {
         "date": "2026-04-27",
@@ -206452,6 +211864,12 @@
         "surface": "hard",
         "won": 50,
         "svpt": 91
+      },
+      {
+        "date": "2026-12-14",
+        "surface": "hard",
+        "won": 61,
+        "svpt": 111
       }
     ],
     "florian broska": [
@@ -206552,6 +211970,12 @@
         "surface": "clay",
         "won": 52,
         "svpt": 95
+      },
+      {
+        "date": "2026-04-06",
+        "surface": "clay",
+        "won": 28,
+        "svpt": 43
       },
       {
         "date": "2026-05-18",
@@ -206950,6 +212374,12 @@
         "surface": "hard",
         "won": 51,
         "svpt": 86
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 52,
+        "svpt": 94
       }
     ],
     "ayano shimizu": [
@@ -207122,6 +212552,18 @@
         "surface": "hard",
         "won": 40,
         "svpt": 64
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 23,
+        "svpt": 50
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 40,
+        "svpt": 73
       },
       {
         "date": "2026-09-21",
@@ -207374,6 +212816,18 @@
         "surface": "hard",
         "won": 34,
         "svpt": 57
+      },
+      {
+        "date": "2026-11-16",
+        "surface": "hard",
+        "won": 43,
+        "svpt": 64
+      },
+      {
+        "date": "2026-11-23",
+        "surface": "hard",
+        "won": 63,
+        "svpt": 93
       }
     ],
     "gabriel ghetu": [
@@ -207950,6 +213404,12 @@
         "svpt": 75
       },
       {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 58,
+        "svpt": 111
+      },
+      {
         "date": "2026-09-14",
         "surface": "hard",
         "won": 17,
@@ -208009,6 +213469,12 @@
       }
     ],
     "cruz hewitt": [
+      {
+        "date": "2025-11-17",
+        "surface": "hard",
+        "won": 63,
+        "svpt": 97
+      },
       {
         "date": "2026-07-27",
         "surface": "hard",
@@ -208108,6 +213574,12 @@
         "surface": "clay",
         "won": 22,
         "svpt": 51
+      },
+      {
+        "date": "2026-12-07",
+        "surface": "clay",
+        "won": 27,
+        "svpt": 54
       }
     ],
     "maxwell mckennon": [
@@ -208194,6 +213666,12 @@
         "surface": "clay",
         "won": 60,
         "svpt": 104
+      },
+      {
+        "date": "2026-12-14",
+        "surface": "clay",
+        "won": 45,
+        "svpt": 72
       }
     ],
     "josip simundza": [
@@ -208208,6 +213686,12 @@
         "surface": "clay",
         "won": 35,
         "svpt": 58
+      },
+      {
+        "date": "2026-12-14",
+        "surface": "hard",
+        "won": 55,
+        "svpt": 91
       }
     ],
     "timo legout": [
@@ -208264,6 +213748,12 @@
         "surface": "clay",
         "won": 33,
         "svpt": 59
+      },
+      {
+        "date": "2026-06-08",
+        "surface": "clay",
+        "won": 38,
+        "svpt": 63
       },
       {
         "date": "2026-06-29",
@@ -208332,6 +213822,12 @@
         "surface": "hard",
         "won": 47,
         "svpt": 74
+      },
+      {
+        "date": "2026-08-31",
+        "surface": "hard",
+        "won": 53,
+        "svpt": 100
       },
       {
         "date": "2026-10-26",
@@ -208452,6 +213948,18 @@
     ],
     "eric vanshelboim": [
       {
+        "date": "2025-02-03",
+        "surface": "hard",
+        "won": 26,
+        "svpt": 54
+      },
+      {
+        "date": "2025-02-10",
+        "surface": "hard",
+        "won": 25,
+        "svpt": 42
+      },
+      {
         "date": "2026-01-05",
         "surface": "hard",
         "won": 23,
@@ -208465,6 +213973,12 @@
       }
     ],
     "mykyta mashtakov": [
+      {
+        "date": "2026-08-10",
+        "surface": "clay",
+        "won": 35,
+        "svpt": 73
+      },
       {
         "date": "2026-08-31",
         "surface": "clay",
@@ -209000,6 +214514,12 @@
         "surface": "clay",
         "won": 35,
         "svpt": 67
+      },
+      {
+        "date": "2026-10-19",
+        "surface": "clay",
+        "won": 24,
+        "svpt": 56
       }
     ],
     "cyril vandermeersch": [
@@ -209048,6 +214568,12 @@
         "surface": "clay",
         "won": 20,
         "svpt": 47
+      },
+      {
+        "date": "2026-11-02",
+        "surface": "clay",
+        "won": 25,
+        "svpt": 60
       }
     ],
     "valentin basel": [
@@ -209370,6 +214896,12 @@
         "surface": "hard",
         "won": 25,
         "svpt": 47
+      },
+      {
+        "date": "2026-12-14",
+        "surface": "hard",
+        "won": 25,
+        "svpt": 41
       }
     ],
     "wojciech marek": [
@@ -209526,6 +215058,12 @@
         "surface": "hard",
         "won": 33,
         "svpt": 50
+      },
+      {
+        "date": "2026-12-14",
+        "surface": "hard",
+        "won": 28,
+        "svpt": 62
       }
     ],
     "yassine smiej": [
@@ -209590,6 +215128,68 @@
         "surface": "clay",
         "won": 31,
         "svpt": 64
+      },
+      {
+        "date": "2026-12-14",
+        "surface": "clay",
+        "won": 23,
+        "svpt": 55
+      }
+    ],
+    "kuan shou chen": [
+      {
+        "date": "2026-11-02",
+        "surface": "hard",
+        "won": 28,
+        "svpt": 50
+      }
+    ],
+    "juan ignacio gallego": [
+      {
+        "date": "2026-11-02",
+        "surface": "clay",
+        "won": 17,
+        "svpt": 48
+      }
+    ],
+    "joao vitor goncalves ceolin": [
+      {
+        "date": "2026-12-07",
+        "surface": "clay",
+        "won": 16,
+        "svpt": 37
+      }
+    ],
+    "pedro henrique chabalgoity": [
+      {
+        "date": "2026-12-14",
+        "surface": "clay",
+        "won": 24,
+        "svpt": 54
+      }
+    ],
+    "nicolas oliveira": [
+      {
+        "date": "2026-12-14",
+        "surface": "clay",
+        "won": 27,
+        "svpt": 55
+      }
+    ],
+    "gabriel schenekenberg": [
+      {
+        "date": "2026-12-14",
+        "surface": "clay",
+        "won": 25,
+        "svpt": 55
+      }
+    ],
+    "oliver bonding": [
+      {
+        "date": "2026-12-14",
+        "surface": "hard",
+        "won": 63,
+        "svpt": 107
       }
     ]
   }
