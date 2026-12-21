@@ -17273,7 +17273,7 @@
       "wins_b": 1
     },
     "billy harris|mattia bellucci": {
-      "wins_a": 0,
+      "wins_a": 1,
       "wins_b": 1
     },
     "francisco cerundolo|gabriel diallo": {
@@ -44009,7 +44009,7 @@
       "wins_b": 1
     },
     "martin landaluce|mattia bellucci": {
-      "wins_a": 1,
+      "wins_a": 0,
       "wins_b": 1
     },
     "marin cilic|martin landaluce": {
@@ -45417,7 +45417,7 @@
       "wins_b": 4
     },
     "alvaro guillen meza|gonzalo bueno": {
-      "wins_a": 0,
+      "wins_a": 1,
       "wins_b": 1
     },
     "guido ivan justo|roberto cid": {
@@ -45474,7 +45474,7 @@
     },
     "joel schwaerzler|martin landaluce": {
       "wins_a": 1,
-      "wins_b": 1
+      "wins_b": 0
     },
     "joel schwaerzler|mats rosenkranz": {
       "wins_a": 1,
@@ -45521,7 +45521,7 @@
       "wins_b": 2
     },
     "alvaro guillen meza|juan bautista torres": {
-      "wins_a": 0,
+      "wins_a": 1,
       "wins_b": 1
     },
     "juan bautista torres|pedro boscardin dias": {
@@ -47261,7 +47261,7 @@
       "wins_b": 1
     },
     "alvaro guillen meza|juan pablo varillas": {
-      "wins_a": 0,
+      "wins_a": 2,
       "wins_b": 1
     },
     "alvaro guillen meza|hugo dellien": {
@@ -47677,7 +47677,7 @@
       "wins_b": 1
     },
     "alvaro guillen meza|juan carlos prado angelo": {
-      "wins_a": 0,
+      "wins_a": 2,
       "wins_b": 2
     },
     "jay clarke|nicolas kicker": {
@@ -47881,7 +47881,7 @@
       "wins_b": 0
     },
     "alvaro guillen meza|santiago fa rodriguez taverna": {
-      "wins_a": 1,
+      "wins_a": 2,
       "wins_b": 0
     },
     "alvaro guillen meza|joel schwaerzler": {
@@ -49241,7 +49241,7 @@
       "wins_b": 1
     },
     "alvaro guillen meza|matheus pucinelli de almeida": {
-      "wins_a": 0,
+      "wins_a": 3,
       "wins_b": 3
     },
     "alvaro guillen meza|renzo olivo": {
@@ -49257,7 +49257,7 @@
       "wins_b": 0
     },
     "alvaro guillen meza|franco roncadelli": {
-      "wins_a": 0,
+      "wins_a": 2,
       "wins_b": 1
     },
     "genaro alberto olivieri|joao lucas reis da silva": {
@@ -52857,7 +52857,7 @@
       "wins_b": 1
     },
     "alvaro guillen meza|nicolas kicker": {
-      "wins_a": 2,
+      "wins_a": 3,
       "wins_b": 0
     },
     "alvaro guillen meza|tristan boyer": {
@@ -53390,7 +53390,7 @@
     },
     "fajing sun|hayato matsuoka": {
       "wins_a": 2,
-      "wins_b": 0
+      "wins_b": 1
     },
     "joel schwaerzler|lorenzo giustino": {
       "wins_a": 1,
@@ -54577,7 +54577,7 @@
       "wins_b": 1
     },
     "oriol roca batalla|zdenek kolar": {
-      "wins_a": 0,
+      "wins_a": 2,
       "wins_b": 1
     },
     "genaro alberto olivieri|nicolas moreno de alboran": {
@@ -55050,7 +55050,7 @@
     },
     "nikolas sanchez izquierdo|oriol roca batalla": {
       "wins_a": 1,
-      "wins_b": 0
+      "wins_b": 1
     },
     "ivan ivanov|nikolas sanchez izquierdo": {
       "wins_a": 0,
@@ -65789,7 +65789,7 @@
       "wins_b": 0
     },
     "gonzalo villanueva|nicolas zanellato": {
-      "wins_a": 1,
+      "wins_a": 2,
       "wins_b": 0
     },
     "ilia simakin|ivan marrero curbelo": {
@@ -71881,8 +71881,8 @@
       "wins_b": 0
     },
     "chun hsin tseng|oriol roca batalla": {
-      "wins_a": 1,
-      "wins_b": 0
+      "wins_a": 0,
+      "wins_b": 1
     },
     "chun hsin tseng|juan cruz martin manzano": {
       "wins_a": 1,
@@ -71961,7 +71961,7 @@
       "wins_b": 0
     },
     "hayato matsuoka|koki matsuda": {
-      "wins_a": 1,
+      "wins_a": 2,
       "wins_b": 0
     },
     "hayato matsuoka|khumoyun sultanov": {
@@ -73869,8 +73869,8 @@
       "wins_b": 1
     },
     "oriol roca batalla|titouan droguet": {
-      "wins_a": 0,
-      "wins_b": 1
+      "wins_a": 1,
+      "wins_b": 0
     },
     "martin landaluce|titouan droguet": {
       "wins_a": 0,
@@ -76566,7 +76566,7 @@
     },
     "enrico dalla valle|oriol roca batalla": {
       "wins_a": 3,
-      "wins_b": 0
+      "wins_b": 3
     },
     "alexey zakharov|enrico dalla valle": {
       "wins_a": 0,
@@ -79086,7 +79086,7 @@
     },
     "nicolas kicker|oriol roca batalla": {
       "wins_a": 1,
-      "wins_b": 0
+      "wins_b": 1
     },
     "federico aguilar cardozo|nicolas kicker": {
       "wins_a": 0,
@@ -80605,7 +80605,7 @@
       "wins_b": 0
     },
     "daniel rincon|leonardo rossi": {
-      "wins_a": 2,
+      "wins_a": 3,
       "wins_b": 0
     },
     "diego dedura palomero|ergi kirkin": {
@@ -82151,6 +82151,550 @@
     "carlos eduardo lino|nicolas kicker": {
       "wins_a": 0,
       "wins_b": 1
+    },
+    "billy harris|constant lestienne": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "oriol roca batalla|ramkumar ramanathan": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "alastair gray|billy harris": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "maks kasnikowski|oriol roca batalla": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "oriol roca batalla|tristan boyer": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "billy harris|gastao elias": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "billy harris|christopher oconnell": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "benjamin hassan|billy harris": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "arthur gea|billy harris": {
+      "wins_a": 0,
+      "wins_b": 3
+    },
+    "billy harris|gabriel debru": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "billy harris|tristan mccormick": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "benoit paire|oriol roca batalla": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "billy harris|jozef kovalik": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "adrian andreev|billy harris": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "dalibor svrcina|oriol roca batalla": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "oriol roca batalla|valentin royer": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "murkel alejandro dellien velasco|oriol roca batalla": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "oriol roca batalla|tristan lamasine": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "mark lajal|oriol roca batalla": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "damir dzumhur|oriol roca batalla": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "billy harris|mikhail kukushkin": {
+      "wins_a": 2,
+      "wins_b": 0
+    },
+    "billy harris|tristan schoolkate": {
+      "wins_a": 3,
+      "wins_b": 0
+    },
+    "billy harris|juncheng shang": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "filip misolic|oriol roca batalla": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "gastao elias|oriol roca batalla": {
+      "wins_a": 0,
+      "wins_b": 2
+    },
+    "billy harris|joao fonseca": {
+      "wins_a": 2,
+      "wins_b": 0
+    },
+    "billy harris|coleman wong": {
+      "wins_a": 2,
+      "wins_b": 0
+    },
+    "oriol roca batalla|samuel vincent ruggeri": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "gonzalo bueno|oriol roca batalla": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "gauthier onclin|oriol roca batalla": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "nicolas zanellato|oriol roca batalla": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "oriol roca batalla|sebastian fanselow": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "maxime janvier|oriol roca batalla": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "maxime chazal|oriol roca batalla": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "jaime faria|oriol roca batalla": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "benjamin lock|billy harris": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "billy harris|kasidit samrej": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "alexis gautier|billy harris": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "oriol roca batalla|vit kopriva": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "felipe meligeni alves|oriol roca batalla": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "billy harris|timofey skatov": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "billy harris|ergi kirkin": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "billy harris|eric vanshelboim": {
+      "wins_a": 2,
+      "wins_b": 0
+    },
+    "billy harris|elias ymer": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "billy harris|james mccabe": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "billy harris|hiroki moriya": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "billy harris|manas dhamne": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "billy harris|marek gengel": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "billy harris|enzo couacaud": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "henri squire|oriol roca batalla": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "lukas klein|oriol roca batalla": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "max houkes|oriol roca batalla": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "edas butvilas|oriol roca batalla": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "billy harris|stan wawrinka": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "neil oberleitner|oriol roca batalla": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "billy harris|borna gojo": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "giovanni fonio|oriol roca batalla": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "oriol roca batalla|rodrigo pacheco mendez": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "maxim mrva|oriol roca batalla": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "dimitar kuzmanov|oriol roca batalla": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "billy harris|daniil glinka": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "billy harris|mae malige": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "billy harris|eliakim coulibaly": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "billy harris|filippo moroni": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "billy harris|justin engel": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "billy harris|gauthier onclin": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "billy harris|denis yevseyev": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "billy harris|liam draxl": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "billy harris|petr bar biryukov": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "billy harris|yosuke watanuki": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "billy harris|jan choinski": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "billy harris|dan martin": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "adrian mannarino|billy harris": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "billy harris|darwin blanch": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "aleksandar vukic|billy harris": {
+      "wins_a": 0,
+      "wins_b": 2
+    },
+    "oriol roca batalla|ugo blanchet": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "billy harris|michele ribecai": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "billy harris|martin damm": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "dusan lajovic|oriol roca batalla": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "oriol roca batalla|samuele pieri": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "billy harris|clement chidekh": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "francesco passaro|oriol roca batalla": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "mykyta mashtakov|oriol roca batalla": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "billy harris|jay dylan hara friend": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "billy harris|hugo grenier": {
+      "wins_a": 2,
+      "wins_b": 0
+    },
+    "oriol roca batalla|stefano napolitano": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "alejo sanchez quilez|oriol roca batalla": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "diego dedura palomero|oriol roca batalla": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "billy harris|nicolai budkov kjaer": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "francesco forti|oriol roca batalla": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "dimitris sakellaridis|oriol roca batalla": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "oriol roca batalla|radu mihai papoe": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "billy harris|rei sakamoto": {
+      "wins_a": 2,
+      "wins_b": 0
+    },
+    "billy harris|jangjun kim": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "billy harris|kuan shou chen": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "oriol roca batalla|ryo tabata": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "juan ignacio gallego|oriol roca batalla": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "billy harris|yu hsiou hsu": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "billy harris|kaichi uchida": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "billy harris|fajing sun": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "billy harris|liam broady": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "billy harris|max schoenhaus": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "billy harris|koki matsuda": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "max alcala gurri|oriol roca batalla": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "hayato matsuoka|rio noguchi": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "hayato matsuoka|kokoro isomura": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "hayato matsuoka|naoya honda": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "alvaro guillen meza|victor hugo remondy pagotto": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "gonzalo villanueva|oriol roca batalla": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "alvaro guillen meza|oriol roca batalla": {
+      "wins_a": 0,
+      "wins_b": 2
+    },
+    "joao vitor goncalves ceolin|oriol roca batalla": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "daniel dutra da silva|oriol roca batalla": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "leonardo storck franca|oriol roca batalla": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "alvaro guillen meza|lorenzo joaquin rodriguez": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "alvaro guillen meza|carlos eduardo lino": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "eduardo ribeiro|franco ribero": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "bruno malacarne|eduardo ribeiro": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "nicolas kicker|pedro boscardin dias": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "nicolas kicker|vladyslav orlov": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "nicolas kicker|victor hugo remondy pagotto": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "nicolas kicker|santiago de la fuente": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "eduardo ribeiro|oriol roca batalla": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "oriol roca batalla|pedro henrique chabalgoity": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "nicolas oliveira|oriol roca batalla": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "gabriel schenekenberg|pedro boscardin dias": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "pedro boscardin dias|rafael tosetto": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "benjamin willwerth|buvaysar gadamauri": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "buvaysar gadamauri|ivan marrero curbelo": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "daniel rincon|oleksii krutykh": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "alejo sanchez quilez|stefano travaglia": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "oliver bonding|stefano travaglia": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "kenta miyoshi|stefano travaglia": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "ryan dickerson|valerio aboian": {
+      "wins_a": 0,
+      "wins_b": 1
+    },
+    "billy harris|josip simundza": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "hayato matsuoka|max purcell": {
+      "wins_a": 1,
+      "wins_b": 0
+    },
+    "hayato matsuoka|jesse delaney": {
+      "wins_a": 1,
+      "wins_b": 0
     }
   }
 }
