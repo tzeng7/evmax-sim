@@ -411,6 +411,16 @@
     "aston villa": {
       "matches": [
         {
+          "date": "2026-12-21",
+          "goals_for": 2,
+          "goals_against": 0,
+          "sot": 3,
+          "shots": 8,
+          "xg": 1.05,
+          "xga": 1.92,
+          "is_home": false
+        },
+        {
           "date": "2026-12-13",
           "goals_for": 6,
           "goals_against": 0,
@@ -599,16 +609,6 @@
           "xg": 2.13,
           "xga": 0.66,
           "is_home": false
-        },
-        {
-          "date": "2026-05-07",
-          "goals_for": 4,
-          "goals_against": 0,
-          "sot": 10,
-          "shots": 18,
-          "xg": 3.24,
-          "xga": 0.75,
-          "is_home": true
         }
       ]
     },
@@ -2451,6 +2451,16 @@
     "chelsea": {
       "matches": [
         {
+          "date": "2026-12-21",
+          "goals_for": 0,
+          "goals_against": 2,
+          "sot": 5,
+          "shots": 19,
+          "xg": 1.92,
+          "xga": 1.05,
+          "is_home": true
+        },
+        {
           "date": "2026-12-12",
           "goals_for": 3,
           "goals_against": 3,
@@ -2639,16 +2649,6 @@
           "xg": 2.07,
           "xga": 0.69,
           "is_home": true
-        },
-        {
-          "date": "2025-11-05",
-          "goals_for": 2,
-          "goals_against": 2,
-          "sot": 4,
-          "shots": 16,
-          "xg": 1.56,
-          "xga": 1.08,
-          "is_home": false
         }
       ]
     },
@@ -7143,6 +7143,16 @@
     "athletic": {
       "matches": [
         {
+          "date": "2026-12-21",
+          "goals_for": 2,
+          "goals_against": 1,
+          "sot": 4,
+          "shots": 18,
+          "xg": 1.62,
+          "xga": 1.41,
+          "is_home": true
+        },
+        {
           "date": "2026-12-13",
           "goals_for": 1,
           "goals_against": 1,
@@ -7331,16 +7341,6 @@
           "xg": 0.99,
           "xga": 2.55,
           "is_home": false
-        },
-        {
-          "date": "2025-09-16",
-          "goals_for": 0,
-          "goals_against": 2,
-          "sot": 2,
-          "shots": 11,
-          "xg": 0.87,
-          "xga": 1.95,
-          "is_home": true
         }
       ]
     },
@@ -8163,6 +8163,16 @@
     "betis": {
       "matches": [
         {
+          "date": "2026-12-21",
+          "goals_for": 1,
+          "goals_against": 2,
+          "sot": 4,
+          "shots": 11,
+          "xg": 1.41,
+          "xga": 1.62,
+          "is_home": false
+        },
+        {
           "date": "2026-12-12",
           "goals_for": 1,
           "goals_against": 1,
@@ -8351,16 +8361,6 @@
           "xg": 1.68,
           "xga": 1.53,
           "is_home": true
-        },
-        {
-          "date": "2026-04-08",
-          "goals_for": 1,
-          "goals_against": 1,
-          "sot": 6,
-          "shots": 11,
-          "xg": 1.95,
-          "xga": 1.02,
-          "is_home": false
         }
       ]
     },
