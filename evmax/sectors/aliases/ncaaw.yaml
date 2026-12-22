@@ -204,6 +204,7 @@ aliases:
   # Soft-anchor label stored as yes_team on a NO-side spread row before the
   # labels were canonicalized (soft_anchor._label, 2026-12-05).
   "mississippi st bulldogs": "mississippi state"
+  "oklahoma st cowgirls": "oklahoma state"
   # --- BEGIN generated ESPN full names (scripts/build_college_bb_fullname_aliases.py) ---
   "abilene christian wildcats": "abilene christian"
   "air force falcons": "air force"
