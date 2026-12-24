@@ -614,6 +614,38 @@ class TestPromoteClvGate:
         assert "promoted to live" in result.stdout
 
 
+class TestPromoteUnreadableGate:
+    """A gate that cannot be evaluated blocks the promotion, not waves it on."""
+
+    @staticmethod
+    def _boom(*_a, **_k):
+        raise sqlite3.OperationalError("database is locked [/x]")
+
+    @pytest.mark.parametrize("gate_fn, gate_name", [
+        ("_clean_resolved_count", "clean-sample"),
+        ("clv_stats", "CLV"),
+    ])
+    def test_db_error_refuses(self, temp_yaml, monkeypatch, gate_fn, gate_name):
+        from evmax.cli.commands import shadow
+        monkeypatch.setattr(shadow, gate_fn, self._boom)
+        before = temp_yaml.read_text()
+        result = runner.invoke(app, ["promote", "nfl_props", "--yes"])
+        assert result.exit_code == 1
+        out = " ".join(result.stdout.split())  # undo terminal line wrapping
+        assert f"Could not evaluate the {gate_name} gate" in out
+        assert "database is locked [/x]" in out
+        assert temp_yaml.read_text() == before
+
+    @pytest.mark.parametrize("gate_fn", ["_clean_resolved_count", "clv_stats"])
+    def test_force_overrides_db_error(self, temp_yaml, monkeypatch, gate_fn):
+        from evmax.cli.commands import shadow
+        monkeypatch.setattr(shadow, gate_fn, self._boom)
+        result = runner.invoke(app, ["promote", "nfl_props", "--yes", "--force"])
+        assert result.exit_code == 0
+        assert "--force set" in result.stdout
+        assert "promoted to live" in result.stdout
+
+
 class TestClvStatsSourcesToken:
     """--sources-token isolates the anchored-entry stream from scan-time rows."""
 

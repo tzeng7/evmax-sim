@@ -138,3 +138,21 @@ def test_clv_backfill_summary_prints_without_error(_reset_overrides):
     assert "Warning: CLV backfill failed" not in result.stdout
     assert "CLV backfilled: 3 bet(s)" in result.stdout
     assert "-0.8pp" in result.stdout or "-0.75pp" in result.stdout
+
+
+def test_prop_log_failure_is_reported_and_scan_continues(_reset_overrides):
+    """The handler used an undefined ``logger``, so a prop-log failure raised
+    NameError and aborted the scan. The bracketed text would also break an
+    unescaped rich print."""
+    cycle = CycleResult(prop_sharp_pairs=[(MagicMock(), MagicMock())])
+    with (
+        patch.object(AgentCoordinator, "run_cycle", new=AsyncMock(return_value=cycle)),
+        patch(
+            "evmax.agents.cleanup.logger.log_prop_from_sharp",
+            side_effect=RuntimeError("disk full [/x]"),
+        ) as log_props,
+    ):
+        result = _invoke()
+    log_props.assert_called_once()
+    assert result.exit_code == 0, result.exception
+    assert "Failed to log prop lines to DB: disk full [/x]" in result.stdout

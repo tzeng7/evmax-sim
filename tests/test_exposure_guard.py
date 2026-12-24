@@ -362,43 +362,45 @@ class TestLoadPlacedExposure:
                 placed=1, voided=0, mode="live")
         assert _load_placed_exposure() == {}
 
-    def test_excludes_unplaced_bets(self, patched_conn):
-        _insert(patched_conn,
-                scan_date="2026-04-30",
-                market_id="kalshi:UNPLACED",
-                event_id="nba::2026-04-30::lakers_vs_warriors",
-                kelly_fraction=0.05, placed=0, voided=0, mode="live")
-        assert _load_placed_exposure() == {}
+    # The exclusion tests put the excluded row next to one that MUST count, and
+    # give both a dollar value. A row without stake or bankroll is skipped
+    # whatever its status, so it would hide a missing SQL filter.
+    _EVENT = "nba::2026-04-30::lakers_vs_warriors"
 
-    def test_excludes_voided_bets(self, patched_conn):
-        _insert(patched_conn,
-                scan_date="2026-04-30",
-                market_id="kalshi:VOID",
-                event_id="nba::2026-04-30::lakers_vs_warriors",
-                kelly_fraction=0.05, placed=1, voided=1, mode="live")
-        assert _load_placed_exposure() == {}
+    def _insert_valued(self, conn, market_id, **status):
+        row = {"placed": 1, "voided": 0, "mode": "live", **status}
+        _insert(conn, scan_date="2026-04-30", market_id=market_id,
+                event_id=self._EVENT, kelly_fraction=0.05, bankroll_used=1000.0, **row)
 
-    def test_excludes_shadow_bets(self, patched_conn):
-        _insert(patched_conn,
-                scan_date="2026-04-30",
-                market_id="kalshi:SHADOW",
-                event_id="nba::2026-04-30::lakers_vs_warriors",
-                kelly_fraction=0.05, placed=1, voided=0, mode="shadow")
-        assert _load_placed_exposure() == {}
+    @pytest.mark.parametrize("status", [
+        {"placed": 0},
+        {"voided": 1},
+        {"mode": "shadow"},
+    ], ids=["unplaced", "voided", "shadow"])
+    def test_excludes_bets_that_are_not_open_live_stakes(self, patched_conn, status):
+        self._insert_valued(patched_conn, "kalshi:OPEN")
+        self._insert_valued(patched_conn, "kalshi:EXCLUDED", **status)
+        assert _load_placed_exposure() == {self._EVENT: pytest.approx(50.0)}
 
-    def test_excludes_resolved_bets(self, patched_conn):
-        _insert(patched_conn,
-                scan_date="2026-04-30",
-                market_id="kalshi:DONE",
-                event_id="nba::2026-04-30::lakers_vs_warriors",
-                kelly_fraction=0.05, placed=1, voided=0, mode="live")
-        # Resolution row → outcome is set, so should be excluded
+    @pytest.mark.parametrize("outcome", [0, 1])
+    def test_excludes_resolved_bets(self, patched_conn, outcome):
+        self._insert_valued(patched_conn, "kalshi:OPEN")
+        self._insert_valued(patched_conn, "kalshi:DONE")
         patched_conn.execute(
             "INSERT INTO ev_outcomes (market_id, outcome) VALUES (?, ?)",
-            ("kalshi:DONE", 1),
+            ("kalshi:DONE", outcome),
         )
         patched_conn.commit()
-        assert _load_placed_exposure() == {}
+        assert _load_placed_exposure() == {self._EVENT: pytest.approx(50.0)}
+
+    def test_outcome_row_without_a_result_still_counts(self, patched_conn):
+        self._insert_valued(patched_conn, "kalshi:PENDING")
+        patched_conn.execute(
+            "INSERT INTO ev_outcomes (market_id, outcome) VALUES (?, NULL)",
+            ("kalshi:PENDING",),
+        )
+        patched_conn.commit()
+        assert _load_placed_exposure() == {self._EVENT: pytest.approx(50.0)}
 
     def test_groups_ml_and_spread_same_game(self, patched_conn):
         """ML + spread bets on the same matchup share the base_event key."""
