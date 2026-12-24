@@ -15,6 +15,7 @@ the right mode.
 
 from __future__ import annotations
 
+from datetime import date, timedelta
 from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
@@ -138,3 +139,15 @@ def test_clv_backfill_summary_prints_without_error(_reset_overrides):
     assert "Warning: CLV backfill failed" not in result.stdout
     assert "CLV backfilled: 3 bet(s)" in result.stdout
     assert "-0.8pp" in result.stdout or "-0.75pp" in result.stdout
+
+
+def test_scan_backfills_clv_for_the_last_14_days_only(_reset_overrides):
+    """The scan re-examines recent rows only; `cleanup resolve` owns the
+    full-history pass (tests/test_resolve_update_hook.py)."""
+    with patch(
+        "evmax.agents.cleanup.resolver.backfill_clv",
+        return_value={"updated": 0, "avg_kalshi_clv": 0.0},
+    ) as mock_clv:
+        result = _invoke()
+    assert result.exit_code == 0
+    mock_clv.assert_called_once_with(since=date.today() - timedelta(days=14))
