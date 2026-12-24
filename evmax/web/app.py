@@ -197,12 +197,8 @@ def _synth_kelly_fraction(yes_price: float | None, sharp_prob: float | None) -> 
     return max(0.0, min(0.05, f_full * 0.5))
 
 
-def _settled_prop_bets() -> list[dict[str, Any]]:
-    """Resolved prop_observations rows, shaped like settled game bets.
-
-    Sector is suffixed with '_props' so the breakdown table splits e.g.
-    'nba' (game markets) and 'nba_props'. Half-Kelly stake is synthesized
-    from (kalshi_price, sharp_prob) — see _synth_kelly_fraction.
+def _settled_prop_rows(columns: str) -> list[sqlite3.Row]:
+    """Resolved, actionable prop_observations rows with only ``columns`` read.
 
     Filters:
       - outcome IS NOT NULL (resolved)
@@ -218,11 +214,9 @@ def _settled_prop_bets() -> list[dict[str, Any]]:
 
     version_sql, version_params = anchor_version_clause()
     with _conn() as conn:
-        rows = conn.execute(
+        return conn.execute(
             f"""
-            SELECT id, scan_date, event_date, sector, player_name, stat_type,
-                   line, kalshi_price, sharp_prob, ev_pct, outcome, mode,
-                   model_version, event_title
+            SELECT {columns}
             FROM prop_observations
             WHERE outcome IS NOT NULL
               AND sharp_prob IS NOT NULL
@@ -232,6 +226,20 @@ def _settled_prop_bets() -> list[dict[str, Any]]:
             """,
             version_params,
         ).fetchall()
+
+
+def _settled_prop_bets() -> list[dict[str, Any]]:
+    """Resolved prop_observations rows, shaped like settled game bets.
+
+    Sector is suffixed with '_props' so the breakdown table splits e.g.
+    'nba' (game markets) and 'nba_props'. Half-Kelly stake is synthesized
+    from (kalshi_price, sharp_prob) — see _synth_kelly_fraction. Row filters:
+    see _settled_prop_rows.
+    """
+    rows = _settled_prop_rows(
+        "id, scan_date, event_date, sector, player_name, stat_type, line, "
+        "kalshi_price, sharp_prob, ev_pct, outcome, mode, model_version, event_title"
+    )
     out: list[dict[str, Any]] = []
     for r in rows:
         d = dict(r)
@@ -259,6 +267,31 @@ def _settled_prop_bets() -> list[dict[str, Any]]:
             "line": d.get("line"),
             "outcome": d["outcome"],
             "display_label": f"{d.get('player_name')} {d.get('line')}+ {d.get('stat_type')}",
+        })
+    return out
+
+
+def _settled_prop_bets_for_breakdown() -> list[dict[str, Any]]:
+    """_settled_prop_bets with only the keys _sector_breakdown and the
+    /api/sectors date filter read.
+
+    The dashboard polls this over every settled prop, so it skips the display
+    fields. Same rows in the same order, so the breakdown is identical.
+    """
+    out: list[dict[str, Any]] = []
+    for sector, event_date, scan_date, price, sharp, outcome in _settled_prop_rows(
+        "sector, event_date, scan_date, kalshi_price, sharp_prob, outcome"
+    ):
+        kelly = _synth_kelly_fraction(price, sharp)
+        if kelly <= 0:
+            continue
+        out.append({
+            "sector": f"{sector}_props",
+            "event_date": event_date or scan_date,
+            "kalshi_yes_price": price,
+            "kelly_fraction": kelly,
+            "bankroll_used": 250.0,  # standard simulation bankroll
+            "outcome": outcome,
         })
     return out
 
@@ -349,7 +382,7 @@ def _sector_breakdown(bets: list[dict[str, Any]]) -> list[dict[str, Any]]:
 def api_dashboard() -> JSONResponse:
     """Return all dashboard data as JSON for the React SPA."""
     settled = _settled_bets()
-    settled_props = _settled_prop_bets()
+    settled_props = _settled_prop_bets_for_breakdown()
     open_bets = _open_bets()
 
     # Game-only series + summary stay unchanged so the existing chart and KPI
@@ -393,7 +426,7 @@ def api_sectors(period: str = Query("all", alias="range")) -> JSONResponse:
     days = days_map.get(period, 0)
     # Include synthesized prop bets so '{sector}_props' rows appear alongside
     # game sectors in the date-range filtered breakdown too.
-    bets = _settled_bets() + _settled_prop_bets()
+    bets = _settled_bets() + _settled_prop_bets_for_breakdown()
     if days > 0:
         cutoff = (date.today() - timedelta(days=days - 1)).isoformat()
         bets = [b for b in bets if (b.get("event_date") or b.get("scan_date") or "") >= cutoff]
