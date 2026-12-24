@@ -555,6 +555,20 @@ class TestClvStats:
         s = clv_stats("wnba", market_type="spread", max_staleness_h=3.0)
         assert s["n"] == 2 and s["excluded_stale"] == 0
 
+    def test_max_staleness_applies_to_novig_rows(self, tmp_path, _patch_db, monkeypatch):
+        # Novig is captured from listing on, so a gap leaves an hours-old "close".
+        rows = [("novig:fresh", "2026-06-10", "spread", "shadow", 2.0, 1, -6.5, "novig"),
+                ("novig:stale", "2026-06-10", "spread", "shadow", 0.0, 0, -6.5, "novig")]
+        _patch_db(_make_clv_db(tmp_path, rows))
+        monkeypatch.setattr(
+            "evmax.archiver.DataArchiver.get_kalshi_close_staleness_h",
+            lambda self, ticker, event_id, not_before=None, **_kw: (
+                0.5 if ticker == "novig:fresh" else 18.6
+            ),
+        )
+        s = clv_stats("wnba", market_type="spread", venue="novig", max_staleness_h=3.0)
+        assert s["n"] == 1 and s["excluded_stale"] == 1
+
     def test_max_staleness_rejects_negative(self, tmp_path, _patch_db):
         _patch_db(_make_clv_db(tmp_path, [("s1", "2026-06-10", "spread", "live", 1.0, 1)]))
         with pytest.raises(ValueError, match="max_staleness_h must be"):

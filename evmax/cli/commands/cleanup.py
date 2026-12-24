@@ -926,7 +926,8 @@ def watch_novig(
     second, so this runs in the background instead of inside a scan. Each sweep
     selects moneylines and the spread/total rungs Pinnacle also posts, refreshes
     each one on a schedule that tightens toward the start (5 min inside 2 h, 15 min
-    inside 24 h, hourly beyond), writes the prices to the store the scan reads
+    inside 24 h, hourly beyond), keeps following every logged pick until its
+    game starts even when the main line moves off it, writes the prices to the store the scan reads
     (data/novig/), and archives every snapshot to archive.db under its
     ``novig:...`` id. The near-start refreshes are the Novig close for CLV.
 
@@ -946,7 +947,8 @@ def watch_novig(
             stats = asyncio.run(run_sweep(chosen, budget=budget, archive=not no_archive))
             per = "  ".join(
                 f"{sec} {v.get('priced', 0)}/{v['due']}/{v['selected']}"
-                for sec, v in stats.sectors.items() if v.get("selected")
+                + (f"+{v['tracked']} tracked" if v.get("tracked") else "")
+                for sec, v in stats.sectors.items() if v.get("selected") or v.get("tracked")
             )
             console.print(
                 f"[dim]{datetime.now():%H:%M:%S}[/dim] novig sweep: {stats.books} books, "
@@ -1960,7 +1962,7 @@ def render_eval(result: dict) -> None:
 def eval_cmd(
     sector: Optional[str] = typer.Option(None, "--sector", "-s", help="Sector key (nba, nfl, ...)."),
     market: Optional[str] = typer.Option(None, "--market", "-m", help="Market type (moneyline/spread/total/...)."),
-    venue: Optional[str] = typer.Option(None, "--venue", help="kalshi | polymarket_us."),
+    venue: Optional[str] = typer.Option(None, "--venue", help="kalshi | polymarket_us | novig."),
     mode: Optional[str] = typer.Option(None, "--mode", help="live | shadow (default: both)."),
     league: Optional[str] = typer.Option(None, "--league", "-l", help="Soccer league key."),
     side: Optional[str] = typer.Option(None, "--side", help="lay | take (spread line sign)."),

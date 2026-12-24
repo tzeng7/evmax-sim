@@ -95,3 +95,9 @@ def test_tables_fit_a_normal_width_terminal(db):
     assert r.exit_code == 0, r.output
     for header in ("ROI gross", "ROI net", "Net CI95", "CLV net pp", "Gate(net)", "Placed ROI"):
         assert header in r.output
+
+
+def test_novig_venue_is_accepted(db):
+    r = _run(["--venue", "novig", "--json"])
+    assert r.exit_code == 0, r.output
+    assert r.output.strip() == ev.to_json(ev.run_eval(ev.EvalSpec(venue="novig")))
