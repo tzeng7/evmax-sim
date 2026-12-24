@@ -393,6 +393,65 @@ class TestSimpleChecks:
         assert "com.evmax.heartbeat" in issues[0]["detail"] and "status 1" in issues[0]["detail"]
 
 
+class TestArchiveFreshness:
+    """check_close_capture reads the newest ids first, the whole table only on doubt."""
+
+    def _run(self, tmp_path, monkeypatch, ages_h, tail_ids=3):
+        """Archive one row per age (insertion order), return (issues, full scans)."""
+        from datetime import datetime, timedelta, timezone
+
+        from evmax import archiver
+        from evmax.agents.cleanup import db as db_module
+
+        monkeypatch.setattr(db_module, "DB_PATH", tmp_path / "predictions.db")
+        monkeypatch.setattr(archiver, "DB_PATH", tmp_path / "archive.db")
+        monkeypatch.setattr(ig, "_ARCHIVE_TAIL_IDS", tail_ids)
+        now = datetime.now(timezone.utc)
+        with archiver._get_connection() as conn:
+            conn.executemany(
+                "INSERT INTO archived_kalshi_markets (session_id, fetched_at, sector, ticker, "
+                "market_type, yes_price, no_price) VALUES ('s', ?, 'nba', ?, 'moneyline', 0.5, 0.5)",
+                [
+                    (a if isinstance(a, str) else (now - timedelta(hours=a)).isoformat(), f"T{i}")
+                    for i, a in enumerate(ages_h)
+                ],
+            )
+            conn.commit()
+
+        statements: list[str] = []
+        connect = archiver._get_connection
+
+        def traced():
+            conn = connect()
+            conn.set_trace_callback(statements.append)
+            return conn
+
+        monkeypatch.setattr(archiver, "_get_connection", traced)
+        issues = ig.check_close_capture()
+        reads = [q for q in statements if "MAX(fetched_at)" in q]
+        assert reads, "the freshness query never ran"
+        return issues, sum("WHERE" not in q for q in reads)
+
+    def test_fresh_tail_skips_the_full_scan(self, tmp_path, monkeypatch):
+        assert self._run(tmp_path, monkeypatch, [50, 40, 30, 2, 1]) == ([], 0)
+
+    def test_backfilled_old_tail_does_not_hide_a_fresh_row(self, tmp_path, monkeypatch):
+        assert self._run(tmp_path, monkeypatch, [1, 900, 800, 700]) == ([], 1)
+
+    def test_unparseable_tail_falls_back_to_the_full_scan(self, tmp_path, monkeypatch):
+        # "!" sorts below any ISO date, so only the tail read returns it.
+        assert self._run(tmp_path, monkeypatch, [1, "!", "!", "!"]) == ([], 1)
+
+    def test_stale_archive_reports_the_true_age(self, tmp_path, monkeypatch):
+        issues, full_scans = self._run(tmp_path, monkeypatch, [30.2, 900, 800, 700])
+        assert full_scans == 1
+        assert [i["severity"] for i in issues] == ["warning"]
+        assert "30h old (> 24h)" in issues[0]["detail"]
+
+    def test_empty_archive_raises_no_alert(self, tmp_path, monkeypatch):
+        assert self._run(tmp_path, monkeypatch, []) == ([], 1)
+
+
 class TestBoardDerived:
     @staticmethod
     def _brow(verdict, mode="live", div=2.0, clv=None):
