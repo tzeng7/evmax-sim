@@ -21,6 +21,7 @@ from evmax.portfolios import (
     get_portfolio,
     get_portfolio_bets,
     get_portfolio_stats,
+    get_portfolio_stats_batch,
     is_excluded_from_portfolio,
     list_portfolios,
     log_portfolio_bet,
@@ -360,6 +361,82 @@ class TestStats:
         assert stats["settled_bets"] == 2
         assert stats["wins"] == 1
         assert stats["losses"] == 1
+
+
+class TestStatsBatch:
+    """The batch version must equal get_portfolio_stats field by field."""
+
+    # portfolio id -> [(outcome, pnl, stake, ev_pct), ...]
+    BETS = {
+        "empty": [],
+        "open_only": [(None, None, 10.0, 0.05), (None, None, 7.1, 0.031)],
+        "settled_only": [(1, 9.37, 10.1, 0.04), (0, -5.2, 5.2, 0.1), (1, 0.1, 0.2, 0.3)],
+        "mixed": [(1, 3.33, 4.1, 0.02), (None, 99.0, 50.0, 0.07), (0, -2.7, 2.7, 0.025)],
+        "nulls": [(1, None, None, None), (0, None, 3.0, None), (None, None, None, None)],
+        "zero_stake": [(1, 0.0, 0.0, 0.05)],
+    }
+
+    def _seed(self, bets=None):
+        for pid, rows in (bets or self.BETS).items():
+            create_portfolio(pid, pid.title(), ["nba"], 100, 0.5)
+            conn = _get_conn()
+            # Reverse market_id order, so insertion order != summing order.
+            conn.executemany(
+                """INSERT INTO portfolio_bets
+                   (portfolio_id, market_id, scan_date, sector, outcome, pnl, stake, ev_pct)
+                   VALUES (?, ?, '2026-01-01', 'nba', ?, ?, ?, ?)""",
+                [(pid, f"M-{len(rows) - i}", *r) for i, r in enumerate(rows)],
+            )
+            conn.commit()
+            conn.close()
+
+    def test_batch_equals_single(self):
+        self._seed()
+        batch = get_portfolio_stats_batch(list_portfolios())
+        assert set(batch) == set(self.BETS)
+        for pid in self.BETS:
+            # json.dumps also pins key order and int-vs-float (0 vs 0.0).
+            assert json.dumps(batch[pid]) == json.dumps(get_portfolio_stats(pid))
+
+    def test_values(self):
+        self._seed()
+        batch = get_portfolio_stats_batch(list_portfolios())
+        mixed = batch["mixed"]
+        assert (mixed["total_bets"], mixed["open_bets"], mixed["settled_bets"]) == (3, 1, 2)
+        assert mixed["total_pnl"] == 0.63  # the open bet's pnl/stake are ignored
+        assert mixed["total_staked"] == 6.8
+        assert mixed["avg_ev"] == 3.83  # all three bets
+        for pid in ("empty", "open_only", "zero_stake"):
+            assert json.dumps(batch[pid]["roi_pct"]) == "0"
+        assert batch["empty"]["total_pnl"] == 0
+        assert batch["empty"]["avg_ev"] == 0
+
+    def test_only_requested_portfolios(self):
+        self._seed()
+        assert set(get_portfolio_stats_batch([get_portfolio("mixed")])) == {"mixed"}
+        assert get_portfolio_stats_batch([]) == {}
+
+    @pytest.mark.parametrize("n", [1, 12])
+    def test_list_route_issues_one_bets_query(self, n, monkeypatch):
+        from fastapi.testclient import TestClient
+
+        from evmax import portfolios as pf
+        from evmax.web.app import app
+
+        self._seed({f"p{i}": self.BETS["mixed"] for i in range(n)})
+        expected = [{**p.to_dict(), **get_portfolio_stats(p.id)} for p in list_portfolios()]
+
+        queries: list[str] = []
+
+        def traced_conn():
+            conn = _get_conn()
+            conn.set_trace_callback(queries.append)
+            return conn
+
+        monkeypatch.setattr(pf, "_get_conn", traced_conn)
+        response = TestClient(app).get("/api/portfolios")
+        assert response.json() == expected
+        assert len([q for q in queries if "FROM portfolio_bets" in q]) == 1
 
 
 class TestPortfolioModel:
