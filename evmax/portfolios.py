@@ -583,13 +583,27 @@ def log_portfolio_bet(
     return inserted
 
 
+# What the dashboard's portfolio detail view reads (PortfolioBet in
+# frontend/src/lib/types.ts). Keep the two lists in step.
+DETAIL_BET_COLUMNS = (
+    "id", "scan_date", "event_date", "sector", "yes_team", "market_type",
+    "event_title", "display_label", "kalshi_yes_price", "blended_true_prob",
+    "ev_pct", "stake", "line", "outcome", "pnl",
+)
+
+
 def get_portfolio_bets(
     portfolio_id: str,
     status: Optional[str] = None,
+    columns: Optional[tuple[str, ...]] = None,
 ) -> list[dict[str, Any]]:
-    """Return bets for a portfolio. status: 'open', 'settled', or None (all)."""
+    """Return bets for a portfolio. status: 'open', 'settled', or None (all).
+
+    ``columns`` limits the returned fields (default: every column). The names go
+    into the SQL as is, so pass a constant, never request input.
+    """
     conn = _get_conn()
-    q = "SELECT * FROM portfolio_bets WHERE portfolio_id = ?"
+    q = f"SELECT {', '.join(columns) if columns else '*'} FROM portfolio_bets WHERE portfolio_id = ?"
     params: list[Any] = [portfolio_id]
     if status == "open":
         q += " AND outcome IS NULL"
