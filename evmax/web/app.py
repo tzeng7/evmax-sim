@@ -1520,12 +1520,14 @@ def api_create_prop_defaults() -> JSONResponse:
 
 @app.get("/api/portfolios/{portfolio_id}")
 def api_portfolio_detail(portfolio_id: str) -> JSONResponse:
-    from evmax.portfolios import get_portfolio, get_portfolio_stats, get_portfolio_bets
+    from evmax.portfolios import (
+        DETAIL_BET_COLUMNS, get_portfolio, get_portfolio_bets, get_portfolio_stats,
+    )
     p = get_portfolio(portfolio_id)
     if not p:
         return JSONResponse({"error": "Portfolio not found"}, status_code=404)
     stats = get_portfolio_stats(portfolio_id)
-    bets = get_portfolio_bets(portfolio_id)
+    bets = get_portfolio_bets(portfolio_id, columns=DETAIL_BET_COLUMNS)
     return JSONResponse({**p.to_dict(), **stats, "bets": bets})
 
 

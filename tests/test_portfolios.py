@@ -439,6 +439,58 @@ class TestStatsBatch:
         assert len([q for q in queries if "FROM portfolio_bets" in q]) == 1
 
 
+class TestDetailBetColumns:
+    """The detail route sends only the columns the dashboard reads."""
+
+    KEYS = {
+        "id", "scan_date", "event_date", "sector", "yes_team", "market_type",
+        "event_title", "display_label", "kalshi_yes_price", "blended_true_prob",
+        "ev_pct", "stake", "line", "outcome", "pnl",
+    }
+
+    def _seed(self):
+        create_portfolio("d", "D", ["nba"], 100, 0.5)
+        conn = _get_conn()
+        conn.executemany(
+            """INSERT INTO portfolio_bets
+               (portfolio_id, market_id, scan_date, event_date, sector, outcome, pnl, stake)
+               VALUES ('d', ?, '2026-01-01', ?, 'nba', ?, ?, 2.5)""",
+            [
+                ("M-1", "2026-01-02", 1, 3.0),
+                ("M-2", "2026-01-04", None, None),
+                ("M-3", "2026-01-02", 0, -2.5),
+                ("M-4", None, None, None),
+            ],
+        )
+        conn.commit()
+        conn.close()
+
+    def test_route_sends_only_the_listed_keys_in_the_same_order(self):
+        from fastapi.testclient import TestClient
+
+        from evmax.web.app import app
+
+        self._seed()
+        full = get_portfolio_bets("d")
+        assert [b["market_id"] for b in full] == ["M-2", "M-3", "M-1", "M-4"]
+
+        bets = TestClient(app).get("/api/portfolios/d").json()["bets"]
+        assert all(set(b) == self.KEYS for b in bets)
+        assert bets == [{k: b[k] for k in self.KEYS} for b in full]
+
+    def test_default_returns_every_column(self):
+        self._seed()
+        conn = _get_conn()
+        every = {r["name"] for r in conn.execute("PRAGMA table_info(portfolio_bets)")}
+        conn.close()
+        assert self.KEYS < every
+        assert all(set(b) == every for b in get_portfolio_bets("d"))
+
+    def test_columns_combine_with_status(self):
+        self._seed()
+        assert get_portfolio_bets("d", "settled", ("outcome",)) == [{"outcome": 0}, {"outcome": 1}]
+
+
 class TestPortfolioModel:
     def test_to_dict(self):
         p = Portfolio(
