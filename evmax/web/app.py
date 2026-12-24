@@ -1480,13 +1480,10 @@ async def api_resolve(request: Request) -> JSONResponse:
 
 @app.get("/api/portfolios")
 def api_portfolios() -> JSONResponse:
-    from evmax.portfolios import list_portfolios, get_portfolio_stats
+    from evmax.portfolios import list_portfolios, get_portfolio_stats_batch
     portfolios = list_portfolios(active_only=True)
-    result = []
-    for p in portfolios:
-        stats = get_portfolio_stats(p.id)
-        result.append({**p.to_dict(), **stats})
-    return JSONResponse(result)
+    stats = get_portfolio_stats_batch(portfolios)
+    return JSONResponse([{**p.to_dict(), **stats[p.id]} for p in portfolios])
 
 
 @app.post("/api/portfolios")
