@@ -1174,14 +1174,14 @@ The calibration table groups resolved props by `(stat_type, sharp_prob bucket)` 
 ### Launch
 
 ```bash
-# Default — localhost:8000, no auto-reload
+# Default — localhost:8000, auto-reloads when a .py file under evmax/ changes
 evmax dashboard serve
 
 # Custom host/port
 evmax dashboard serve --host 0.0.0.0 --port 8080
 
-# Auto-reload during development
-evmax dashboard serve --reload
+# No file watching (restart by hand to pick up code changes)
+evmax dashboard serve --no-reload
 ```
 
 ### What it shows

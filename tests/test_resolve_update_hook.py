@@ -231,3 +231,20 @@ def test_resolve_reports_backlog_and_survives_its_failure():
     assert res.exit_code == 0
     assert "backlog resolve failed" in res.stdout
     assert backfill.called  # the CLV step still runs
+
+
+def test_resolve_backfills_clv_over_full_history():
+    # `agents scan` only covers the last 14 days, so a close archived later than
+    # that is picked up here or nowhere: this call must stay unbounded.
+    run = _runner_returning({"resolved": 0, "failed": 0, "unmatched": []}, BACKLOG_RET)
+
+    with patch.object(cleanup_cmd.asyncio, "run", side_effect=run), \
+         patch("evmax.agents.cleanup.resolver.backfill_clv",
+               return_value={"updated": 0, "skipped": 0}) as mock_clv:
+        res = runner.invoke(
+            cleanup_cmd.app, ["resolve", "--date", "2026-06-09", "--no-update-models"]
+        )
+
+    assert res.exit_code == 0
+    assert "backlog resolve failed" not in res.stdout
+    mock_clv.assert_called_once_with()

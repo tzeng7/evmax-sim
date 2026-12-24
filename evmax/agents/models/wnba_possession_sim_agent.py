@@ -40,6 +40,7 @@ from typing import Optional
 import numpy as np
 import structlog
 
+from evmax.agents.models._sim_memo import BatchSimMemoMixin
 from evmax.agents.models._team_lookup import resolve_team_key
 from evmax.agents.models.base import ModelAgent, ModelAgentPrediction
 from evmax.agents.models.wnba_efficiency_agent import (
@@ -97,7 +98,7 @@ TOTAL_SIGMA = 18.0
 PTS_STD = 1.10
 
 
-class WNBAPossessionSimAgent(ModelAgent):
+class WNBAPossessionSimAgent(BatchSimMemoMixin, ModelAgent):
     """Monte Carlo possession-level WNBA game simulator.
 
     Fires only when `market.sector == "wnba"`. Reads its own efficiency
@@ -356,7 +357,7 @@ class WNBAPossessionSimAgent(ModelAgent):
         team_a = (sharp_odds.outcome_a_label or market.team_home or "").lower().strip()
         team_b = (sharp_odds.outcome_b_label or market.team_away or "").lower().strip()
 
-        sim = self.simulate_matchup(team_a, team_b, event_id=sharp_odds.event_id)
+        sim = self._simulate_once(team_a, team_b, event_id=sharp_odds.event_id)
         if sim is None:
             return None
 

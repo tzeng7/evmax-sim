@@ -397,6 +397,55 @@ def test_prune_stale_command_registered():
         assert flag in output
 
 
+_PLIST = Path(__file__).resolve().parents[1] / "docs" / "launchd" / "com.evmax.prune-stale.plist"
+
+
+def _launchd_plist() -> dict:
+    import plistlib
+
+    return plistlib.loads(_PLIST.read_bytes())
+
+
+def test_launchd_argv_runs_one_sweep_of_the_registered_command(monkeypatch):
+    """The plist's exact argv parses to a single 12h sweep (the nfl-inactives-probe lesson)."""
+    from typer.testing import CliRunner
+
+    from evmax.agents.cleanup import db, stale_positions
+    from evmax.cli.app import app
+
+    argv = _launchd_plist()["ProgramArguments"]
+    assert argv[:2] == ["/usr/bin/caffeinate", "-i"]
+    assert argv[2] == "/Users/ktzeng/Projects/evmax/.venv/bin/evmax"
+    assert "--once" in argv
+
+    sweeps = []
+
+    async def fake_evaluate(conn, **kw):
+        sweeps.append(kw["lookahead_hours"])
+        return [], []
+
+    monkeypatch.setattr(db, "get_connection", lambda: sqlite3.connect(":memory:"))
+    monkeypatch.setattr(stale_positions, "evaluate_candidates", fake_evaluate)
+    result = CliRunner().invoke(app, argv[3:])
+    assert result.exit_code == 0, result.output
+    assert "No stale candidates to prune" in result.output
+    assert sweeps == [12.0]
+
+
+def test_launchd_schedule_and_environment():
+    plist = _launchd_plist()
+    assert plist["Label"] == "com.evmax.prune-stale" == _PLIST.stem
+    assert plist["WorkingDirectory"] == "/Users/ktzeng/Projects/evmax"
+    assert plist["StartCalendarInterval"] == [
+        {"Hour": h, "Minute": 0} for h in (11, 13, 15, 17, 19, 21, 23)
+    ]
+    assert plist["RunAtLoad"] is False
+    assert plist["EnvironmentVariables"] == {"COLUMNS": "200"}
+    assert plist["SoftResourceLimits"]["NumberOfFiles"] > 256  # launchd's default soft limit
+    for key, ext in (("StandardOutPath", "out"), ("StandardErrorPath", "err")):
+        assert plist[key] == f"{plist['WorkingDirectory']}/logs/launchd.prune-stale.{ext}"
+
+
 # ---------------------------------------------------------------------------
 # apply_cash_cap_to_bets — per-venue cash cap at placement (GAP 2)
 # ---------------------------------------------------------------------------

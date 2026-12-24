@@ -264,6 +264,55 @@ def _get_connection() -> sqlite3.Connection:
     return conn
 
 
+def distinct_sectors(conn: sqlite3.Connection, table: str) -> list[str]:
+    """Every sector stored in ``table``, read with a loose index scan.
+
+    ``table`` (a trusted name, never user input) must have an index that starts
+    with ``sector``: each step is then one index seek, not a table scan. Use the
+    result in ``sector IN (...)`` to make a (sector, event_date) index usable
+    for a date-bounded query over all sectors. Read from the table, not from
+    categories.yaml: the archive holds sectors the catalog does not list.
+    """
+    rows = conn.execute(
+        f"""WITH RECURSIVE s(sector) AS (
+                SELECT MIN(sector) FROM {table}
+                UNION ALL
+                SELECT (SELECT MIN(sector) FROM {table} WHERE sector > s.sector)
+                FROM s WHERE s.sector IS NOT NULL
+            )
+            SELECT sector FROM s WHERE sector IS NOT NULL"""
+    )
+    return [r[0] for r in rows]
+
+
+def upcoming_sharp_events(
+    conn: sqlite3.Connection, lookahead_minutes: int, now: str = "now"
+) -> list[sqlite3.Row]:
+    """Distinct (event_id, sector, event_date) starting in [now, now + lookahead].
+
+    The datetime() predicates are the exact filter, but they cannot use an
+    index. The sector list and the raw date-string bounds only narrow the read
+    to idx_sharp_sector_date. The bounds are one day wider on each side because
+    a stored string can carry a UTC offset, which puts its local date up to a
+    day away from its UTC date.
+    """
+    sectors = distinct_sectors(conn, "archived_sharp_odds")
+    if not sectors:
+        return []
+    ahead = f"+{lookahead_minutes} minutes"
+    return conn.execute(
+        f"""SELECT DISTINCT event_id, sector, event_date
+            FROM archived_sharp_odds
+            WHERE sector IN ({",".join("?" * len(sectors))})
+              AND event_date >= date(?, '-1 day')
+              AND event_date < date(?, ?, '+2 days')
+              AND event_date IS NOT NULL
+              AND datetime(event_date) >= datetime(?)
+              AND datetime(event_date) <= datetime(?, ?)""",
+        (*sectors, now, now, ahead, now, now, ahead),
+    ).fetchall()
+
+
 def _fmt(dt: object) -> str | None:
     """Convert datetime (or None) to ISO8601 string."""
     if dt is None:
@@ -506,12 +555,17 @@ class DataArchiver:
     def get_unresolved_tickers(self, event_date: str) -> list[str]:
         """Return tickers archived on event_date that have no outcome stored yet."""
         with _get_connection() as conn:
+            # The sector list only makes idx_kalshi_sector_date usable.
+            sectors = distinct_sectors(conn, "archived_kalshi_markets")
+            if not sectors:
+                return []
             rows = conn.execute(
-                """SELECT DISTINCT k.ticker
+                f"""SELECT DISTINCT k.ticker
                    FROM archived_kalshi_markets k
                    LEFT JOIN archived_outcomes o ON k.ticker = o.ticker
-                   WHERE k.event_date = ? AND o.ticker IS NULL""",
-                (event_date,),
+                   WHERE k.sector IN ({",".join("?" * len(sectors))})
+                     AND k.event_date = ? AND o.ticker IS NULL""",
+                (*sectors, event_date),
             ).fetchall()
         return [r["ticker"] for r in rows]
 

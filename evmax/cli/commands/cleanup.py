@@ -571,7 +571,7 @@ def watch_closes(
     import asyncio
     import time
     from evmax.agents.cleanup.db import get_connection
-    from evmax.archiver import DataArchiver
+    from evmax.archiver import DataArchiver, upcoming_sharp_events
     from evmax.archiver import _get_connection as get_archive_conn
     from evmax.clients.esports_pinnacle import PinnacleGuestClient
     from evmax.clients.kalshi import KalshiClient
@@ -647,14 +647,7 @@ def watch_closes(
     async def _sweep() -> tuple[int, int, int]:
         # 1. From archive.db: events tipping off in [now, now + lookahead]
         with get_archive_conn() as ac:
-            upcoming = ac.execute(
-                """SELECT DISTINCT event_id, sector, event_date
-                   FROM archived_sharp_odds
-                   WHERE event_date IS NOT NULL
-                     AND datetime(event_date) >= datetime('now')
-                     AND datetime(event_date) <= datetime('now', ?)""",
-                (f"+{lookahead} minutes",),
-            ).fetchall()
+            upcoming = upcoming_sharp_events(ac, lookahead)
 
         if not upcoming:
             return (0, 0, 0)

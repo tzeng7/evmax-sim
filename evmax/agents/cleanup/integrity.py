@@ -622,12 +622,18 @@ def check_resolution(min_age_days: int = 3, lookback_days: int = 30, threshold: 
 # close_capture — Kalshi CLV coverage + archive snapshot freshness
 # ---------------------------------------------------------------------------
 
+# Hours without a new archived snapshot before the capture services look dead.
+MAX_ARCHIVE_AGE_H = 24.0
+# Newest ids read before falling back to a full scan (no index on fetched_at).
+_ARCHIVE_TAIL_IDS = 20_000
+
+
 def _close_capture_issues(
     coverage: dict[str, dict],
     archive_age_h: Optional[float],
     min_n: int = 10,
     max_null_frac: float = 0.30,
-    max_archive_age_h: float = 24.0,
+    max_archive_age_h: float = MAX_ARCHIVE_AGE_H,
 ) -> list[dict]:
     """``coverage``: sector → {n, null} over resolved Kalshi rows in the window."""
     issues: list[dict] = []
@@ -646,6 +652,36 @@ def _close_capture_issues(
             "— com.evmax.watch-listings / watch-closes may be dead",
         ))
     return issues
+
+
+def _snapshot_age_h(fetched_at: Optional[str]) -> Optional[float]:
+    if not fetched_at:
+        return None
+    dt = datetime.fromisoformat(str(fetched_at).replace("Z", "+00:00"))
+    now = datetime.now(dt.tzinfo) if dt.tzinfo else datetime.now()
+    return (now - dt).total_seconds() / 3600.0
+
+
+def _latest_snapshot_age_h(aconn) -> Optional[float]:
+    """Age of the newest archived Kalshi snapshot, None when there is none.
+
+    The newest ids are read first: their max can never exceed the table's, so a
+    fresh tail proves freshness. Otherwise (e.g. a candle backfill just appended
+    rows with old timestamps) the full, unindexed scan decides.
+    """
+    try:
+        age = _snapshot_age_h(aconn.execute(
+            "SELECT MAX(fetched_at) AS m FROM archived_kalshi_markets "
+            "WHERE id > (SELECT MAX(id) FROM archived_kalshi_markets) - ?",
+            (_ARCHIVE_TAIL_IDS,),
+        ).fetchone()["m"])
+    except ValueError:  # unparseable timestamp
+        age = None
+    if age is not None and age <= MAX_ARCHIVE_AGE_H:
+        return age
+    return _snapshot_age_h(aconn.execute(
+        "SELECT MAX(fetched_at) AS m FROM archived_kalshi_markets"
+    ).fetchone()["m"])
 
 
 def check_close_capture(days: int = 7) -> list[dict]:
@@ -672,13 +708,7 @@ def check_close_capture(days: int = 7) -> list[dict]:
         from evmax.archiver import _get_connection as _archive_conn
 
         with _archive_conn() as aconn:
-            last = aconn.execute(
-                "SELECT MAX(fetched_at) AS m FROM archived_kalshi_markets"
-            ).fetchone()["m"]
-        if last:
-            dt = datetime.fromisoformat(str(last).replace("Z", "+00:00"))
-            now = datetime.now(dt.tzinfo) if dt.tzinfo else datetime.now()
-            archive_age_h = (now - dt).total_seconds() / 3600.0
+            archive_age_h = _latest_snapshot_age_h(aconn)
     except Exception as e:  # noqa: BLE001 — no archive → skip freshness only
         logger.info("integrity_archive_unavailable", error=str(e))
     return _close_capture_issues(coverage, archive_age_h)
