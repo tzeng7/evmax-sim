@@ -412,9 +412,9 @@ evmax cleanup watch-listings -s wnba -m spread --once   # narrow one-off sweep
 # re-scan can't resurrect a voided row. Fail-safe: never voids on a
 # missing/empty-book (>=0.99) quote or an in-play game (tz-aware Pinnacle start
 # time), and only ever touches placed=0 live rows (placed/shadow/resolved are
-# untouched). Runs unattended via the Claude scheduled task
-# `prune-stale-open-positions` (every 2h, 11:00-23:00 PT, --once per run; see
-# docs/SCHEDULED_RUNS.md). `--interval`/loop mode also exists for a foreground run.
+# untouched). Runs unattended every 2h, 11:00-23:00 PT, --once per run: launchd
+# `com.evmax.prune-stale`, or the Claude task `prune-stale-open-positions` until the
+# owner cutover (never both; see docs/SCHEDULED_RUNS.md). `--interval`/loop mode also exists for a foreground run.
 evmax cleanup prune-stale --once --dry-run   # preview what would be voided
 evmax cleanup prune-stale --once              # one sweep; or bare for an --interval loop
 

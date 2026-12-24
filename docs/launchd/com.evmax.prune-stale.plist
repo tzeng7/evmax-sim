@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.evmax.prune-stale</string>
+
+    <!-- One prune-stale sweep every 2 hours, 11:00 to 23:00 local time.
+         Replaces the Claude scheduled task prune-stale-open-positions, which
+         started a full model session to run this same command. Run exactly one
+         of the two. Cutover order (docs/SCHEDULED_RUNS.md, launchd agents):
+         bootstrap this file, confirm one good log entry, then disable the task.
+         RunAtLoad is false: a login must not add a sweep outside the schedule.
+         StartCalendarInterval coalesces firings missed during sleep.
+
+         Install (between two scheduled hours):
+           cp docs/launchd/com.evmax.prune-stale.plist ~/Library/LaunchAgents/
+           launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.evmax.prune-stale.plist
+           launchctl kickstart gui/$(id -u)/com.evmax.prune-stale
+         Remove:
+           launchctl bootout gui/$(id -u)/com.evmax.prune-stale
+           rm ~/Library/LaunchAgents/com.evmax.prune-stale.plist -->
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/bin/caffeinate</string>
+        <string>-i</string>
+        <string>/Users/ktzeng/Projects/evmax/.venv/bin/evmax</string>
+        <string>cleanup</string>
+        <string>prune-stale</string>
+        <string>--lookahead</string>
+        <string>12</string>
+        <string>--once</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>/Users/ktzeng/Projects/evmax</string>
+
+    <!-- The log is not a terminal, so rich would wrap the void table at 80 columns. -->
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>COLUMNS</key>
+        <string>200</string>
+    </dict>
+
+    <!-- launchd starts agents with a soft limit of 256 open files, and
+         com.evmax.integrity has crashed there with "Too many open files".
+         One httpx client may hold 100 sockets (its default pool), on top of the
+         database and the files Python opens while importing. 4096 leaves wide
+         headroom and is far below the macOS per-process maximum
+         (kern.maxfilesperproc, 122880). -->
+    <key>SoftResourceLimits</key>
+    <dict>
+        <key>NumberOfFiles</key>
+        <integer>4096</integer>
+    </dict>
+
+    <key>StartCalendarInterval</key>
+    <array>
+        <dict>
+            <key>Hour</key>
+            <integer>11</integer>
+            <key>Minute</key>
+            <integer>0</integer>
+        </dict>
+        <dict>
+            <key>Hour</key>
+            <integer>13</integer>
+            <key>Minute</key>
+            <integer>0</integer>
+        </dict>
+        <dict>
+            <key>Hour</key>
+            <integer>15</integer>
+            <key>Minute</key>
+            <integer>0</integer>
+        </dict>
+        <dict>
+            <key>Hour</key>
+            <integer>17</integer>
+            <key>Minute</key>
+            <integer>0</integer>
+        </dict>
+        <dict>
+            <key>Hour</key>
+            <integer>19</integer>
+            <key>Minute</key>
+            <integer>0</integer>
+        </dict>
+        <dict>
+            <key>Hour</key>
+            <integer>21</integer>
+            <key>Minute</key>
+            <integer>0</integer>
+        </dict>
+        <dict>
+            <key>Hour</key>
+            <integer>23</integer>
+            <key>Minute</key>
+            <integer>0</integer>
+        </dict>
+    </array>
+
+    <key>RunAtLoad</key>
+    <false/>
+
+    <key>ProcessType</key>
+    <string>Background</string>
+
+    <key>StandardOutPath</key>
+    <string>/Users/ktzeng/Projects/evmax/logs/launchd.prune-stale.out</string>
+
+    <key>StandardErrorPath</key>
+    <string>/Users/ktzeng/Projects/evmax/logs/launchd.prune-stale.err</string>
+</dict>
+</plist>
