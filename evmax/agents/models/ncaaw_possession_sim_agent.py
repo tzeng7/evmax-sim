@@ -31,6 +31,7 @@ from evmax.agents.models._college_efficiency import (
     smooth_confidence,
     state_is_stale_for_today,
 )
+from evmax.agents.models._sim_memo import BatchSimMemoMixin
 from evmax.agents.models.ncaaw_efficiency_agent import (
     FULL_SEASON_GP,
     HCA_EFF_FALLBACK,
@@ -62,7 +63,7 @@ SPREAD_SIGMA = 11.5
 TOTAL_SIGMA = 16.0
 
 
-class NcaawPossessionSimAgent(ModelAgent):
+class NcaawPossessionSimAgent(BatchSimMemoMixin, ModelAgent):
     """Monte Carlo possession-level NCAAW simulator (sector == "ncaaw" only)."""
 
     name = "ncaaw_possession_sim"
@@ -188,7 +189,7 @@ class NcaawPossessionSimAgent(ModelAgent):
         team_a = (sharp_odds.outcome_a_label or market.team_home or "").lower().strip()
         team_b = (sharp_odds.outcome_b_label or market.team_away or "").lower().strip()
 
-        sim = self.simulate_matchup(team_a, team_b, event_id=sharp_odds.event_id)
+        sim = self._simulate_once(team_a, team_b, event_id=sharp_odds.event_id)
         if sim is None:
             return None
 
