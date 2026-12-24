@@ -33,7 +33,7 @@ import json
 import time
 import uuid
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Optional
 
@@ -86,6 +86,7 @@ logger = structlog.get_logger(__name__)
 
 _STEAM_CACHE_PATH = Path(__file__).resolve().parents[2] / "data" / "steam_cache.json"
 _STEAM_THRESHOLD = 0.02  # 2 percentage points
+_STEAM_CACHE_KEEP_DAYS = 2  # entries for games older than this are dropped on save
 
 # Weight of the MLB prop projection model when blended with the Pinnacle
 # anchor (final = w·model + (1−w)·sharp). Conservative: the model runs on a
@@ -208,10 +209,36 @@ def _load_steam_cache() -> dict[str, float]:
     return {}
 
 
+def _prune_steam_probs(probs: dict[str, float]) -> dict[str, float]:
+    """Drop entries whose game date (``sector::YYYY-MM-DD::...``) is long past.
+
+    A finished game never comes back from Pinnacle, and the file is read and
+    rewritten once per sector per scan. Keys without a parseable date are kept.
+    """
+    cutoff = datetime.now(timezone.utc).date() - timedelta(days=_STEAM_CACHE_KEEP_DAYS)
+    kept: dict[str, float] = {}
+    for event_id, prob in probs.items():
+        try:
+            if date.fromisoformat(event_id.split("::")[1]) < cutoff:
+                continue
+        except (IndexError, ValueError):
+            pass
+        kept[event_id] = prob
+    return kept
+
+
 def _save_steam_cache(probs: dict[str, float]) -> None:
+    # Unique per writer (CLI and dashboard scans can overlap); the suffix keeps
+    # it inside the data/*_cache.json gitignore pattern.
+    tmp = _STEAM_CACHE_PATH.with_name(f"steam.{uuid.uuid4().hex}.tmp_cache.json")
     try:
         _STEAM_CACHE_PATH.parent.mkdir(parents=True, exist_ok=True)
-        _STEAM_CACHE_PATH.write_text(json.dumps(probs))
+        try:
+            tmp.write_text(json.dumps(_prune_steam_probs(probs)))
+            tmp.replace(_STEAM_CACHE_PATH)  # atomic: a reader never sees a torn file
+        except BaseException:
+            tmp.unlink(missing_ok=True)
+            raise
     except Exception as exc:
         logger.error("steam_cache_save_failed", path=str(_STEAM_CACHE_PATH), error=str(exc))
 
