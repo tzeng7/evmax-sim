@@ -246,21 +246,43 @@ def _game(r: dict) -> str:
     return game_key(r["event_id"]) if r["event_id"] else f"row:{r['market_id']}"
 
 
+def _resample_indices(n: int, reps: int, seed: int):
+    """Yield (rows, n) index matrices holding the exact `random.Random(seed).randrange(n)` stream.
+
+    randrange draws the top ``n.bit_length()`` bits of each 32-bit word and rejects
+    values >= n. That is one word per draw only for n < 2**32, far above any list of games.
+    """
+    import numpy as np
+
+    *key, pos = random.Random(seed).getstate()[1]
+    bits = np.random.MT19937()
+    bits.state = {"bit_generator": "MT19937", "state": {"key": np.array(key, dtype=np.uint32), "pos": pos}}
+    k = n.bit_length()
+    chunk = max(1, 1_000_000 // n)  # bounds memory; accepted draws carry over between chunks
+    buf = np.empty(0, dtype=np.intp)
+    for start in range(0, reps, chunk):
+        need = min(chunk, reps - start) * n
+        while len(buf) < need:
+            raw = bits.random_raw(((need - len(buf)) << k) // n + 64) >> np.uint64(32 - k)
+            buf = np.concatenate([buf, raw[raw < n].astype(np.intp)])
+        yield buf[:need].reshape(-1, n)
+        buf = buf[need:]
+
+
 def _bootstrap_ci(per_game: list[tuple[float, float]]) -> Optional[tuple[float, float]]:
     """95% CI of sum(num)/sum(den), resampling GAMES. Fixed seed => deterministic."""
     if len(per_game) < 2:
         return None
-    rng = random.Random(BOOTSTRAP_SEED)
-    n = len(per_game)
+    import numpy as np
+
+    nums, dens = np.array(per_game, dtype=float).T
     stats = []
-    for _ in range(BOOTSTRAP_REPS):
-        num = den = 0.0
-        for _i in range(n):
-            a, b = per_game[rng.randrange(n)]
-            num += a
-            den += b
-        if den:
-            stats.append(num / den)
+    for idx in _resample_indices(len(per_game), BOOTSTRAP_REPS, BOOTSTRAP_SEED):
+        # cumsum adds left to right like `+=`; np.sum is pairwise and changes the last digits.
+        # `+ 0.0` turns a -0.0 total into the 0.0 a sum started at 0.0 gives.
+        num = np.cumsum(nums[idx], axis=1)[:, -1] + 0.0
+        den = np.cumsum(dens[idx], axis=1)[:, -1] + 0.0
+        stats.extend(a / b for a, b in zip(num.tolist(), den.tolist()) if b)
     if not stats:
         return None
     stats.sort()
