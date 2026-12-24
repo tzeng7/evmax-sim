@@ -555,12 +555,17 @@ class DataArchiver:
     def get_unresolved_tickers(self, event_date: str) -> list[str]:
         """Return tickers archived on event_date that have no outcome stored yet."""
         with _get_connection() as conn:
+            # The sector list only makes idx_kalshi_sector_date usable.
+            sectors = distinct_sectors(conn, "archived_kalshi_markets")
+            if not sectors:
+                return []
             rows = conn.execute(
-                """SELECT DISTINCT k.ticker
+                f"""SELECT DISTINCT k.ticker
                    FROM archived_kalshi_markets k
                    LEFT JOIN archived_outcomes o ON k.ticker = o.ticker
-                   WHERE k.event_date = ? AND o.ticker IS NULL""",
-                (event_date,),
+                   WHERE k.sector IN ({",".join("?" * len(sectors))})
+                     AND k.event_date = ? AND o.ticker IS NULL""",
+                (*sectors, event_date),
             ).fetchall()
         return [r["ticker"] for r in rows]
 
