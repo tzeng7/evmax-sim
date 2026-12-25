@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import asyncio
 import json
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Optional
 
@@ -359,7 +359,9 @@ def scan(
 
     try:
         from evmax.agents.cleanup.resolver import backfill_clv
-        clv_result = backfill_clv()
+        # Recent rows only: `cleanup resolve` (twice daily) runs the full-history
+        # pass that late archive backfills depend on.
+        clv_result = backfill_clv(since=date.today() - timedelta(days=14))
         if clv_result["updated"]:
             avg = clv_result.get("avg_kalshi_clv", 0.0)
             color = "green" if avg > 0 else "red"

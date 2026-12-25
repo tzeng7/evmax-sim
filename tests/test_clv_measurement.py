@@ -195,6 +195,31 @@ def test_plain_backfill_leaves_measured_rows_alone(tmp_path, monkeypatch, archiv
     assert _clv(conn, mid) == pytest.approx(10.0)
 
 
+def test_since_window_defers_old_rows_to_the_full_pass(tmp_path, monkeypatch, archive):
+    """`agents scan` backfills with `since=`; an older fillable row is left for
+    the unbounded pass in `cleanup resolve`, not lost."""
+    h = _Helpers()
+    _tipoff_anchor(archive, EVENT_TOTAL)
+    _snapshot(archive, 0.30, 0.66, TIP - timedelta(hours=1))
+    conn = h._make_predictions_db(tmp_path, monkeypatch)
+    old, recent = f"kalshi:{TICKER}:no", f"kalshi:{TICKER}"
+    h._seed(conn, old, "under", "total", 0.60, 8.5, EVENT_TOTAL)
+    h._seed(conn, recent, "over", "total", 0.25, 8.5, EVENT_TOTAL)
+    since = TIP.date() - timedelta(days=14)
+    conn.execute("UPDATE ev_predictions SET scan_date = ? WHERE market_id = ?",
+                 ((since - timedelta(days=1)).isoformat(), old))
+    conn.execute("UPDATE ev_predictions SET scan_date = ? WHERE market_id = ?",
+                 (since.isoformat(), recent))  # the boundary day is included
+    conn.commit()
+
+    _backfill(conn, since=since)
+    assert _clv(conn, recent) == pytest.approx(5.0)
+    assert _clv(conn, old) is None
+
+    _backfill(conn)
+    assert _clv(conn, old) == pytest.approx(6.0)
+
+
 def test_clv_not_before_prefers_fill_then_first_log():
     from evmax.agents.cleanup.resolver import clv_not_before
 

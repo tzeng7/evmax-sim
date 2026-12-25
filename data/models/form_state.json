@@ -2,6 +2,14 @@
   "nfl": {
     "eagles": [
       {
+        "date": "2026-12-24",
+        "won": false,
+        "opp": "texans",
+        "home": true,
+        "drew": false,
+        "margin": -4.0
+      },
+      {
         "date": "2026-12-19",
         "won": false,
         "opp": "seahawks",
@@ -142,12 +150,6 @@
         "won": true,
         "opp": "raiders",
         "home": true
-      },
-      {
-        "date": "2025-12-09",
-        "won": false,
-        "opp": "chargers",
-        "home": false
       }
     ],
     "cowboys": [
@@ -4052,6 +4054,14 @@
     ],
     "texans": [
       {
+        "date": "2026-12-24",
+        "won": true,
+        "opp": "eagles",
+        "home": false,
+        "drew": false,
+        "margin": 4.0
+      },
+      {
         "date": "2026-12-20",
         "won": false,
         "opp": "jaguars",
@@ -4191,12 +4201,6 @@
         "date": "2025-12-21",
         "won": true,
         "opp": "raiders",
-        "home": true
-      },
-      {
-        "date": "2025-12-14",
-        "won": true,
-        "opp": "cardinals",
         "home": true
       }
     ],
@@ -123078,6 +123082,14 @@
     ],
     "unlv": [
       {
+        "date": "2026-12-24",
+        "won": true,
+        "opp": "san diego state",
+        "home": true,
+        "drew": false,
+        "margin": 22.0
+      },
+      {
         "date": "2026-11-28",
         "won": true,
         "opp": "nevada",
@@ -130918,6 +130930,14 @@
     ],
     "tulane": [
       {
+        "date": "2026-12-24",
+        "won": false,
+        "opp": "wyoming",
+        "home": true,
+        "drew": false,
+        "margin": -8.0
+      },
+      {
         "date": "2026-11-28",
         "won": false,
         "opp": "south florida",
@@ -132031,6 +132051,14 @@
       }
     ],
     "wyoming": [
+      {
+        "date": "2026-12-24",
+        "won": true,
+        "opp": "tulane",
+        "home": false,
+        "drew": false,
+        "margin": 8.0
+      },
       {
         "date": "2026-11-28",
         "won": false,
@@ -134539,6 +134567,14 @@
       }
     ],
     "san diego state": [
+      {
+        "date": "2026-12-24",
+        "won": false,
+        "opp": "unlv",
+        "home": false,
+        "drew": false,
+        "margin": -22.0
+      },
       {
         "date": "2026-12-04",
         "won": false,

@@ -1,7 +1,7 @@
 {
   "nfl": {
     "ratings": {
-      "eagles": 1380.07,
+      "eagles": 1368.44,
       "cowboys": 1431.9,
       "chargers": 1376.49,
       "chiefs": 1546.75,
@@ -28,14 +28,14 @@
       "packers": 1529.19,
       "lions": 1616.46,
       "rams": 1568.77,
-      "texans": 1482.24,
+      "texans": 1493.87,
       "bills": 1690.22,
       "ravens": 1424.19,
       "bears": 1656.01,
       "vikings": 1594.72
     },
     "game_counts": {
-      "eagles": 32,
+      "eagles": 33,
       "cowboys": 31,
       "chargers": 32,
       "chiefs": 31,
@@ -62,7 +62,7 @@
       "packers": 32,
       "lions": 31,
       "rams": 34,
-      "texans": 33,
+      "texans": 34,
       "bills": 33,
       "ravens": 31,
       "bears": 33,
@@ -83,7 +83,7 @@
       "commanders": 14,
       "cowboys": 14,
       "dolphins": 14,
-      "eagles": 14,
+      "eagles": 15,
       "falcons": 14,
       "giants": 14,
       "jaguars": 14,
@@ -98,7 +98,7 @@
       "saints": 14,
       "seahawks": 14,
       "steelers": 14,
-      "texans": 14,
+      "texans": 15,
       "titans": 14,
       "vikings": 14
     },
@@ -1107,6 +1107,11 @@
         "a_wins": 0,
         "b_wins": 1,
         "games": 1
+      },
+      "eagles::texans": {
+        "a_wins": 0,
+        "b_wins": 1,
+        "games": 1
       }
     },
     "offseason_regression": {
@@ -1118,7 +1123,7 @@
       ],
       "moves": 0
     },
-    "last_updated": "2026-12-21"
+    "last_updated": "2026-12-24"
   },
   "lol": {
     "ratings": {
@@ -39877,7 +39882,7 @@
       "sacred heart": 1423.91,
       "sam houston": 1255.94,
       "samford": 1402.71,
-      "san diego state": 1499.78,
+      "san diego state": 1478.36,
       "san jos\u00e9 state": 1379.19,
       "se louisiana": 1415.36,
       "smu": 1617.8,
@@ -39915,7 +39920,7 @@
       "toledo": 1671.92,
       "towson": 1381.93,
       "troy": 1396.74,
-      "tulane": 1536.88,
+      "tulane": 1493.71,
       "tulsa": 1561.28,
       "tusculum": 1489.3,
       "uab": 1469.4,
@@ -39925,7 +39930,7 @@
       "ucla": 1670.69,
       "uconn": 1663.63,
       "ul monroe": 1254.76,
-      "unlv": 1650.31,
+      "unlv": 1671.73,
       "usc": 1801.46,
       "ut martin": 1398.49,
       "utah": 1939.6,
@@ -39953,7 +39958,7 @@
       "william mary": 1448.44,
       "wisconsin": 1652.49,
       "wofford": 1385.51,
-      "wyoming": 1494.66,
+      "wyoming": 1537.83,
       "yale": 1486.27,
       "youngstown state": 1415.04,
       "west georgia wolves": 1438.73,
@@ -40145,7 +40150,7 @@
       "sacred heart": 3,
       "sam houston": 70,
       "samford": 10,
-      "san diego state": 77,
+      "san diego state": 78,
       "san jos\u00e9 state": 75,
       "se louisiana": 13,
       "smu": 78,
@@ -40183,7 +40188,7 @@
       "toledo": 81,
       "towson": 12,
       "troy": 78,
-      "tulane": 80,
+      "tulane": 81,
       "tulsa": 74,
       "tusculum": 1,
       "uab": 74,
@@ -40193,7 +40198,7 @@
       "ucla": 75,
       "uconn": 76,
       "ul monroe": 72,
-      "unlv": 78,
+      "unlv": 79,
       "usc": 77,
       "ut martin": 17,
       "utah": 79,
@@ -40221,7 +40226,7 @@
       "william mary": 9,
       "wisconsin": 75,
       "wofford": 9,
-      "wyoming": 75,
+      "wyoming": 76,
       "yale": 1,
       "youngstown state": 13,
       "west georgia wolves": 2,
@@ -40250,7 +40255,7 @@
       "hawaii": 12,
       "florida state": 12,
       "new mexico state": 12,
-      "unlv": 12,
+      "unlv": 13,
       "memphis": 12,
       "utah": 13,
       "idaho": 1,
@@ -40347,7 +40352,7 @@
       "cincinnati": 13,
       "boston college": 12,
       "duke": 12,
-      "tulane": 12,
+      "tulane": 13,
       "charlotte": 12,
       "the citadel": 2,
       "navy": 12,
@@ -40364,7 +40369,7 @@
       "southern miss": 12,
       "alcorn state": 1,
       "colorado state": 12,
-      "wyoming": 12,
+      "wyoming": 13,
       "old dominion": 12,
       "norfolk state": 2,
       "vanderbilt": 12,
@@ -40402,7 +40407,7 @@
       "mercyhurst lakers": 2,
       "arizona": 12,
       "northern arizona": 1,
-      "san diego state": 13,
+      "san diego state": 14,
       "portland state": 2,
       "arizona state": 13,
       "morgan state": 1,
@@ -45007,9 +45012,19 @@
         "a_wins": 0,
         "b_wins": 1,
         "games": 1
+      },
+      "tulane::wyoming": {
+        "a_wins": 0,
+        "b_wins": 1,
+        "games": 1
+      },
+      "san diego state::unlv": {
+        "a_wins": 0,
+        "b_wins": 1,
+        "games": 1
       }
     },
-    "last_updated": "2026-12-23"
+    "last_updated": "2026-12-24"
   },
   "ncaab": {
     "ratings": {
