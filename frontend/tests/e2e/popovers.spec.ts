@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 import type { Locator, Page } from '@playwright/test'
-import { mockApi } from './mockApi'
+import { integrityCritical, mockApi } from './mockApi'
 
 // Every popup must open fully visible at every window size (see the layout-*
 // projects in playwright.config.ts). Regression: the health popup was pinned
@@ -60,10 +60,38 @@ test('integrity health popup opens fully on screen', async ({ page }) => {
   await chip.click()
   const panel = page.getByRole('dialog', { name: 'Integrity checks' })
   await expectFullyVisible(page, panel)
+  // Portalled outside the chip: clicking inside must not close it.
+  await panel.getByText('Integrity', { exact: true }).click()
+  await expect(panel).toBeVisible()
   // The first and the last check rows are reachable (the panel scrolls, it is not cut).
   await expect(panel.getByText('match_rate')).toBeVisible()
   await panel.getByText('drawdown').scrollIntoViewIfNeeded()
   await expect(panel.getByText('drawdown')).toBeVisible()
+})
+
+test('integrity popup lists only warning and critical checks', async ({ page }) => {
+  const chip = page.getByTitle('System integrity')
+  await expect(chip).toHaveText('1 critical · 3 warnings')
+  await chip.click()
+  const panel = page.getByRole('dialog', { name: 'Integrity checks' })
+  await expect(panel.locator('.health-check')).toHaveText(['match_rate', 'state:tennis_surface', 'passthrough', 'drawdown'])
+  await expect(panel.getByText('cadence')).toHaveCount(0)
+  await expect(panel.getByText('1 other check OK')).toBeVisible()
+})
+
+test('integrity chip is hidden when every check is OK', async ({ page }) => {
+  await page.unrouteAll()
+  await mockApi(page, { '/api/integrity': { ...integrityCritical, status: 'ok', checks: [{ check: 'cadence', severity: 'ok', issues: [] }] } })
+  await page.reload()
+  await expect(page.getByRole('button', { name: 'Dashboard' })).toBeVisible()
+  await expect(page.getByTitle('System integrity')).toHaveCount(0)
+})
+
+test('integrity chip is hidden when the endpoint fails', async ({ page }) => {
+  await page.route('**/api/integrity', (r) => r.fulfill({ status: 500, json: {} }))
+  await page.reload()
+  await expect(page.getByRole('button', { name: 'Dashboard' })).toBeVisible()
+  await expect(page.getByTitle('System integrity')).toHaveCount(0)
 })
 
 test('integrity popup stays on screen when the window shrinks while open', async ({ page }) => {
@@ -75,19 +103,23 @@ test('integrity popup stays on screen when the window shrinks while open', async
   await expectFullyVisible(page, panel)
 })
 
-test('model-diagnostics popups in scan results open fully on screen', async ({ page }) => {
+test('Models / Sharp-only chips on plays open fully on screen', async ({ page }) => {
   await page.getByRole('button', { name: 'Scan', exact: true }).click()
-  const badges = page.locator('details > summary.badge')
-  await expect(badges.first()).toBeVisible()
-  const n = await badges.count()
+  const chips = page.getByRole('button', { name: /^(Models \d+\/\d+|Sharp only)/ })
+  await expect(chips.first()).toBeVisible()
+  const n = await chips.count()
   expect(n).toBeGreaterThan(0)
   for (let i = 0; i < n; i++) {
-    const badge = badges.nth(i)
-    await badge.scrollIntoViewIfNeeded()
-    await badge.click()
-    const panel = page.locator('.diag-panel') // portalled to <body>; one open at a time
+    const chip = chips.nth(i)
+    await chip.scrollIntoViewIfNeeded()
+    await chip.click()
+    const panel = page.getByRole('dialog', { name: 'Model diagnostics' })
     await expectFullyVisible(page, panel)
-    await badge.click() // close before the next one
+    // The panel lives in a portal outside the chip: a click inside it must not
+    // count as an outside click.
+    await panel.getByText('Blend inputs').click()
+    await expect(panel).toBeVisible()
+    await page.keyboard.press('Escape')
     await expect(panel).toHaveCount(0)
   }
 })
@@ -96,4 +128,21 @@ test('sector filter menu opens fully on screen', async ({ page }) => {
   const toggle = page.locator('.sector-ms-toggle').first()
   await toggle.click()
   await expectFullyVisible(page, page.locator('.sector-ms-menu').first())
+})
+
+test('order ticket opens fully on screen and the page never scrolls sideways', async ({ page }) => {
+  await page.getByRole('button', { name: 'Scan', exact: true }).click()
+  const buy = page.locator('.book-list .act').first()
+  await expect(buy).toBeVisible()
+  // The scan toast is transient; take it out of the way so it cannot hide a corner.
+  await page.getByRole('button', { name: 'Dismiss' }).click()
+  await buy.click()
+  const ticket = page.getByRole('complementary', { name: 'Order ticket' })
+  await expect(ticket).toBeVisible()
+  // Measure where the ticket settles, not mid slide-in.
+  await ticket.evaluate((el) => Promise.all(el.getAnimations().map((a) => a.finished)))
+  await expectFullyVisible(page, ticket)
+  await expect(ticket.getByRole('button', { name: /Log bet placed|Log limit order/ })).toBeVisible()
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
+  expect(overflow, 'horizontal overflow in px').toBeLessThanOrEqual(0)
 })

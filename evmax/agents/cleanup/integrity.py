@@ -14,7 +14,11 @@ worst issue found.
 Cadence groups (``run_integrity(weekly=...)``):
 
 ``daily`` (every run)
-  cadence        — last resolve / last scan recency            (heartbeat)
+  cadence        — last resolve / last scan recency, plus the scan SCHEDULE:
+                   each daily ev-scan-light-* slot (07:04/13:04/15:34 local)
+                   needs a scan cycle within 90 min of its time. One late
+                   catch-up scan a day used to satisfy the check (2026-12-05:
+                   only 19:48 scans; 12-02/12-04: none)        (heartbeat)
   state:<model>  — seed-maintained state stamp age in-season   (heartbeat)
   pinnacle       — one-request reachability probe, opt-in      (heartbeat)
   inplay         — LIVE rows logged at/after event start, or with an absurd
@@ -31,8 +35,12 @@ Cadence groups (``run_integrity(weekly=...)``):
                    format — all looked like an off-season); plus an ABSOLUTE
                    zero-match streak (matched 0 on each of the last 3 scan days
                    that fetched anything — no baseline needed, the UFC
-                   short-title break). Reads the ``scan_sector_stats`` ledger
-                   written by ``logger.log_scan_stats``
+                   short-title break). Same-day rules are silent when
+                   Pinnacle posted 0 game records today; the ratio rule also
+                   when Pinnacle's supply is under half its baseline (a late
+                   game-day scan; see ``_match_rate_issues``). Reads the
+                   ``scan_sector_stats`` ledger written by
+                   ``logger.log_scan_stats``
   fetch_errors   — scans today that ran on a PARTIAL Kalshi fetch: whole
                    series dropped by a fetch error (the 2026-11-20 429 storm
                    silently dropped the live NCAAB moneyline series), or an
@@ -43,9 +51,13 @@ Cadence groups (``run_integrity(weekly=...)``):
                    snapshot freshness (a dead watch-closes / watch-listings
                    agent only shows up weeks later as an empty CLV column)
   clv            — LIVE-DEGRADING board groups                  (clv_monitor)
-  passthrough    — a LIVE-mode board group whose blend divergence from sharp is
-                   below 0.5pp: the sector is staking bankroll with no model
-                   signal (tennis at 0.15–0.19pp on 2026-09-05)
+  passthrough    — a LIVE-mode board group whose blend divergence from sharp,
+                   scaled by the model share its sharp weight allows, implies
+                   the models disagree with sharp by < 2pp: the sector is
+                   staking bankroll with no model signal. A lane at sharp
+                   weight 0.85 reads 0.15–0.5pp by design (models carry ~2%
+                   of the blend; the board still marks it SHARP-PASSTHROUGH);
+                   a lane whose models are absent reads 0.00–0.03pp
   drawdown       — a live sector's flat ROI below a floor on n≥20 resolved rows
   launchd        — any ``com.evmax.*`` launchd agent whose last exit was non-zero
 
@@ -191,7 +203,7 @@ def check_inplay(days: int = 1, absurd_ev: float = 0.25) -> list[dict]:
 _NON_MODEL_SOURCE_TOKENS = {
     "sharp", "sharp(capped)", "injury", "late_news", "rest", "playoff",
     "advance_derived", "spread_dist", "total_dist", "no_side", "anchored_entry", "early_total",
-    "sharp_ladder", "spread_pmf", "maker_pilot", "puck_line", "total_pmf", "model_anchor", "soft_anchor",
+    "sharp_ladder", "spread_pmf", "maker_pilot", "puck_line", "total_pmf", "model_anchor", "soft_anchor", "gap_cap",
 }
 
 
@@ -304,14 +316,37 @@ def _match_rate_issues(
     min_fetched_zero: int = 5,
     min_fetched_ratio: int = 20,
     ratio_collapse: float = 0.25,
+    supply_floor: float = 0.5,
 ) -> list[dict]:
-    """``today_stats``: sector → {fetched, matched} summed over today's cycles.
-    ``baseline_daily``: sector → [{fetched, matched} per prior day].
+    """``today_stats``: sector → {fetched, matched[, sharp]} summed over today's
+    cycles; ``sharp`` (optional) is today's LARGEST per-cycle count of Pinnacle
+    game records. ``baseline_daily``: sector → [{fetched, matched[, sharp]}
+    per prior day].
 
     critical: today fetched ≥ ``min_fetched_zero`` markets but matched 0 while
     the baseline median matched > 0 (a first-ever-zero on a sector with history).
     warning: today's matched/fetched ratio < ``ratio_collapse`` × the baseline
     median ratio, on ≥ ``min_fetched_ratio`` fetched markets.
+
+    Both rules measure the venue side only, so they read Pinnacle's SUPPLY when
+    the ledger has it. Kalshi keeps listing a game while it is in play and lists
+    the next card or slate days ahead; Pinnacle drops a game at its start and
+    posts the next ones later. A scan late on a game day therefore fetches
+    hundreds of venue markets against a handful of Pinnacle records.
+    2026-12-05, 19:48 PT: ncaaf 8 fetched / 0 Pinnacle records (the two
+    remaining FBS games were in play), ufc 24 / 0 (card in progress), ncaab
+    3,624 / 19 records vs a ~600 baseline. That is no parser break:
+
+      * zero matched with 0 Pinnacle records today → silent. A stale league id
+        shows the same shape, so a run of such days still reaches the
+        absolute streak check (as a warning naming
+        ``check_pinnacle_leagues.py``).
+      * ratio collapse while today's Pinnacle supply is below ``supply_floor``
+        × its baseline median → silent: fewer games to match, not worse
+        matching. A real matching break keeps Pinnacle's supply normal.
+
+    A missing ``sharp`` value (ledger rows before the column) keeps the old
+    venue-only behaviour.
     """
     issues: list[dict] = []
     for sector, st in sorted(today_stats.items()):
@@ -321,6 +356,15 @@ def _match_rate_issues(
             continue
         base_matched = median(int(d.get("matched", 0)) for d in hist)
         base_ratio = median(int(d["matched"]) / int(d["fetched"]) for d in hist)
+        sharp_today = st.get("sharp")
+        known_base_sharp = [int(d["sharp"]) for d in hist if d.get("sharp") is not None]
+        base_sharp = median(known_base_sharp) if known_base_sharp else None
+        if sharp_today is not None and int(sharp_today) == 0:
+            continue  # Pinnacle posted nothing: an off-schedule zero, not a break
+        supply_low = (
+            sharp_today is not None and base_sharp is not None and base_sharp > 0
+            and int(sharp_today) < supply_floor * base_sharp
+        )
         if fetched >= min_fetched_zero and matched == 0 and base_matched > 0:
             issues.append(_issue(
                 "match_rate", "critical",
@@ -330,7 +374,7 @@ def _match_rate_issues(
                 "`scripts/check_pinnacle_leagues.py`)",
             ))
             continue
-        if fetched >= min_fetched_ratio and base_ratio > 0:
+        if fetched >= min_fetched_ratio and base_ratio > 0 and not supply_low:
             ratio = matched / fetched
             if ratio < ratio_collapse * base_ratio:
                 issues.append(_issue(
@@ -463,7 +507,11 @@ def check_match_rate(today: Optional[date] = None, baseline_days: int = 14) -> l
         logger.info("integrity_match_rate_unavailable", error=str(e))
         return []
     for r in rows:
-        d = {"fetched": r["fetched"] or 0, "matched": r["matched"] or 0}
+        d = {
+            "fetched": r["fetched"] or 0, "matched": r["matched"] or 0,
+            # Largest per-cycle Pinnacle count that day; None = never logged.
+            "sharp": (r["sharp"] or 0) if r["sharp_known"] else None,
+        }
         if r["scan_date"] == today.isoformat():
             today_stats[r["sector"]] = d
         else:
@@ -471,8 +519,6 @@ def check_match_rate(today: Optional[date] = None, baseline_days: int = 14) -> l
         daily.setdefault(r["sector"], []).append({
             **d, "scan_date": r["scan_date"],
             "fetched_max": r["fetched_max"] or 0,
-            # Largest per-cycle Pinnacle count that day; None = never logged.
-            "sharp": (r["sharp"] or 0) if r["sharp_known"] else None,
         })
     issues = _match_rate_issues(today_stats, baseline)
     # A sector the relative check already called critical needs no second alert.
@@ -580,12 +626,18 @@ def check_resolution(min_age_days: int = 3, lookback_days: int = 30, threshold: 
 # close_capture — Kalshi CLV coverage + archive snapshot freshness
 # ---------------------------------------------------------------------------
 
+# Hours without a new archived snapshot before the capture services look dead.
+MAX_ARCHIVE_AGE_H = 24.0
+# Newest ids read before falling back to a full scan (no index on fetched_at).
+_ARCHIVE_TAIL_IDS = 20_000
+
+
 def _close_capture_issues(
     coverage: dict[str, dict],
     archive_age_h: Optional[float],
     min_n: int = 10,
     max_null_frac: float = 0.30,
-    max_archive_age_h: float = 24.0,
+    max_archive_age_h: float = MAX_ARCHIVE_AGE_H,
 ) -> list[dict]:
     """``coverage``: sector → {n, null} over resolved Kalshi rows in the window."""
     issues: list[dict] = []
@@ -604,6 +656,36 @@ def _close_capture_issues(
             "— com.evmax.watch-listings / watch-closes may be dead",
         ))
     return issues
+
+
+def _snapshot_age_h(fetched_at: Optional[str]) -> Optional[float]:
+    if not fetched_at:
+        return None
+    dt = datetime.fromisoformat(str(fetched_at).replace("Z", "+00:00"))
+    now = datetime.now(dt.tzinfo) if dt.tzinfo else datetime.now()
+    return (now - dt).total_seconds() / 3600.0
+
+
+def _latest_snapshot_age_h(aconn) -> Optional[float]:
+    """Age of the newest archived Kalshi snapshot, None when there is none.
+
+    The newest ids are read first: their max can never exceed the table's, so a
+    fresh tail proves freshness. Otherwise (e.g. a candle backfill just appended
+    rows with old timestamps) the full, unindexed scan decides.
+    """
+    try:
+        age = _snapshot_age_h(aconn.execute(
+            "SELECT MAX(fetched_at) AS m FROM archived_kalshi_markets "
+            "WHERE id > (SELECT MAX(id) FROM archived_kalshi_markets) - ?",
+            (_ARCHIVE_TAIL_IDS,),
+        ).fetchone()["m"])
+    except ValueError:  # unparseable timestamp
+        age = None
+    if age is not None and age <= MAX_ARCHIVE_AGE_H:
+        return age
+    return _snapshot_age_h(aconn.execute(
+        "SELECT MAX(fetched_at) AS m FROM archived_kalshi_markets"
+    ).fetchone()["m"])
 
 
 def check_close_capture(days: int = 7) -> list[dict]:
@@ -630,13 +712,7 @@ def check_close_capture(days: int = 7) -> list[dict]:
         from evmax.archiver import _get_connection as _archive_conn
 
         with _archive_conn() as aconn:
-            last = aconn.execute(
-                "SELECT MAX(fetched_at) AS m FROM archived_kalshi_markets"
-            ).fetchone()["m"]
-        if last:
-            dt = datetime.fromisoformat(str(last).replace("Z", "+00:00"))
-            now = datetime.now(dt.tzinfo) if dt.tzinfo else datetime.now()
-            archive_age_h = (now - dt).total_seconds() / 3600.0
+            archive_age_h = _latest_snapshot_age_h(aconn)
     except Exception as e:  # noqa: BLE001 — no archive → skip freshness only
         logger.info("integrity_archive_unavailable", error=str(e))
     return _close_capture_issues(coverage, archive_age_h)
@@ -646,7 +722,50 @@ def check_close_capture(days: int = 7) -> list[dict]:
 # board-derived: clv (LIVE-DEGRADING), passthrough (live), gate (PROMOTE-READY)
 # ---------------------------------------------------------------------------
 
-def _board_issues(board: list[dict], include_gates: bool) -> list[dict]:
+# A live moneyline lane is model-less (passthrough) when its blend divergence,
+# scaled up by the share of the blend the models are CONFIGURED to carry, says
+# the models barely disagree with sharp — i.e. they are absent or silent.
+PASSTHROUGH_IMPLIED_PP = 2.0
+# Sectors whose blend skips the favorite-longshot re-blend (ensemble_agent).
+# Empty since 2026-12-09: NBA used to skip it.
+_NO_FLB_SECTORS: frozenset[str] = frozenset()
+
+
+def _nominal_model_share(sector: str, sharp_weight: float) -> float:
+    """Model share of the final blend at a 50/50 line with no disagreement ramp.
+
+    ``EnsembleModelAgent`` blends at ``sharp_weight``; every sector then
+    re-blends toward sharp (``_flb_correct``), which squares the model share:
+    (1 − sw)² = 0.0225 at sw 0.85, 0.36 at sw 0.40. A sector in
+    ``_NO_FLB_SECTORS`` would keep 1 − sw (none since NBA joined, 2026-12-09).
+    """
+    model = max(0.0, 1.0 - float(sharp_weight))
+    if (sector or "").lower() in _NO_FLB_SECTORS:
+        return model
+    return model * model
+
+
+def _implied_model_disagreement_pp(
+    sector: str, divergence_pp: float, sharp_weight: Optional[float],
+) -> Optional[float]:
+    """|model − sharp| in pp implied by the blend divergence; None when the
+    sector's sharp weight is unknown or leaves the models no share at all."""
+    if sharp_weight is None:
+        return None
+    share = _nominal_model_share(sector, sharp_weight)
+    if share <= 0:
+        return None
+    return divergence_pp / share
+
+
+def _board_issues(
+    board: list[dict],
+    include_gates: bool,
+    sharp_weights: Optional[dict[str, float]] = None,
+) -> list[dict]:
+    """``sharp_weights``: sector → configured blend sharp weight
+    (``metrics.get_sharp_weight``). Without it the passthrough rule keeps the
+    raw 0.5pp verdict from the promotion board."""
     issues: list[dict] = []
     for r in board:
         verdict = r.get("verdict") or ""
@@ -660,9 +779,27 @@ def _board_issues(board: list[dict], include_gates: bool) -> list[dict]:
                 "Entry-timing issue — inspect the entry window, not the blend.",
             ))
         elif verdict == "SHARP-PASSTHROUGH" and r.get("mode") == "live":
+            # The board's 0.5pp line predates sharp weight 0.85 (#315): with the
+            # FLB re-blend the models carry ~2% of the blend, so models that
+            # fire and disagree with sharp by ~10pp move it only ~0.2pp. That is
+            # the configured design, not a missing model. Scale the divergence
+            # by the configured share and warn only when the implied model-vs-
+            # sharp disagreement is below PASSTHROUGH_IMPLIED_PP (model-less
+            # lanes read 0.00-0.03pp raw).
+            div = float(r.get("blend_divergence_pp") or 0.0)
+            sw = (sharp_weights or {}).get(r.get("sector"))
+            implied = _implied_model_disagreement_pp(r.get("sector"), div, sw)
+            if implied is not None and implied >= PASSTHROUGH_IMPLIED_PP:
+                continue
+            scale = (
+                f"; at sharp weight {sw:.2f} the models carry "
+                f"{_nominal_model_share(r.get('sector'), sw) * 100:.1f}% of the blend, "
+                f"so they disagree with sharp by only ~{implied:.1f}pp"
+                if implied is not None else ""
+            )
             issues.append(_issue(
                 "passthrough", "warning",
-                f"{tag} — LIVE with blend divergence {(r.get('blend_divergence_pp') or 0.0):.2f}pp (<0.5): "
+                f"{tag} — LIVE with blend divergence {div:.2f}pp{scale}: "
                 "staking bankroll with no independent model signal; any EV is venue "
                 "divergence. Fix seeding/models or demote.",
             ))
@@ -687,9 +824,15 @@ def _promote_hint(sector, market_type=None, venue=None) -> str:
 
 
 def check_board(days: int = 30, staleness_h: Optional[float] = 3.0, include_gates: bool = False) -> list[dict]:
+    from evmax.agents.cleanup.metrics import get_sharp_weight, load_config
     from evmax.agents.cleanup.promotion_board import compute_promotion_board
 
-    return _board_issues(compute_promotion_board(days=days, staleness_h=staleness_h), include_gates)
+    board = compute_promotion_board(days=days, staleness_h=staleness_h)
+    cfg = load_config()
+    weights = {
+        r["sector"]: get_sharp_weight(r["sector"], cfg) for r in board if r.get("sector")
+    }
+    return _board_issues(board, include_gates, sharp_weights=weights)
 
 
 def _gate_watch_issues(results: list[tuple[dict, dict]]) -> list[dict]:

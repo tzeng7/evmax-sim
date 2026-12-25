@@ -42,9 +42,10 @@ import structlog
 from evmax.agents.base import Agent, AgentBus, AgentMessage, AgentRequest, AgentResponse
 from evmax.archiver import DataArchiver
 from evmax.agents.odds.kalshi_agent import KalshiOddsAgent
+from evmax.agents.odds.novig_agent import NovigOddsAgent
 from evmax.agents.odds.polymarket_us_agent import PolymarketUSOddsAgent
 from evmax.agents.odds.sharp_agent import SharpOddsAgent
-from evmax.agents.odds.ev_gap_agent import EVGapAgent, EVGap
+from evmax.agents.odds.ev_gap_agent import EVGapAgent, EVGap, zero_live_kelly
 from evmax.ev.maker_pilot import cap_maker_pilot_game_exposure
 from evmax.agents.models.elo_agent import EloModelAgent
 from evmax.agents.models.form_agent import FormModelAgent
@@ -645,6 +646,7 @@ class AgentCoordinator:
         # Odds checker agents
         self.kalshi_agent = KalshiOddsAgent()
         self.polymarket_us_agent = PolymarketUSOddsAgent()
+        self.novig_agent = NovigOddsAgent()
         self.sharp_agent = SharpOddsAgent()
         self.ev_gap_agent = EVGapAgent()
 
@@ -811,7 +813,7 @@ class AgentCoordinator:
 
     def _all_agents(self) -> list[Agent]:
         return [
-            self.kalshi_agent, self.polymarket_us_agent,
+            self.kalshi_agent, self.polymarket_us_agent, self.novig_agent,
             self.sharp_agent, self.ev_gap_agent,
             self.injury_agent, self.standings_agent, self.playoff_agent,
             self.elo_agent, self.form_agent, self.poisson_agent,
@@ -920,7 +922,7 @@ class AgentCoordinator:
         # budget, so pull them out before sizing and re-attach after with
         # kelly zeroed.
         partial_blend_gaps = [
-            dataclasses.replace(g, kelly_fraction=0.0)
+            zero_live_kelly(g)
             for g in result.ev_gaps if not g.full_blend
         ]
         if partial_blend_gaps:
@@ -948,7 +950,7 @@ class AgentCoordinator:
             )
 
         shadow_venue_gaps = [
-            dataclasses.replace(g, kelly_fraction=0.0)
+            zero_live_kelly(g)
             for g in result.ev_gaps
             if not _venue_gap_live(g)
         ]
@@ -971,7 +973,7 @@ class AgentCoordinator:
         from evmax.sectors.soccer_tiers import league_is_live as _league_is_live
 
         shadow_league_gaps = [
-            dataclasses.replace(g, kelly_fraction=0.0)
+            zero_live_kelly(g)
             for g in result.ev_gaps
             if not _league_is_live(getattr(g, "league", None))
         ]
@@ -1070,6 +1072,19 @@ class AgentCoordinator:
                 sector,
                 list(sr.get("sharp_odds", [])) + list(sr.get("prop_anchor_odds", [])),
             )
+            # The models' own probability per game, for the model-information
+            # report (does the models' disagreement with Pinnacle predict
+            # results / line moves?). Archive-only; a failure never costs the
+            # scan.
+            try:
+                self._archiver.archive_model_forecasts(
+                    correlation_id,
+                    sector,
+                    sr.get("blended_predictions") or {},
+                    list(sr.get("sharp_odds", [])),
+                )
+            except Exception as exc:  # noqa: BLE001
+                self.log.warning("model_forecast_archive_failed", sector=sector, error=str(exc))
         self._archiver.close_session(
             correlation_id,
             int(result.cycle_duration_s * 1000),
@@ -1171,6 +1186,11 @@ class AgentCoordinator:
         fetch_polymarket = get_settings().polymarket_us_enabled
         if fetch_polymarket:
             fetch_tasks.append(self.polymarket_us_agent(req))
+        # Third venue: Novig, read from the watch-novig store (no network).
+        # Appended after Polymarket for the same index-stable unpacking.
+        fetch_novig = get_settings().novig_enabled
+        if fetch_novig:
+            fetch_tasks.append(self.novig_agent(req))
 
         prop_task = None
         if sector.lower() in self._PROP_SECTORS and self._props_enabled(sector):
@@ -1190,6 +1210,9 @@ class AgentCoordinator:
         playoff_resp = fetch_results[_idx]
         _idx += 1
         polymarket_resp = fetch_results[_idx] if fetch_polymarket else None
+        if fetch_polymarket:
+            _idx += 1
+        novig_resp = fetch_results[_idx] if fetch_novig else None
 
         markets: list[PredictionMarket] = (
             kalshi_resp.data if not isinstance(kalshi_resp, Exception) else []
@@ -1209,6 +1232,16 @@ class AgentCoordinator:
                 sector=sector,
                 count=len(polymarket_markets),
             )
+        novig_markets: list[PredictionMarket] = (
+            novig_resp.data
+            if novig_resp is not None and not isinstance(novig_resp, Exception)
+            else []
+        ) or []
+        if novig_markets:
+            markets = markets + novig_markets
+            self.log.info("novig_merged", sector=sector, count=len(novig_markets))
+        elif isinstance(novig_resp, Exception):
+            self.log.error("novig_failed", sector=sector, error=str(novig_resp))
         sharp_odds: list[SharpOdds] = (
             sharp_resp.data if not isinstance(sharp_resp, Exception) else []
         ) or []
@@ -1227,12 +1260,13 @@ class AgentCoordinator:
                 MODEL_ANCHOR_TOKEN, base_event_id, model_anchor_enabled, model_anchor_odds,
             )
             from evmax.clients.soft_anchor import (
-                SOFT_ANCHOR_TOKEN, soft_anchor_enabled, soft_anchor_odds,
+                SOFT_ANCHOR_TOKEN, fetch_espn_start_times, soft_anchor_enabled, soft_anchor_odds,
             )
             anchors: list[SharpOdds] = []
+            espn_events: list[dict] = []
             if soft_anchor_enabled(sector):
                 try:
-                    anchors = await soft_anchor_odds(sector, markets)
+                    anchors = await soft_anchor_odds(sector, markets, espn_events=espn_events)
                 except Exception as e:  # noqa: BLE001
                     self.log.warning("soft_anchor_failed", sector=sector, error=str(e))
                     anchors = []
@@ -1240,7 +1274,12 @@ class AgentCoordinator:
                     anchored_tokens[base_event_id(a.event_id)] = SOFT_ANCHOR_TOKEN
             if model_anchor_enabled(sector):
                 n_soft = len(anchored_tokens)
-                for a in await model_anchor_odds(self.ensemble_agent, sector, markets):
+                # Real ESPN start times for the stubs (reuses the soft anchor's
+                # scoreboard payload): the Kalshi noon-UTC ticker date is not a
+                # tip-off, and the close lookup + pre-start gate read it as one.
+                start_times = await fetch_espn_start_times(sector, markets, espn_events)
+                for a in await model_anchor_odds(self.ensemble_agent, sector, markets,
+                                                 start_times=start_times):
                     if base_event_id(a.event_id) not in anchored_tokens:
                         anchors.append(a)
                         anchored_tokens[base_event_id(a.event_id)] = MODEL_ANCHOR_TOKEN

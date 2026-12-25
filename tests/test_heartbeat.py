@@ -232,3 +232,59 @@ class TestPinnacleCheck:
 
         hb.run_heartbeat(check_pinnacle_reachability=False)
         assert called["n"] == 0  # no network probe unless explicitly asked
+
+
+class TestSeedStateBoundsAndWindows:
+    """2026-12-05: ufc_rating flagged 15d stale after a reseed that ran but found
+    no new card; wnba_efficiency flagged 55d stale in the off-season."""
+
+    DEC5 = datetime(2026, 12, 5, 20, 30, 0)
+
+    def _check(self, tmp_path, monkeypatch, files: dict, now: datetime):
+        import json as _json
+
+        monkeypatch.setattr(hb, "_MODELS_DIR", tmp_path)
+        for name, data in files.items():
+            (tmp_path / name).write_text(_json.dumps(data))
+        return hb.check_seed_states(now=now, today=now.date())
+
+    def test_ufc_without_reseed_stamp_uses_the_fight_date_bound(self, tmp_path, monkeypatch):
+        issues = self._check(tmp_path, monkeypatch,
+                             {"ufc_rating_state.json": {"last_updated": "2026-11-21"}}, self.DEC5)
+        assert issues == []
+
+    def test_ufc_fight_date_past_its_bound_warns(self, tmp_path, monkeypatch):
+        issues = self._check(tmp_path, monkeypatch,
+                             {"ufc_rating_state.json": {"seeded_at": "2026-12-01",
+                                                        "last_updated": "2026-10-25"}}, self.DEC5)
+        assert len(issues) == 1 and issues[0]["check"] == "state:ufc_rating"
+        assert issues[0]["detail"].endswith("[last_updated]")
+
+    def test_ufc_dead_reseed_warns_on_seeded_at(self, tmp_path, monkeypatch):
+        issues = self._check(tmp_path, monkeypatch,
+                             {"ufc_rating_state.json": {"seeded_at": "2026-11-23",
+                                                        "last_updated": "2026-11-21"}}, self.DEC5)
+        assert len(issues) == 1 and issues[0]["detail"].endswith("[seeded_at]")
+
+    def test_ufc_fresh_reseed_quiet_week_is_ok(self, tmp_path, monkeypatch):
+        issues = self._check(tmp_path, monkeypatch,
+                             {"ufc_rating_state.json": {"seeded_at": "2026-11-30",
+                                                        "last_updated": "2026-11-21"}}, self.DEC5)
+        assert issues == []
+
+    def test_wnba_state_is_not_checked_in_the_offseason(self, tmp_path, monkeypatch):
+        issues = self._check(tmp_path, monkeypatch,
+                             {"wnba_efficiency_state.json": {"fetched_at": "2026-10-12"}}, self.DEC5)
+        assert issues == []
+
+    def test_wnba_state_is_checked_in_season(self, tmp_path, monkeypatch):
+        july = datetime(2026, 7, 20, 12, 0, 0)
+        issues = self._check(tmp_path, monkeypatch,
+                             {"wnba_efficiency_state.json": {"fetched_at": "2026-07-01"}}, july)
+        assert [i["check"] for i in issues] == ["state:wnba_efficiency"]
+
+    def test_window_wraps_the_year(self):
+        from datetime import date
+
+        assert hb._in_window(("11-01", "02-15"), date(2027, 1, 10))
+        assert not hb._in_window(("05-01", "10-31"), date(2026, 12, 5))

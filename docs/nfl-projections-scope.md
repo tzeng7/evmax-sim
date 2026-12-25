@@ -361,9 +361,11 @@ The first version compared against last-8 TD counts. The reviewer showed that co
 | TD0 against the usage baseline | 0.99000 | baseline (anytime 1.0006, passing 0.979) |
 | TD1 weaker xTD-share prior | — | rejected (below noise) |
 | TD4 move an out player's xTD by xTD share (reviewer) | 0.98999 | kept, neutral |
-| TD2 blend 25% actual TD share | **0.98830** | kept (z −5.5, 6/6 seasons) |
+| TD2 blend 25% actual TD share | 0.98830 | kept (z −5.5, 6/6 seasons) |
+| TD5 shrink xTD share toward the player's usage share, not the position mean | **0.98544** | kept (z −7.7, 6/6 seasons) |
+| TD6 position-specific bucket TD rates (50 pseudo-touches), on top of TD5 | 0.98455 | rejected (dev z −3.0, 6/6; holdout 2025 +0.83/1000, 2026 +0.02) |
 
-**Holdout 2025:** anytime 0.9939, passing 0.9787. Calibration is within 1–3pp per bucket, except the sparse buckets above 50% (n=158 and 15).
+**Holdout 2025:** anytime 0.9939 (0.9870 after TD5), passing 0.9787. Calibration is within 1–3pp per bucket, except the sparse buckets above 50% (n=158 and 15).
 
 **Field position helps.** The reviewer ablated the buckets. With bucketing, holdout log loss improves by 3.4/1000 (z −2.5), and the bucketed model is better in 6 of 7 seasons.
 
@@ -375,6 +377,16 @@ The first version compared against last-8 TD counts. The reviewer showed that co
 | Model | 0.4485 | 0.1420 |
 
 The model is worse (game-clustered z +3.05). A 10% logit blend gains 0.0003. Touchdowns are a product, not an EV input.
+
+**Role bias and TD5 (2026-12-13).** Bucket calibration hid a stable role bias. Actual ÷ projected TDs over 2019–25: starting QB 1.45, WR1 1.15, RB1 1.09, TE1 1.13, backup RBs 0.70, backup QBs 0.52. Two causes:
+1. Each player's xTD share was shrunk toward his position's mean share. The mean mixes starters and backups, so it pulled starters down and backups up.
+2. Bucket TD rates are pooled across positions. Within a bucket, a QB carry scores 1.29× the pooled rate and an RB target 0.71×.
+
+TD5 fixes cause 1. The prior is now the player's own carry or target share × his position's xTD share per unit of usage share (`PlayerModelConfig.td_share_prior="usage"`). Anytime log loss: dev −2.80/1000 (z −7.7, 6/6 seasons), holdout 2025 −3.43 (z −3.8), 2026 Weeks 1–14 −3.63 (z −3.5). After TD5: RB2+ 0.79, WR1 1.06, TE1 1.05.
+
+TD6 (per-position rates, cause 2) helped on dev but not on 2025 or 2026; it stays off (`td_rate_prior_touches=None`). The starting-QB gap remains (1.44 after TD5): the projected xTD share runs 0.133 vs a realized 0.154, and QBs convert xTD into TDs at about 1.3×.
+
+Against Kalshi `KXNFLTD` 1+ for 2026 Weeks 1–13 (130 games, 2,553 player-games, mid price at T−60), TD5 barely moves the gap: 0.4504 → 0.4502 vs the market's 0.4345 (z +5.2). Kalshi lists mostly starters, where the QB gap matters and TD5 changes little.
 
 **Product.** The CLI TD column; the dashboard "Anytime TD" column and sort; the Discord TD table. The values are stored with an additive migration, then graded and tracked (Brier).
 

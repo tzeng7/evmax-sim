@@ -333,30 +333,113 @@ def opponent_adjust(
 # ---------------------------------------------------------------------------
 
 
-def shrink_team_stats(stats: dict, league: dict, k: float) -> dict:
-    """Empirical-Bayes shrinkage of team ORTG/DRTG/pace toward league means.
+def shrink_team_stats(
+    stats: dict,
+    league: dict,
+    k: float,
+    target: Optional[dict] = None,
+) -> dict:
+    """Empirical-Bayes shrinkage of team ORTG/DRTG/pace toward a target.
 
-    Same formula as the WNBA stack — shrunk = (gp·raw + k·avg) / (gp + k) —
+    Same formula as the WNBA stack — shrunk = (gp·raw + k·target) / (gp + k) —
     but `k` is a required argument because college needs HEAVIER early-season
     shrinkage (roster turnover is near-total year over year and November
-    schedules are cupcake-loaded). Returns a new dict; keys not in `league`
-    pass through unchanged.
+    schedules are cupcake-loaded). The target defaults to the league means;
+    `target` (absolute ortg/drtg/pace, see `prior_shrink_target`) replaces
+    them per team. tov_pct always shrinks toward the league mean. Returns a
+    new dict; keys not in `league` pass through unchanged.
     """
     gp = stats.get("gp", 0)
     if gp <= 0:
         return dict(stats)
     weight = gp / (gp + k)
     prior = 1.0 - weight
+    tgt = {
+        "ortg": league["league_avg_ortg"],
+        "drtg": league["league_avg_drtg"],
+        "pace": league["league_avg_pace"],
+    }
+    if target:
+        tgt.update({key: target[key] for key in tgt if key in target})
 
     def _shrunk(val: float, prior_val: float) -> float:
         return weight * val + prior * prior_val
 
     out = dict(stats)
-    out["ortg"] = _shrunk(stats.get("ortg", league["league_avg_ortg"]), league["league_avg_ortg"])
-    out["drtg"] = _shrunk(stats.get("drtg", league["league_avg_drtg"]), league["league_avg_drtg"])
-    out["pace"] = _shrunk(stats.get("pace", league["league_avg_pace"]), league["league_avg_pace"])
+    for key in ("ortg", "drtg", "pace"):
+        out[key] = _shrunk(stats.get(key, tgt[key]), tgt[key])
     if "tov_pct" in stats and "league_avg_tov_pct" in league:
         out["tov_pct"] = _shrunk(stats["tov_pct"], league["league_avg_tov_pct"])
+    return out
+
+
+# ---------------------------------------------------------------------------
+# Prior-season shrinkage target (2026-12-08, docs/college-shrinkage-resweep.md)
+# ---------------------------------------------------------------------------
+#
+# Shrinking toward the LEAGUE AVERAGE erased most of the true gap between
+# teams with 4-8 games (realized margins ran 1.6x the shrunk projection on
+# NCAAW). Shrinking toward each team's REGRESSED prior-season rating beat it
+# in both leagues on the 2025-26 holdout and the 2026-27 season to date
+# (scripts/backtest_college_shrinkage.py). The seed attaches each team's
+# end-of-prior-season adjusted ratings RELATIVE to that season's league
+# average as `prior_rel`; the agents turn it into an absolute target here.
+
+
+def state_has_prior(state: dict) -> bool:
+    """True when the state carries a prior block from the season before its own.
+
+    The agents switch to the prior-target constants only then, so a state
+    seeded before the prior block existed keeps the validated legacy constants.
+    """
+    prior, source = state.get("prior_season"), state.get("source_season")
+    if prior is None or source is None:
+        return False
+    try:
+        return int(prior) == int(source) - 1
+    except (TypeError, ValueError):
+        return False
+
+
+def prior_shrink_target(stats: dict, league: dict, rho: float) -> Optional[dict]:
+    """Absolute shrinkage target from a team's `prior_rel`, regressed by `rho`.
+
+    target = league_avg · (1 + rho · (prior_rel − 1)) for ortg / drtg / pace.
+    Returns None when the team has no prior rating (new to D1, or no prior
+    block); the caller then shrinks toward the league average.
+    """
+    rel = stats.get("prior_rel")
+    if not rel:
+        return None
+    base = {
+        "ortg": league["league_avg_ortg"],
+        "drtg": league["league_avg_drtg"],
+        "pace": league["league_avg_pace"],
+    }
+    try:
+        return {key: base[key] * (1.0 + rho * (float(rel[key]) - 1.0)) for key in base}
+    except (KeyError, TypeError, ValueError):
+        return None
+
+
+def prior_relative_ratings(state: dict) -> dict[str, dict]:
+    """ESPN team id -> {ortg, drtg, pace} relative to the state's league means.
+
+    Applied by the seed to the PRIOR season's built state.
+    """
+    lo = state["league_avg_ortg"]
+    ld = state["league_avg_drtg"]
+    lp = state["league_avg_pace"]
+    out: dict[str, dict] = {}
+    for t in state.get("teams", {}).values():
+        tid = t.get("team_id")
+        if tid is None or not lo or not ld or not lp:
+            continue
+        out[str(tid)] = {
+            "ortg": round(t["ortg"] / lo, 5),
+            "drtg": round(t["drtg"] / ld, 5),
+            "pace": round(t["pace"] / lp, 5),
+        }
     return out
 
 
@@ -409,15 +492,19 @@ def project_matchup(
     hca_eff: float,
     score_stdev: float,
     shrink_k: float,
+    target_home: Optional[dict] = None,
+    target_away: Optional[dict] = None,
 ) -> dict:
     """Project margin + win prob for home vs away from (shrunk) adjusted stats.
 
     stats dicts carry ortg/drtg/pace/gp (ortg = adj_o etc. mapped by the
-    agent). Returns {"prob_home", "margin", "pace", "stats_home", "stats_away"}
-    with the SHRUNK stats echoed back for notes/possession-sim reuse.
+    agent). `target_home` / `target_away` are per-team shrinkage targets
+    (None = league average). Returns {"prob_home", "margin", "pace",
+    "stats_home", "stats_away"} with the SHRUNK stats echoed back for
+    notes/possession-sim reuse.
     """
-    sh = shrink_team_stats(stats_home, league, k=shrink_k)
-    sa = shrink_team_stats(stats_away, league, k=shrink_k)
+    sh = shrink_team_stats(stats_home, league, k=shrink_k, target=target_home)
+    sa = shrink_team_stats(stats_away, league, k=shrink_k, target=target_away)
 
     league_ortg = league["league_avg_ortg"]
     league_drtg = league["league_avg_drtg"]

@@ -8251,3 +8251,30 @@ event_id,comp_id,event_name,date,weight_class,fighter_a_id,fighter_a,fighter_b_i
 600061665,401934355,UFC Fight Night: Procházka vs. Stirling,2026-11-21,Lightweight,3897242,Nikolas Motta,5157806,Dom Mar Fan,b,True,3,5:00,decision,
 600061665,401934356,UFC Fight Night: Procházka vs. Stirling,2026-11-21,Light Heavyweight,5213352,Diyar Nurgozhay,5220971,Alik Lorenz,a,True,2,0:24,ko_tko,Kick
 600061665,401935762,UFC Fight Night: Procházka vs. Stirling,2026-11-21,Lightweight,4712356,Shoaib Yousaf,5080723,John Mitchell,b,True,1,3:50,ko_tko,Knee
+600062700,401933596,UFC Fight Night: Adesanya vs Kopylov,2026-12-05,Welterweight,4738092,Ian Machado Garry,4275020,Yaroslav Amosov,a,True,4,3:48,ko_tko,Punches
+600062700,401933598,UFC Fight Night: Adesanya vs Kopylov,2026-12-05,Welterweight,4867651,Levan Chokheli,5212748,Islam Dulatov,a,True,3,5:00,decision,
+600062700,401933599,UFC Fight Night: Adesanya vs Kopylov,2026-12-05,Lightweight,4914573,Mairon Santos,5210077,Akbar Abdullaev,a,True,2,0:44,ko_tko,Kick
+600062700,401933600,UFC Fight Night: Adesanya vs Kopylov,2026-12-05,Light Heavyweight,5360467,Magomed Tuchalov,3994033,Ion Cutelaba,a,True,3,5:00,decision,
+600062700,401933601,UFC Fight Night: Adesanya vs Kopylov,2026-12-05,Flyweight,3895544,Bruno Silva,3896934,Jafel Filho,b,True,1,3:23,submission,Triangle Choke
+600062700,401933602,UFC Fight Night: Adesanya vs Kopylov,2026-12-05,Light Heavyweight,5206516,Uran Satybaldiev,5292007,Ivan Gnizditskiy,a,True,2,4:03,ko_tko,Punches
+600062700,401933603,UFC Fight Night: Adesanya vs Kopylov,2026-12-05,Middleweight,5138111,Marco Tulio,4275043,JunYong Park,b,True,3,5:00,decision,
+600062700,401933604,UFC Fight Night: Adesanya vs Kopylov,2026-12-05,Bantamweight,5445620,Pavel Andrusca,5345640,Mehemmedeli Osmanli,a,True,3,5:00,decision,
+600062700,401933605,UFC Fight Night: Adesanya vs Kopylov,2026-12-05,Middleweight,5364355,Modestino Rodrigues,5013686,Matthieu Letho Duclos,b,True,3,5:00,decision,
+600062700,401933606,UFC Fight Night: Adesanya vs Kopylov,2026-12-05,Bantamweight,4905308,Abdul Hussein,5236383,Hecher Sosa,a,True,3,5:00,decision,
+600062700,401936244,UFC Fight Night: Adesanya vs Kopylov,2026-12-05,Featherweight,5146696,Luke Riley,5109762,Gabriel Santos,a,True,3,5:00,decision,
+600062700,401936473,UFC Fight Night: Adesanya vs Kopylov,2026-12-05,Lightweight,4689965,Mateusz Rębecki,5110006,Elves Brener,b,True,2,4:01,ko_tko,Punches
+600062700,401937586,UFC Fight Night: Adesanya vs Kopylov,2026-12-05,Middleweight,5212599,Anvarbek Daniyalbekov,4341572,Robert Bryczek,a,True,3,5:00,decision,
+600062700,401938020,UFC Fight Night: Adesanya vs Kopylov,2026-12-05,Middleweight,4285679,Israel Adesanya,4300149,Roman Kopylov,b,True,5,5:00,decision,
+600061401,401936140,UFC 335: Oliveira vs. Lopes,2026-12-12,Flyweight,5310567,Roque Conceição,5399264,Nilson Rojas,a,True,3,5:00,decision,
+600061401,401936998,UFC 335: Oliveira vs. Lopes,2026-12-12,W Bantamweight,4916251,Jacqueline Cavalcanti,4916259,Michelle Montague,b,True,2,2:20,submission,Kimura
+600061401,401938970,UFC 335: Oliveira vs. Lopes,2026-12-12,Featherweight,5212854,Malcolm Wellmaker,5145575,John Yannis,b,True,3,5:00,decision,
+600061401,401938971,UFC 335: Oliveira vs. Lopes,2026-12-12,W Strawweight,3115931,Angela Hill,5157674,Shanelle Dyer,a,True,3,5:00,decision,
+600061401,401913649,UFC 335: Oliveira vs. Lopes,2026-12-13,Lightweight,2504169,Charles Oliveira,4881999,Diego Lopes,b,True,1,0:58,ko_tko,Punch
+600061401,401913651,UFC 335: Oliveira vs. Lopes,2026-12-13,Flyweight,3027545,Brandon Moreno,4375156,Charles Johnson,a,True,3,5:00,decision,
+600061401,401928327,UFC 335: Oliveira vs. Lopes,2026-12-13,Heavyweight,4705658,Alex Pereira,4217395,Sergei Pavlovich,a,True,2,2:28,ko_tko,Punches
+600061401,401930356,UFC 335: Oliveira vs. Lopes,2026-12-13,Catch Weight,5307124,Quentin Pasley,5122234,Junior Tafa,b,True,1,3:54,ko_tko,Punch
+600061401,401936138,UFC 335: Oliveira vs. Lopes,2026-12-13,Bantamweight,4237015,Kyler Phillips,4917037,Ethyn Ewing,b,True,3,5:00,decision,
+600061401,401937587,UFC 335: Oliveira vs. Lopes,2026-12-13,Lightweight,4354421,Chase Hooper,3163772,Chris Padilla,none,True,2,1:28,,
+600061401,401937588,UFC 335: Oliveira vs. Lopes,2026-12-13,Bantamweight,3961293,Chris Gutierrez,5001014,Cody Haddon,b,True,2,1:36,submission,Rear Naked Choke
+600061401,401938150,UFC 335: Oliveira vs. Lopes,2026-12-13,Light Heavyweight,5292022,Damian Pinas,5282842,Chris Ewert,a,True,1,2:31,ko_tko,Punch
+600061401,401938585,UFC 335: Oliveira vs. Lopes,2026-12-13,Catch Weight,2502364,King Green,3894823,Jared Gordon,b,True,3,5:00,decision,

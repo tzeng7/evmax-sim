@@ -29,6 +29,10 @@ The observer (`evmax/agents/cleanup/value_audit.py`) reports per sector: Brier o
 **entry-sharp** and vs **Pinnacle close** (each with paired z / 95% CI), realized **CLV**,
 **calibration** bias (and whether it's consistent across buckets), a per-market-type split, and a
 verdict ∈ {adds_value, neutral, model_subtracts ⚑, calibration_bias ⚑, insufficient}.
+Since 2026-12-09 it scores clean **live and shadow** rows (blend vs sharp is mode-agnostic;
+`--live-only` restores the old population), only rows that are live-eligible and priced by at
+least one model (spreads/totals are sharp-derived, blend == sharp), with the z clustered by
+game and the 30-sample floor counted in games.
 
 Read the verdicts. Only ⚑ sectors are candidates. Note context traps:
 - **Beating the close is rare** — a near-zero close-Brier edge is healthy, not a defect.

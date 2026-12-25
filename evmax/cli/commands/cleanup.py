@@ -329,6 +329,24 @@ def resolve(
         + f"  [dim]({_resolve_s:.1f}s)[/dim]"
     )
 
+    # Second look at older open rows (cancelled games, late name fixes). Runs
+    # before the CLV backfill so newly graded rows get their CLV in this run.
+    try:
+        from evmax.agents.cleanup.resolver import resolve_backlog
+
+        backlog = asyncio.run(resolve_backlog(espn_cache=espn_cache))
+        if any(backlog.values()):
+            console.print(
+                f"  [green]Backlog:[/green] {backlog['resolved']} resolved  "
+                f"{backlog['voided']} voided  {backlog['open']} still open"
+            )
+        for market_id in backlog["via_kalshi"]:
+            console.print(
+                f"    [yellow]ESPN name mismatch, graded by Kalshi settlement:[/yellow] {market_id}"
+            )
+    except Exception as _bl_err:
+        console.print(f"  [yellow]Warning: backlog resolve failed:[/yellow] {_bl_err}")
+
     try:
         from evmax.agents.cleanup.resolver import backfill_clv
         _t0 = time.perf_counter()
@@ -553,7 +571,7 @@ def watch_closes(
     import asyncio
     import time
     from evmax.agents.cleanup.db import get_connection
-    from evmax.archiver import DataArchiver
+    from evmax.archiver import DataArchiver, upcoming_sharp_events
     from evmax.archiver import _get_connection as get_archive_conn
     from evmax.clients.esports_pinnacle import PinnacleGuestClient
     from evmax.clients.kalshi import KalshiClient
@@ -629,14 +647,7 @@ def watch_closes(
     async def _sweep() -> tuple[int, int, int]:
         # 1. From archive.db: events tipping off in [now, now + lookahead]
         with get_archive_conn() as ac:
-            upcoming = ac.execute(
-                """SELECT DISTINCT event_id, sector, event_date
-                   FROM archived_sharp_odds
-                   WHERE event_date IS NOT NULL
-                     AND datetime(event_date) >= datetime('now')
-                     AND datetime(event_date) <= datetime('now', ?)""",
-                (f"+{lookahead} minutes",),
-            ).fetchall()
+            upcoming = upcoming_sharp_events(ac, lookahead)
 
         if not upcoming:
             return (0, 0, 0)
@@ -897,6 +908,69 @@ def capture_types_for_sector(
     if type_set and sector in moneyline_sectors:
         return type_set | {"moneyline"}
     return type_set
+
+
+@app.command("watch-novig")
+def watch_novig(
+    sectors: str = typer.Option(
+        "all", "--sectors", "-s",
+        help="Comma-separated sectors, or 'all' (nfl, nba, ncaab, ncaaw, ncaaf, nhl, "
+             "baseball, wnba — the two-way team sports Novig is wired for).",
+    ),
+    budget: int = typer.Option(
+        300, "--budget", "-b",
+        help="Most order books to fetch per sweep. Novig's public book route allows "
+             "~2 requests/second, so 300 books take about 2.5 minutes.",
+    ),
+    interval: int = typer.Option(
+        300, "--interval", "-i",
+        help="Seconds to sleep between sweeps (default 5 min).",
+    ),
+    once: bool = typer.Option(False, "--once", help="Run one sweep and exit."),
+    no_archive: bool = typer.Option(
+        False, "--no-archive", help="Update the scan's price store only; write nothing to archive.db.",
+    ),
+) -> None:
+    """Capture Novig prices for the scan, the archive and Novig CLV.
+
+    Novig's order books are public (no account) but limited to ~2 requests per
+    second, so this runs in the background instead of inside a scan. Each sweep
+    selects moneylines and the spread/total rungs Pinnacle also posts, refreshes
+    each one on a schedule that tightens toward the start (5 min inside 2 h, 15 min
+    inside 24 h, hourly beyond), keeps following every logged pick until its
+    game starts even when the main line moves off it, writes the prices to the store the scan reads
+    (data/novig/), and archives every snapshot to archive.db under its
+    ``novig:...`` id. The near-start refreshes are the Novig close for CLV.
+
+    Read-only toward Novig: no account, no orders.
+    """
+    import asyncio
+    import time
+
+    from evmax.agents.cleanup.novig_watch import default_sectors, run_sweep
+
+    chosen = default_sectors() if sectors.strip().lower() == "all" else [
+        s.strip().lower() for s in sectors.split(",") if s.strip()
+    ]
+    while True:
+        t0 = time.monotonic()
+        try:
+            stats = asyncio.run(run_sweep(chosen, budget=budget, archive=not no_archive))
+            per = "  ".join(
+                f"{sec} {v.get('priced', 0)}/{v['due']}/{v['selected']}"
+                + (f"+{v['tracked']} tracked" if v.get("tracked") else "")
+                for sec, v in stats.sectors.items() if v.get("selected") or v.get("tracked")
+            )
+            console.print(
+                f"[dim]{datetime.now():%H:%M:%S}[/dim] novig sweep: {stats.books} books, "
+                f"{stats.priced} priced, {stats.archived} archived "
+                f"({time.monotonic() - t0:.0f}s)  [dim]priced/due/selected: {per or 'none'}[/dim]"
+            )
+        except Exception as e:  # noqa: BLE001 — the loop must survive one bad sweep
+            console.print(f"[yellow]novig sweep failed: {e}[/yellow]")
+        if once:
+            return
+        time.sleep(max(0.0, interval - (time.monotonic() - t0)))
 
 
 def resolve_watch_sectors(sectors: str) -> list[str]:
@@ -1807,6 +1881,137 @@ def prune_stale(
         console.print("\n[dim]prune-stale stopped.[/dim]")
 
 
+def _fmt_ci(ci) -> str:
+    return f"[{ci[0]:+.0f}, {ci[1]:+.0f}]" if ci else "—"
+
+
+def _fmt_num(v, fmt: str = "{:+.2f}") -> str:
+    return "—" if v is None else fmt.format(v)
+
+
+def render_eval(result: dict) -> None:
+    """Print a run_eval result: spec, summary per group, funnel per group.
+
+    Formatting only. Every number is read from ``result`` unchanged, so the
+    table and ``--json`` always describe the same rows.
+    """
+    spec = {k: v for k, v in result["spec"].items() if v not in (None, (), [])}
+    db = result["db"]
+    console.print(f"[bold]evmax cleanup eval[/bold]  spec={spec}")
+    console.print(
+        f"[dim]db: {db['predictions']} predictions, {db['resolved']} resolved, "
+        f"last resolved {db['last_resolved_at']}[/dim]"
+    )
+    console.print(
+        "[dim]ROI = $1 flat per row on its own side at entry (fill else scan ask); "
+        "net = minus the venue taker fee. CI95 = game-clustered bootstrap. "
+        "CLV gate counts GAMES.[/dim]"
+    )
+
+    groups = result["groups"]
+    group_cols = list(result["spec"].get("group_by") or [])
+
+    def label(g: dict) -> list[str]:
+        return [str(g["group"].get(c) or "—") for c in group_cols] or ["ALL"]
+
+    # Two tables of ~10 columns each: one 17-column table collapses into "…"
+    # cells in a normal-width terminal.
+    def table(title: str, cols: tuple[str, ...]) -> Table:
+        t = Table(title=title, box=box.SIMPLE, padding=(0, 0), pad_edge=False)
+        for c in group_cols or ["group"]:
+            t.add_column(c, no_wrap=True)
+        for c in cols:
+            t.add_column(c, justify="right", no_wrap=True)
+        return t
+
+    roi_t = table("Resolved rows: ROI and Brier",
+                  ("Rows", "Games", "Win%", "Entry", "ROI gross", "ROI net",
+                   "Net CI95", "ΔBrier/1k"))
+    clv_t = table("CLV vs the gate, and placed bets",
+                  ("CLV g", "CLV net pp", "%pos", "Gate(net)",
+                   "Placed", "Staked", "P&L", "Placed ROI"))
+    for g in groups:
+        p, c, q = g["roi_population"], g["clv_population"], g["realized"]
+        cn = c.get("net_of_fees") or {}
+        win = p.get("win_rate")
+        roi_t.add_row(
+            *label(g),
+            str(p["n_rows"]), str(p["n_games"]),
+            _fmt_num(None if win is None else 100 * win, "{:.1f}"),
+            _fmt_num(p.get("mean_entry_price"), "{:.3f}"),
+            _fmt_num(p.get("roi_gross_pct"), "{:+.1f}%"),
+            _fmt_num(p.get("roi_net_pct"), "{:+.1f}%"),
+            _fmt_ci(p.get("roi_net_ci95_pct")),
+            _fmt_num(p.get("brier_delta_per_1000"), "{:+.2f}"),
+        )
+        clv_t.add_row(
+            *label(g),
+            str(c.get("n_games") or 0),
+            _fmt_num(cn.get("mean_pp"), "{:+.2f}"),
+            _fmt_num(None if cn.get("frac_positive") is None else 100 * cn["frac_positive"], "{:.0f}%"),
+            "[green]pass[/green]" if c.get("clears_net") else "fail",
+            str(q["n_bets"]),
+            _fmt_num(q.get("staked_usd"), "${:,.2f}"),
+            _fmt_num(q.get("pnl_est_usd"), "${:+,.2f}"),
+            _fmt_num(q.get("roi_est_on_stake_pct"), "{:+.1f}%"),
+        )
+    console.print(roi_t)
+    console.print(clv_t)
+
+    # One line per group: a wide stage-per-column table wraps the stage names.
+    console.print("[bold]Funnel[/bold] (rows left after each stage)")
+    for g in groups:
+        chain = " → ".join(f"{s['stage']} {s['n_rows']}" for s in g["funnel"])
+        console.print(f"  {' / '.join(label(g))}: {chain}", soft_wrap=True)
+
+    for g in groups:
+        if g.get("roi_empty_reason"):
+            console.print(f"[yellow]{' / '.join(label(g))}: {g['roi_empty_reason']}[/yellow]")
+
+
+@app.command("eval")
+def eval_cmd(
+    sector: Optional[str] = typer.Option(None, "--sector", "-s", help="Sector key (nba, nfl, ...)."),
+    market: Optional[str] = typer.Option(None, "--market", "-m", help="Market type (moneyline/spread/total/...)."),
+    venue: Optional[str] = typer.Option(None, "--venue", help="kalshi | polymarket_us | novig."),
+    mode: Optional[str] = typer.Option(None, "--mode", help="live | shadow (default: both)."),
+    league: Optional[str] = typer.Option(None, "--league", "-l", help="Soccer league key."),
+    side: Optional[str] = typer.Option(None, "--side", help="lay | take (spread line sign)."),
+    sources_token: Optional[str] = typer.Option(None, "--sources-token", help="Only rows whose model_sources contain this token."),
+    since: Optional[str] = typer.Option(None, "--since", help="event_date >= YYYY-MM-DD (inclusive)."),
+    until: Optional[str] = typer.Option(None, "--until", help="event_date <= YYYY-MM-DD (inclusive)."),
+    population: str = typer.Option("gate", "--population", help="gate (clean + live-eligible) | clean | raw."),
+    max_staleness_h: float = typer.Option(3.0, "--max-staleness-h", help="Close-snapshot staleness cap for the CLV population (hours)."),
+    group_by: str = typer.Option("", "--group-by", "-g", help="Comma list of sector,market_type,venue."),
+    as_json: bool = typer.Option(False, "--json", help="Print the raw result (byte-identical to GET /api/eval)."),
+) -> None:
+    """Canonical ROI / CLV / Brier evaluation (read-only).
+
+    The single source for performance claims: prints the spec, the row funnel,
+    ROI gross and net of fees with game-clustered CIs, CLV vs the promotion
+    gate, and placed-bet P&L. Same evaluation as the dashboard Eval tab.
+    """
+    from evmax.agents.cleanup import evaluation as ev
+
+    try:
+        spec = ev.EvalSpec(
+            sector=sector, market_type=market, venue=venue, mode=mode,
+            league=league, side=side, sources_token=sources_token,
+            since=since, until=until, population=population,
+            max_staleness_h=max_staleness_h,
+            group_by=tuple(g.strip() for g in group_by.split(",") if g.strip()),
+        )
+    except ValueError as exc:
+        console.print(f"[red]Invalid spec: {exc}[/red]")
+        raise typer.Exit(code=2)
+
+    result = ev.run_eval(spec)
+    if as_json:
+        typer.echo(ev.to_json(result))
+        return
+    render_eval(result)
+
+
 @app.command("metrics")
 def metrics(
     weeks: int = typer.Option(1, "--weeks", "-w", help="Look-back window in weeks."),
@@ -2154,6 +2359,11 @@ def value_audit(
     weeks: int = typer.Option(12, "--weeks", "-w", help="Look-back window in weeks."),
     sector: Optional[str] = typer.Option(None, "--sector", help="Restrict to one sector."),
     as_json: bool = typer.Option(False, "--json", help="Emit raw JSON (for agents/scripts)."),
+    live_only: bool = typer.Option(
+        False, "--live-only",
+        help="Score live rows only (the pre-2026-12-09 population). Default scores "
+             "clean live AND shadow rows: blend-vs-sharp Brier is mode-agnostic.",
+    ),
 ) -> None:
     """Per-sector model-blend VALUE audit: Brier vs entry-sharp AND vs close, with
     significance (paired z / 95% CI), CLV, calibration bias, and an actionability verdict.
@@ -2161,10 +2371,13 @@ def value_audit(
     Unlike `metrics`, this distinguishes a real model gap from noise: a sector is only
     flagged `actionable` when the blend is significantly worse than the sharp line, or has
     a systematic calibration bias — both fixable in the MODELS, never by gating plays.
+
+    Scores clean, live-eligible, model-priced rows of both modes; z is clustered by game
+    and the 30-sample floor counts games (see value_audit.py).
     """
     from evmax.agents.cleanup.value_audit import compute_value_audit
 
-    audit = compute_value_audit(weeks=weeks)
+    audit = compute_value_audit(weeks=weeks, include_shadow=not live_only)
     if sector:
         audit = [a for a in audit if a["sector"] == sector.lower()]
 
@@ -2174,12 +2387,21 @@ def value_audit(
         return
 
     if not audit:
-        console.print(f"[yellow]No resolved live predictions in the last {weeks} week(s).[/yellow]")
+        scope = "live" if live_only else "live or shadow"
+        console.print(
+            f"[yellow]No resolved {scope} model-priced predictions in the last "
+            f"{weeks} week(s).[/yellow]"
+        )
         return
 
-    table = Table(title=f"Model-Blend Value Audit — last {weeks}w", box=box.SIMPLE)
+    table = Table(
+        title=f"Model-Blend Value Audit — last {weeks}w"
+              + (" (live only)" if live_only else " (live + shadow)"),
+        box=box.SIMPLE,
+    )
     table.add_column("Sector", style="bold")
-    table.add_column("N", justify="right")
+    table.add_column("Games\n(rows)", justify="right")
+    table.add_column("Live/\nShadow", justify="right")
     table.add_column("Brier\nModel", justify="right")
     table.add_column("Brier\nSharp", justify="right")
     table.add_column("Brier\nClose", justify="right")
@@ -2213,7 +2435,8 @@ def value_audit(
         }.get(v["tag"], "white")
         verdict_str = f"[{vcol}]{v['tag']}[/{vcol}]" + (" ⚑" if v["actionable"] else "")
         table.add_row(
-            a["sector"], str(a["n"]),
+            a["sector"], f"{a.get('n_games', a['n'])}\n({a['n']})",
+            f"{a.get('n_live', 0)}/{a.get('n_shadow', 0)}",
             _bn(a["brier_model"]), _bn(a["brier_sharp"]), _bn(a["brier_close"]),
             _z(a["edge_vs_sharp"]), _z(a["edge_vs_close"]),
             clv_str,
@@ -2230,6 +2453,19 @@ def value_audit(
             "[dim]Excluded superseded-code rows (contamination.py, incl. the pre-#315 "
             "0.40 sharp-weight blends): "
             + ", ".join(f"{s} {n}" for s, n in sorted(excl.items()))
+            + "[/dim]"
+        )
+    unpriced = {
+        a["sector"]: (a.get("n_excluded_not_live_eligible", 0),
+                      a.get("n_excluded_not_model_priced", 0))
+        for a in audit
+    }
+    unpriced = {s: v for s, v in unpriced.items() if any(v)}
+    if unpriced:
+        console.print(
+            "[dim]Not scored (not live-eligible / no model priced it — spreads, totals, "
+            "sharp-only): "
+            + ", ".join(f"{s} {a}/{b}" for s, (a, b) in sorted(unpriced.items()))
             + "[/dim]"
         )
 

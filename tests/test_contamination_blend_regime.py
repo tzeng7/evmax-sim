@@ -53,7 +53,7 @@ def test_sharp_derived_market_types_never_flagged(mt):
     assert not blend_weight_regime_contaminated("nfl", mt, _BEFORE_315)
 
 
-@pytest.mark.parametrize("sector", ["nba", "tennis", "baseball", "ufc", "lol", "cs2"])
+@pytest.mark.parametrize("sector", ["tennis", "baseball", "ufc", "lol", "cs2"])
 def test_sectors_with_their_own_weight_entry_not_flagged(sector):
     assert not blend_weight_regime_contaminated(sector, "moneyline", _BEFORE_315)
 

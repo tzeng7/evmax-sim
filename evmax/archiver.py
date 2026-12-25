@@ -23,6 +23,7 @@ runs.
 
 from __future__ import annotations
 
+import json
 import sqlite3
 from datetime import datetime, timezone
 from pathlib import Path
@@ -93,6 +94,10 @@ CREATE TABLE IF NOT EXISTS archived_sharp_odds (
     derived              INTEGER,
     anchor_line          REAL,
     anchor_prob_over     REAL,
+    -- The book's maximum stake on the market, in dollars (2026-12-09,
+    -- SharpOdds.max_stake). NULL = the feed gave none, or the row predates
+    -- the column.
+    max_stake            REAL,
     UNIQUE(session_id, event_id, book)
 );
 
@@ -162,6 +167,40 @@ CREATE TABLE IF NOT EXISTS archived_orderbook_depth (
 
 CREATE INDEX IF NOT EXISTS idx_orderbook_depth_ticker
     ON archived_orderbook_depth(ticker);
+
+-- The models' own probability for every game-level (moneyline-style) event
+-- the scan blended, next to the sharp line the blend used (2026-12-11).
+-- One row per (scan session, event). All probabilities are on the sharp
+-- record's orientation (outcome_a / outcome_b / draw). model_prob_* is the
+-- model side BEFORE sharp blending (BlendedPrediction.model_prob_*), NULL when
+-- no model fired; per_model is a JSON map {model: [prob_a, confidence]} of
+-- every model that predicted, gated ones included. Read by
+-- evmax/agents/cleanup/model_information.py.
+CREATE TABLE IF NOT EXISTS archived_model_forecasts (
+    id                     INTEGER PRIMARY KEY AUTOINCREMENT,
+    session_id             TEXT    NOT NULL,
+    fetched_at             TEXT    NOT NULL,
+    sector                 TEXT    NOT NULL,
+    event_id               TEXT    NOT NULL,
+    event_date             TEXT,
+    book                   TEXT,
+    outcome_a_label        TEXT,
+    outcome_b_label        TEXT,
+    sharp_prob_a           REAL,
+    sharp_prob_b           REAL,
+    sharp_prob_draw        REAL,
+    model_prob_a           REAL,
+    model_prob_b           REAL,
+    model_prob_draw        REAL,
+    blended_prob_a         REAL,
+    effective_sharp_weight REAL,
+    model_sources          TEXT,
+    per_model              TEXT,
+    UNIQUE(session_id, event_id)
+);
+
+CREATE INDEX IF NOT EXISTS idx_model_forecasts_sector_event
+    ON archived_model_forecasts(sector, event_id);
 """
 
 
@@ -188,6 +227,8 @@ _MIGRATIONS = [
     "ALTER TABLE archived_sharp_odds ADD COLUMN derived INTEGER",
     "ALTER TABLE archived_sharp_odds ADD COLUMN anchor_line REAL",
     "ALTER TABLE archived_sharp_odds ADD COLUMN anchor_prob_over REAL",
+    # Book max-stake limit added 2026-12-09 (SharpOdds.max_stake).
+    "ALTER TABLE archived_sharp_odds ADD COLUMN max_stake REAL",
 ]
 
 # Suffix appended to the book label of a derived record (SharpOdds.derived).
@@ -221,6 +262,55 @@ def _get_connection() -> sqlite3.Connection:
         except Exception:
             pass
     return conn
+
+
+def distinct_sectors(conn: sqlite3.Connection, table: str) -> list[str]:
+    """Every sector stored in ``table``, read with a loose index scan.
+
+    ``table`` (a trusted name, never user input) must have an index that starts
+    with ``sector``: each step is then one index seek, not a table scan. Use the
+    result in ``sector IN (...)`` to make a (sector, event_date) index usable
+    for a date-bounded query over all sectors. Read from the table, not from
+    categories.yaml: the archive holds sectors the catalog does not list.
+    """
+    rows = conn.execute(
+        f"""WITH RECURSIVE s(sector) AS (
+                SELECT MIN(sector) FROM {table}
+                UNION ALL
+                SELECT (SELECT MIN(sector) FROM {table} WHERE sector > s.sector)
+                FROM s WHERE s.sector IS NOT NULL
+            )
+            SELECT sector FROM s WHERE sector IS NOT NULL"""
+    )
+    return [r[0] for r in rows]
+
+
+def upcoming_sharp_events(
+    conn: sqlite3.Connection, lookahead_minutes: int, now: str = "now"
+) -> list[sqlite3.Row]:
+    """Distinct (event_id, sector, event_date) starting in [now, now + lookahead].
+
+    The datetime() predicates are the exact filter, but they cannot use an
+    index. The sector list and the raw date-string bounds only narrow the read
+    to idx_sharp_sector_date. The bounds are one day wider on each side because
+    a stored string can carry a UTC offset, which puts its local date up to a
+    day away from its UTC date.
+    """
+    sectors = distinct_sectors(conn, "archived_sharp_odds")
+    if not sectors:
+        return []
+    ahead = f"+{lookahead_minutes} minutes"
+    return conn.execute(
+        f"""SELECT DISTINCT event_id, sector, event_date
+            FROM archived_sharp_odds
+            WHERE sector IN ({",".join("?" * len(sectors))})
+              AND event_date >= date(?, '-1 day')
+              AND event_date < date(?, ?, '+2 days')
+              AND event_date IS NOT NULL
+              AND datetime(event_date) >= datetime(?)
+              AND datetime(event_date) <= datetime(?, ?)""",
+        (*sectors, now, now, ahead, now, now, ahead),
+    ).fetchall()
 
 
 def _fmt(dt: object) -> str | None:
@@ -274,6 +364,7 @@ class DataArchiver:
                 int(o.derived),
                 o.anchor_line,
                 o.anchor_prob_over,
+                o.max_stake,
             )
             for o in odds
         ]
@@ -286,8 +377,8 @@ class DataArchiver:
                 " margin, spread_line, event_date, "
                 " true_prob_over, true_prob_under, total_line, "
                 " prop_player_name, prop_stat_type, "
-                " derived, anchor_line, anchor_prob_over) "
-                "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                " derived, anchor_line, anchor_prob_over, max_stake) "
+                "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                 rows,
             )
         return len(rows)
@@ -464,12 +555,17 @@ class DataArchiver:
     def get_unresolved_tickers(self, event_date: str) -> list[str]:
         """Return tickers archived on event_date that have no outcome stored yet."""
         with _get_connection() as conn:
+            # The sector list only makes idx_kalshi_sector_date usable.
+            sectors = distinct_sectors(conn, "archived_kalshi_markets")
+            if not sectors:
+                return []
             rows = conn.execute(
-                """SELECT DISTINCT k.ticker
+                f"""SELECT DISTINCT k.ticker
                    FROM archived_kalshi_markets k
                    LEFT JOIN archived_outcomes o ON k.ticker = o.ticker
-                   WHERE k.event_date = ? AND o.ticker IS NULL""",
-                (event_date,),
+                   WHERE k.sector IN ({",".join("?" * len(sectors))})
+                     AND k.event_date = ? AND o.ticker IS NULL""",
+                (*sectors, event_date),
             ).fetchall()
         return [r["ticker"] for r in rows]
 
@@ -912,6 +1008,73 @@ class DataArchiver:
         if not row:
             return None
         return row["true_prob_over"] if side == "over" else row["true_prob_under"]
+
+    def archive_model_forecasts(
+        self,
+        session_id: str,
+        sector: str,
+        blended_preds: dict,
+        sharp_odds: list["SharpOdds"],
+    ) -> int:
+        """Archive the models' own probability for each game-level event.
+
+        Only moneyline-style event ids (``sector::date::a_vs_b``) are kept:
+        spread / total / advance / prop records carry a fourth segment.
+        Events with no model output are kept too (model_prob_* NULL), so the
+        report can count coverage. Never raises into the scan.
+        """
+        if not blended_preds:
+            return 0
+        sharp_by_id = {}
+        for o in sharp_odds or []:
+            if getattr(o, "prop_player_name", None) is None and o.event_id not in sharp_by_id:
+                sharp_by_id[o.event_id] = o
+        now = datetime.now(timezone.utc).isoformat()
+        rows = []
+        for event_id, blend in blended_preds.items():
+            if len(str(event_id).split("::")) != 3:
+                continue
+            sharp = sharp_by_id.get(event_id)
+            per_model = {}
+            for name, pred in (getattr(blend, "per_model", None) or {}).items():
+                try:
+                    per_model[name] = [round(float(pred.true_prob_a), 5),
+                                       round(float(pred.confidence), 3)]
+                except (TypeError, ValueError, AttributeError):
+                    continue
+            rows.append((
+                session_id,
+                _fmt(getattr(sharp, "fetched_at", None)) or now,
+                sector,
+                event_id,
+                _fmt(getattr(sharp, "event_date", None)),
+                archive_book_label(sharp) if sharp is not None else None,
+                getattr(sharp, "outcome_a_label", None),
+                getattr(sharp, "outcome_b_label", None),
+                getattr(sharp, "true_prob_a", None),
+                getattr(sharp, "true_prob_b", None),
+                getattr(sharp, "true_prob_draw", None),
+                getattr(blend, "model_prob_a", None),
+                getattr(blend, "model_prob_b", None),
+                getattr(blend, "model_prob_draw", None),
+                getattr(blend, "true_prob_a", None),
+                getattr(blend, "effective_sharp_weight", None),
+                getattr(blend, "model_sources", None),
+                json.dumps(per_model, sort_keys=True) if per_model else None,
+            ))
+        if not rows:
+            return 0
+        with _get_connection() as conn:
+            conn.executemany(
+                """INSERT OR IGNORE INTO archived_model_forecasts
+                   (session_id, fetched_at, sector, event_id, event_date, book,
+                    outcome_a_label, outcome_b_label, sharp_prob_a, sharp_prob_b,
+                    sharp_prob_draw, model_prob_a, model_prob_b, model_prob_draw,
+                    blended_prob_a, effective_sharp_weight, model_sources, per_model)
+                   VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                rows,
+            )
+        return len(rows)
 
     def close_session(
         self,

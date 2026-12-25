@@ -2,7 +2,7 @@
 
 Each handler is a SectorHandler subclass registered in registry.py.
 Registered sectors: nfl, nba, ncaab, ncaaf, ncaaw, soccer, worldcup, lol, cs2,
-tennis, ufc, baseball, nhl, wnba — plus valorant as a latent handler (no Kalshi
+tennis, tennis_minor, ufc, baseball, nhl, wnba — plus valorant as a latent handler (no Kalshi
 product, so not bettable). f1.py exists but is not registered. The bettable
 catalog and per-sector mode live in data/categories.yaml, not here.
 

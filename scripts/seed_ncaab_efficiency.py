@@ -19,6 +19,15 @@ USAGE
     python scripts/seed_ncaab_efficiency.py --league womens --season 2025
     python scripts/seed_ncaab_efficiency.py --season 2024 --fetch-only   # populate cache only
     python scripts/seed_ncaab_efficiency.py --dry-run                # compute, don't write
+    python scripts/seed_ncaab_efficiency.py --no-prior               # skip the prior-season block
+
+Prior-season block (2026-12-08, docs/college-shrinkage-resweep.md): each team
+also carries `prior_rel` — its END-OF-PRIOR-SEASON adjusted ORTG/DRTG/pace
+relative to that season's league average (matched by ESPN team id) — and the
+state carries `prior_season`. The agents shrink toward that regressed rating
+instead of the league average, with their prior-target constants, only when
+`prior_season == source_season - 1`. A failed prior build writes the state
+without the block (the agents then keep their legacy constants).
 
 Seasons are labeled by START year: --season 2025 = the 2025-26 season.
 
@@ -53,6 +62,7 @@ from evmax.agents.models._college_efficiency import (
     filter_d1_games,
     filter_games_to_teams,
     opponent_adjust,
+    prior_relative_ratings,
 )
 
 ESPN_BASE = "https://site.api.espn.com/apis/site/v2/sports/basketball"
@@ -508,6 +518,39 @@ def build_state(
     }
 
 
+def attach_prior(state: dict, prior_state: dict, prior_season: int) -> int:
+    """Attach `prior_rel` (by ESPN team id) to each team; return how many got one.
+
+    Mutates `state`: sets `prior_season` and `prior_teams`. Teams new to D1
+    get no `prior_rel` and shrink toward the league average.
+    """
+    rel = prior_relative_ratings(prior_state)
+    n = 0
+    for team in state["teams"].values():
+        r = rel.get(str(team.get("team_id")))
+        if r is not None:
+            team["prior_rel"] = r
+            n += 1
+        else:
+            team.pop("prior_rel", None)
+    state["prior_season"] = str(prior_season)
+    state["prior_teams"] = n
+    return n
+
+
+def build_prior_state(league: str, season: int, sector: str) -> Optional[dict]:
+    """End-of-season state for `season - 1` (appearance-filtered D1), or None."""
+    prior_games = load_season_games(league, season - 1, fetch_missing=True)
+    if not prior_games:
+        return None
+    try:
+        return build_state(prior_games, season - 1, sector,
+                           min_appearances=MIN_D1_APPEARANCES)
+    except RuntimeError as exc:
+        print(f"    ! prior-season build failed ({exc})", file=sys.stderr)
+        return None
+
+
 def print_summary(state: dict, top: int = 15) -> None:
     print()
     print(f"League avg eff={state['league_avg_ortg']}  pace={state['league_avg_pace']}  "
@@ -538,6 +581,8 @@ def main() -> int:
                    help="Populate the day-file cache and exit (no state write)")
     p.add_argument("--dry-run", action="store_true", help="Compute but do not write state")
     p.add_argument("--state", type=Path, default=None, help="Override output path")
+    p.add_argument("--no-prior", action="store_true",
+                   help="Do not attach the prior-season block (agents keep legacy constants)")
     args = p.parse_args()
 
     season = args.season if args.season is not None else default_season()
@@ -562,6 +607,13 @@ def main() -> int:
             print(f"D1 universe: ESPN D1 team list ({len(d1_team_ids)} teams)")
     state = build_state(games, season, cfg["sector"],
                         min_appearances=min_appearances, d1_team_ids=d1_team_ids)
+    if not args.no_prior:
+        prior_state = build_prior_state(args.league, season, cfg["sector"])
+        if prior_state is None:
+            print(f"Prior season {season - 1}: unavailable — state written WITHOUT a prior block")
+        else:
+            n = attach_prior(state, prior_state, season - 1)
+            print(f"Prior season {season - 1}: {n}/{len(state['teams'])} teams carry prior_rel")
     print_summary(state)
 
     if args.dry_run:

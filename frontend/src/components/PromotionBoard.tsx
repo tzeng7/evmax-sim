@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { fetchPromotionBoard } from '../lib/api'
 import { ModesPanel } from './ModesPanel'
+import { MakerPilotCard } from './MakerPilotCard'
 import type { BoardRow } from '../lib/types'
 
 interface Props {
@@ -37,6 +38,10 @@ const GATE_LABEL: Record<string, string> = {
   clv_n: 'CLV sample (independent games)',
   clv_mean: 'Mean CLV (pp)',
   clv_frac_pos: 'Fraction of games with positive CLV',
+}
+
+const VENUE_LABEL: Record<string, string> = {
+  kalshi: 'Kalshi', polymarket_us: 'PolyUS', novig: 'Novig',
 }
 
 const MKT_ABBR: Record<string, string> = {
@@ -98,6 +103,7 @@ export function PromotionBoard({ toast }: Props) {
 
   return (
     <>
+      <MakerPilotCard />
       <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 16, flexWrap: 'wrap' }}>
         <h2 style={{ margin: 0 }}>Promotion Board</h2>
         <span className="muted">
@@ -112,6 +118,7 @@ export function PromotionBoard({ toast }: Props) {
           <option value="">All venues</option>
           <option value="kalshi">Kalshi</option>
           <option value="polymarket_us">PolyUS</option>
+          <option value="novig">Novig</option>
         </select>
         <select value={league} onChange={e => setLeague(e.target.value)} aria-label="Soccer league">
           <option value="">All leagues</option>
@@ -168,7 +175,7 @@ export function PromotionBoard({ toast }: Props) {
                 >
                   <td>{r.sector}</td>
                   <td>{MKT_ABBR[r.market_type] ?? r.market_type}</td>
-                  <td>{r.venue === 'polymarket_us' ? 'PolyUS' : 'Kalshi'}</td>
+                  <td>{VENUE_LABEL[r.venue] ?? r.venue}</td>
                   <td className="muted">{r.mode ?? '?'}</td>
                   <td style={{ textAlign: 'right' }}>
                     {r.n_clean_resolved}/{r.n_resolved}/{r.n_logged}
@@ -176,7 +183,7 @@ export function PromotionBoard({ toast }: Props) {
                       <div
                         className="muted"
                         style={{ fontSize: 11 }}
-                        title="Clean resolved rows the scanner would still log as shadow after a promotion (has_full_blend). Not counted by any gate."
+                        title="Clean resolved rows the scanner would still log as shadow after a promotion. Not counted by any gate."
                       >
                         −{r.n_not_live_eligible} not live-eligible
                       </div>
@@ -252,7 +259,7 @@ export function PromotionBoard({ toast }: Props) {
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
             <h3 style={{ margin: 0, flex: 1 }}>
-              {open.sector} · {MKT_ABBR[open.market_type] ?? open.market_type} · {open.venue === 'polymarket_us' ? 'PolyUS' : 'Kalshi'}
+              {open.sector} · {MKT_ABBR[open.market_type] ?? open.market_type} · {VENUE_LABEL[open.venue] ?? open.venue}
             </h3>
             <button type="button" onClick={() => setOpen(null)} aria-label="Close">✕</button>
           </div>
@@ -281,7 +288,7 @@ export function PromotionBoard({ toast }: Props) {
           {open.clv.excluded_stale > 0 && (
             <p className="muted">{open.clv.excluded_stale} stale-close rows excluded from CLV.</p>
           )}
-          <h4>Top model blockers</h4>
+          <h4>Top model blockers (rows logged in the last 7 days)</h4>
           {open.top_blockers.length === 0
             ? <p className="muted">None recorded (or no diagnostics on these rows).</p>
             : <ul style={{ paddingLeft: 18 }}>{open.top_blockers.map(b => <li key={b}>{b}</li>)}</ul>}

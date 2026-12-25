@@ -113,7 +113,7 @@ _LEGAL_STATUSES: set[str] = {"shipped", "wip", "unresolved", "blocked"}
 # ---------------------------------------------------------------------------
 
 
-_KNOWN_VENUES = frozenset({"kalshi", "polymarket_us", "novig", "prophetx"})
+KNOWN_VENUES = frozenset({"kalshi", "polymarket_us", "novig", "prophetx"})
 
 
 @dataclass(frozen=True)
@@ -308,10 +308,10 @@ def _parse_entry(key: str, raw: dict) -> CategorySpec:
     shadow_venue_market_types: dict[str, tuple[str, ...]] = {}
     legal_mts = {mt.value for mt in market_types}
     for venue, mts in raw_svm.items():
-        if venue not in _KNOWN_VENUES:
+        if venue not in KNOWN_VENUES:
             raise ValueError(
                 f"category {key!r}: shadow_venue_market_types venue {venue!r} is "
-                f"not one of {sorted(_KNOWN_VENUES)}"
+                f"not one of {sorted(KNOWN_VENUES)}"
             )
         mts = tuple(mts or ())
         for mt in mts:

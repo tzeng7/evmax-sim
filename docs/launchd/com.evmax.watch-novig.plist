@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.evmax.watch-novig</string>
+
+    <!-- One `watch-novig --once` sweep every 5 minutes. Each sweep refreshes only
+         the Novig books that are due (5 min inside 2 h of the start, 15 min
+         inside 24 h, hourly beyond), so most firings fetch a few dozen books at
+         Novig's ~2 requests/second public limit. Writes data/novig/ (the scan
+         reads it) and archive.db. Read-only toward Novig: no account. -->
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/bin/caffeinate</string>
+        <string>-i</string>
+        <string>/Users/ktzeng/Projects/evmax/.venv/bin/evmax</string>
+        <string>cleanup</string>
+        <string>watch-novig</string>
+        <string>--once</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>/Users/ktzeng/Projects/evmax</string>
+
+    <key>StartInterval</key>
+    <integer>300</integer>
+
+    <!-- One sweep at load/login so a reboot doesn't wait for the first interval. -->
+    <key>RunAtLoad</key>
+    <true/>
+
+    <key>ProcessType</key>
+    <string>Background</string>
+
+    <key>StandardOutPath</key>
+    <string>/Users/ktzeng/Projects/evmax/logs/launchd.watch-novig.out</string>
+
+    <key>StandardErrorPath</key>
+    <string>/Users/ktzeng/Projects/evmax/logs/launchd.watch-novig.err</string>
+</dict>
+</plist>

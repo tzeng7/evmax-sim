@@ -16,8 +16,15 @@ this client calls today works unauthenticated.
 
 Sports hierarchy: Sport → League → Event (game) → markets[] → marketSides[].
 `GET /v2/leagues/{slug}/events` is the scanner workhorse: one call per
-league returns every upcoming game with its full embedded markets array
-(moneyline + alternate spread/total ladders) including live quotes.
+league returns every upcoming game with its embedded markets and live quotes.
+Since ~2026-10-19 that feed embeds ONLY the full-game winner market (NFL, NBA,
+CFB checked 2026-11-21), although each event's `marketCounts` still reports
+its spreads/totals (e.g. 300 for one NFL game). `GET /v1/events/slug/{slug}`
+returns the full market list in the same shape, so `get_markets` re-fetches
+an event through it when the feed omitted spreads/totals the event has — only
+for the sectors in `_DETAIL_FETCH_SECTORS` and only for games starting inside
+the sector's scan window, because the full event also carries every player
+prop (~3 MB per NFL game).
 
 Payload conventions (verified live 2026-07-08):
   - side.quote.value       — the ASK to buy that side, 0–1 decimal string
@@ -41,7 +48,7 @@ from __future__ import annotations
 import asyncio
 import base64
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from typing import Any, Optional
 
 import httpx
@@ -266,6 +273,64 @@ def polymarket_book_depth_metrics(book: dict[str, Any], long: bool = True) -> Op
     }
 
 
+# Full-event re-fetch (see module docstring). A daily sector looks this many
+# days ahead; a weekly sector (nfl, ncaaf) uses its scan_horizon_days instead.
+_DETAIL_HORIZON_DAYS_DEFAULT = 2
+# Full events are ~3 MB each; cap how many are in flight at once.
+_DETAIL_FETCH_CONCURRENCY = 4
+_LADDER_MARKET_TYPES = ("spreads", "totals")
+# Sectors whose PolyUS spread/total lanes came through the league feed before
+# it dropped them (archive: nfl/nba/ncaab/baseball/nhl/wnba ladders up to
+# 2026-10-19). Every one of those lanes resolves to shadow or disabled on
+# PolyUS today. Soccer and tennis are deliberately NOT listed: PolyUS soccer
+# spreads were never in the feed and have never been logged on any venue,
+# while soccer `spread` resolves to LIVE on PolyUS — adding soccer here would
+# open an unvalidated live lane (the first parse also needs checking: the
+# "Brighton wins by over 1.5" market reads as YES = Hull +1.5). Tennis lists
+# no spreads/totals on PolyUS.
+_DETAIL_FETCH_SECTORS = frozenset({"nfl", "nba", "ncaab", "wnba", "baseball", "nhl"})
+
+
+def _now_utc() -> datetime:
+    """Current UTC time. A function so tests can freeze it."""
+    return datetime.now(timezone.utc)
+
+
+def _detail_horizon_days(sector: str) -> int:
+    from evmax.categories import scan_horizon_days
+
+    return max(_DETAIL_HORIZON_DAYS_DEFAULT, scan_horizon_days(sector) or 0)
+
+
+def _needs_detail_fetch(
+    event: dict[str, Any], now: datetime, horizon_end: datetime
+) -> bool:
+    """True when the league feed dropped spreads/totals this event has.
+
+    Requires all of:
+      - ``marketCounts.numSpreadsAndTotalsMarkets`` > 0 (the event has them),
+      - no spreads/totals market embedded in the feed copy (an event that
+        already carries them is parsed as-is, with no extra request),
+      - a start time strictly after ``now`` and at or before ``horizon_end``
+        (in-play games are dropped by the scanner's pre-start gate anyway, and
+        games beyond the scan window are not persisted).
+    """
+    counts = event.get("marketCounts") or {}
+    try:
+        n_ladder = int(counts.get("numSpreadsAndTotalsMarkets") or 0)
+    except (TypeError, ValueError):
+        return False
+    if n_ladder <= 0:
+        return False
+    for m in event.get("markets") or []:
+        if (m.get("marketType") or "").lower() in _LADDER_MARKET_TYPES:
+            return False
+    start = _parse_start(event.get("startTime") or event.get("startDate"))
+    if start is None:
+        return False
+    return now < start <= horizon_end
+
+
 def _parse_start(raw: Optional[str]) -> Optional[datetime]:
     if not raw:
         return None
@@ -374,6 +439,24 @@ class PolymarketUSClient(BaseAPIClient):
         if leagues is None:
             leagues = POLYMARKET_US_LEAGUE_MAP.get(sector.lower(), [])
 
+        now = _now_utc()
+        horizon_end = now + timedelta(days=_detail_horizon_days(sector))
+        detail_sem = asyncio.Semaphore(_DETAIL_FETCH_CONCURRENCY)
+
+        detail_enabled = sector.lower() in _DETAIL_FETCH_SECTORS
+
+        async def _full_event(event: dict[str, Any]) -> dict[str, Any]:
+            """The event with its full market list, else the feed copy."""
+            if not detail_enabled or not _needs_detail_fetch(event, now, horizon_end):
+                return event
+            slug = event.get("slug")
+            if not slug:
+                return event
+            full = await self.get_event(slug, semaphore=detail_sem)
+            if not full or not full.get("markets"):
+                return event
+            return full
+
         async def _fetch_league(league: str) -> list[PredictionMarket]:
             try:
                 await _POLYMARKET_US_RATE_LIMITER.acquire()
@@ -381,8 +464,21 @@ class PolymarketUSClient(BaseAPIClient):
                     f"/v2/leagues/{league}/events",
                     params={"limit": limit},
                 )
+                events = data.get("events", []) or []
+                events = await asyncio.gather(*(_full_event(e) for e in events))
+                n_detail = sum(
+                    1 for e in events
+                    if any(
+                        (m.get("marketType") or "").lower() in _LADDER_MARKET_TYPES
+                        for m in e.get("markets") or []
+                    )
+                )
+                logger.debug(
+                    "polymarket_us_league_events",
+                    league=league, events=len(events), with_ladders=n_detail,
+                )
                 parsed: list[PredictionMarket] = []
-                for event in data.get("events", []) or []:
+                for event in events:
                     parsed.extend(self._parse_event(event, sector, league))
                 return parsed
             except Exception as e:
@@ -399,6 +495,38 @@ class PolymarketUSClient(BaseAPIClient):
             cache_set(cache_key, [m.model_dump(mode="json") for m in all_markets])
 
         return all_markets
+
+    async def get_event(
+        self,
+        event_slug: str,
+        semaphore: Optional[asyncio.Semaphore] = None,
+    ) -> Optional[dict[str, Any]]:
+        """``GET /v1/events/slug/{slug}`` → the event with ALL its markets.
+
+        Public, same event/market shape as the league feed. Returns None on
+        any error (logged), so a failed re-fetch degrades the event to its
+        feed copy (moneyline only) instead of dropping the league.
+        """
+        async def _do() -> Optional[dict[str, Any]]:
+            await _POLYMARKET_US_RATE_LIMITER.acquire()
+            return await self._get(f"/v1/events/slug/{event_slug}")
+
+        try:
+            if semaphore is not None:
+                async with semaphore:
+                    data = await _do()
+            else:
+                data = await _do()
+        except Exception as e:
+            logger.warning(
+                "polymarket_us_event_fetch_failed",
+                slug=event_slug, error=str(e) or type(e).__name__,
+            )
+            return None
+        if not isinstance(data, dict):
+            return None
+        event = data.get("event", data)
+        return event if isinstance(event, dict) else None
 
     # ------------------------------------------------------------------
     # Settlement (outcome resolution)

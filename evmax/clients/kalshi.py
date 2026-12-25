@@ -157,6 +157,13 @@ SECTOR_SERIES_MAP: dict[str, list[str]] = {
     "lol": ["KXLOLGAME"],
     "cs2": ["KXCS2GAME", "KXCS2GAMES"],
     "tennis": ["KXATPMATCH", "KXWTAMATCH"],
+    # Lower-tier tennis (2026-12-09, shadow-only measurement lane): Kalshi
+    # lists these as separate series from the tour-level ones above, and
+    # Pinnacle limits them to ~$100-1,900 vs $1,500+ on the tour.
+    "tennis_minor": [
+        "KXATPCHALLENGERMATCH", "KXWTACHALLENGERMATCH",
+        "KXITFMATCH", "KXITFWMATCH",
+    ],
     # UFC fight winner — verified live 2026-07-11 (per-fighter YES markets,
     # tennis-style: KXUFCFIGHT-26JUL11SAIPIM-SAI, titles "Will {Fighter} win
     # the {A} vs {B} professional MMA fight scheduled for {date}?"). Other
@@ -269,7 +276,10 @@ _EVENT_SUBTITLE_CODES_RE = re.compile(r"^\s*([A-Z0-9]{2,5})\s+vs\.?\s+([A-Z0-9]{
 # (KXLOLGAME/KXCS2GAME — Kalshi lists esports spreads, totals and map winners
 # as SEPARATE series: KXLOLSPREAD, KXCS2TOTALMAPS, KXCS2MAP, ...). Market type
 # is fixed to moneyline instead of inferred from a title that is a name.
-_WINNER_ONLY_SECTORS = frozenset({"tennis", "ufc", "lol", "cs2"})
+_WINNER_ONLY_SECTORS = frozenset({"tennis", "tennis_minor", "ufc", "lol", "cs2"})
+
+# Sectors parsed with the tennis "{Name} wins" + event-title rules.
+_TENNIS_SECTORS: frozenset[str] = frozenset({"tennis", "tennis_minor"})
 
 # Game-series market type by the SERIES ticker's suffix (the part before the
 # first "-"): KXEPLGAME → moneyline, KXNCAAFSPREAD → spread, KXNCAAFTOTAL →
@@ -315,7 +325,7 @@ _COLLEGE_NAME_SECTORS: frozenset[str] = frozenset({"ncaab", "ncaaw"})
 
 # Sectors whose /events rows are joined onto markets at parse time.
 _EVENT_TITLE_SECTORS: frozenset[str] = frozenset(
-    {"tennis", "soccer", "ufc"} | _ESPORTS_TITLE_SECTORS | _COLLEGE_NAME_SECTORS
+    {"soccer", "ufc"} | _TENNIS_SECTORS | _ESPORTS_TITLE_SECTORS | _COLLEGE_NAME_SECTORS
 )
 
 # "UNC Greensboro vs Cornell: Spread" / "...: Point Total" → the matchup part.
@@ -1794,7 +1804,7 @@ class KalshiClient(BaseAPIClient):
             logger.warning("kalshi_get_market_failed", ticker=ticker, error=str(e))
             return None
 
-    async def get_market_settlement(self, ticker: str) -> Optional[str]:
+    async def get_market_settlement(self, ticker: str, settled_only: bool = False) -> Optional[str]:
         """Classify a market's settlement for outcome resolution.
 
         Like :meth:`get_market_price` but returns a discrete verdict instead of
@@ -1803,6 +1813,10 @@ class KalshiClient(BaseAPIClient):
         finalizes the binary market to a fair refund price (``result="scalar"``)
         rather than resolving Yes/No. Those have no binary outcome and must be
         voided, not scored.
+
+        ``settled_only`` ignores the open-market price rule below. A market that
+        is still open days after its listed date is usually a postponed game, so
+        a 0.99 price there is a heavy favourite, not a result.
 
         Returns:
             "yes"  — settled YES (or open but ≥0.99, effectively decided)
@@ -1823,6 +1837,8 @@ class KalshiClient(BaseAPIClient):
             # match / walkover / withdrawal before play). No binary outcome.
             if result == "scalar" or market.get("status") == "finalized":
                 return "void"
+            if settled_only:
+                return None
             # Still open — use mid-price to catch effectively-decided markets.
             # Prefer the new _dollars decimals; fall back to legacy cents.
             if market.get("yes_bid_dollars") is not None:
@@ -2013,7 +2029,7 @@ class KalshiClient(BaseAPIClient):
 
             # --- Teams: for tennis use title (ticker codes are 3-letter abbreviations);
             # for other sectors parse 3-letter codes from ticker, fall back to title ---
-            if sector == "tennis":
+            if sector in _TENNIS_SECTORS:
                 # Kalshi changed the tennis market title to the short form
                 # "{Full Name} wins" (2026-08), dropping the "A vs B" matchup
                 # the old "Will {Name} win the {A} vs {B}" parser relied on.
@@ -2564,7 +2580,7 @@ class KalshiClient(BaseAPIClient):
             return MarketType.spread
         # "round" in tennis titles means tournament round (e.g. "Round Of 16"),
         # not set/game handicap. Only flag map_handicap for esports (LoL/CS2).
-        if sector.lower() not in ("tennis",):
+        if sector.lower() not in _TENNIS_SECTORS:
             if any(kw in title_lower for kw in ["map", "round"]):
                 return MarketType.map_handicap
         if any(kw in title_lower for kw in ["series", "championship", "advance"]):

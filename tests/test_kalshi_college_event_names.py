@@ -194,3 +194,51 @@ def test_ncaab_spread_and_total_ship_shadow_moneyline_stays_live():
     assert get_mode("ncaab", "moneyline", today=in_season) == "live"
     assert get_mode("ncaab", "spread", today=in_season) == "shadow"
     assert get_mode("ncaab", "total", today=in_season) == "shadow"
+
+
+# ---------------------------------------------------------------------------
+# Penn / UMass (2026-12-05). Live Kalshi: KXNCAAWBGAME-26NOV22PENNME is
+# "Penn vs Maine" (yes_sub_title "Penn"); Penn State is code PSU ("Penn St.").
+# ncaaw mapped "penn" to "penn state", so Penn's games were model-anchored on
+# Penn State's ratings and never resolved. Kalshi "UMass" normalized to "umass"
+# while Pinnacle, ESPN and both efficiency states use "massachusetts".
+# ---------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize("sector", ["ncaab", "ncaaw"])
+@pytest.mark.parametrize("raw, expected", [
+    ("Penn", "pennsylvania"),
+    ("Pennsylvania", "pennsylvania"),
+    ("Pennsylvania Quakers", "pennsylvania"),
+    ("Penn St.", "penn state"),
+    ("Penn State", "penn state"),
+    ("UMass", "massachusetts"),
+    ("Massachusetts", "massachusetts"),
+    ("UMass Lowell", "umass lowell"),
+])
+def test_penn_and_umass_resolve_to_the_pinnacle_and_espn_name(sector, raw, expected):
+    assert _norm(sector)(raw) == expected
+
+
+def test_ncaab_umass_mascot_spelling_joins_the_same_school():
+    assert _norm("ncaab")("UMass Minutemen") == "massachusetts"
+
+
+@pytest.mark.parametrize("sector, prefix", [("ncaaw", "KXNCAAWBGAME"), ("ncaab", "KXNCAAMBGAME")])
+def test_penn_ticker_code_parses_as_penn_not_penn_state(sector, prefix):
+    ev = f"{prefix}-26NOV22PENNME"
+    m = _parse(_raw(ev + "-PENN", ev, "Penn wins", "Penn"), sector=sector,
+               titles={ev: "Penn vs Maine"}, codes={ev: ("penn", "me")})
+    assert m.yes_team == "pennsylvania"
+    assert m.team_away == "pennsylvania"
+
+
+def test_umass_event_names_match_the_model_state_key():
+    from evmax.agents.models._team_lookup import resolve_team_key
+
+    ev = "KXNCAAWBGAME-26NOV20MASSBC"
+    m = _parse(_raw(ev + "-MASS", ev, "UMass wins", "UMass"), sector="ncaaw",
+               titles={ev: "UMass vs Boston College"}, codes={ev: ("mass", "bc")})
+    assert m.yes_team == "massachusetts"
+    state = {"massachusetts": {}, "penn state": {}, "pennsylvania": {}, "umass lowell": {}}
+    assert resolve_team_key("ncaaw", m.yes_team, state) == "massachusetts"

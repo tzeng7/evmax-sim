@@ -24,7 +24,7 @@ export const integrityCritical = {
   ],
 }
 
-function gap(i: number, over: Partial<ScanGap> = {}): ScanGap {
+export function gap(i: number, over: Partial<ScanGap> = {}): ScanGap {
   return {
     event_title: `Southern Illinois Salukis vs Liberty Flames (game ${i})`,
     yes_team: 'liberty flames',
@@ -34,6 +34,7 @@ function gap(i: number, over: Partial<ScanGap> = {}): ScanGap {
     sector: 'ncaab',
     kalshi_price: 0.45,
     true_prob: 0.481,
+    sharp_true_prob: 0.47,
     ev_pct: 6.0,
     kelly_pct: 1.2,
     kelly_fraction: 0.012,

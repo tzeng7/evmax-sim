@@ -127,6 +127,52 @@ export async function recordMakerFills(
   }).then(json)
 }
 
+// ── Limit orders the user rested on the exchange by hand (record-only) ──
+export interface RestingOrder {
+  market_id: string
+  sector: string
+  event_title: string
+  event_date: string | null
+  yes_team: string
+  market_type: string
+  line: number | null
+  venue: string
+  pilot: boolean
+  status: 'resting' | 'past_kickoff'
+  kickoff_at: string | null
+  order_at: string | null
+  age_minutes: number | null
+  ask_price: number | null
+  fair_prob: number | null
+  order_price: number
+  order_stake: number
+  display_label?: string
+}
+
+export async function fetchRestingOrders(): Promise<RestingOrder[]> {
+  const r = await fetch('/api/resting-orders')
+  if (!r.ok) throw new Error(`HTTP ${r.status}`)
+  return (await r.json() as { orders: RestingOrder[] }).orders
+}
+
+export async function logLimitOrders(
+  orders: { market_id: string; price: number; stake: number }[],
+): Promise<{ logged: number; skipped: PickSkip[] }> {
+  return fetch('/api/orders', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ orders }),
+  }).then(json)
+}
+
+export async function cancelLimitOrders(market_ids: string[]): Promise<{ cancelled: number; skipped: PickSkip[] }> {
+  return fetch('/api/orders/cancel', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ market_ids }),
+  }).then(json)
+}
+
 export async function pickByIds(market_ids: string[]): Promise<PickResult> {
   return fetch('/api/pick', {
     method: 'POST',

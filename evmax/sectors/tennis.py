@@ -34,3 +34,16 @@ class TennisHandler(SectorHandler):
 
     def market_types_supported(self) -> list[str]:
         return [MarketType.moneyline]
+
+
+class TennisMinorHandler(TennisHandler):
+    """Lower-tier tennis: ATP Challenger, WTA 125, ITF men and women.
+
+    A separate, shadow-only sector (``tennis_minor`` in data/categories.yaml)
+    so these matches can never size live Kelly under the live ``tennis``
+    category. Players are the same people as on the main tour, so it shares
+    the tennis alias map and surname rule.
+    """
+
+    name = "tennis_minor"
+    alias_file_name = "tennis"

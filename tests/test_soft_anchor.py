@@ -52,6 +52,23 @@ def test_home_favorite_spread_keeps_home_as_outcome_a():
     assert sp.true_prob_a < 0.5
 
 
+def test_mascot_suffixed_labels_carry_the_school_name():
+    """A NO-side gap stores the other outcome's label as yes_team; a raw
+    "Mississippi St Bulldogs" never resolved (ncaaw TCU spread, 2026-11-28)."""
+    recs = _by_kind(sa.build_records(
+        "ncaaw", SharpBook.draftkings, "TCU Horned Frogs", "Mississippi St Bulldogs", _dt(START),
+        ml=(1.5, 2.6), spread=(-4.5, 1.91, 1.91)))
+    assert recs["ml"].event_id == "ncaaw::2026-11-16::tcu_vs_mississippi_state"
+    assert recs["ml"].outcome_b_label == "mississippi state"
+    assert recs["spread"].outcome_b_label == "mississippi state"
+    # Not aliased as given: found by dropping the mascot words.
+    assert sa._label("Grambling State Tigers", "ncaaw") == "grambling"
+    # A name the alias map knows as given keeps its display spelling.
+    sp = _by_kind(sa.build_records("ncaaw", SharpBook.draftkings, "Michigan", "Ohio",
+                                   _dt(START), spread=(-6.5, 1.95, 1.87)))["spread"]
+    assert (sp.outcome_a_label, sp.outcome_b_label) == ("Michigan", "Ohio")
+
+
 def test_bad_prices_and_pickem_spread_produce_nothing():
     assert sa.build_records("ncaaw", SharpBook.draftkings, "A", "B", _dt(START),
                             ml=(1.0, 2.0), spread=(0.0, 1.9, 1.9), total=(0.0, 1.9, 1.9)) == []

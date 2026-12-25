@@ -72,9 +72,14 @@ export interface ScanGap {
   league_display?: string | null
   kalshi_price: number
   true_prob: number
+  // Devigged sharp line (Pinnacle) before the models are blended in. true_prob
+  // minus this is the models' pull. Absent on rows from earlier scans.
+  sharp_true_prob?: number | null
   ev_pct: number
   kelly_pct: number
   kelly_fraction: number
+  // Pre-zero Kelly of a row a shadow gate zeroed; the would-be stake. Display only.
+  shadow_kelly_fraction?: number | null
   stake: number
   model_sources: string
   // Why-not diagnostics: fired/gated(note)/missing per sector-configured model.
@@ -159,10 +164,9 @@ export interface PortfolioDetail extends Portfolio {
   bets: PortfolioBet[]
 }
 
+// Fields match DETAIL_BET_COLUMNS in evmax/portfolios.py.
 export interface PortfolioBet {
   id: number
-  portfolio_id: string
-  market_id: string
   scan_date: string
   event_date: string
   sector: string
@@ -173,12 +177,8 @@ export interface PortfolioBet {
   kalshi_yes_price: number
   blended_true_prob: number
   ev_pct: number
-  kelly_fraction: number
   stake: number
-  bankroll_at_scan: number
   line: number | null
-  volume_usd: number
-  model_sources: string
   outcome: number | null
   pnl: number | null
 }
