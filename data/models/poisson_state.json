@@ -11,9 +11,9 @@
         "games": 31
       },
       "eagles": {
-        "attack": 0.873453940835823,
-        "defense": 0.9599551540982372,
-        "games": 32
+        "attack": 0.8669974453868194,
+        "defense": 0.9538889442671332,
+        "games": 33
       },
       "commanders": {
         "attack": 0.932833620280957,
@@ -131,9 +131,9 @@
         "games": 31
       },
       "texans": {
-        "attack": 1.0115821569077432,
-        "defense": 0.817124637553497,
-        "games": 33
+        "attack": 1.0053777157950157,
+        "defense": 0.8112621738238771,
+        "games": 34
       },
       "panthers": {
         "attack": 1.0040605132673912,
@@ -166,7 +166,7 @@
         "games": 34
       }
     },
-    "last_updated": "2026-12-21"
+    "last_updated": "2026-12-24"
   },
   "baseball": {
     "league_avg": {
@@ -3567,9 +3567,9 @@
         "games": 12
       },
       "unlv": {
-        "attack": 2.8888888888888893,
-        "defense": 2.7329383579383575,
-        "games": 12
+        "attack": 2.897435897435898,
+        "defense": 2.7534815611738686,
+        "games": 13
       },
       "memphis": {
         "attack": 3.0,
@@ -4052,9 +4052,9 @@
         "games": 12
       },
       "tulane": {
-        "attack": 2.917976939203354,
+        "attack": 2.9242864054184805,
         "defense": 3.0,
-        "games": 12
+        "games": 13
       },
       "charlotte": {
         "attack": 2.7361111111111107,
@@ -4137,9 +4137,9 @@
         "games": 12
       },
       "wyoming": {
-        "attack": 2.683333333333333,
-        "defense": 2.9907407407407405,
-        "games": 12
+        "attack": 2.7076923076923074,
+        "defense": 2.991452991452991,
+        "games": 13
       },
       "old dominion": {
         "attack": 2.677728229902143,
@@ -4327,9 +4327,9 @@
         "games": 1
       },
       "san diego state": {
-        "attack": 2.982905982905983,
+        "attack": 2.984126984126984,
         "defense": 3.0,
-        "games": 13
+        "games": 14
       },
       "portland state": {
         "attack": 1.6,
@@ -4692,7 +4692,7 @@
         "games": 1
       }
     },
-    "last_updated": "2026-12-23"
+    "last_updated": "2026-12-24"
   },
   "ncaab": {
     "league_avg": {
