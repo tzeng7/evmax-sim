@@ -338,6 +338,8 @@ async def test_reprice_rows_reblend_is_moneyline_only(monkeypatch):
         true_prob_a=0.70, true_prob_b=0.30,
     )
 
+    pinnacle_calls: list[dict] = []
+
     class _FakePinnacle:
         async def __aenter__(self):
             return self
@@ -345,7 +347,8 @@ async def test_reprice_rows_reblend_is_moneyline_only(monkeypatch):
         async def __aexit__(self, *a):
             return False
 
-        async def get_odds(self, sector):
+        async def get_odds(self, sector, **kwargs):
+            pinnacle_calls.append(kwargs)
             return [fresh]
 
     monkeypatch.setattr("evmax.clients.kalshi.KalshiClient", _FakeKalshi)
@@ -361,6 +364,10 @@ async def test_reprice_rows_reblend_is_moneyline_only(monkeypatch):
     )
     ml = next(b for b in bets if b["market_id"] == "kalshi:ml")
     spread = next(b for b in bets if b["market_id"] == "kalshi:spread")
+
+    # The re-price must bypass the 120 s Pinnacle response cache: a cached line
+    # is not a live re-price (2026-11-15 latency audit).
+    assert pinnacle_calls == [{"fresh": True}]
 
     # Moneyline row re-blends: 0.60 + 1.0*(0.70 - 0.60) = 0.70.
     assert ml["pin_is_live"] is True
@@ -388,6 +395,55 @@ def test_prune_stale_command_registered():
     output = re.sub(r"\x1b\[[0-9;]*m", "", result.output)
     for flag in ("--dry-run", "--interval", "--once", "--lookahead", "--hysteresis", "--min-ev"):
         assert flag in output
+
+
+_PLIST = Path(__file__).resolve().parents[1] / "docs" / "launchd" / "com.evmax.prune-stale.plist"
+
+
+def _launchd_plist() -> dict:
+    import plistlib
+
+    return plistlib.loads(_PLIST.read_bytes())
+
+
+def test_launchd_argv_runs_one_sweep_of_the_registered_command(monkeypatch):
+    """The plist's exact argv parses to a single 12h sweep (the nfl-inactives-probe lesson)."""
+    from typer.testing import CliRunner
+
+    from evmax.agents.cleanup import db, stale_positions
+    from evmax.cli.app import app
+
+    argv = _launchd_plist()["ProgramArguments"]
+    assert argv[:2] == ["/usr/bin/caffeinate", "-i"]
+    assert argv[2] == "/Users/ktzeng/Projects/evmax/.venv/bin/evmax"
+    assert "--once" in argv
+
+    sweeps = []
+
+    async def fake_evaluate(conn, **kw):
+        sweeps.append(kw["lookahead_hours"])
+        return [], []
+
+    monkeypatch.setattr(db, "get_connection", lambda: sqlite3.connect(":memory:"))
+    monkeypatch.setattr(stale_positions, "evaluate_candidates", fake_evaluate)
+    result = CliRunner().invoke(app, argv[3:])
+    assert result.exit_code == 0, result.output
+    assert "No stale candidates to prune" in result.output
+    assert sweeps == [12.0]
+
+
+def test_launchd_schedule_and_environment():
+    plist = _launchd_plist()
+    assert plist["Label"] == "com.evmax.prune-stale" == _PLIST.stem
+    assert plist["WorkingDirectory"] == "/Users/ktzeng/Projects/evmax"
+    assert plist["StartCalendarInterval"] == [
+        {"Hour": h, "Minute": 0} for h in (11, 13, 15, 17, 19, 21, 23)
+    ]
+    assert plist["RunAtLoad"] is False
+    assert plist["EnvironmentVariables"] == {"COLUMNS": "200"}
+    assert plist["SoftResourceLimits"]["NumberOfFiles"] > 256  # launchd's default soft limit
+    for key, ext in (("StandardOutPath", "out"), ("StandardErrorPath", "err")):
+        assert plist[key] == f"{plist['WorkingDirectory']}/logs/launchd.prune-stale.{ext}"
 
 
 # ---------------------------------------------------------------------------

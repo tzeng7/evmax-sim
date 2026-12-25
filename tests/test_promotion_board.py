@@ -48,6 +48,7 @@ def _make_db(path: Path) -> sqlite3.Connection:
             venue TEXT NOT NULL DEFAULT 'kalshi',
             kalshi_clv_pct REAL,
             model_diagnostics TEXT,
+            logged_at TEXT NOT NULL DEFAULT (datetime('now')),
             UNIQUE(market_id)
         );
         CREATE TABLE ev_outcomes (
@@ -327,12 +328,38 @@ class TestGroupingAndFilters:
         venues = {r["venue"] for r in rows}
         assert venues == {"kalshi", "polymarket_us"}
 
+    def test_novig_clv_is_not_pooled_with_other_venues(self, patched):
+        """A Novig lane showed every venue's CLV (nfl total: 329 rows, 5 resolved)."""
+        for i in range(4):
+            _insert(patched, f"k{i}", venue="kalshi", clv=-3.0)
+        _insert(patched, "novig:n1", venue="novig", clv=2.0)
+        patched.commit()
+        row = next(r for r in _board(sector="wnba") if r["venue"] == "novig")
+        assert row["clv"]["n"] == 1
+        assert row["clv"]["mean_clv_pp"] == pytest.approx(2.0)
+
     def test_contaminated_rows_excluded_from_clean(self, patched):
         # Soccer sharp-only ML = contaminated (pre-guard); with-model = clean.
         _insert(patched, "c1", sector="soccer", sources="sharp", outcome=1)
         _insert(patched, "c2", sector="soccer", sources="elo+sharp", outcome=0)
         patched.commit()
         row = _board(sector="soccer")[0]
+        assert row["n_resolved"] == 2
+        assert row["n_clean_resolved"] == 1
+
+    def test_pre_fix_sharp_weight_rows_excluded_from_clean(self, patched):
+        # NCAAF ML logged before PR #315 may have blended at sharp_weight 0.40
+        # (dashboard scans) — dated out. A row logged after the merge is clean.
+        _insert(patched, "old", sector="ncaaf", sources="elo+ncaaf_efficiency_v2+sharp")
+        _insert(patched, "new", sector="ncaaf", sources="elo+ncaaf_efficiency_v2+sharp")
+        patched.execute(
+            "UPDATE ev_predictions SET logged_at = '2026-09-21 18:00:00' WHERE market_id = 'old'"
+        )
+        patched.execute(
+            "UPDATE ev_predictions SET logged_at = '2026-09-24 18:00:00' WHERE market_id = 'new'"
+        )
+        patched.commit()
+        row = _board(sector="ncaaf")[0]
         assert row["n_resolved"] == 2
         assert row["n_clean_resolved"] == 1
 
@@ -374,6 +401,41 @@ class TestTopBlockers:
         patched.commit()
         row = _board(sector="soccer")[0]
         assert row["top_blockers"] == ["poisson:missing×3"]
+
+    def test_blockers_ignore_rows_logged_before_the_window(self, patched):
+        """A gap that was fixed weeks ago must not stay the top blocker.
+
+        Regression: NBA ML showed matchup/shot_quality "missing×36" in
+        late November although both models had fired on every row since
+        11-08; all 36 rows were logged in the season's first two weeks,
+        before the games-played floor was reached.
+        """
+        old = json.dumps({"missing": ["matchup"], "gated": {}})
+        new = json.dumps({"missing": ["form"], "gated": {}})
+        for i in range(3):
+            _insert(patched, f"old{i}", sector="nba", diagnostics=old)
+        _insert(patched, "new0", sector="nba", diagnostics=new)
+        patched.execute(
+            "UPDATE ev_predictions SET logged_at = datetime('now', '-20 days') "
+            "WHERE market_id LIKE 'old%'"
+        )
+        patched.commit()
+        row = _board(sector="nba")[0]
+        assert row["n_logged"] == 4  # old rows still count everywhere else
+        assert row["top_blockers"] == ["form:missing×1"]
+
+    def test_recent_diagnostics_window_edges(self):
+        from datetime import date
+        from evmax.agents.cleanup.promotion_board import _recent_diagnostics
+
+        rows = [
+            {"logged_at": "2026-11-14 00:00:00", "model_diagnostics": "edge"},
+            {"logged_at": "2026-11-13T23:59:59", "model_diagnostics": "out"},
+            {"logged_at": "2026-11-21T08:00:00+00:00", "model_diagnostics": "iso"},
+            {"logged_at": None, "model_diagnostics": "unknown"},
+        ]
+        out = _recent_diagnostics(rows, window_days=7, today=date(2026, 11, 21))
+        assert out == ["edge", "iso"]
 
 
 class TestEndpointShape:
@@ -439,3 +501,93 @@ def test_board_json_replaces_nan_with_null(monkeypatch):
     assert "NaN" not in result.output and "Infinity" not in result.output
     rows = json.loads(result.output)
     assert rows[0]["brier_delta_z"] is None and rows[0]["clv"]["mean_clv_pp"] is None
+
+
+class TestVerdictKinds:
+    def test_every_emitted_verdict_is_a_declared_kind(self):
+        from evmax.agents.cleanup.promotion_board import (
+            VERDICT_KINDS,
+            _verdict,
+            verdict_kind,
+        )
+
+        emitted = set()
+        for mt, div, n, clv, mode in [
+            ("moneyline", 0.1, 50, {}, "shadow"),
+            ("spread", 3.0, 5, {}, "shadow"),
+            ("spread", 3.0, 50, {"games": 5}, "shadow"),
+            ("spread", 3.0, 50, {"games": 40}, "shadow"),
+            ("spread", 3.0, 50, {"clears": True}, "shadow"),
+            ("spread", 3.0, 50, {"clears": True}, "live"),
+            ("spread", 3.0, 50, {"games": 40, "mean_clv_pp": -1.0}, "live"),
+            ("spread", 3.0, 50, {"games": 5}, "live"),
+        ]:
+            emitted.add(verdict_kind(_verdict(mt, div, n, clv, mode, 30)))
+        assert emitted == set(VERDICT_KINDS)
+
+    def test_frontend_styles_every_verdict_kind(self):
+        from evmax.agents.cleanup.promotion_board import VERDICT_KINDS
+
+        src = (
+            Path(__file__).resolve().parents[1]
+            / "frontend/src/components/PromotionBoard.tsx"
+        ).read_text()
+        for kind in VERDICT_KINDS:
+            assert f"'{kind}'" in src, f"PromotionBoard.tsx lacks a style for {kind}"
+
+
+class TestClvGateWindow:
+    """The CLV gate covers the same game-date window as the count columns.
+
+    Regression (2026-12-03): ``compute_promotion_board`` passed no window to
+    ``clv_stats``, so ``--days 30`` scored CLV on every resolved row ever
+    logged (NFL spread Kalshi read 106 games, the whole season).
+    """
+
+    def _old(self, conn, market_id: str, days_ago: int) -> None:
+        old = (_TODAY - timedelta(days=days_ago)).isoformat()
+        conn.execute(
+            "UPDATE ev_predictions SET event_date = ?, scan_date = ? WHERE market_id = ?",
+            (old, old, market_id),
+        )
+
+    def test_rows_before_the_window_are_not_scored(self, patched):
+        # 30 in-window games, all +CLV. 40 games from 60 days ago, all −CLV:
+        # scored, they would sink the mean and %pos and fail the gate.
+        for i in range(30):
+            _insert(patched, f"new{i}", clv=1.0)
+        for i in range(40):
+            _insert(patched, f"old{i}", clv=-2.0)
+            self._old(patched, f"old{i}", 60)
+        patched.commit()
+        row = _board(sector="wnba", days=30)[0]
+        assert row["n_resolved"] == 30
+        assert row["clv"]["n"] == 30 and row["clv"]["games"] == 30
+        assert row["clv"]["mean_clv_pp"] == pytest.approx(1.0)
+        assert row["clv"]["clears"] is True
+
+    def test_wider_window_includes_older_rows(self, patched):
+        for i in range(30):
+            _insert(patched, f"new{i}", clv=1.0)
+        for i in range(40):
+            _insert(patched, f"old{i}", clv=-2.0)
+            self._old(patched, f"old{i}", 60)
+        patched.commit()
+        row = _board(sector="wnba", days=90)[0]
+        assert row["clv"]["n"] == 70
+        assert row["clv"]["clears"] is False
+
+
+def test_clv_stats_event_since_filters_on_game_date(patched):
+    from evmax.cli.commands.shadow import clv_stats
+
+    _insert(patched, "a", clv=1.0)
+    _insert(patched, "b", clv=-1.0)
+    # Scanned recently but the game is old: event_since drops it, since keeps it.
+    old = (_TODAY - timedelta(days=60)).isoformat()
+    patched.execute("UPDATE ev_predictions SET event_date = ? WHERE market_id = 'b'", (old,))
+    patched.commit()
+    cutoff = (_TODAY - timedelta(days=30)).isoformat()
+    assert clv_stats("wnba", event_since=cutoff)["n"] == 1
+    assert clv_stats("wnba", since=cutoff)["n"] == 2
+    assert clv_stats("wnba")["n"] == 2

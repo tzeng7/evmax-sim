@@ -361,9 +361,11 @@ The first version compared against last-8 TD counts. The reviewer showed that co
 | TD0 against the usage baseline | 0.99000 | baseline (anytime 1.0006, passing 0.979) |
 | TD1 weaker xTD-share prior | — | rejected (below noise) |
 | TD4 move an out player's xTD by xTD share (reviewer) | 0.98999 | kept, neutral |
-| TD2 blend 25% actual TD share | **0.98830** | kept (z −5.5, 6/6 seasons) |
+| TD2 blend 25% actual TD share | 0.98830 | kept (z −5.5, 6/6 seasons) |
+| TD5 shrink xTD share toward the player's usage share, not the position mean | **0.98544** | kept (z −7.7, 6/6 seasons) |
+| TD6 position-specific bucket TD rates (50 pseudo-touches), on top of TD5 | 0.98455 | rejected (dev z −3.0, 6/6; holdout 2025 +0.83/1000, 2026 +0.02) |
 
-**Holdout 2025:** anytime 0.9939, passing 0.9787. Calibration is within 1–3pp per bucket, except the sparse buckets above 50% (n=158 and 15).
+**Holdout 2025:** anytime 0.9939 (0.9870 after TD5), passing 0.9787. Calibration is within 1–3pp per bucket, except the sparse buckets above 50% (n=158 and 15).
 
 **Field position helps.** The reviewer ablated the buckets. With bucketing, holdout log loss improves by 3.4/1000 (z −2.5), and the bucketed model is better in 6 of 7 seasons.
 
@@ -375,6 +377,16 @@ The first version compared against last-8 TD counts. The reviewer showed that co
 | Model | 0.4485 | 0.1420 |
 
 The model is worse (game-clustered z +3.05). A 10% logit blend gains 0.0003. Touchdowns are a product, not an EV input.
+
+**Role bias and TD5 (2026-12-13).** Bucket calibration hid a stable role bias. Actual ÷ projected TDs over 2019–25: starting QB 1.45, WR1 1.15, RB1 1.09, TE1 1.13, backup RBs 0.70, backup QBs 0.52. Two causes:
+1. Each player's xTD share was shrunk toward his position's mean share. The mean mixes starters and backups, so it pulled starters down and backups up.
+2. Bucket TD rates are pooled across positions. Within a bucket, a QB carry scores 1.29× the pooled rate and an RB target 0.71×.
+
+TD5 fixes cause 1. The prior is now the player's own carry or target share × his position's xTD share per unit of usage share (`PlayerModelConfig.td_share_prior="usage"`). Anytime log loss: dev −2.80/1000 (z −7.7, 6/6 seasons), holdout 2025 −3.43 (z −3.8), 2026 Weeks 1–14 −3.63 (z −3.5). After TD5: RB2+ 0.79, WR1 1.06, TE1 1.05.
+
+TD6 (per-position rates, cause 2) helped on dev but not on 2025 or 2026; it stays off (`td_rate_prior_touches=None`). The starting-QB gap remains (1.44 after TD5): the projected xTD share runs 0.133 vs a realized 0.154, and QBs convert xTD into TDs at about 1.3×.
+
+Against Kalshi `KXNFLTD` 1+ for 2026 Weeks 1–13 (130 games, 2,553 player-games, mid price at T−60), TD5 barely moves the gap: 0.4504 → 0.4502 vs the market's 0.4345 (z +5.2). Kalshi lists mostly starters, where the QB gap matters and TD5 changes little.
 
 **Product.** The CLI TD column; the dashboard "Anytime TD" column and sort; the Discord TD table. The values are stored with an additive migration, then graded and tracked (Brier).
 
@@ -436,6 +448,8 @@ Module `evmax/nfl_projections/picks.py`. CLI: `evmax project nfl` (picks shown),
 **Record.** `nfl_picks` in projections.db (beside the `store.py` tables) keeps each game's FIRST pre-kickoff pick and the line it was made against, and never re-prices it — unlike the projections, which are rewritten until kickoff. `evmax project nfl-run` (the scheduled Tuesday run sets the pick, the Friday/Sunday refreshes cannot move it) and `evmax project nfl --log` record picks; `nfl-resolve` / `nfl-run` grade them through `pipeline.resolve_pending`. `nfl-record` shows the record, graded twice: at the published line (how public pages grade) and at the close. It also reports how far the line moved toward the pick.
 
 **Dashboard (2026-10-10).** The Projections tab's NFL games show the pick as the row's Outcome: the spread side and over/under with edges in points, check flags as badges, and W/L once graded (tooltip: the result at the close). The stored view shows the recorded (frozen) pick; a stored game without one gets a pick made against its last stored line, graded but marked not recorded. A Run shows the pick against the current line. The season summary adds the pick record (`NflProjectionEngine._pick_record_lines`). The shared row carries it as `game_row(pick=...)` / `base.pick_payload`, so another engine can add picks without UI changes.
+
+**Stake sizing (2026-10-11).** Each pick carries a calibrated win probability: logistic `sigmoid(a + b·min(edge, 8))` fit on the 2011–25 picks graded at the close, then shrunk per coefficient by the positive-part James–Stein factor `max(0, 1 − 1/z²)` so noise sizes nothing (`scripts/backtest_nfl_model_picks.py --calibration`). Raw spread fit: b +0.0097 (z +0.5) → shrunk to a flat 50%. Raw total fit: b +0.024 (z +1.1) → 50.8% at an 8-pt edge. Stake = `picks.stake_fraction`: Kelly fraction (default ½) × full Kelly at the chosen price, capped at 5% (evmax's per-bet cap). Prices are a −110 book or a ~50¢ exchange contract plus that venue's fee (`picks.price_presets`, from `evmax/fees.py`). So the stake is $0 at −110 and at Kalshi taker/maker for nearly every pick; before 2026-10-19 only the Polymarket US maker rebate (−0.0125, flat) made a 50% pick +EV; since then it is tiered by maker volume and our Tier 1 earns none, so a 50% pick is 0 EV at every venue. The dashboard computes stakes client-side from a bankroll / price / Kelly bar (remembered per browser) and sizes only games not yet kicked off. The CLI equivalent is `evmax project nfl --bankroll 1000 [--odds -110] [--kelly 0.5]`. The model's own P(cover) is never used (62–73% rated, ~50% realized).
 
 **Backtest (walk-forward, 2011–25, combiner from 2010; 2020–25 margin MAE 10.128 ≈ shipped 10.132).**
 

@@ -49,8 +49,16 @@ from evmax.models_ml.spread_distribution import (
     spread_ladder_required,
     spread_ladder_tolerance,
 )
-from evmax.models_ml.total_distribution import TotalDistributionModel, is_game_total
+from evmax.models_ml.total_distribution import (
+    TOTAL_DIST_TOKEN,
+    TOTAL_LADDER_TOKEN,
+    TotalDistributionModel,
+    is_game_total,
+    total_ladder_enabled,
+    total_rung_is_exact,
+)
 from evmax.ev.devig import derive_advance_prob
+from evmax.ev.gap_cap import GAP_CAP_TOKEN, apply_gap_cap
 from evmax.settings import get_settings
 
 ADVANCE_SUFFIX = "::advance"
@@ -172,6 +180,13 @@ class EVGap:
     # evmax.ev.best_execution.collapse_best_execution, never persisted. Nested
     # option legs carry venue_options=None (no recursion).
     venue_options: Optional[list["EVGap"]] = None
+    # The Kelly fraction this gap carried BEFORE a shadow gate zeroed
+    # kelly_fraction (partial blend, venue firewall / bankroll-venue scope,
+    # league shadow list, non-sharp anchor). Display only: the play list shows
+    # it as the would-be stake of a shadow row. kelly_fraction stays 0, so the
+    # exposure guard, the portfolio ledger and persistence never act on it.
+    # None = never zeroed (kelly_fraction is the stake). See zero_live_kelly.
+    shadow_kelly_fraction: Optional[float] = None
 
     @property
     def edge_label(self) -> str:
@@ -273,6 +288,13 @@ MIN_NONSHARP_MODELS: dict[str, dict] = {
     # missing (unresolved team name, blanked state) — thin Kalshi-vs-Pinnacle
     # arb, not model edge. nhl ships shadow, so this bites at promotion.
     "nhl":      {"min_count": 1, "market_types": frozenset({"moneyline"})},
+    # College basketball (2026-11-11): both sectors are LIVE, and the
+    # efficiency stack stays dark each November until the current-season
+    # reseed reaches MIN_GAMES. Unseeded teams then blend to sharp-only:
+    # 3 of 21 NCAAB moneyline games from 2026-11-03 to 11-11 logged
+    # model_sources='sharp' as live plays (divergence 0.00pp).
+    "ncaab":    {"min_count": 1, "market_types": frozenset({"moneyline"})},
+    "ncaaw":    {"min_count": 1, "market_types": frozenset({"moneyline"})},
 }
 
 # Tokens in model_sources that are NOT independent model signal: the sharp
@@ -291,9 +313,20 @@ _NON_MODEL_TOKENS = frozenset({
     # puck_line = NHL spread priced at Pinnacle's own posted puck-line rung
     # (models_ml/spread_distribution.py). The sharp price, not a model.
     "puck_line",
+    # total_pmf = total priced by the fitted LinePMF off the matched Pinnacle
+    # total (a pricing derivation of the sharp line, not an independent model)
+    "total_pmf",
+    # model_anchor stands where `sharp` would: the anchor was our own blend
+    "model_anchor",
+    # soft_anchor: the anchor was another (retail) book's line
+    # (evmax/clients/soft_anchor.py). Not a model, and not a sharp price.
+    "soft_anchor",
     # maker_pilot = sized by the maker-only pilot lane (evmax/ev/maker_pilot.py).
     # An execution/sizing tag, not a model.
     "maker_pilot",
+    # gap_cap = oversized venue-vs-probability gap (evmax/ev/gap_cap.py).
+    # A demotion tag, not a model.
+    "gap_cap",
 })
 
 # How much of the possession-sim cover probability to mix into the market-anchored
@@ -369,6 +402,15 @@ def has_full_blend(
     sec = (sector or "").lower()
     contributing = {tok.strip() for tok in (model_sources or "").split("+")}
 
+    # A row anchored on our own model (no sharp line existed) is a measurement,
+    # never a play: see evmax/agents/models/model_anchor.py.
+    if "model_anchor" in contributing or "soft_anchor" in contributing:
+        return False
+
+    # Oversized gap vs the venue price (evmax/ev/gap_cap.py): never a play.
+    if GAP_CAP_TOKEN in contributing:
+        return False
+
     required = REQUIRED_BLEND_MODELS.get(sec)
     if required and not (required <= contributing):
         return False
@@ -390,6 +432,30 @@ def has_full_blend(
     return True
 
 
+def zero_live_kelly(gap: "EVGap") -> "EVGap":
+    """Copy of ``gap`` with its live Kelly zeroed for a shadow gate.
+
+    The pre-zero Kelly moves to ``shadow_kelly_fraction`` so the play list can
+    show what the row would stake if its lane were live. A gap zeroed twice
+    keeps the first (non-zero) value.
+    """
+    import dataclasses
+
+    keep = gap.kelly_fraction if gap.kelly_fraction > 0 else gap.shadow_kelly_fraction
+    return dataclasses.replace(gap, kelly_fraction=0.0, shadow_kelly_fraction=keep)
+
+
+def display_kelly_fraction(gap) -> float:
+    """Kelly fraction to DISPLAY as a row's stake: the live Kelly when it is
+    positive, else the would-be Kelly a shadow gate zeroed. Accepts an EVGap or
+    a play-list dict. Never use it for sizing, exposure or persistence."""
+    get = gap.get if isinstance(gap, dict) else (lambda k: getattr(gap, k, None))
+    live = float(get("kelly_fraction") or 0.0)
+    if live > 0:
+        return live
+    return float(get("shadow_kelly_fraction") or 0.0)
+
+
 def _minutes_to_tipoff(event_date: Optional[datetime]) -> Optional[int]:
     """Minutes between scan time and event start, or None if unknown.
 
@@ -404,6 +470,31 @@ def _minutes_to_tipoff(event_date: Optional[datetime]) -> Optional[int]:
     et = event_date if event_date.tzinfo else event_date.replace(tzinfo=timezone.utc)
     delta = (et - now).total_seconds() / 60.0
     return max(0, int(delta))
+
+
+def _scan_now() -> datetime:
+    """Clock for the pre-start gate. Tests with fixed-date fixtures freeze it."""
+    return datetime.now(timezone.utc)
+
+
+def _event_started(sharp, now: Optional[datetime] = None) -> bool:
+    """True when the sharp record's start time is at or before ``now``.
+
+    Pinnacle's guest API keeps serving a matchup's FROZEN pre-game line for
+    40+ minutes after the start (2026-11-14 Le Moyne vs Manhattan: start
+    23:00Z, same 0.551/0.449 line still served at 23:39Z). The venue ask is
+    in-play by then, so pricing it against the frozen line produces phantom
+    edges (+135% EV logged live). Only the sharp start time is used: a venue
+    ``event_date`` is a noon-UTC ticker-date anchor, not a start time. A
+    record with no start time is NOT treated as started (fail-open, the
+    pre-existing behaviour).
+    """
+    start = getattr(sharp, "event_date", None)
+    if start is None:
+        return False
+    if start.tzinfo is None:
+        start = start.replace(tzinfo=timezone.utc)
+    return start <= (now or _scan_now())
 
 
 def _maker_bid_plan(
@@ -570,6 +661,16 @@ class EVGapAgent(Agent):
         prop_matched = self._prop_matcher.match_all(prop_markets, sharp_props)
         gaps: list[EVGap] = []
 
+        # Pre-start gate: never price a market whose game has already started
+        # (see _event_started). Applies to every sector and market type.
+        now = _scan_now()
+        n_before = len(matched) + len(prop_matched)
+        matched = [t for t in matched if not _event_started(t[1], now)]
+        prop_matched = [t for t in prop_matched if not _event_started(t[1], now)]
+        n_started = n_before - len(matched) - len(prop_matched)
+        if n_started:
+            self.log.info("ev_gap_started_events_skipped", sector=sector, count=n_started)
+
         for market, sharp, confidence in matched:
             yes_gap, blend_payload = self._evaluate_pair(
                 market=market,
@@ -640,6 +741,13 @@ class EVGapAgent(Agent):
             )
             if gap is not None:
                 gaps.append(gap)
+
+        # Oversized-gap cap (evmax/ev/gap_cap.py): a price more than
+        # GAP_CAP_PP below our probability is the venue being right, not an
+        # edge. Tagged + demoted to shadow; still logged for measurement.
+        n_capped = apply_gap_cap(gaps, self._settings.fees_in_pricing)
+        if n_capped:
+            self.log.info("ev_gaps_gap_capped", sector=sector, count=n_capped)
 
         gaps.sort(key=lambda g: g.ev_pct, reverse=True)
 
@@ -952,7 +1060,16 @@ class EVGapAgent(Agent):
         # Step 2b: Total markets — use TotalDistributionModel (line-adjusted)
         # ------------------------------------------------------------------
         used_total_model = False
-        if is_total and market.line is not None:
+        total_method = TOTAL_DIST_TOKEN
+        if is_total and market.line is not None and total_rung_is_exact(
+            sector, sharp.total_line, market.line,
+        ):
+            # Layered stack, step 1: the matched Pinnacle total IS this line, so
+            # `sharp_true_prob` (the book's devigged over / under, already on the
+            # YES side) is the fair. No curve, no sim overlay.
+            used_total_model = True
+            total_method = TOTAL_LADDER_TOKEN
+        elif is_total and market.line is not None:
             total_result = self._total_model.predict(
                 sharp_odds=sharp,
                 target_line=market.line,
@@ -962,8 +1079,10 @@ class EVGapAgent(Agent):
             if total_result is not None:
                 sharp_true_prob = total_result.true_prob
                 used_total_model = True
+                total_method = total_result.method
 
-                sim = self._sim_for_sector(sector)
+                # Layered sectors price off the sharp book's distribution only.
+                sim = None if total_ladder_enabled(sector) else self._sim_for_sector(sector)
                 if sim is not None:
                     sim_prob = sim.total_probability(
                         sharp.event_id, market.line, is_over=not yes_is_under,
@@ -1025,7 +1144,7 @@ class EVGapAgent(Agent):
                     else f"sharp+{spread_method}"
                 )
             elif used_total_model:
-                src = "sharp+total_dist"
+                src = f"sharp+{total_method}"
             elif used_advance_model and advance_model_prob is not None:
                 # Model advance prob derived from the base 3-way blend, with
                 # the same sanity cap step 3b applies to direct blends.

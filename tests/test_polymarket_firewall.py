@@ -180,9 +180,11 @@ def test_venue_sector_live_delegates_to_poly():
 
 
 def test_novig_default_firewall_fully_up():
-    """Shipped default: no client, no live sectors — every Novig gap is shadow."""
+    """Shipped default: the client fetches (public, key-free API), but no sector
+    is live — every Novig gap is shadow."""
     s = Settings()
-    assert s.novig_enabled is False
+    assert s.novig_enabled is True
+    assert s.novig_live is False and s.novig_live_sectors == ""
     assert s.venue_sector_live("novig", "wnba") is False
     assert s.venue_sector_live("novig", "nba") is False
 

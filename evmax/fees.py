@@ -15,16 +15,24 @@ Kalshi (fee schedule, July 2026):
       maker path, the PDF is the authority and rates change per series).
 
 Polymarket US (docs.polymarket.us/fees, taker theta raised 0.06 → 0.0695
-    exchange-wide 2026-10-01; maker rebate unchanged):
-    - Taker theta 0.0695, maker theta −0.0125 (a REBATE — makers are paid).
+    exchange-wide 2026-10-01; maker rebate became TIERED by prior-month maker
+    volume effective 2026-10-19 1:00 PM ET — it was a flat −0.0125 before):
+    - Taker theta 0.0695.
+    - Maker rebate theta by tier (a REBATE — makers are paid): Tier 1 (< $10M/mo)
+      none, Tier 2 ($10M+) −0.0035, Tier 3 ($50M+) −0.0070, Tier 4 ($200M+)
+      −0.0104. evmax trades far below $10M/mo, so it is Tier 1: NO rebate
+      (``POLYMARKET_US_MAKER_TIER``). Raise the tier only on real volume.
     - Rounded to the nearest cent, banker's rounding (half to even).
 
 Novig (P2P exchange, CFTC-designated contract market since 2026-08-04):
-    - Same quadratic entry-fee form as Kalshi/Poly. Taker theta 0.03
-      (peaks at $0.0075/contract at p=0.5 — the published cap). Makers pay
-      nothing and earn a credit up to HALF the taker fee, so the maker path is
-      a rebate at ``-0.5 ×`` the taker rate (``NOVIG_MAKER_RATE_MULT``).
-      Sources: oddsassist.com/prediction-markets/novig-fees, predictionscout.
+    - Same quadratic entry-fee form as Kalshi/Poly: taker ``c·p·(1−p)`` with
+      c = 0.03 PRE-GAME on game lines ($0.0075/contract at p=0.5) and 0.06
+      in-game. Makers never pay; the maker credit is 0 pre-game (10% of the
+      taker fee in-game only), so the pre-game maker path is 0
+      (``NOVIG_MAKER_RATE_MULT``). Each market carries its own ``fee`` block.
+      Fees round UP to $0.00001, with no one-cent minimum.
+      Source: docs.novig.com/api/concepts/fees (read 2026-12-12; the 0.03
+      pre-game taker fee started 2026-12-01, pre-game was free before).
 
 ProphetX (P2P exchange, CFTC-regulated):
     - NOT an entry fee. A COMMISSION on NET WINNINGS, charged at settlement on
@@ -55,9 +63,12 @@ from typing import Optional
 KALSHI_TAKER_RATE = 0.07
 KALSHI_MAKER_RATE_MULT = 0.25  # × taker rate, designated series only
 POLYMARKET_US_TAKER_THETA = 0.0695  # was 0.06 until 2026-10-01
-POLYMARKET_US_MAKER_THETA = -0.0125
+# Maker rebate theta by tier (docs.polymarket.us/fees, effective 2026-10-19).
+POLYMARKET_US_MAKER_TIER_THETAS = {1: 0.0, 2: -0.0035, 3: -0.0070, 4: -0.0104}
+POLYMARKET_US_MAKER_TIER = 1  # evmax's maker volume is far below Tier 2's $10M/mo
+POLYMARKET_US_MAKER_THETA = POLYMARKET_US_MAKER_TIER_THETAS[POLYMARKET_US_MAKER_TIER]
 NOVIG_TAKER_RATE = 0.03
-NOVIG_MAKER_RATE_MULT = -0.5   # makers earn a rebate up to half the taker fee
+NOVIG_MAKER_RATE_MULT = 0.0    # makers never pay; pre-game maker credit is 0
 PROPHETX_COMMISSION_RATE = 0.02  # on net winnings, winners only (VIP 1.5%)
 
 # Venues whose fee is a commission on net WINNINGS (winners only), not a
@@ -98,8 +109,9 @@ def polymarket_us_fee_prob(price: float, maker: bool = False) -> float:
 def novig_fee_prob(price: float, maker: bool = False) -> float:
     """Novig fee per contract in probability units, unrounded.
 
-    Same quadratic form as Kalshi/Poly (``θ·p·(1−p)``) with taker θ=0.03. The
-    maker path is a rebate at half the taker rate — negative when ``maker=True``.
+    Same quadratic form as Kalshi/Poly (``θ·p·(1−p)``) with the pre-game taker
+    θ=0.03. A pre-game maker pays nothing and earns nothing, so ``maker=True``
+    returns 0. Every evmax entry is pre-game (the pre-start gate).
     """
     rate = NOVIG_TAKER_RATE * (NOVIG_MAKER_RATE_MULT if maker else 1.0)
     return _quad(rate, price, 1.0)
@@ -176,26 +188,33 @@ def _bankers_round_cents(amount: float) -> float:
 
 
 def polymarket_us_order_fee(
-    price: float, contracts: float, maker: bool = False
+    price: float, contracts: float, maker: bool = False, maker_tier: Optional[int] = None
 ) -> float:
-    """Dollar fee (or negative rebate) Polymarket US applies on one order."""
-    theta = POLYMARKET_US_MAKER_THETA if maker else POLYMARKET_US_TAKER_THETA
+    """Dollar fee (or negative rebate) Polymarket US applies on one order.
+
+    ``maker_tier`` overrides ``POLYMARKET_US_MAKER_TIER`` (used to check the
+    published per-tier table).
+    """
+    if maker and maker_tier is not None:
+        theta = POLYMARKET_US_MAKER_TIER_THETAS[maker_tier]
+    else:
+        theta = POLYMARKET_US_MAKER_THETA if maker else POLYMARKET_US_TAKER_THETA
     raw = _quad(theta, price, contracts)
     sign = -1.0 if raw < 0 else 1.0
     return sign * _bankers_round_cents(abs(raw))
 
 
 def novig_order_fee(price: float, contracts: float, maker: bool = False) -> float:
-    """Dollar fee (or negative rebate) Novig applies on one order.
+    """Dollar fee Novig applies on one pre-game fill.
 
-    Same quadratic form as Polymarket US; banker's-rounded to the cent (Novig's
-    exact rounding rule is unpublished — nearest-cent is the reasonable default
-    and the unrounded ``novig_fee_prob`` is what EV math uses regardless).
+    ``0.03·p·(1−p)`` per contract, rounded UP to $0.00001 with no one-cent
+    minimum (docs.novig.com/api/concepts/money). A maker pays nothing.
     """
     rate = NOVIG_TAKER_RATE * (NOVIG_MAKER_RATE_MULT if maker else 1.0)
     raw = _quad(rate, price, contracts)
-    sign = -1.0 if raw < 0 else 1.0
-    return sign * _bankers_round_cents(abs(raw))
+    if raw <= 0:
+        return 0.0
+    return math.ceil(round(raw * 100_000, 6)) / 100_000
 
 
 def venue_order_fee(

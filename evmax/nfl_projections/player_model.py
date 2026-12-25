@@ -45,8 +45,20 @@ class PlayerModelConfig:
     k_carries: float = 80.0            # pseudo-carries for yards per carry
     k_attempts: float = 150.0          # pseudo-attempts for QB yards per attempt
     k_team_attempts: float = 100.0     # pseudo team-attempts for a starter's attempt share
-    td_share_prior_games: float = 2.0  # pseudo-games at the position-mean expected-TD share
+    td_share_prior_games: float = 2.0  # pseudo-games at the expected-TD share prior (see td_share_prior)
     td_actual_weight: float = 0.25     # weight on the actual TD share (TD2: z -5.5, 6/6 seasons vs xTD-only)
+    # What a player's xTD share is shrunk toward: "usage" = his own carry /
+    # target share x his position's xTD-per-usage ratio, so the prior keeps his
+    # role; "position" = his position's mean share, which pulled starters down
+    # and backups up (2019-25 actual/projected TDs: RB2+ 0.70, WR1 1.15).
+    # TD5 2026-12-13: anytime log loss dev -2.80/1000 (z -7.7, 6/6 seasons),
+    # holdout 2025 -3.43 (z -3.8), 2026 Weeks 1-14 -3.63 (z -3.5).
+    td_share_prior: str = "usage"
+    # Bucket TD rates per position, shrunk to the pooled rate with this many
+    # pseudo-touches per bucket. None = one pooled rate for every position.
+    # TD6 REJECTED 2026-12-13 (50 pseudo-touches, on top of TD5): dev -0.88/1000
+    # (z -3.0, 6/6) but holdout 2025 +0.83 (z +1.3) and 2026 +0.02.
+    td_rate_prior_touches: float | None = None
     min_start_attempts: float = 10.0   # a game counts as a start at >= this many attempts
     # Fraction of a ruled-out player's expected target/carry share that goes to the
     # teammates expected to play (the rest goes to call-ups and players with no
@@ -96,7 +108,7 @@ def fit_player_state(player_games: pd.DataFrame, volume_rows: pd.DataFrame, cuto
             for m in VOLUME_STATS if m in vr}
 
     pg = player_games[(player_games["gameday"] < cutoff) & (player_games["gameday"] >= lo)]
-    xtd = _xtd_shares(pg, rz) if rz is not None else None
+    xtd = _xtd_shares(pg, rz, cfg.td_rate_prior_touches) if rz is not None else None
     pg = pg[pg["position"].isin(SKILL)]
     w = recency_weights(pg["gameday"], cutoff, cfg.half_life_days, cfg.offseason_days)
     t_share = np.where(pg["team_targets"] > 0, pg["targets"] / pg["team_targets"].clip(lower=1), 0.0)
@@ -158,6 +170,15 @@ def fit_player_state(player_games: pd.DataFrame, volume_rows: pd.DataFrame, cuto
         kt = cfg.td_share_prior_games
         pos_r = (xp["wr"] / xp["w_r"].clip(lower=1e-9)).reindex(agg["position"]).fillna(0.0).to_numpy()
         pos_c = (xp["wc"] / xp["w_c"].clip(lower=1e-9)).reindex(agg["position"]).fillna(0.0).to_numpy()
+        if cfg.td_share_prior == "usage":
+            # Role-aware prior: the player's own (lightly shrunk) carry / target share
+            # times his position's xTD share per unit of usage share.
+            use_c = p.map(pos["c"] / pos["w"]).fillna(0.0).to_numpy()
+            use_t = p.map(pos["t"] / pos["w"]).fillna(0.0).to_numpy()
+            pos_r = agg["car_share"].to_numpy() * np.divide(pos_r, use_c, out=np.ones_like(pos_r), where=use_c > 0)
+            pos_c = agg["tgt_share"].to_numpy() * np.divide(pos_c, use_t, out=np.ones_like(pos_c), where=use_t > 0)
+        elif cfg.td_share_prior != "position":
+            raise ValueError(f"td_share_prior must be 'position' or 'usage', not {cfg.td_share_prior!r}")
         agg["rush_xtd_share"] = (xs["wr"].to_numpy() + kt * pos_r) / np.maximum(xs["w_r"].to_numpy() + kt, 1e-9)
         agg["rec_xtd_share"] = (xs["wc"].to_numpy() + kt * pos_c) / np.maximum(xs["w_c"].to_numpy() + kt, 1e-9)
     return PlayerState(usage=agg, fits=fits, theta=fit_dispersion(pg), negbin_k=fit_negbin_k(pg),
@@ -166,15 +187,20 @@ def fit_player_state(player_games: pd.DataFrame, volume_rows: pd.DataFrame, cuto
                                         for st in ("receiving_yards", "rushing_yards") for q in QUANTILES})
 
 
-def _xtd_shares(window: pd.DataFrame, rz: pd.DataFrame) -> pd.DataFrame:
+def _xtd_shares(window: pd.DataFrame, rz: pd.DataFrame, prior_touches: float | None = None) -> pd.DataFrame:
     """Per (game_id, player_id): the player's share of his team's rushing / receiving
-    expected TDs in that game. Bucket TD rates come from the same window (leak-free)."""
-    from evmax.nfl_projections.td_model import REC_TD, RUSH_TD, RZ_COLS, bucket_td_rates, expected_tds
+    expected TDs in that game. Bucket TD rates come from the same window (leak-free);
+    with ``prior_touches`` they are per position (``td_model.expected_tds_by_position``)."""
+    from evmax.nfl_projections.td_model import (REC_TD, RUSH_TD, RZ_COLS, bucket_td_rates, expected_tds,
+                                                expected_tds_by_position)
 
-    w = window[["game_id", "team", "player_id"]].merge(rz, on=["game_id", "player_id"], how="left")
+    w = window[["game_id", "team", "player_id", "position"]].merge(rz, on=["game_id", "player_id"], how="left")
     w[RZ_COLS] = w[RZ_COLS].fillna(0.0)
-    r_rush, r_tgt = bucket_td_rates(w)
-    w["x_rush"], w["x_rec"] = expected_tds(w, r_rush, r_tgt)
+    if prior_touches is None:
+        r_rush, r_tgt = bucket_td_rates(w)
+        w["x_rush"], w["x_rec"] = expected_tds(w, r_rush, r_tgt)
+    else:
+        w["x_rush"], w["x_rec"] = expected_tds_by_position(w, w["position"], prior_touches)
     w["a_rush"] = w[RUSH_TD].sum(axis=1)
     w["a_rec"] = w[REC_TD].sum(axis=1)
     tot = w.groupby(["game_id", "team"])[["x_rush", "x_rec", "a_rush", "a_rec"]].transform("sum")

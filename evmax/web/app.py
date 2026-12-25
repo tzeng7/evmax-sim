@@ -10,7 +10,7 @@ from typing import Any
 
 from fastapi import FastAPI, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 
 from evmax.formatting import format_outcome_label_for_row
@@ -108,6 +108,21 @@ def _placed_bets() -> list[dict[str, Any]]:
 OPEN_STARTED_LOOKBACK_DAYS = 7
 
 
+def _tip_time_from_row(logged_at: str | None, minutes_to_tipoff: int | None) -> str | None:
+    """Reconstruct a row's start time as logged_at (UTC) + minutes_to_tipoff.
+
+    Rows store only a game DAY plus the scan-time minutes to tip. A stored 0 is
+    clamped (start unknown or already past), so it yields None, not a tip time.
+    """
+    if not logged_at or not minutes_to_tipoff or minutes_to_tipoff <= 0:
+        return None
+    try:
+        t = datetime.fromisoformat(str(logged_at).replace("Z", "")).replace(tzinfo=timezone.utc)
+    except ValueError:
+        return None
+    return (t + timedelta(minutes=minutes_to_tipoff)).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
 def _open_bets() -> list[dict[str, Any]]:
     """Return open (unresolved, unplaced) bets, deduplicated by market_id.
 
@@ -134,7 +149,7 @@ def _open_bets() -> list[dict[str, Any]]:
                    p.blended_true_prob, p.ev_pct, p.kelly_fraction,
                    p.bankroll_used, p.volume_usd, p.model_sources,
                    p.placed, p.placed_stake, p.market_id, p.line, p.venue,
-                   p.maker_fill
+                   p.maker_fill, p.logged_at, p.minutes_to_tipoff
             FROM ev_predictions p
             INNER JOIN (
                 SELECT market_id, MAX(id) AS max_id
@@ -157,6 +172,7 @@ def _open_bets() -> list[dict[str, Any]]:
         b["display_label"] = _display_label_for_row(b)
         ev_date = b.get("event_date")
         b["status"] = "in_progress" if (ev_date and ev_date < today_str) else "upcoming"
+        b["tip_time"] = _tip_time_from_row(b.pop("logged_at", None), b.pop("minutes_to_tipoff", None))
     return out
 
 
@@ -181,12 +197,8 @@ def _synth_kelly_fraction(yes_price: float | None, sharp_prob: float | None) -> 
     return max(0.0, min(0.05, f_full * 0.5))
 
 
-def _settled_prop_bets() -> list[dict[str, Any]]:
-    """Resolved prop_observations rows, shaped like settled game bets.
-
-    Sector is suffixed with '_props' so the breakdown table splits e.g.
-    'nba' (game markets) and 'nba_props'. Half-Kelly stake is synthesized
-    from (kalshi_price, sharp_prob) — see _synth_kelly_fraction.
+def _settled_prop_rows(columns: str) -> list[sqlite3.Row]:
+    """Resolved, actionable prop_observations rows with only ``columns`` read.
 
     Filters:
       - outcome IS NOT NULL (resolved)
@@ -202,11 +214,9 @@ def _settled_prop_bets() -> list[dict[str, Any]]:
 
     version_sql, version_params = anchor_version_clause()
     with _conn() as conn:
-        rows = conn.execute(
+        return conn.execute(
             f"""
-            SELECT id, scan_date, event_date, sector, player_name, stat_type,
-                   line, kalshi_price, sharp_prob, ev_pct, outcome, mode,
-                   model_version, event_title
+            SELECT {columns}
             FROM prop_observations
             WHERE outcome IS NOT NULL
               AND sharp_prob IS NOT NULL
@@ -216,6 +226,20 @@ def _settled_prop_bets() -> list[dict[str, Any]]:
             """,
             version_params,
         ).fetchall()
+
+
+def _settled_prop_bets() -> list[dict[str, Any]]:
+    """Resolved prop_observations rows, shaped like settled game bets.
+
+    Sector is suffixed with '_props' so the breakdown table splits e.g.
+    'nba' (game markets) and 'nba_props'. Half-Kelly stake is synthesized
+    from (kalshi_price, sharp_prob) — see _synth_kelly_fraction. Row filters:
+    see _settled_prop_rows.
+    """
+    rows = _settled_prop_rows(
+        "id, scan_date, event_date, sector, player_name, stat_type, line, "
+        "kalshi_price, sharp_prob, ev_pct, outcome, mode, model_version, event_title"
+    )
     out: list[dict[str, Any]] = []
     for r in rows:
         d = dict(r)
@@ -243,6 +267,31 @@ def _settled_prop_bets() -> list[dict[str, Any]]:
             "line": d.get("line"),
             "outcome": d["outcome"],
             "display_label": f"{d.get('player_name')} {d.get('line')}+ {d.get('stat_type')}",
+        })
+    return out
+
+
+def _settled_prop_bets_for_breakdown() -> list[dict[str, Any]]:
+    """_settled_prop_bets with only the keys _sector_breakdown and the
+    /api/sectors date filter read.
+
+    The dashboard polls this over every settled prop, so it skips the display
+    fields. Same rows in the same order, so the breakdown is identical.
+    """
+    out: list[dict[str, Any]] = []
+    for sector, event_date, scan_date, price, sharp, outcome in _settled_prop_rows(
+        "sector, event_date, scan_date, kalshi_price, sharp_prob, outcome"
+    ):
+        kelly = _synth_kelly_fraction(price, sharp)
+        if kelly <= 0:
+            continue
+        out.append({
+            "sector": f"{sector}_props",
+            "event_date": event_date or scan_date,
+            "kalshi_yes_price": price,
+            "kelly_fraction": kelly,
+            "bankroll_used": 250.0,  # standard simulation bankroll
+            "outcome": outcome,
         })
     return out
 
@@ -333,7 +382,7 @@ def _sector_breakdown(bets: list[dict[str, Any]]) -> list[dict[str, Any]]:
 def api_dashboard() -> JSONResponse:
     """Return all dashboard data as JSON for the React SPA."""
     settled = _settled_bets()
-    settled_props = _settled_prop_bets()
+    settled_props = _settled_prop_bets_for_breakdown()
     open_bets = _open_bets()
 
     # Game-only series + summary stay unchanged so the existing chart and KPI
@@ -377,11 +426,47 @@ def api_sectors(period: str = Query("all", alias="range")) -> JSONResponse:
     days = days_map.get(period, 0)
     # Include synthesized prop bets so '{sector}_props' rows appear alongside
     # game sectors in the date-range filtered breakdown too.
-    bets = _settled_bets() + _settled_prop_bets()
+    bets = _settled_bets() + _settled_prop_bets_for_breakdown()
     if days > 0:
         cutoff = (date.today() - timedelta(days=days - 1)).isoformat()
         bets = [b for b in bets if (b.get("event_date") or b.get("scan_date") or "") >= cutoff]
     return JSONResponse(_sector_breakdown(bets))
+
+
+@app.get("/api/eval")
+def api_eval(
+    sector: str = Query(None),
+    market: str = Query(None),
+    venue: str = Query(None),
+    mode: str = Query(None),
+    league: str = Query(None),
+    side: str = Query(None),
+    sources_token: str = Query(None),
+    since: str = Query(None),
+    until: str = Query(None),
+    population: str = Query("gate"),
+    max_staleness_h: float = Query(3.0, ge=0.0),
+    group_by: str = Query(""),
+) -> Response:
+    """Read-only `evmax cleanup eval` (evaluation.run_eval), returned unchanged.
+
+    Params mirror EvalSpec (``market`` = ``market_type``). The body is exactly
+    ``evaluation.to_json(result)`` so it is byte-identical to ``--json`` for
+    the same DB + spec. Nothing is recomputed here.
+    """
+    from evmax.agents.cleanup import evaluation as ev
+
+    try:
+        spec = ev.EvalSpec(
+            sector=sector, market_type=market, venue=venue, mode=mode,
+            league=league, side=side, sources_token=sources_token,
+            since=since, until=until, population=population,
+            max_staleness_h=max_staleness_h,
+            group_by=tuple(g.strip() for g in group_by.split(",") if g.strip()),
+        )
+    except ValueError as exc:
+        return JSONResponse({"error": str(exc)}, status_code=400)
+    return Response(ev.to_json(ev.run_eval(spec)), media_type="application/json")
 
 
 @app.get("/api/promotion-board")
@@ -417,6 +502,69 @@ def api_promotion_board(
         price_bucket=price_bucket,
     )
     return JSONResponse({"days": days, "rows": rows})
+
+
+_INTEGRITY_TTL_S = 60.0
+_integrity_cache: dict[tuple, tuple[float, dict]] = {}
+
+
+def _integrity_status(result: dict) -> str:
+    sevs = {i.get("severity") for i in result.get("issues", [])}
+    if "critical" in sevs:
+        return "critical"
+    if "warning" in sevs or result.get("failed"):
+        return "warning"
+    return "ok"
+
+
+def _integrity_sweep(only: frozenset | None, check_pinnacle: bool, weekly: bool) -> dict:
+    """Run the read-only sweep (never notifies) and add a per-check rollup."""
+    from evmax.agents.cleanup.integrity import run_integrity
+
+    result = run_integrity(
+        weekly=weekly,
+        check_pinnacle=check_pinnacle,
+        notify=False,
+        only=set(only) if only else None,
+    )
+    rank = {"info": 0, "warning": 1, "critical": 2}
+    per: dict[str, dict] = {}
+    for name in result["ran"]:
+        per[name] = {"check": name, "severity": "ok", "issues": []}
+    for name in result["failed"]:
+        per.setdefault(name, {"check": name, "severity": "ok", "issues": []})
+    for i in result["issues"]:
+        row = per.setdefault(i["check"], {"check": i["check"], "severity": "ok", "issues": []})
+        row["issues"].append({"severity": i["severity"], "detail": i["detail"]})
+        if row["severity"] == "ok" or rank.get(i["severity"], 1) > rank.get(row["severity"], -1):
+            row["severity"] = i["severity"]
+    result["checks"] = list(per.values())
+    result["status"] = _integrity_status(result)
+    result["generated_at"] = datetime.now(timezone.utc).isoformat()
+    return result
+
+
+@app.get("/api/integrity")
+async def api_integrity(
+    only: str = Query(None, description="Comma-separated subset of checks"),
+    check_pinnacle: bool = Query(False),
+    weekly: bool = Query(False),
+) -> JSONResponse:
+    """Read-only `evmax cleanup integrity` sweep (cached ~60s, never notifies)."""
+    import time
+
+    only_set = frozenset(s.strip() for s in only.split(",") if s.strip()) if only else None
+    key = (only_set, check_pinnacle, weekly)
+    now = time.monotonic()
+    hit = _integrity_cache.get(key)
+    if hit and now - hit[0] < _INTEGRITY_TTL_S:
+        return JSONResponse(hit[1])
+    try:
+        result = await asyncio.to_thread(_integrity_sweep, only_set, check_pinnacle, weekly)
+    except Exception as exc:  # noqa: BLE001 — the chip fails soft on any error
+        return JSONResponse({"error": str(exc)}, status_code=500)
+    _integrity_cache[key] = (now, result)
+    return JSONResponse(result)
 
 
 @app.get("/api/nfl-projections")
@@ -868,6 +1016,14 @@ async def api_categories() -> JSONResponse:
     return JSONResponse({"categories": cats})
 
 
+@app.get("/api/modes")
+def api_modes() -> JSONResponse:
+    """Read-only effective mode + reason per (category, market type, venue)."""
+    from evmax.mode_report import mode_report
+
+    return JSONResponse(mode_report())
+
+
 @app.get("/api/balance")
 async def api_balance(venue: str = Query("", alias="venue")) -> JSONResponse:
     """Live TOTAL account wealth per venue (cash + open positions), for the
@@ -968,6 +1124,39 @@ async def api_scan(request: Request) -> JSONResponse:
         fan_out_portfolios=body.get("fan_out_portfolios", True),
         portfolio_ids=body.get("portfolio_ids", []) or [],
     )
+    return JSONResponse(payload)
+
+
+@app.post("/api/verify")
+async def api_verify(request: Request) -> JSONResponse:
+    """Re-price open candidates at the LIVE ask (read-only; places nothing).
+
+    Body: ``{"market_ids": [...], "bankroll"?, "kelly"?, "min_ev"?, "min_prob"?}``.
+    Runs the same engine as ``agents verify`` / ``pick --live``; each result
+    carries scan/live ask, delta, scan/live EV, live stake and keep/drop.
+    """
+    from evmax.web.verify import DEFAULT_MIN_EV, DEFAULT_MIN_PROB, verify_market_ids
+
+    body = await request.json()
+    market_ids = [m for m in (body.get("market_ids") or []) if isinstance(m, str) and m]
+    if not market_ids:
+        return JSONResponse({"error": "No market_ids provided"}, status_code=400)
+    if len(market_ids) > 200:
+        return JSONResponse({"error": "Too many market_ids (max 200)"}, status_code=400)
+
+    bankroll = body.get("bankroll")
+    conn = _conn()
+    try:
+        payload = await verify_market_ids(
+            conn,
+            market_ids,
+            bankroll=float(bankroll) if bankroll else None,
+            kelly=float(body.get("kelly", 0.5)),
+            min_ev=float(body.get("min_ev", DEFAULT_MIN_EV)),
+            min_prob=float(body.get("min_prob", DEFAULT_MIN_PROB)),
+        )
+    finally:
+        conn.close()
     return JSONResponse(payload)
 
 
@@ -1082,6 +1271,95 @@ async def api_fill(request: Request) -> JSONResponse:
     return JSONResponse({"filled": len(recorded), "fills": recorded, "skipped": skipped})
 
 
+@app.get("/api/resting-orders")
+def api_resting_orders() -> JSONResponse:
+    """Limit orders the user logged as resting (Portfolio → Resting orders).
+
+    RECORD-ONLY: nothing here places or cancels an exchange order. Each row
+    carries a kickoff time and a status (``resting`` / ``past_kickoff``);
+    ``past_kickoff`` means the user should cancel the order on the exchange.
+    Fills go through ``POST /api/fill``; cancels through ``POST /api/orders/cancel``.
+    """
+    from evmax.agents.cleanup.resting_orders import list_resting_orders
+
+    now = datetime.now(timezone.utc)
+    conn = _conn()
+    try:
+        orders = list_resting_orders(conn, now=now)
+    finally:
+        conn.close()
+    for o in orders:
+        o["display_label"] = _display_label_for_row(o)
+    return JSONResponse({"now": now.isoformat(), "orders": orders})
+
+
+@app.get("/api/maker-pilot")
+def api_maker_pilot(sector: str = Query("nfl")) -> JSONResponse:
+    """Maker-pilot checkpoint readout (shown on the Board page)."""
+    from evmax.agents.cleanup.resting_orders import pilot_readout
+
+    conn = _conn()
+    try:
+        readout = pilot_readout(conn, sector)
+    finally:
+        conn.close()
+    return JSONResponse(readout)
+
+
+@app.post("/api/orders")
+async def api_log_orders(request: Request) -> JSONResponse:
+    """Log limit orders the user rested on the exchange by hand (record-only).
+
+    Body: ``{"orders": [{"market_id": "...", "price": 0.25, "stake": 12.5}]}``.
+    ``price`` accepts cents or a fraction. Bad rows come back in ``skipped``.
+    """
+    from evmax.agents.cleanup.limit_orders import LimitOrderError, log_limit_order
+
+    body = await request.json()
+    orders: list[dict] = body.get("orders", [])
+    if not orders:
+        return JSONResponse({"error": "No orders provided"}, status_code=400)
+    conn = _conn()
+    logged: list[dict[str, Any]] = []
+    skipped: list[dict] = []
+    try:
+        for item in orders:
+            mid = item.get("market_id")
+            try:
+                logged.append(log_limit_order(conn, mid, item.get("price"), item.get("stake")))
+            except LimitOrderError as err:
+                skipped.append({"market_id": mid, "reason": str(err)})
+        conn.commit()
+    finally:
+        conn.close()
+    return JSONResponse({"logged": len(logged), "orders": logged, "skipped": skipped})
+
+
+@app.post("/api/orders/cancel")
+async def api_cancel_orders(request: Request) -> JSONResponse:
+    """Mark logged resting orders cancelled. Body: ``{"market_ids": [...]}``."""
+    from evmax.agents.cleanup.limit_orders import LimitOrderError, cancel_limit_order
+
+    body = await request.json()
+    market_ids: list[str] = body.get("market_ids", [])
+    if not market_ids:
+        return JSONResponse({"error": "No market_ids provided"}, status_code=400)
+    conn = _conn()
+    cancelled = 0
+    skipped: list[dict] = []
+    try:
+        for mid in market_ids:
+            try:
+                cancel_limit_order(conn, mid)
+                cancelled += 1
+            except LimitOrderError as err:
+                skipped.append({"market_id": mid, "reason": str(err)})
+        conn.commit()
+    finally:
+        conn.close()
+    return JSONResponse({"cancelled": cancelled, "skipped": skipped})
+
+
 @app.post("/api/update-placed")
 async def api_update_placed(request: Request) -> JSONResponse:
     """Update fill price and stake on already-placed bets."""
@@ -1125,6 +1403,8 @@ async def api_update_placed(request: Request) -> JSONResponse:
 @app.post("/api/unplace")
 async def api_unplace(request: Request) -> JSONResponse:
     """Remove placed status from bets (un-pick them)."""
+    from evmax.agents.cleanup.limit_orders import restore_order_resting
+
     body = await request.json()
     market_ids: list[str] = body.get("market_ids", [])
     if not market_ids:
@@ -1152,6 +1432,8 @@ async def api_unplace(request: Request) -> JSONResponse:
         )
         if cur.rowcount > 0:
             removed += 1
+            # A filled logged limit order goes back to resting (undo of Filled).
+            restore_order_resting(conn, mid)
     conn.commit()
     conn.close()
     return JSONResponse({"removed": removed})
@@ -1198,13 +1480,10 @@ async def api_resolve(request: Request) -> JSONResponse:
 
 @app.get("/api/portfolios")
 def api_portfolios() -> JSONResponse:
-    from evmax.portfolios import list_portfolios, get_portfolio_stats
+    from evmax.portfolios import list_portfolios, get_portfolio_stats_batch
     portfolios = list_portfolios(active_only=True)
-    result = []
-    for p in portfolios:
-        stats = get_portfolio_stats(p.id)
-        result.append({**p.to_dict(), **stats})
-    return JSONResponse(result)
+    stats = get_portfolio_stats_batch(portfolios)
+    return JSONResponse([{**p.to_dict(), **stats[p.id]} for p in portfolios])
 
 
 @app.post("/api/portfolios")
@@ -1241,12 +1520,14 @@ def api_create_prop_defaults() -> JSONResponse:
 
 @app.get("/api/portfolios/{portfolio_id}")
 def api_portfolio_detail(portfolio_id: str) -> JSONResponse:
-    from evmax.portfolios import get_portfolio, get_portfolio_stats, get_portfolio_bets
+    from evmax.portfolios import (
+        DETAIL_BET_COLUMNS, get_portfolio, get_portfolio_bets, get_portfolio_stats,
+    )
     p = get_portfolio(portfolio_id)
     if not p:
         return JSONResponse({"error": "Portfolio not found"}, status_code=404)
     stats = get_portfolio_stats(portfolio_id)
-    bets = get_portfolio_bets(portfolio_id)
+    bets = get_portfolio_bets(portfolio_id, columns=DETAIL_BET_COLUMNS)
     return JSONResponse({**p.to_dict(), **stats, "bets": bets})
 
 

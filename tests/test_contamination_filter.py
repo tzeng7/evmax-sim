@@ -79,7 +79,7 @@ def test_baseball_standard_runline_spread_is_clean():
 
 def test_ruleless_sectors_are_never_flagged():
     # No rules for these sectors → always clean, even with "poisson" present.
-    assert not is_contaminated("nba", "moneyline", "elo+poisson+sharp")
+    assert not is_contaminated("ncaab", "moneyline", "elo+poisson+sharp")
     assert not is_contaminated("nfl", "moneyline", "elo+sharp")
     assert not is_contaminated(None, "moneyline", None)
 
@@ -143,6 +143,69 @@ def test_soccer_total_sharp_only_is_clean():
 def test_soccer_empty_sources_ml_is_contaminated():
     assert is_contaminated("soccer", "moneyline", None)
     assert is_contaminated("soccer", "moneyline", "")
+
+
+# -------------------------------------------------------------------------
+# NBA — a moneyline row missing any of the four stat-stack models is an
+# opening-weeks elo+form+sharp blend (roster-blind Elo) or a degraded blend.
+# -------------------------------------------------------------------------
+
+_NBA_FULL = "efficiency+elo+form+matchup+possession_sim+shot_quality+sharp"
+
+
+def test_nba_full_blend_ml_is_clean():
+    assert not is_contaminated("nba", "moneyline", _NBA_FULL)
+    assert not is_contaminated("nba", "moneyline", _NBA_FULL + "+injury+late_news")
+
+
+def test_nba_elo_form_only_ml_is_contaminated():
+    assert is_contaminated("nba", "moneyline", "elo+form+sharp+injury")
+    assert is_contaminated("nba", "moneyline", "elo+sharp")
+    assert is_contaminated("nba", "moneyline", None)
+
+
+def test_nba_partial_stack_ml_is_contaminated():
+    # 2026-11-03 shape: efficiency + possession_sim fired, shot_quality and
+    # matchup were still below their games-played floor.
+    assert is_contaminated(
+        "nba", "moneyline", "efficiency+elo+form+possession_sim+sharp"
+    )
+    for missing in ("efficiency", "possession_sim", "shot_quality", "matchup"):
+        src = "+".join(t for t in _NBA_FULL.split("+") if t != missing)
+        assert is_contaminated("nba", "moneyline", src), missing
+
+
+def test_nba_stack_tokens_match_exactly_not_by_substring():
+    # `efficiency` must not be satisfied by another model's name.
+    src = _NBA_FULL.replace("efficiency", "wnba_efficiency")
+    assert is_contaminated("nba", "moneyline", src)
+
+
+def test_nba_stat_stack_rule_is_moneyline_scoped():
+    # Spread/total rows never carry the stat stack; the stat-stack rule must
+    # not flag rows priced the current way (Pinnacle rung / fitted LinePMF).
+    assert not is_contaminated("nba", "spread", "sharp+sharp_ladder", -4.5)
+    assert not is_contaminated("nba", "spread", "sharp+spread_pmf+no_side", -4.5)
+    assert not is_contaminated("nba", "total", "sharp+sharp_ladder", 224.5)
+    assert not is_contaminated("nba", "total", "sharp+total_pmf", 224.5)
+
+
+@pytest.mark.parametrize("sector", ["nba", "ncaab", "ncaaw"])
+def test_layered_sectors_date_out_normal_curve_rows(sector):
+    # Layered alt-line stack (2026-11-16): rows priced by the superseded
+    # normal curve are outside the clean sample; the market types do not cross.
+    assert is_contaminated(sector, "spread", "possession_sim+sharp+spread_dist", -4.5)
+    assert is_contaminated(sector, "total", "sharp+total_dist", 150.5)
+    assert not is_contaminated(sector, "spread", "sharp+spread_pmf", -4.5)
+    assert not is_contaminated(sector, "total", "sharp+total_pmf", 150.5)
+    assert not is_contaminated(sector, "total", "sharp+spread_dist", 150.5)
+
+
+def test_nfl_total_normal_curve_rows_are_dated_out():
+    assert is_contaminated("nfl", "total", "sharp+total_dist", 44.5)
+    assert not is_contaminated("nfl", "total", "sharp+sharp_ladder", 44.5)
+    assert not is_contaminated("nfl", "total", "sharp+total_pmf", 44.5)
+    assert not is_contaminated("nfl", "moneyline", "elo+form+sharp", None)
 
 
 # -------------------------------------------------------------------------

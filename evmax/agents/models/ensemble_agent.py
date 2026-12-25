@@ -38,6 +38,10 @@ from evmax.models.market import PredictionMarket
 from evmax.models.odds import SharpOdds
 
 
+def _round_opt(x: Optional[float], nd: int = 5) -> Optional[float]:
+    return None if x is None else round(x, nd)
+
+
 @dataclass
 class BlendedPrediction:
     event_id: str
@@ -67,6 +71,15 @@ class BlendedPrediction:
     # missed instead of double-counting news sharp has already priced. Defaults
     # to 1.0 (sharp-only → model share 0 → those layers are suppressed).
     effective_sharp_weight: float = 1.0
+    # The models' own probability (confidence-weighted model average after the
+    # per-sector calibration curve, BEFORE any sharp blending, disagreement
+    # ramp or FLB re-blend). None when no model fired. Archived per game by
+    # the scan (archiver.archive_model_forecasts) so the model-information
+    # report can test whether the models' disagreement with Pinnacle carries
+    # information Pinnacle lacks (evmax/agents/cleanup/model_information.py).
+    model_prob_a: Optional[float] = None
+    model_prob_b: Optional[float] = None
+    model_prob_draw: Optional[float] = None
 
 
 class EnsembleModelAgent(Agent):
@@ -199,6 +212,14 @@ class EnsembleModelAgent(Agent):
         # zeroes make that intent explicit. UFC has no REQUIRED_BLEND_MODELS
         # entry, so a zero weight here can't shadow-demote plays (see the
         # tennis full-blend gotcha in CLAUDE.md).
+        # Lower-tier tennis (2026-12-09) is a sharp-only measurement lane: no
+        # model has state for it (the tennis agents return None off-sector).
+        # Zero the generic agents explicitly rather than rely on omission.
+        "tennis_minor": {
+            "elo":     0.0,
+            "form":    0.0,
+            "poisson": 0.0,
+        },
         "ufc": {
             "ufc_rating": 1.0,
             "elo":        0.0,
@@ -684,6 +705,7 @@ class EnsembleModelAgent(Agent):
         # value in the mixed branch below. Persisted on BlendedPrediction so the
         # downstream adjustment layers can scale to the model's share.
         effective_sharp_weight = 1.0
+        model_side: tuple[Optional[float], Optional[float], Optional[float]] = (None, None, None)
 
         if not has_models:
             # No models — just use sharp directly
@@ -703,6 +725,7 @@ class EnsembleModelAgent(Agent):
             prob_a, prob_b, prob_draw = self._apply_sector_calibration(
                 sector, prob_a, prob_b, prob_draw,
             )
+            model_side = (prob_a, prob_b, prob_draw)
         else:
             # Blend: true sharp_weight fraction from Pinnacle, rest from models
             total_mw = sum(c[0] for c in model_contribs)
@@ -717,6 +740,7 @@ class EnsembleModelAgent(Agent):
             model_a, model_b, model_draw_val = self._apply_sector_calibration(
                 sector, model_a, model_b, model_draw_val,
             )
+            model_side = (model_a, model_b, model_draw_val)
 
             # Defer to sharp when the stat blend visibly disagrees with it —
             # walk-forward showed sharp wins 41.6% vs stat 30.6% on argmax
@@ -740,11 +764,14 @@ class EnsembleModelAgent(Agent):
         # models systematically compress toward 50/50 vs sharp. Scale model
         # weight down when sharp prob is far from 50% so the blend trusts
         # sharp more at the tails.
-        # Skip for NBA: our NBA-specific models (efficiency, possession_sim,
-        # shot_quality, matchup) use actual ORTG/DRTG ratings and produce
-        # well-calibrated extreme probabilities — FLB suppresses legitimate
-        # model signal on favorites and biases edge-finding toward underdogs.
-        if has_models and has_sharp and sector.lower() != "nba":
+        # Every sector, NBA included. NBA used to skip this (and blend at
+        # sharp_weight 0.70) on the claim that its rating-based stack was
+        # well calibrated at the extremes; the 2026-27 point-in-time walk-
+        # forward (318 games vs Pinnacle, 2026-12-09) refuted it: every NBA
+        # model and the stack blend are worse than Pinnacle (blend +16/1000,
+        # z 2.4), the model-vs-Pinnacle gap does not predict the line move
+        # (slope -0.01, t -0.6), and betting it lost -1.4pp CLV.
+        if has_models and has_sharp:
             prob_a, prob_b, prob_draw = self._flb_correct(
                 prob_a, prob_b, prob_draw, sharp, sharp_weight,
             )
@@ -784,4 +811,7 @@ class EnsembleModelAgent(Agent):
                 "missing": missing,
             },
             effective_sharp_weight=round(effective_sharp_weight, 4),
+            model_prob_a=_round_opt(model_side[0]),
+            model_prob_b=_round_opt(model_side[1]),
+            model_prob_draw=_round_opt(model_side[2]),
         )

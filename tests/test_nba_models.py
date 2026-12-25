@@ -20,8 +20,13 @@ from evmax.agents.models._nba_playoff_blend import (
     parse_team_dash_rows,
     gp_weighted_blend,
 )
+from evmax.clients.nba_season import nba_season_label
 from evmax.models.market import PredictionMarket, MarketSource
 from evmax.models.odds import SharpOdds, SharpBook
+
+
+# NBA states must be stamped with the current season to price a game.
+_SEASON = nba_season_label()
 
 
 async def _async_true(*_args, **_kwargs) -> bool:
@@ -76,6 +81,7 @@ class TestEfficiencyModel:
                     "suns": {"ortg": 114.0, "drtg": 113.0, "pace": 98.0, "net": 1.0, "gp": 82, "full_name": "phoenix suns"},
                 },
                 "fetched_at": "2026-04-18",
+                "season": _SEASON,
             }
         }
         market, sharp = _make_pair("thunder", "suns", 0.90)
@@ -96,6 +102,7 @@ class TestEfficiencyModel:
                     "bad": {"ortg": 108.0, "drtg": 120.0, "pace": 100.0, "net": -12.0, "gp": 82, "full_name": "bad team"},
                 },
                 "fetched_at": "2026-04-18",
+                "season": _SEASON,
             }
         }
         market, sharp = _make_pair("good", "bad", 0.85)
@@ -103,6 +110,28 @@ class TestEfficiencyModel:
             result = asyncio.run(agent.predict_pair(market, sharp))
         assert result is not None
         assert result.true_prob_a > 0.85
+
+    def test_games_floor_boundary(self):
+        """Both teams need MIN_GAMES (4) games; one short of it abstains."""
+        from evmax.agents.models.efficiency_agent import MIN_GAMES
+
+        def _state(gp_a: int) -> dict:
+            return {"nba": {
+                "league_avg_ortg": 114.0, "league_avg_drtg": 114.0, "league_avg_pace": 100.0,
+                "teams": {
+                    "thunder": {"ortg": 118.0, "drtg": 107.0, "pace": 100.0, "net": 11.0, "gp": gp_a},
+                    "suns": {"ortg": 114.0, "drtg": 113.0, "pace": 98.0, "net": 1.0, "gp": MIN_GAMES},
+                },
+                "fetched_at": "2026-11-01", "season": _SEASON,
+            }}
+
+        market, sharp = _make_pair("thunder", "suns")
+        agent = EfficiencyModelAgent()
+        with patch("evmax.agents.models._nba_freshness.state_is_fresh", new=_async_true):
+            agent._state = _state(MIN_GAMES)
+            assert asyncio.run(agent.predict_pair(market, sharp)) is not None
+            agent._state = _state(MIN_GAMES - 1)
+            assert asyncio.run(agent.predict_pair(market, sharp)) is None
 
     def test_update_is_noop(self):
         agent = EfficiencyModelAgent()
@@ -308,6 +337,7 @@ MOCK_EFF_STATE = {
         },
     },
     "fetched_at": "2026-04-18",
+    "season": _SEASON,
 }
 
 
@@ -425,10 +455,11 @@ class TestPossessionSim:
         agent.update("a", "b", 100, 90, "nba")
 
     def test_insufficient_games_returns_none(self):
+        from evmax.agents.models.efficiency_agent import MIN_GAMES
         low_gp_state = {
             **MOCK_EFF_STATE,
             "teams": {
-                "thunder": {**MOCK_EFF_STATE["teams"]["thunder"], "gp": 10},
+                "thunder": {**MOCK_EFF_STATE["teams"]["thunder"], "gp": MIN_GAMES - 1},
                 "suns": MOCK_EFF_STATE["teams"]["suns"],
             },
         }
@@ -436,6 +467,20 @@ class TestPossessionSim:
         market, sharp = _make_pair("thunder", "suns")
         result = asyncio.run(agent.predict_pair(market, sharp))
         assert result is None
+
+    def test_fires_at_the_games_floor(self):
+        from evmax.agents.models.efficiency_agent import MIN_GAMES
+        assert MIN_GAMES == 4
+        state = {
+            **MOCK_EFF_STATE,
+            "teams": {
+                "thunder": {**MOCK_EFF_STATE["teams"]["thunder"], "gp": MIN_GAMES},
+                "suns": {**MOCK_EFF_STATE["teams"]["suns"], "gp": MIN_GAMES},
+            },
+        }
+        agent = self._make_agent(state=state)
+        market, sharp = _make_pair("thunder", "suns")
+        assert asyncio.run(agent.predict_pair(market, sharp)) is not None
 
     def test_cover_probability_favorite(self):
         agent = self._make_agent()
@@ -612,3 +657,487 @@ class TestNBAPropsESPNFallback:
         on_disk = json.loads(cache_path.read_text())
         assert "some_player" in on_disk["players"]
         assert on_disk["fetched_at"] == 1.0  # untouched
+
+
+# ── Season rollover (2026-10-13) ─────────────────────────────────────────
+# The NBA stack shipped with season="2025-26" hard-coded at every fetch. At
+# the 2026-27 rollover that kept fetching last season's complete stats
+# (gp 82-105) and fired them at full confidence into new-season games. These
+# pin the fix: fetches follow the current season, states carry the season,
+# and another season's (or an unstamped) state never prices a game — not even
+# when the refetch fails, which it does until opening night (nba_api returns
+# no regular-season rows for a season that has not started).
+
+from datetime import date as _date, datetime as _datetime, timezone as _tz
+
+from evmax.clients.nba_season import nba_season_start_year
+
+_START = nba_season_start_year()
+_PRIOR_SEASON = f"{_START - 1}-{_START % 100:02d}"
+_PRIOR_SEASON_GAME = _datetime(_START, 2, 15, 12, tzinfo=_tz.utc)
+_CURRENT_SEASON_GAME = _datetime(_START + 1, 2, 15, 12, tzinfo=_tz.utc)
+
+
+class _FakeTeamDash:
+    """Stands in for nba_api's LeagueDashTeamStats (no network): records the
+    season each call requests and serves ``rows`` for the regular season."""
+
+    calls: list = []
+    rows: list = []
+    headers = ["TEAM_ID", "TEAM_NAME", "GP", "OFF_RATING", "DEF_RATING", "PACE",
+               "NET_RATING", "EFG_PCT", "TS_PCT", "TM_TOV_PCT", "OREB_PCT"]
+
+    def __init__(self, **kwargs):
+        _FakeTeamDash.calls.append(kwargs)
+        self._season_type = kwargs.get("season_type_all_star")
+
+    def get_dict(self):
+        rows = _FakeTeamDash.rows if self._season_type == "Regular Season" else []
+        return {"resultSets": [{"headers": _FakeTeamDash.headers, "rowSet": rows}]}
+
+
+@pytest.fixture
+def fake_team_dash(monkeypatch):
+    _FakeTeamDash.calls = []
+    _FakeTeamDash.rows = [
+        [1, "Oklahoma City Thunder", 25, 118.0, 107.0, 100.0, 11.0, 0.55, 0.59, 0.12, 0.28],
+        [2, "Phoenix Suns", 25, 114.0, 113.0, 98.0, 1.0, 0.53, 0.57, 0.13, 0.26],
+    ]
+    monkeypatch.setattr("nba_api.stats.endpoints.LeagueDashTeamStats", _FakeTeamDash)
+    return _FakeTeamDash
+
+
+@pytest.fixture(autouse=True)
+def _reset_nba_breaker():
+    """A failing fetch calls mark_nba_api_failure(), which sets the module-level
+    _last_failure_time; conftest only diverts the breaker FILE. Reset both so
+    no later test inherits a tripped breaker."""
+    from evmax.agents.models import _nba_freshness
+    _nba_freshness._reset_cache_for_tests()
+    yield
+    _nba_freshness._reset_cache_for_tests()
+
+
+@pytest.fixture
+def nba_api_reachable(monkeypatch):
+    """Fresh-state check passes and the circuit breaker is not tripped."""
+    monkeypatch.setattr("evmax.agents.models._nba_freshness.state_is_fresh", _async_true)
+    monkeypatch.setattr("evmax.agents.models._nba_freshness.nba_api_in_backoff", lambda: False)
+
+
+def _eff_state(season, gp=82):
+    return {
+        "league_avg_ortg": 114.0, "league_avg_drtg": 114.0, "league_avg_pace": 100.0,
+        "teams": {
+            "thunder": {"ortg": 118.0, "drtg": 107.0, "pace": 100.0, "net": 11.0, "gp": gp, "full_name": "oklahoma city thunder"},
+            "suns": {"ortg": 114.0, "drtg": 113.0, "pace": 98.0, "net": 1.0, "gp": gp, "full_name": "phoenix suns"},
+        },
+        "fetched_at": "2026-10-12",
+        **({"season": season} if season else {}),
+    }
+
+
+def _shot_state(season, gp=82):
+    team = {"fg3_pct": 0.37, "fg3a": 38.0, "rim_pct": 0.66, "rim_fga": 27.0,
+            "mid_pct": 0.43, "mid_fga": 12.0, "gp": gp}
+    return {
+        "fetched_date": "2026-10-12",
+        "teams": {"thunder": dict(team), "suns": {**team, "fg3_pct": 0.34}},
+        "league_avgs": {"fg3_pct": 0.36, "rim_pct": 0.64, "mid_pct": 0.42, "fg3a": 36.0, "rim_fga": 26.0},
+        **({"season": season} if season else {}),
+    }
+
+
+def _matchup_state(season, gp=82):
+    off = {"pts": 115.0, "fg3a": 38.0, "fg3_pct": 0.37, "tov": 12.0, "oreb": 11.0, "gp": gp}
+    dfn = {"drtg": 110.0, "blk": 5.0, "stl": 8.0, "opp_pts_paint": 46.0, "opp_pts_fb": 13.0, "gp": gp}
+    return {
+        "fetched_date": "2026-10-12",
+        "offense": {"thunder": dict(off), "suns": {**off, "tov": 15.0}},
+        "defense": {"thunder": dict(dfn), "suns": {**dfn, "blk": 4.0}},
+        "league_avgs": {"fg3a": 36.0, "tov": 13.0, "blk": 5.0, "stl": 8.0,
+                        "opp_pts_paint": 48.0, "pts_paint": 48.0, "opp_pts_fb": 14.0},
+        **({"season": season} if season else {}),
+    }
+
+
+async def _fetch_fails(self, season):
+    raise RuntimeError(f"nba_api returned no team rows for either season type ({season})")
+
+
+class TestSeasonRollover:
+    # ── efficiency ──
+    def test_efficiency_fetch_requests_and_stamps_current_season(self, fake_team_dash, nba_api_reachable):
+        agent = EfficiencyModelAgent()
+        agent._state = {"nba": _eff_state(_PRIOR_SEASON)}
+        stats = asyncio.run(agent._ensure_stats("nba"))
+        assert {c["season"] for c in fake_team_dash.calls} == {_SEASON}
+        assert stats["season"] == _SEASON
+        assert stats["teams"]["thunder"]["gp"] == 25
+
+    def test_efficiency_fetch_before_opening_night_prices_nothing(self, fake_team_dash, nba_api_reachable):
+        # nba_api's regular-season query has no rows until opening night.
+        fake_team_dash.rows = []
+        agent = EfficiencyModelAgent()
+        agent._state = {"nba": _eff_state(_PRIOR_SEASON)}
+        market, sharp = _make_pair("thunder", "suns", 0.70)
+        assert asyncio.run(agent.predict_pair(market, sharp)) is None
+        assert {c["season"] for c in fake_team_dash.calls} == {_SEASON}
+
+    @pytest.mark.parametrize("season", [_PRIOR_SEASON, None], ids=["prior-season", "unstamped"])
+    def test_efficiency_other_season_state_never_prices(self, season, nba_api_reachable, monkeypatch):
+        monkeypatch.setattr(EfficiencyModelAgent, "_fetch_from_nba_api", _fetch_fails)
+        agent = EfficiencyModelAgent()
+        agent._state = {"nba": _eff_state(season)}
+        market, sharp = _make_pair("thunder", "suns", 0.70)
+        assert asyncio.run(agent.predict_pair(market, sharp)) is None
+
+    def test_efficiency_backoff_does_not_fall_back_to_other_season(self, monkeypatch):
+        monkeypatch.setattr("evmax.agents.models._nba_freshness.state_is_fresh", _async_true)
+        monkeypatch.setattr("evmax.agents.models._nba_freshness.nba_api_in_backoff", lambda: True)
+        monkeypatch.setattr(EfficiencyModelAgent, "_fetch_from_nba_api", _fetch_fails)
+        agent = EfficiencyModelAgent()
+        agent._state = {"nba": _eff_state(_PRIOR_SEASON)}
+        assert asyncio.run(agent._ensure_stats("nba")) == {}
+
+    def test_efficiency_current_season_state_prices_only_its_season(self, nba_api_reachable):
+        agent = EfficiencyModelAgent()
+        agent._state = {"nba": _eff_state(_SEASON)}
+        market, sharp = _make_pair("thunder", "suns", 0.70)
+        market.event_date = _CURRENT_SEASON_GAME
+        assert asyncio.run(agent.predict_pair(market, sharp)) is not None
+        market.event_date = _PRIOR_SEASON_GAME
+        assert asyncio.run(agent.predict_pair(market, sharp)) is None
+
+    # ── shot_quality ──
+    @pytest.mark.parametrize("season", [_PRIOR_SEASON, None], ids=["prior-season", "unstamped"])
+    def test_shot_quality_other_season_state_never_prices(self, season, nba_api_reachable, monkeypatch):
+        monkeypatch.setattr(ShotQualityAgent, "_fetch_shooting_data", _fetch_fails)
+        agent = ShotQualityAgent()
+        agent._state = {"nba": _shot_state(season)}
+        market, sharp = _make_pair("thunder", "suns", 0.70)
+        assert asyncio.run(agent.predict_pair(market, sharp)) is None
+        assert agent._team_shooting == {}
+
+    def test_shot_quality_current_season_state_prices(self, nba_api_reachable):
+        agent = ShotQualityAgent()
+        agent._state = {"nba": _shot_state(_SEASON)}
+        market, sharp = _make_pair("thunder", "suns", 0.70)
+        result = asyncio.run(agent.predict_pair(market, sharp))
+        assert result is not None
+        assert result.sample_size == 82
+
+    def test_shot_quality_needs_min_games(self, nba_api_reachable):
+        from evmax.agents.models.shot_quality_agent import MIN_GAMES
+        agent = ShotQualityAgent()
+        agent._state = {"nba": _shot_state(_SEASON, gp=MIN_GAMES - 1)}
+        market, sharp = _make_pair("thunder", "suns", 0.70)
+        assert asyncio.run(agent.predict_pair(market, sharp)) is None
+
+    def test_shot_quality_stale_memory_never_prices_another_season(self, nba_api_reachable):
+        # A long-running process (dashboard, Discord bot) that loaded a state
+        # before the rollover keeps it in memory — predict_pair re-checks.
+        agent = ShotQualityAgent()
+        agent._state = {"nba": _shot_state(_SEASON)}
+        market, sharp = _make_pair("thunder", "suns", 0.70)
+        market.event_date = _PRIOR_SEASON_GAME
+        assert asyncio.run(agent.predict_pair(market, sharp)) is None
+
+    # ── matchup ──
+    @pytest.mark.parametrize("season", [_PRIOR_SEASON, None], ids=["prior-season", "unstamped"])
+    def test_matchup_other_season_state_never_prices(self, season, nba_api_reachable, monkeypatch):
+        monkeypatch.setattr(MatchupAgent, "_fetch_data", _fetch_fails)
+        agent = MatchupAgent()
+        agent._state = {"nba": _matchup_state(season)}
+        market, sharp = _make_pair("thunder", "suns", 0.70)
+        assert asyncio.run(agent.predict_pair(market, sharp)) is None
+        assert agent._off_stats == {}
+
+    def test_matchup_current_season_state_prices(self, nba_api_reachable):
+        agent = MatchupAgent()
+        agent._state = {"nba": _matchup_state(_SEASON)}
+        market, sharp = _make_pair("thunder", "suns", 0.70)
+        result = asyncio.run(agent.predict_pair(market, sharp))
+        assert result is not None
+        assert result.sample_size == 82
+
+    def test_matchup_needs_min_games(self, nba_api_reachable):
+        from evmax.agents.models.matchup_agent import MIN_GAMES
+        agent = MatchupAgent()
+        agent._state = {"nba": _matchup_state(_SEASON, gp=MIN_GAMES - 1)}
+        market, sharp = _make_pair("thunder", "suns", 0.70)
+        assert asyncio.run(agent.predict_pair(market, sharp)) is None
+
+    def test_shot_quality_fires_at_the_games_floor(self, nba_api_reachable):
+        from evmax.agents.models.shot_quality_agent import MIN_GAMES
+        agent = ShotQualityAgent()
+        agent._state = {"nba": _shot_state(_SEASON, gp=MIN_GAMES)}
+        market, sharp = _make_pair("thunder", "suns", 0.70)
+        assert asyncio.run(agent.predict_pair(market, sharp)) is not None
+
+    def test_matchup_fires_at_the_games_floor(self, nba_api_reachable):
+        from evmax.agents.models.matchup_agent import MIN_GAMES
+        agent = MatchupAgent()
+        agent._state = {"nba": _matchup_state(_SEASON, gp=MIN_GAMES)}
+        market, sharp = _make_pair("thunder", "suns", 0.70)
+        assert asyncio.run(agent.predict_pair(market, sharp)) is not None
+
+    def test_all_four_stack_models_share_one_games_floor(self):
+        # 2026-11-06 walk-forward: shot_quality/matchup at 4 were no worse than
+        # at 10 on the newly-priced games, so the whole stack enters together.
+        from evmax.agents.models import efficiency_agent, matchup_agent, shot_quality_agent
+        from evmax.agents.models import possession_sim_agent
+        floors = {efficiency_agent.MIN_GAMES, possession_sim_agent.MIN_GAMES,
+                  shot_quality_agent.MIN_GAMES, matchup_agent.MIN_GAMES}
+        assert floors == {4}
+
+    # ── possession_sim (also feeds NBA spread/total pricing + projections) ──
+    @pytest.mark.parametrize("season", [_PRIOR_SEASON, None], ids=["prior-season", "unstamped"])
+    def test_possession_sim_other_season_state_never_prices(self, season, nba_api_reachable):
+        state = {**MOCK_EFF_STATE}
+        state.pop("season")
+        if season:
+            state["season"] = season
+        agent = PossessionSimAgent()
+        agent._load_efficiency_state = lambda: state
+        market, sharp = _make_pair("thunder", "suns", 0.75)
+        assert asyncio.run(agent.predict_pair(market, sharp)) is None
+        assert agent.simulate_matchup("thunder", "suns") is None
+        # Nothing for ev_gap_agent's spread/total blend to read either.
+        assert agent._margin_cache == {} and agent._total_cache == {}
+        assert agent.cover_probability(sharp.event_id, -3.5) is None
+
+    def test_possession_sim_prices_only_the_state_season(self, nba_api_reachable):
+        agent = PossessionSimAgent()
+        agent._load_efficiency_state = lambda: MOCK_EFF_STATE
+        market, sharp = _make_pair("thunder", "suns", 0.75)
+        market.event_date = _CURRENT_SEASON_GAME
+        assert asyncio.run(agent.predict_pair(market, sharp)) is not None
+        market.event_date = _PRIOR_SEASON_GAME
+        assert asyncio.run(agent.predict_pair(market, sharp)) is None
+
+
+# ── Efficiency → possession_sim state sharing (first-scan race) ─────────────
+
+
+def _sim_state(fetched_at: str) -> dict:
+    return {
+        **MOCK_EFF_STATE,
+        "league_avg_drtg": 114.5,
+        "league_avg_pace": 100.0,
+        "season": _SEASON,
+        "fetched_at": fetched_at,
+    }
+
+
+async def _fresh_from_nov1(fetched_at: str) -> bool:
+    """Freshness stub: a game finished on 2026-11-01."""
+    return fetched_at >= "2026-11-01"
+
+
+class TestNbaEfficiencyPriming:
+    @pytest.fixture(autouse=True)
+    def _guards(self, monkeypatch, tmp_path):
+        monkeypatch.setattr("evmax.agents.models._nba_freshness.state_is_fresh", _fresh_from_nov1)
+        stale_file = tmp_path / "efficiency_state.json"
+        stale_file.write_text(json.dumps({"nba": _sim_state("2026-10-31")}))
+        monkeypatch.setattr(
+            "evmax.agents.models.possession_sim_agent.EFFICIENCY_STATE_PATH", stale_file,
+        )
+
+    def _slow_efficiency_agent(self, fresh: dict) -> EfficiencyModelAgent:
+        """Efficiency agent whose refetch takes a moment, like a real nba_api call."""
+        eff = EfficiencyModelAgent()
+        eff.save_state = lambda *a, **k: None
+
+        async def _ensure(sector):
+            await asyncio.sleep(0.01)
+            eff._state["nba"] = fresh
+            return fresh
+
+        eff._ensure_stats = _ensure
+        return eff
+
+    def test_concurrent_run_without_priming_drops_the_sim(self):
+        """The bug: run concurrently, the sim reads the stale file first."""
+        eff = self._slow_efficiency_agent(_sim_state("2026-11-01"))
+        sim = PossessionSimAgent()
+        market, sharp = _make_pair("thunder", "suns")
+
+        async def _both():
+            return await asyncio.gather(eff.predict_pair(market, sharp), sim.predict_pair(market, sharp))
+
+        p_eff, p_sim = asyncio.run(_both())
+        assert p_eff is not None
+        assert p_sim is None
+
+    def test_primed_sim_fires_alongside_efficiency(self):
+        from evmax.agents.coordinator import AgentCoordinator
+
+        coord = AgentCoordinator.__new__(AgentCoordinator)
+        coord.log = MagicMock()
+        coord.efficiency_agent = self._slow_efficiency_agent(_sim_state("2026-11-01"))
+        coord.possession_sim_agent = PossessionSimAgent()
+        market, sharp = _make_pair("thunder", "suns")
+
+        async def _run():
+            await coord._prime_nba_efficiency_state()
+            return await asyncio.gather(
+                coord.efficiency_agent.predict_pair(market, sharp),
+                coord.possession_sim_agent.predict_pair(market, sharp),
+            )
+
+        p_eff, p_sim = asyncio.run(_run())
+        assert p_eff is not None
+        assert p_sim is not None
+        assert p_sim.model_name == "possession_sim"
+
+    def test_prime_failure_is_fail_soft(self):
+        from evmax.agents.coordinator import AgentCoordinator
+
+        coord = AgentCoordinator.__new__(AgentCoordinator)
+        coord.log = MagicMock()
+        coord.efficiency_agent = EfficiencyModelAgent()
+
+        async def _boom(sector):
+            raise RuntimeError("nba_api down")
+
+        coord.efficiency_agent._ensure_stats = _boom
+        coord.possession_sim_agent = PossessionSimAgent()
+        asyncio.run(coord._prime_nba_efficiency_state())  # must not raise
+        assert coord.possession_sim_agent._primed is False
+        coord.log.warning.assert_called_once()
+
+    def test_empty_state_does_not_prime(self):
+        sim = PossessionSimAgent()
+        sim.prime_efficiency_state({})
+        assert sim._primed is False
+        assert sim._load_efficiency_state()["fetched_at"] == "2026-10-31"  # falls back to the file
+
+    def test_primed_state_wins_over_file_and_date(self):
+        sim = PossessionSimAgent()
+        fresh = _sim_state("2026-11-01")
+        sim.prime_efficiency_state(fresh)
+        assert sim._load_efficiency_state() is fresh
+
+
+class TestNbaPrimeTaskLifecycle:
+    def _coord(self, enable_models: bool):
+        from evmax.agents.coordinator import AgentCoordinator
+
+        coord = AgentCoordinator.__new__(AgentCoordinator)
+        coord._enable_models = enable_models
+        coord.started = asyncio.Event()
+        coord.cancelled = False
+
+        async def _prime():
+            coord.started.set()
+            try:
+                await asyncio.sleep(10)
+            except asyncio.CancelledError:
+                coord.cancelled = True
+                raise
+
+        async def _body(sector, correlation_id, req, task):
+            await asyncio.sleep(0)  # let the task start, then return early
+            coord.task_seen = task
+            return {"markets_fetched": 0}
+
+        coord._prime_nba_efficiency_state = _prime
+        coord._run_sector_body = _body
+        return coord
+
+    def test_early_return_cancels_the_refresh(self):
+        coord = self._coord(enable_models=True)
+        out = asyncio.run(coord._run_sector("nba", "cid"))
+        assert out == {"markets_fetched": 0}
+        assert coord.task_seen is not None
+        assert coord.started.is_set()
+        assert coord.cancelled is True
+
+    def test_no_refresh_without_models_or_outside_nba(self):
+        coord = self._coord(enable_models=False)
+        asyncio.run(coord._run_sector("nba", "cid"))
+        assert coord.task_seen is None
+        coord = self._coord(enable_models=True)
+        asyncio.run(coord._run_sector("nfl", "cid"))
+        assert coord.task_seen is None
+
+
+class TestNbaPropsCacheRefreshGate:
+    """The L15 props-cache refresh (~150 stats.nba.com requests) must not run
+    while nba_props is disabled: it was cancelled by the 20s prop timeout before
+    saving, repeated every scan and throttled the stat stack's fetches."""
+
+    def _run(self, monkeypatch, mode: str) -> list:
+        from datetime import datetime
+
+        from evmax.agents.coordinator import AgentCoordinator
+        from evmax.clients import esports_pinnacle as pinn_mod
+        from evmax.clients import kalshi as kalshi_mod
+        from evmax.clients import nba_props_cache
+        from evmax.models.market import MarketType
+
+        market = PredictionMarket(
+            id="KXNBAPTS-26NOV02BOSHOU-JT29.5", source=MarketSource.kalshi, sector="nba",
+            market_type=MarketType.player_prop, title="Jayson Tatum 29.5 Points",
+            event_id="nba::2026-11-02::prop::jaysontatum::points::29.5",
+            team_home="HOU", team_away="BOS", yes_team="Jayson Tatum",
+            yes_price=0.5, no_price=0.5, event_date=datetime(2026, 11, 2, 20),
+            player_name="Jayson Tatum", stat_type="points", threshold=29.5,
+        )
+
+        class _FakeKalshi:
+            async def __aenter__(self): return self
+            async def __aexit__(self, *a): return None
+            async def get_markets(self, sector):
+                return [market] if sector == "nba_props" else []
+
+        class _FakePinn:
+            async def __aenter__(self): return self
+            async def __aexit__(self, *a): return None
+            async def get_prop_odds(self, sector):
+                return []
+
+        refreshed: list = []
+
+        async def _refresh(force=False, player_names=None):
+            refreshed.append(player_names)
+            return 0
+
+        monkeypatch.setattr(kalshi_mod, "KalshiClient", _FakeKalshi)
+        monkeypatch.setattr(pinn_mod, "PinnacleGuestClient", _FakePinn)
+        monkeypatch.setattr(nba_props_cache, "is_cache_fresh", lambda: False)
+        monkeypatch.setattr(nba_props_cache, "refresh_props_cache", _refresh)
+        monkeypatch.setattr(
+            "evmax.modes.get_mode", lambda cat, *a, **k: mode if cat == "nba_props" else "live",
+        )
+        coord = AgentCoordinator(sectors=["nba"], enable_models=False)
+        asyncio.run(coord._fetch_props("nba"))
+        return refreshed
+
+    def test_disabled_props_skip_the_refresh(self, monkeypatch):
+        assert self._run(monkeypatch, "disabled") == []
+
+    def test_shadow_props_still_refresh(self, monkeypatch):
+        assert self._run(monkeypatch, "shadow") == [["Jayson Tatum"]]
+
+
+class TestNbaEloHomeAdvantage:
+    def test_home_advantage_is_the_walk_forward_value(self):
+        from evmax.agents.models.elo_agent import HOME_ADVANTAGE_ELO
+        # 100 (~64% at equal ratings) overstated home teams: 0.63 predicted vs
+        # 0.55 realized. 50 won RANK/CONFIRM/HOLDOUT (backtest_nba_elo_regression
+        # --hfa-grid, 2026-11-01).
+        assert HOME_ADVANTAGE_ELO["nba"] == 50.0
+
+    def test_equal_ratings_price_the_home_team_near_57pct(self):
+        from datetime import date
+        from evmax.agents.models.elo_agent import EloModelAgent
+
+        agent = EloModelAgent()
+        agent._state = {"nba": {"ratings": {"celtics": 1500.0, "knicks": 1500.0},
+                                "game_counts": {"celtics": 40, "knicks": 40}}}
+        p_home, _, _ = agent._win_probs("nba", "celtics", "knicks", date(2026, 12, 1))
+        assert p_home == pytest.approx(1 / (1 + 10 ** (-50 / 400)), abs=0.01)
+        assert p_home < 0.60

@@ -46,6 +46,11 @@ from evmax.models_ml.spread_distribution import SpreadDistributionModel
 # Helpers / Fixtures
 # ---------------------------------------------------------------------------
 
+# NBA moneyline rows need the full stat stack to count as clean
+# (contamination.py NBA rule); these fixtures use nba as a generic sector.
+_NBA_FULL_BLEND = "efficiency+elo+form+matchup+possession_sim+shot_quality+sharp"
+
+
 def _sharp_spread(spread_line: float, true_prob_a: float) -> SharpOdds:
     true_prob_b = round(1.0 - true_prob_a, 4)
     return SharpOdds(
@@ -101,6 +106,7 @@ def _make_in_memory_db():
     conn.executescript("""
         CREATE TABLE ev_predictions (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
+            logged_at TEXT NOT NULL DEFAULT (datetime('now')),
             scan_date TEXT NOT NULL,
             market_id TEXT NOT NULL,
             event_id TEXT,
@@ -237,7 +243,10 @@ class TestSpreadDistributionModel:
         result_nba = self.model.predict(sharp_nba, target_line=-12.5, sector="nba")
         assert result_nba is not None
 
-    def test_result_contains_implied_mean_and_sigma(self):
+    def test_result_contains_implied_mean_and_sigma(self, monkeypatch):
+        # Pin the normal-CDF path: NBA uses the fitted LinePMF when it exists.
+        from evmax.models_ml import spread_distribution as sd
+        monkeypatch.setattr(sd, "_LINE_PMF_SECTORS", set())
         sharp = _sharp_spread(spread_line=-7.5, true_prob_a=0.55)
         result = self.model.predict(sharp, target_line=-7.5, sector="nba")
         assert result is not None
@@ -512,7 +521,7 @@ def _seed_outcomes(conn: sqlite3.Connection, rows: list[dict]) -> None:
             "kelly_fraction, volume_usd, model_sources, sharp_weight_used) "
             "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
             (scan_date, mid, f"ev::{i}", "nba", "team", "moneyline",
-             0.50, r["sharp_prob"], r["blend_prob"], 0.05, 0.025, 1000.0, "sharp", 0.85),
+             0.50, r["sharp_prob"], r["blend_prob"], 0.05, 0.025, 1000.0, _NBA_FULL_BLEND, 0.85),
         )
         conn.execute(
             "INSERT INTO ev_outcomes (market_id, event_id, sector, yes_team, outcome, "
@@ -616,7 +625,7 @@ class TestBrierBySector:
                 "kelly_fraction, volume_usd, model_sources, sharp_weight_used) "
                 "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                 (scan_date, mid, f"ev::nba::{i}", "nba", "team", "moneyline",
-                 0.50, 0.5, 0.9, 0.05, 0.025, 1000.0, "sharp", 0.85),
+                 0.50, 0.5, 0.9, 0.05, 0.025, 1000.0, _NBA_FULL_BLEND, 0.85),
             )
             conn.execute(
                 "INSERT INTO ev_outcomes (market_id, event_id, sector, yes_team, outcome, "
@@ -675,7 +684,7 @@ class TestBrierDedupRegression:
                 "blended_true_prob, ev_pct, kelly_fraction, volume_usd, model_sources, "
                 "sharp_weight_used) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                 (sd, market_id, f"ev::{market_id}", sector, "team", "moneyline",
-                 0.5, 0.6, blend, 0.05, 0.025, 1000.0, "sharp", 0.85),
+                 0.5, 0.6, blend, 0.05, 0.025, 1000.0, _NBA_FULL_BLEND, 0.85),
             )
         conn.execute(
             "INSERT INTO ev_outcomes (market_id, event_id, sector, yes_team, outcome, "
@@ -969,3 +978,31 @@ class TestComputeBrierContamination:
         with patch("evmax.agents.cleanup.metrics.get_connection", return_value=conn):
             result = compute_brier_scores(weeks=52)
         assert result is None              # no clean rows → no tuning signal
+
+    def test_pre_315_sharp_weight_rows_excluded_from_brier(self):
+        """A moneyline row logged before PR #315 may have blended at
+        sharp_weight 0.40 (dashboard scans); the tuner must not learn from it."""
+        from evmax.agents.cleanup.metrics import compute_brier_scores
+        conn = _make_in_memory_db()
+        scan_date = (date.today() - timedelta(days=7)).isoformat()
+        for mid, logged in (("kalshi:OLD", "2026-09-21 18:00:00"),
+                            ("kalshi:NEW", "2026-09-24 18:00:00")):
+            conn.execute(
+                "INSERT INTO ev_predictions (logged_at, scan_date, market_id, event_id, "
+                "sector, yes_team, market_type, kalshi_yes_price, sharp_true_prob, "
+                "blended_true_prob, ev_pct, kelly_fraction, volume_usd, model_sources, "
+                "sharp_weight_used) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                (logged, scan_date, mid, f"ev::{mid}", "ncaaf", "team", "moneyline",
+                 0.50, 0.55, 0.60, 0.05, 0.025, 1000.0,
+                 "elo+ncaaf_efficiency_v2+sharp", 0.85),
+            )
+            conn.execute(
+                "INSERT INTO ev_outcomes (market_id, event_id, sector, yes_team, outcome, "
+                "sharp_true_prob, blended_true_prob, result_source) VALUES (?,?,?,?,?,?,?,?)",
+                (mid, f"ev::{mid}", "ncaaf", "team", 1, 0.55, 0.60, "espn"),
+            )
+        conn.commit()
+        with patch("evmax.agents.cleanup.metrics.get_connection", return_value=conn):
+            result = compute_brier_scores(weeks=52)
+        assert result is not None
+        assert result["n"] == 1

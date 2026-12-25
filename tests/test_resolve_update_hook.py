@@ -159,25 +159,28 @@ def _runner_returning(*returns):
     return _run
 
 
+BACKLOG_RET = {"resolved": 0, "voided": 0, "open": 0, "via_kalshi": []}
+
+
 def test_resolve_runs_update_hook_by_default():
     resolve_ret = {"resolved": 0, "failed": 0, "unmatched": []}
     # `skipped` mirrors UpdateResult's applied-games-ledger field; the hook
     # renders it, so the stub must carry it.
     hook_ret = type("R", (), {"updated": 2, "skipped": 0})()
-    run = _runner_returning(resolve_ret, hook_ret)
+    run = _runner_returning(resolve_ret, BACKLOG_RET, hook_ret)
 
     with patch.object(cleanup_cmd.asyncio, "run", side_effect=run) as mock_run, \
          patch("evmax.agents.cleanup.resolver.backfill_clv", return_value={"updated": 0, "skipped": 0}):
         res = runner.invoke(cleanup_cmd.app, ["resolve", "--date", "2026-06-09"])
 
     assert res.exit_code == 0
-    # Two asyncio.run calls = resolution + the update hook.
-    assert mock_run.call_count == 2
+    # Three asyncio.run calls = resolution + the backlog sweep + the update hook.
+    assert mock_run.call_count == 3
     assert "Model state refreshed" in res.stdout
 
 
 def test_resolve_skips_hook_when_disabled():
-    run = _runner_returning({"resolved": 0, "failed": 0, "unmatched": []})
+    run = _runner_returning({"resolved": 0, "failed": 0, "unmatched": []}, BACKLOG_RET)
 
     with patch.object(cleanup_cmd.asyncio, "run", side_effect=run) as mock_run, \
          patch("evmax.agents.cleanup.resolver.backfill_clv", return_value={"updated": 0, "skipped": 0}):
@@ -186,14 +189,14 @@ def test_resolve_skips_hook_when_disabled():
         )
 
     assert res.exit_code == 0
-    # Only resolution ran — no second asyncio.run for the hook.
-    assert mock_run.call_count == 1
+    # Resolution + the backlog sweep — no third asyncio.run for the hook.
+    assert mock_run.call_count == 2
     assert "Model state refreshed" not in res.stdout
 
 
 def test_resolve_survives_hook_failure():
     # A model-update failure must NOT break resolution (cron depends on it).
-    run = _runner_returning({"resolved": 1, "failed": 0, "unmatched": []})
+    run = _runner_returning({"resolved": 1, "failed": 0, "unmatched": []}, BACKLOG_RET)
 
     with patch.object(cleanup_cmd.asyncio, "run", side_effect=run), \
          patch("evmax.agents.cleanup.resolver.backfill_clv", return_value={"updated": 0, "skipped": 0}), \
@@ -202,3 +205,46 @@ def test_resolve_survives_hook_failure():
 
     assert res.exit_code == 0
     assert "Warning: model update failed" in res.stdout
+
+
+def test_resolve_reports_backlog_and_survives_its_failure():
+    backlog = {"resolved": 1, "voided": 4, "open": 0, "via_kalshi": ["kalshi:G-X"]}
+    args = ["resolve", "--date", "2026-06-09", "--no-update-models"]
+    resolve_ret = {"resolved": 1, "failed": 0, "unmatched": []}
+    clv = patch("evmax.agents.cleanup.resolver.backfill_clv",
+                return_value={"updated": 0, "skipped": 0})
+
+    with patch.object(cleanup_cmd.asyncio, "run",
+                      side_effect=_runner_returning(resolve_ret, backlog)), clv:
+        res = runner.invoke(cleanup_cmd.app, args)
+    assert res.exit_code == 0
+    assert "4 voided" in res.stdout and "kalshi:G-X" in res.stdout
+
+    def _boom(coro):
+        coro.close()
+        if coro.__name__ == "resolve_backlog":
+            raise RuntimeError("boom")
+        return resolve_ret
+
+    with patch.object(cleanup_cmd.asyncio, "run", side_effect=_boom), clv as backfill:
+        res = runner.invoke(cleanup_cmd.app, args)
+    assert res.exit_code == 0
+    assert "backlog resolve failed" in res.stdout
+    assert backfill.called  # the CLV step still runs
+
+
+def test_resolve_backfills_clv_over_full_history():
+    # `agents scan` only covers the last 14 days, so a close archived later than
+    # that is picked up here or nowhere: this call must stay unbounded.
+    run = _runner_returning({"resolved": 0, "failed": 0, "unmatched": []}, BACKLOG_RET)
+
+    with patch.object(cleanup_cmd.asyncio, "run", side_effect=run), \
+         patch("evmax.agents.cleanup.resolver.backfill_clv",
+               return_value={"updated": 0, "skipped": 0}) as mock_clv:
+        res = runner.invoke(
+            cleanup_cmd.app, ["resolve", "--date", "2026-06-09", "--no-update-models"]
+        )
+
+    assert res.exit_code == 0
+    assert "backlog resolve failed" not in res.stdout
+    mock_clv.assert_called_once_with()

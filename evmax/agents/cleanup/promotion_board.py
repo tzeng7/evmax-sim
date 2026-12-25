@@ -28,7 +28,12 @@ Combines, per group over a trailing window of GAME dates:
                  mean ≥ 0, %pos ≥ 55) — constants imported from shadow.py,
                  the single source of truth
   - blockers:    aggregated why-not diagnostics (model_diagnostics JSON) —
-                 which model is most often missing/gated for the sector
+                 which model is most often missing/gated for the sector,
+                 counted over rows LOGGED in the last BLOCKER_WINDOW_DAYS
+                 only. A diagnostic describes the model state at scan time,
+                 so a gap that was fixed weeks ago (e.g. the NBA stack below
+                 its games-played floor in the season's first two weeks)
+                 must not stay the group's top blocker for the whole window.
 
 Scope: game markets (ev_predictions). Player props live in
 prop_observations and have their own evaluator; they are not board rows.
@@ -47,7 +52,7 @@ from __future__ import annotations
 
 import json
 from collections import Counter, defaultdict
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from typing import Optional
 
 import structlog
@@ -135,6 +140,24 @@ def promote_hint(
     )
 
 
+# Every verdict KIND `_verdict` can emit. COLLECTING carries a ``n/30[g]``
+# suffix, so the kind is the prefix (see `verdict_kind`). The dashboard's
+# VERDICT_STYLE must define each one (tests/test_promotion_board.py pins it).
+VERDICT_KINDS: tuple[str, ...] = (
+    "SHARP-PASSTHROUGH",
+    "COLLECTING",
+    "FAILING-CLV",
+    "PROMOTE-READY",
+    "LIVE-DEGRADING",
+    "LIVE-HEALTHY",
+)
+
+
+def verdict_kind(verdict: str) -> str:
+    """Strip the ``COLLECTING 12/30g`` progress suffix."""
+    return "COLLECTING" if verdict.startswith("COLLECTING") else verdict
+
+
 def _verdict(
     market_type: str,
     divergence_pp: Optional[float],
@@ -167,6 +190,28 @@ def _verdict(
     if mode == "live":
         return "LIVE-HEALTHY"
     return "PROMOTE-READY"
+
+
+BLOCKER_WINDOW_DAYS = 7
+
+
+def _recent_diagnostics(
+    rows: list[dict], window_days: int = BLOCKER_WINDOW_DAYS,
+    today: Optional[date] = None,
+) -> list[Optional[str]]:
+    """model_diagnostics of the rows logged in the last ``window_days`` days.
+
+    ``logged_at`` is a UTC timestamp string; only its date part is compared,
+    so both ``YYYY-MM-DD HH:MM:SS`` and ISO ``T`` forms work. A row with no
+    ``logged_at`` is dropped (its scan time is unknown).
+    """
+    today = today or datetime.now(timezone.utc).date()
+    cutoff = (today - timedelta(days=window_days)).isoformat()
+    return [
+        r.get("model_diagnostics")
+        for r in rows
+        if (r.get("logged_at") or "")[:10] >= cutoff
+    ]
 
 
 def _top_blockers(diag_rows: list[str], top_n: int = 2) -> list[str]:
@@ -205,12 +250,13 @@ def compute_promotion_board(
     is unchanged; the favorite–longshot lens for "is this group's health carried
     by cheap contracts?".
 
-    ``days`` windows on event_date. ``staleness_h`` feeds clv_stats'
+    ``days`` windows on event_date, for every column including the CLV
+    gate. ``staleness_h`` feeds clv_stats'
     stale-close filter (None disables it). ``sector`` restricts to one
     sector. Rows are sorted worst-first within sector (passthrough and
     degrading groups float up).
     """
-    from evmax.agents.cleanup.contamination import is_contaminated
+    from evmax.agents.cleanup.contamination import is_contaminated_row
     from evmax.agents.cleanup.db import get_connection
     from evmax.agents.cleanup.price_buckets import bucket_for_row, validate_bucket
     from evmax.agents.cleanup.value_audit import _brier, _calibration, _paired_diff_stats
@@ -237,7 +283,7 @@ def compute_promotion_board(
 
     sql = f"""
         SELECT p.sector, p.market_type, p.venue, p.mode, p.line,
-               p.model_sources, p.model_diagnostics,
+               p.model_sources, p.model_diagnostics, p.logged_at, p.league,
                p.blended_true_prob, p.sharp_true_prob,
                p.placed, p.placed_price, p.kalshi_yes_price,
                o.outcome
@@ -264,7 +310,7 @@ def compute_promotion_board(
         resolved = [r for r in grp if r["outcome"] is not None]
         clean_all = [
             r for r in resolved
-            if not is_contaminated(sec, mt, r["model_sources"], r["line"])
+            if not is_contaminated_row(r)
         ]
         # Gate population: rows that could log live if this lane were promoted.
         clean = [
@@ -297,11 +343,17 @@ def compute_promotion_board(
             sec,
             market_type=mt,
             mode=None,
-            venue=ven if ven in ("kalshi", "polymarket_us") else None,
-            max_staleness_h=staleness_h if ven == "kalshi" else None,
+            # Always the lane's own venue: None would pool every exchange's CLV
+            # into this row (it did for Novig until 2026-12-24).
+            venue=ven,
+            max_staleness_h=None if ven == "polymarket_us" else staleness_h,
             league=league,
             price_bucket=price_bucket,
             live_eligible_only=True,
+            # Same game-date window as the count/Brier columns. Before
+            # 2026-12-03 the CLV gate read every resolved row ever logged, so
+            # "last 30 days" scored NFL spread on the whole season (106 games).
+            event_since=since,
         )
 
         mode = _effective_mode(sec, mt, ven)
@@ -371,9 +423,7 @@ def compute_promotion_board(
             "promote_hint": (
                 promote_hint(sec, mt, ven) if verdict == "PROMOTE-READY" else None
             ),
-            "top_blockers": _top_blockers(
-                [r.get("model_diagnostics") for r in grp]
-            ),
+            "top_blockers": _top_blockers(_recent_diagnostics(grp)),
         })
 
     _SEVERITY = {

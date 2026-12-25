@@ -3,7 +3,7 @@
 from pathlib import Path
 from typing import Optional
 
-from pydantic import Field, field_validator
+from pydantic import AliasChoices, Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -74,15 +74,19 @@ class Settings(BaseSettings):
     # UNLESS the venue's master switch is on OR its sector is in the venue's
     # allowlist. Enforced through the shared ``venue_sector_live`` below at the
     # same three sites as PolyUS (coordinator run_cycle, logger.log_gaps,
-    # web/playlist). No market-data CLIENT is wired for either venue yet — both
-    # require an authenticated account (docs.prophetx.co Market Data API,
-    # docs.novig.com), so ``*_enabled`` stays False until a client lands and the
-    # coordinator gates its fetch on it (parity with ``polymarket_us_enabled``).
-    # The firewall, fee models (evmax/fees.py) and MarketSource enum are ready
-    # so that plugging a client in is a bounded change behind these switches.
-    novig_enabled: bool = False       # kill-switch for the (pending) Novig fetch
+    # web/playlist).
+    #
+    # Novig (2026-12-12): read from its PUBLIC catalog/book routes, no account
+    # (evmax/clients/novig.py). The book route allows ~2 req/s, so the
+    # ``evmax cleanup watch-novig`` poller fetches books in the background and
+    # the scan reads its store; a price older than ``novig_max_age_secs`` is
+    # ignored. ``novig_enabled`` gates the scan read (an absent store = []).
+    # ProphetX: every route needs a key (a KYC'd trading account, or a
+    # market-data key ProphetX issues on request), so its client is not wired.
+    novig_enabled: bool = True        # scan reads the watch-novig store
     novig_live: bool = False          # master firewall switch (all sectors)
     novig_live_sectors: str = ""      # per-sector allowlist, e.g. "wnba,tennis"
+    novig_max_age_secs: int = 900     # oldest Novig snapshot a scan may price
     prophetx_enabled: bool = False    # kill-switch for the (pending) ProphetX fetch
     prophetx_live: bool = False       # master firewall switch (all sectors)
     prophetx_live_sectors: str = ""   # per-sector allowlist
@@ -340,6 +344,16 @@ class Settings(BaseSettings):
     # Default 120s covers back-to-back scans. Set EVMAX_CACHE_TTL_SECS=3600 for dev.
     # Set EVMAX_OFFLINE=true to never hit live APIs (fails if no cache exists)
     cache_ttl_secs: int = Field(default=120, ge=0)  # 0 = disabled
+
+    # Soft-book anchor (evmax/clients/soft_anchor.py) for sectors Pinnacle does
+    # not post (ncaaw). ODDS_API_KEY empty = ESPN's free inline line only. Each
+    # Odds API request costs markets x regions = 6 credits, hence the long TTL.
+    # Accepts the legacy THE_ODDS_API_KEY name (the client retired 2026-06-19
+    # left that line in existing .env files).
+    odds_api_key: str = Field(
+        default="", validation_alias=AliasChoices("ODDS_API_KEY", "THE_ODDS_API_KEY"),
+    )
+    soft_anchor_cache_ttl_secs: int = Field(default=3600, ge=0)
     offline_mode: bool = False
 
 

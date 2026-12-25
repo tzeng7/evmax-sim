@@ -1,4 +1,4 @@
-import type { Summary, ProfitPoint, ScanResult, MetricsResult, Bet, SectorRow, Category, Portfolio, PortfolioDetail, PortfolioScanResult, ArbScanResult, PromotionBoardResult, VenueBalances, ProjectionSector, ProjectionSlate, ProjectionGame, ProjectionGameDetail, ProjectionOptionValues } from './types'
+import type { Summary, ProfitPoint, ScanResult, MetricsResult, Bet, SectorRow, Category, Portfolio, PortfolioDetail, PortfolioScanResult, ArbScanResult, PromotionBoardResult, EvalResult, VenueBalances, ProjectionSector, ProjectionSlate, ProjectionGame, ProjectionGameDetail, ProjectionOptionValues, ModesReport } from './types'
 
 const json = (r: Response) => r.json()
 
@@ -64,6 +64,43 @@ export async function pickBets(bets: { market_id: string; fill_price: number | n
   }).then(json)
 }
 
+export interface VerifyRow {
+  market_id: string
+  keep: boolean
+  reason: string
+  scan_ask: number | null
+  live_ask: number | null
+  delta: number | null
+  scan_ev: number | null
+  live_ev: number | null
+  delta_ev: number | null
+  live_fair: number | null
+  threshold: number | null
+  stake: number
+  in_play: boolean
+  price_is_live: boolean
+  pin_is_live: boolean
+  start_unknown: boolean
+}
+export interface VerifyResult { verified_at: string; live: boolean; kept: number; results: VerifyRow[]; warnings: string[] }
+
+// Re-price open candidates at the LIVE ask (read-only — same engine as
+// `evmax agents verify`). Rows below the EV floor come back keep=false.
+export async function verifyBets(
+  market_ids: string[],
+  opts: { bankroll?: number; kelly?: number } = {},
+): Promise<VerifyResult> {
+  return fetch('/api/verify', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ market_ids, ...opts }),
+  }).then(json)
+}
+
+export function verifySummary(rows: VerifyRow[]): string {
+  return `${rows.filter(r => r.keep).length} of ${rows.length} still +EV at live asks`
+}
+
 export interface MakerFillRow {
   market_id: string
   fill_price: number
@@ -87,6 +124,52 @@ export async function recordMakerFills(
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ fills }),
+  }).then(json)
+}
+
+// ── Limit orders the user rested on the exchange by hand (record-only) ──
+export interface RestingOrder {
+  market_id: string
+  sector: string
+  event_title: string
+  event_date: string | null
+  yes_team: string
+  market_type: string
+  line: number | null
+  venue: string
+  pilot: boolean
+  status: 'resting' | 'past_kickoff'
+  kickoff_at: string | null
+  order_at: string | null
+  age_minutes: number | null
+  ask_price: number | null
+  fair_prob: number | null
+  order_price: number
+  order_stake: number
+  display_label?: string
+}
+
+export async function fetchRestingOrders(): Promise<RestingOrder[]> {
+  const r = await fetch('/api/resting-orders')
+  if (!r.ok) throw new Error(`HTTP ${r.status}`)
+  return (await r.json() as { orders: RestingOrder[] }).orders
+}
+
+export async function logLimitOrders(
+  orders: { market_id: string; price: number; stake: number }[],
+): Promise<{ logged: number; skipped: PickSkip[] }> {
+  return fetch('/api/orders', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ orders }),
+  }).then(json)
+}
+
+export async function cancelLimitOrders(market_ids: string[]): Promise<{ cancelled: number; skipped: PickSkip[] }> {
+  return fetch('/api/orders/cancel', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ market_ids }),
   }).then(json)
 }
 
@@ -194,6 +277,25 @@ export async function fetchPromotionBoard(
   return fetch(`/api/promotion-board?${params}`).then(json)
 }
 
+// ── Eval tab ──
+export interface EvalParams {
+  sector?: string
+  market?: string
+  venue?: string
+  mode?: string
+  since?: string
+  population?: string
+}
+
+export async function fetchEval(p: EvalParams): Promise<EvalResult> {
+  const params = new URLSearchParams()
+  for (const [k, v] of Object.entries(p)) if (v) params.set(k, v)
+  const r = await fetch(`/api/eval?${params}`)
+  const body = await r.json()
+  if (!r.ok) throw new Error(body.error ?? `HTTP ${r.status}`)
+  return body
+}
+
 // ── Projections tab ──
 // Runs can fail for user-fixable reasons (bad option, no games that week,
 // sector not runnable). Those come back as {error} with a 4xx — surface the
@@ -237,4 +339,8 @@ export async function runProjectionGame(
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ game, options }),
   }).then(r => projectionJson<ProjectionGameDetail>(r))
+}
+
+export async function fetchModes(): Promise<ModesReport> {
+  return fetch('/api/modes').then(json)
 }

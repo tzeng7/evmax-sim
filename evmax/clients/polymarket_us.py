@@ -16,8 +16,15 @@ this client calls today works unauthenticated.
 
 Sports hierarchy: Sport → League → Event (game) → markets[] → marketSides[].
 `GET /v2/leagues/{slug}/events` is the scanner workhorse: one call per
-league returns every upcoming game with its full embedded markets array
-(moneyline + alternate spread/total ladders) including live quotes.
+league returns every upcoming game with its embedded markets and live quotes.
+Since ~2026-10-19 that feed embeds ONLY the full-game winner market (NFL, NBA,
+CFB checked 2026-11-21), although each event's `marketCounts` still reports
+its spreads/totals (e.g. 300 for one NFL game). `GET /v1/events/slug/{slug}`
+returns the full market list in the same shape, so `get_markets` re-fetches
+an event through it when the feed omitted spreads/totals the event has — only
+for the sectors in `_DETAIL_FETCH_SECTORS` and only for games starting inside
+the sector's scan window, because the full event also carries every player
+prop (~3 MB per NFL game).
 
 Payload conventions (verified live 2026-07-08):
   - side.quote.value       — the ASK to buy that side, 0–1 decimal string
@@ -41,7 +48,7 @@ from __future__ import annotations
 import asyncio
 import base64
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from typing import Any, Optional
 
 import httpx
@@ -59,6 +66,12 @@ logger = structlog.get_logger(__name__)
 # Module-level token bucket shared across all client instances. Documented
 # limit is 20 req/s per IP (public) / per key (authed); stay under it.
 _POLYMARKET_US_RATE_LIMITER = AsyncLimiter(15, 1.0)
+# The order-book endpoints (/v1/markets/{slug}/book and /bbo) share a far
+# stricter limit than the rest of the gateway: measured 2026-11-15, the 6th
+# request inside ~10 s returns 429 with ``retry-after: 10``. The league-events
+# feed and /v1/market/slug are NOT throttled by it, so book capture cannot
+# starve a scan. 4 per 10 s stays under the limit.
+_POLYMARKET_US_BOOK_LIMITER = AsyncLimiter(4, 10.0)
 
 # Map evmax sector names → Polymarket US league slugs. Only sectors with a
 # live Polymarket US product are listed; everything else (worldcup, lol,
@@ -86,6 +99,25 @@ _HOME_FIRST_LEAGUES = {
     "lmx", "bra", "eflch",               # Liga MX / Brasileirão / Championship
     "lol", "cs2",                         # esports
 }
+
+# League-scoped team-name maps — the Polymarket US twin of kalshi.py's
+# _SERIES_TEAM_CODE_MAPS. Soccer's alias namespace is shared across leagues,
+# so a name that could mean two clubs resolves here ONLY inside the named
+# PolyUS league. Keys are the lowercased PolyUS team name; values must be
+# soccer.yaml canonicals (what Pinnacle's full names normalize to).
+_LEAGUE_TEAM_NAME_MAPS: dict[str, dict[str, str]] = {
+    # PolyUS lists AEK Athens as a bare "AEK" in the 2026-27 league phase.
+    # AEK Larnaca also exists, so a flat soccer.yaml "aek" alias could name
+    # the wrong club in another league (Kalshi scopes its AEK code the same
+    # way, to KXUCLGAME).
+    "ucl": {"aek": "aek athens"},
+}
+
+
+def _league_team_name(league: Optional[str], name: str) -> Optional[str]:
+    """Canonical for ``name`` from the league-scoped map, else None."""
+    return _LEAGUE_TEAM_NAME_MAPS.get(league or "", {}).get(name.strip().lower())
+
 
 # sportsMarketType values we accept. Anything with a period qualifier
 # (first_five, first_half, sets, quarters…) would otherwise fuzzy-match the
@@ -119,7 +151,9 @@ def _is_team_total(m: dict[str, Any]) -> bool:
     return bool((m.get("metadata") or {}).get("teamId"))
 
 
-def _canon_team(sector: str, side: dict[str, Any]) -> Optional[str]:
+def _canon_team(
+    sector: str, side: dict[str, Any], league: Optional[str] = None
+) -> Optional[str]:
     """Canonicalize a marketSide's team through the sector alias map.
 
     Produces the SAME canonical names Kalshi rows carry (Kalshi ticker codes
@@ -127,12 +161,16 @@ def _canon_team(sector: str, side: dict[str, Any]) -> Optional[str]:
     resolution are venue-agnostic — 'Sparks ML' on both venues, never
     'Los angeles ML' on one. The team's nickname (`alias`) is appended when
     it adds information: 'Los Angeles' alone is ambiguous in the NBA, but
-    'Los Angeles Lakers' resolves.
+    'Los Angeles Lakers' resolves. A ``league``-scoped name map
+    (_LEAGUE_TEAM_NAME_MAPS) wins over both.
     """
     team = side.get("team") or {}
     name = (team.get("name") or side.get("description") or "").strip()
     if not name:
         return None
+    scoped = _league_team_name(league, name)
+    if scoped:
+        return scoped
     from evmax.matching.normalizer import NameNormalizer
     normalizer = NameNormalizer(sector)
     plain = normalizer.normalize(name)
@@ -143,10 +181,19 @@ def _canon_team(sector: str, side: dict[str, Any]) -> Optional[str]:
         # SHORTER result: canonical names are short nicknames, so a long
         # output means the combination missed the alias map — some teams'
         # `alias` field is marketing text, not a nickname (e.g. Qairat's
-        # "Халық командасы"), and appending it just produces garbage.
+        # "Халық командасы"), and appending it just produces garbage. Length
+        # is only a proxy, so a plain name that already reached a known
+        # canonical is never displaced by a combination that did not:
+        # "D.C. United SC" → "dc united", but with its alias "DCU" appended
+        # the name loses "united" to the noise strip and comes out
+        # "d.c. dcu", which is shorter.
         combined = normalizer.normalize(f"{name} {alias}")
         if combined and (not plain or len(combined) < len(plain)):
-            return combined
+            if not (
+                normalizer.is_known_team(plain)
+                and not normalizer.is_known_team(combined)
+            ):
+                return combined
     return plain or None
 
 
@@ -162,6 +209,126 @@ def _parse_quote(side: dict[str, Any]) -> Optional[float]:
     if price <= 0.0 or price >= 1.0:
         return None
     return price
+
+
+def polymarket_book_depth_metrics(book: dict[str, Any], long: bool = True) -> Optional[dict]:
+    """Summarize a ``/v1/markets/{slug}/book`` payload for ONE side of a market.
+
+    The book is quoted for the market's LONG instrument: ``bids`` buy long,
+    ``offers`` sell long, each level ``{"px": {"value": "0.2975"}, "qty": "7038"}``.
+    ``long=True`` reads the long side as YES. ``long=False`` reads the short
+    side: its ask is 1 − best long bid and its bid is 1 − best long offer.
+
+    Output keys and dollar convention match Kalshi's ``book_depth_metrics`` so
+    one ``archived_orderbook_depth`` table serves both venues: a depth figure
+    is the dollars RESTING at that level, counted at the resting side's own
+    price. Selling long at px is buying short at 1 − px, so:
+      - yes_ask / yes_ask_depth_usd — price a YES taker pays; $ resting there
+      - yes_bid / yes_bid_depth_usd — best resting YES bid; $ at it
+      - yes_book_usd / no_book_usd  — total $ on the YES-bid / NO-bid ladders
+
+    Returns None when the market is not open (suspended, halted, expired): a
+    stale ladder is not a fillable quote. Malformed levels are skipped. An
+    empty side gives None for its price and depth and 0.0 for its ladder.
+    """
+    state = book.get("state")
+    if state not in (None, "MARKET_STATE_OPEN"):
+        return None
+
+    def _levels(key: str) -> list[tuple[float, float]]:
+        out: list[tuple[float, float]] = []
+        for entry in book.get(key) or []:
+            try:
+                px = float((entry.get("px") or {}).get("value"))
+                qty = float(entry.get("qty"))
+            except (TypeError, ValueError, AttributeError):
+                continue
+            if 0.0 < px < 1.0 and qty > 0.0:
+                out.append((px, qty))
+        return out
+
+    bids, offers = _levels("bids"), _levels("offers")
+    best_bid = max(bids) if bids else None      # highest price buying long
+    best_offer = min(offers) if offers else None  # lowest price selling long
+    long_bid_usd = sum(px * q for px, q in bids)
+    short_bid_usd = sum((1.0 - px) * q for px, q in offers)
+
+    if long:
+        ask, bid = best_offer, best_bid
+        return {
+            "yes_ask": ask[0] if ask else None,
+            "yes_ask_depth_usd": (1.0 - ask[0]) * ask[1] if ask else None,
+            "yes_bid": bid[0] if bid else None,
+            "yes_bid_depth_usd": bid[0] * bid[1] if bid else None,
+            "yes_book_usd": long_bid_usd,
+            "no_book_usd": short_bid_usd,
+        }
+    return {
+        "yes_ask": round(1.0 - best_bid[0], 6) if best_bid else None,
+        "yes_ask_depth_usd": best_bid[0] * best_bid[1] if best_bid else None,
+        "yes_bid": round(1.0 - best_offer[0], 6) if best_offer else None,
+        "yes_bid_depth_usd": (1.0 - best_offer[0]) * best_offer[1] if best_offer else None,
+        "yes_book_usd": short_bid_usd,
+        "no_book_usd": long_bid_usd,
+    }
+
+
+# Full-event re-fetch (see module docstring). A daily sector looks this many
+# days ahead; a weekly sector (nfl, ncaaf) uses its scan_horizon_days instead.
+_DETAIL_HORIZON_DAYS_DEFAULT = 2
+# Full events are ~3 MB each; cap how many are in flight at once.
+_DETAIL_FETCH_CONCURRENCY = 4
+_LADDER_MARKET_TYPES = ("spreads", "totals")
+# Sectors whose PolyUS spread/total lanes came through the league feed before
+# it dropped them (archive: nfl/nba/ncaab/baseball/nhl/wnba ladders up to
+# 2026-10-19). Every one of those lanes resolves to shadow or disabled on
+# PolyUS today. Soccer and tennis are deliberately NOT listed: PolyUS soccer
+# spreads were never in the feed and have never been logged on any venue,
+# while soccer `spread` resolves to LIVE on PolyUS — adding soccer here would
+# open an unvalidated live lane (the first parse also needs checking: the
+# "Brighton wins by over 1.5" market reads as YES = Hull +1.5). Tennis lists
+# no spreads/totals on PolyUS.
+_DETAIL_FETCH_SECTORS = frozenset({"nfl", "nba", "ncaab", "wnba", "baseball", "nhl"})
+
+
+def _now_utc() -> datetime:
+    """Current UTC time. A function so tests can freeze it."""
+    return datetime.now(timezone.utc)
+
+
+def _detail_horizon_days(sector: str) -> int:
+    from evmax.categories import scan_horizon_days
+
+    return max(_DETAIL_HORIZON_DAYS_DEFAULT, scan_horizon_days(sector) or 0)
+
+
+def _needs_detail_fetch(
+    event: dict[str, Any], now: datetime, horizon_end: datetime
+) -> bool:
+    """True when the league feed dropped spreads/totals this event has.
+
+    Requires all of:
+      - ``marketCounts.numSpreadsAndTotalsMarkets`` > 0 (the event has them),
+      - no spreads/totals market embedded in the feed copy (an event that
+        already carries them is parsed as-is, with no extra request),
+      - a start time strictly after ``now`` and at or before ``horizon_end``
+        (in-play games are dropped by the scanner's pre-start gate anyway, and
+        games beyond the scan window are not persisted).
+    """
+    counts = event.get("marketCounts") or {}
+    try:
+        n_ladder = int(counts.get("numSpreadsAndTotalsMarkets") or 0)
+    except (TypeError, ValueError):
+        return False
+    if n_ladder <= 0:
+        return False
+    for m in event.get("markets") or []:
+        if (m.get("marketType") or "").lower() in _LADDER_MARKET_TYPES:
+            return False
+    start = _parse_start(event.get("startTime") or event.get("startDate"))
+    if start is None:
+        return False
+    return now < start <= horizon_end
 
 
 def _parse_start(raw: Optional[str]) -> Optional[datetime]:
@@ -272,6 +439,24 @@ class PolymarketUSClient(BaseAPIClient):
         if leagues is None:
             leagues = POLYMARKET_US_LEAGUE_MAP.get(sector.lower(), [])
 
+        now = _now_utc()
+        horizon_end = now + timedelta(days=_detail_horizon_days(sector))
+        detail_sem = asyncio.Semaphore(_DETAIL_FETCH_CONCURRENCY)
+
+        detail_enabled = sector.lower() in _DETAIL_FETCH_SECTORS
+
+        async def _full_event(event: dict[str, Any]) -> dict[str, Any]:
+            """The event with its full market list, else the feed copy."""
+            if not detail_enabled or not _needs_detail_fetch(event, now, horizon_end):
+                return event
+            slug = event.get("slug")
+            if not slug:
+                return event
+            full = await self.get_event(slug, semaphore=detail_sem)
+            if not full or not full.get("markets"):
+                return event
+            return full
+
         async def _fetch_league(league: str) -> list[PredictionMarket]:
             try:
                 await _POLYMARKET_US_RATE_LIMITER.acquire()
@@ -279,8 +464,21 @@ class PolymarketUSClient(BaseAPIClient):
                     f"/v2/leagues/{league}/events",
                     params={"limit": limit},
                 )
+                events = data.get("events", []) or []
+                events = await asyncio.gather(*(_full_event(e) for e in events))
+                n_detail = sum(
+                    1 for e in events
+                    if any(
+                        (m.get("marketType") or "").lower() in _LADDER_MARKET_TYPES
+                        for m in e.get("markets") or []
+                    )
+                )
+                logger.debug(
+                    "polymarket_us_league_events",
+                    league=league, events=len(events), with_ladders=n_detail,
+                )
                 parsed: list[PredictionMarket] = []
-                for event in data.get("events", []) or []:
+                for event in events:
                     parsed.extend(self._parse_event(event, sector, league))
                 return parsed
             except Exception as e:
@@ -297,6 +495,38 @@ class PolymarketUSClient(BaseAPIClient):
             cache_set(cache_key, [m.model_dump(mode="json") for m in all_markets])
 
         return all_markets
+
+    async def get_event(
+        self,
+        event_slug: str,
+        semaphore: Optional[asyncio.Semaphore] = None,
+    ) -> Optional[dict[str, Any]]:
+        """``GET /v1/events/slug/{slug}`` → the event with ALL its markets.
+
+        Public, same event/market shape as the league feed. Returns None on
+        any error (logged), so a failed re-fetch degrades the event to its
+        feed copy (moneyline only) instead of dropping the league.
+        """
+        async def _do() -> Optional[dict[str, Any]]:
+            await _POLYMARKET_US_RATE_LIMITER.acquire()
+            return await self._get(f"/v1/events/slug/{event_slug}")
+
+        try:
+            if semaphore is not None:
+                async with semaphore:
+                    data = await _do()
+            else:
+                data = await _do()
+        except Exception as e:
+            logger.warning(
+                "polymarket_us_event_fetch_failed",
+                slug=event_slug, error=str(e) or type(e).__name__,
+            )
+            return None
+        if not isinstance(data, dict):
+            return None
+        event = data.get("event", data)
+        return event if isinstance(event, dict) else None
 
     # ------------------------------------------------------------------
     # Settlement (outcome resolution)
@@ -411,6 +641,35 @@ class PolymarketUSClient(BaseAPIClient):
                     return None
         return None
 
+    async def get_market_book(self, market_slug: str) -> Optional[dict[str, Any]]:
+        """Raw order book (``marketData``) for one market slug, or None.
+
+        ``GET /v1/markets/{slug}/book`` is public (no signature). The book is
+        quoted for the LONG instrument; see ``polymarket_book_depth_metrics``.
+        Any failure returns None: a missing book must not abort a sweep.
+        """
+        try:
+            await _POLYMARKET_US_BOOK_LIMITER.acquire()
+            data = await self._get(f"/v1/markets/{market_slug}/book")
+        except Exception as e:  # noqa: BLE001
+            logger.debug("polymarket_us_book_failed", slug=market_slug,
+                         error=str(e) or type(e).__name__)
+            return None
+        book = data.get("marketData") if isinstance(data, dict) else None
+        return book if isinstance(book, dict) else None
+
+    async def get_market_books_batch(
+        self, market_slugs: list[str]
+    ) -> dict[str, Optional[dict[str, Any]]]:
+        """Order books for several slugs, keyed by slug (None = no book).
+
+        Requests go through ``_POLYMARKET_US_BOOK_LIMITER`` (4 per 10 s), so
+        40 slugs take about 100 s. Callers must budget the slug count.
+        """
+        slugs = list(dict.fromkeys(s for s in market_slugs if s))
+        books = await asyncio.gather(*(self.get_market_book(s) for s in slugs))
+        return dict(zip(slugs, books))
+
     async def get_market_sides(self, market_slug: str) -> list[dict[str, Any]]:
         """Raw ``marketSides`` for a market slug (works after close/settle).
 
@@ -459,18 +718,21 @@ class PolymarketUSClient(BaseAPIClient):
                 if market_type_raw == "moneyline":
                     markets_out.extend(
                         self._parse_moneyline(
-                            m, sector, event_date, event_title, team_home, team_away
+                            m, sector, event_date, event_title, team_home, team_away,
+                            league=league,
                         )
                     )
                 elif market_type_raw == "drawable_outcome":
                     parsed = self._parse_drawable_outcome(
-                        m, sector, event_date, event_title, team_home, team_away
+                        m, sector, event_date, event_title, team_home, team_away,
+                        league=league,
                     )
                     if parsed:
                         markets_out.append(parsed)
                 elif market_type_raw == "spreads":
                     parsed = self._parse_spread(
-                        m, sector, event_date, event_title, team_home, team_away
+                        m, sector, event_date, event_title, team_home, team_away,
+                        league=league,
                     )
                     if parsed:
                         markets_out.append(parsed)
@@ -523,7 +785,7 @@ class PolymarketUSClient(BaseAPIClient):
                 name = team.get("name")
                 ordering = (team.get("ordering") or "").lower()
                 if name and ordering in ("home", "away"):
-                    canon = _canon_team(sector, side)
+                    canon = _canon_team(sector, side, league)
                     if canon:
                         by_ordering.setdefault(ordering, canon)
             h, a = by_ordering.get("home"), by_ordering.get("away")
@@ -536,8 +798,8 @@ class PolymarketUSClient(BaseAPIClient):
         title = event_title.replace(" vs. ", " vs ")
         if " vs " in title:
             a, _, b = title.partition(" vs ")
-            a = normalizer.normalize(a.strip()) or None
-            b = normalizer.normalize(b.strip()) or None
+            a = _league_team_name(league, a) or normalizer.normalize(a.strip()) or None
+            b = _league_team_name(league, b) or normalizer.normalize(b.strip()) or None
             if a and b:
                 if league in _HOME_FIRST_LEAGUES:
                     return home or a, away or b
@@ -573,6 +835,7 @@ class PolymarketUSClient(BaseAPIClient):
         event_title: str,
         team_home: Optional[str],
         team_away: Optional[str],
+        league: Optional[str] = None,
     ) -> list[PredictionMarket]:
         """2-way moneyline → one PredictionMarket per tradable side.
 
@@ -593,7 +856,7 @@ class PolymarketUSClient(BaseAPIClient):
             if yes_price is None or no_price is None:
                 continue  # need both sides quoted to trust the book
             team = side.get("team") or {}
-            yes_team = _canon_team(sector, side)
+            yes_team = _canon_team(sector, side, league)
             if not yes_team:
                 continue
             side_key = team.get("abbreviation") or ("a" if side.get("long") else "b")
@@ -605,6 +868,7 @@ class PolymarketUSClient(BaseAPIClient):
                     no_price=no_price,
                     yes_team=yes_team,
                     line=None,
+                    venue_long=bool(side.get("long")),
                     **self._base_kwargs(
                         m, sector, event_date, event_title, team_home, team_away
                     ),
@@ -620,6 +884,7 @@ class PolymarketUSClient(BaseAPIClient):
         event_title: str,
         team_home: Optional[str],
         team_away: Optional[str],
+        league: Optional[str] = None,
     ) -> Optional[PredictionMarket]:
         """Soccer 3-way: one market per outcome with Yes/No sides.
 
@@ -638,7 +903,7 @@ class PolymarketUSClient(BaseAPIClient):
         # Draw markets have team=None on their sides (descriptions are just
         # Yes/No) — only canonicalize when a real team is attached.
         has_team = bool((yes_side.get("team") or {}).get("name"))
-        yes_team = (_canon_team(sector, yes_side) if has_team else None) or "draw"
+        yes_team = (_canon_team(sector, yes_side, league) if has_team else None) or "draw"
         return PredictionMarket(
             id=f"polymarket_us:{m.get('slug', '')}",
             market_type=MarketType.moneyline,
@@ -646,6 +911,7 @@ class PolymarketUSClient(BaseAPIClient):
             no_price=no_price,
             yes_team=yes_team,
             line=None,
+            venue_long=True,  # yes_side is the long side by construction
             **self._base_kwargs(
                 m, sector, event_date, event_title, team_home, team_away
             ),
@@ -659,6 +925,7 @@ class PolymarketUSClient(BaseAPIClient):
         event_title: str,
         team_home: Optional[str],
         team_away: Optional[str],
+        league: Optional[str] = None,
     ) -> Optional[PredictionMarket]:
         """Spread market → YES = the long side at market.line.
 
@@ -682,7 +949,7 @@ class PolymarketUSClient(BaseAPIClient):
         line = m.get("line")
         if yes_price is None or no_price is None or line is None:
             return None
-        yes_team = _canon_team(sector, long_side)
+        yes_team = _canon_team(sector, long_side, league)
         if not yes_team:
             return None
         return PredictionMarket(
@@ -692,6 +959,7 @@ class PolymarketUSClient(BaseAPIClient):
             no_price=no_price,
             yes_team=yes_team,
             line=float(line),
+            venue_long=True,  # YES = long_side
             **self._base_kwargs(
                 m, sector, event_date, event_title, team_home, team_away
             ),
@@ -741,6 +1009,8 @@ class PolymarketUSClient(BaseAPIClient):
             no_price=no_price,
             yes_team="over",
             line=float(line),
+            # Sides are picked by description, so read which one is long.
+            venue_long=bool(over_side.get("long")),
             **self._base_kwargs(
                 m, sector, event_date, event_title, team_home, team_away
             ),

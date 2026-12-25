@@ -40,11 +40,14 @@ from evmax.agents.models._college_efficiency import (
     smooth_confidence,
     state_is_stale_for_today,
 )
+from evmax.agents.models._sim_memo import BatchSimMemoMixin
 from evmax.agents.models.ncaab_efficiency_agent import (
     FULL_SEASON_GP,
     HCA_EFF_FALLBACK,
     MIN_GAMES,
     SHRINK_K,
+    shrinkage_config,
+    shrinkage_targets,
 )
 from evmax.agents.models.base import ModelAgent, ModelAgentPrediction
 from evmax.models.market import PredictionMarket
@@ -75,7 +78,7 @@ SPREAD_SIGMA = 10.5
 TOTAL_SIGMA = 16.0
 
 
-class NcaabPossessionSimAgent(ModelAgent):
+class NcaabPossessionSimAgent(BatchSimMemoMixin, ModelAgent):
     """Monte Carlo possession-level NCAAB simulator (sector == "ncaab" only)."""
 
     name = "ncaab_possession_sim"
@@ -144,9 +147,12 @@ class NcaabPossessionSimAgent(ModelAgent):
             "league_avg_pace": eff.get("league_avg_pace", 68.0),
             "league_avg_tov_pct": eff.get("league_avg_tov_pct", AVG_TOV_RATE),
         }
-        # Shared shrinkage — both state consumers see identical inputs.
-        sh = shrink_team_stats(stats_h, league, k=SHRINK_K)
-        sa = shrink_team_stats(stats_a, league, k=SHRINK_K)
+        # Shared shrinkage — both state consumers see identical inputs (same k
+        # and the same per-team prior-season target as the efficiency agent).
+        shrink_k, _, rho = shrinkage_config(eff)
+        tgt_h, tgt_a = shrinkage_targets(stats_h, stats_a, league, rho)
+        sh = shrink_team_stats(stats_h, league, k=shrink_k, target=tgt_h)
+        sa = shrink_team_stats(stats_a, league, k=shrink_k, target=tgt_a)
 
         seed = hash(
             f"{SECTOR}_{home_team}_{away_team}_{date.today().isoformat()}"
@@ -218,7 +224,7 @@ class NcaabPossessionSimAgent(ModelAgent):
         team_a = (sharp_odds.outcome_a_label or market.team_home or "").lower().strip()
         team_b = (sharp_odds.outcome_b_label or market.team_away or "").lower().strip()
 
-        sim = self.simulate_matchup(team_a, team_b, event_id=sharp_odds.event_id)
+        sim = self._simulate_once(team_a, team_b, event_id=sharp_odds.event_id)
         if sim is None:
             return None
 

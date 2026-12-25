@@ -13,7 +13,7 @@ def _gap(venue: str = "kalshi") -> EVGap:
     return EVGap(
         market_id=f"{venue}:VEN-TEST",
         event_id="nba::2026-07-08::lakers_vs_warriors",
-        sector="nba",
+        sector="soccer",
         yes_team="lakers",
         market_type="moneyline",
         kalshi_yes_price=0.45,
@@ -44,7 +44,12 @@ def test_gap_to_dict_polymarket_gap_shows_shadow_before_promotion(monkeypatch):
 
 
 def test_gap_to_dict_polymarket_gap_live_after_promotion(monkeypatch):
+    import evmax.modes
+
     monkeypatch.setattr(get_settings(), "polymarket_us_live", True)
+    # soccer ML ships shadow since 2026-10-18; pin the sector live so this test
+    # isolates the PolyUS venue firewall (playlist imports get_mode lazily).
+    monkeypatch.setattr(evmax.modes, "get_mode", lambda *a, **k: "live")
     d = _gap_to_dict(_gap("polymarket_us"), bankroll=500.0)
     assert d["mode"] == "live"
 

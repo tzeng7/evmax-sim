@@ -200,9 +200,10 @@ def test_gap_category_key_prop():
 
 def test_log_gaps_default_resolver_uses_live(patched_db):
     """With the resolver not overridden, every gap should route to the
-    shipped YAML default. nba is live in data/categories.yaml so we
-    expect both rows to land with mode='live'."""
-    gaps = [_gap("g1"), _gap("g2")]
+    shipped YAML default. wnba moneyline is live in data/categories.yaml
+    (nba moneyline is in shadow_market_types for 2026-27) so we expect
+    both rows to land with mode='live'."""
+    gaps = [_gap("g1", sector="wnba"), _gap("g2", sector="wnba")]
     inserted = log_gaps(gaps, sharp_weight_used=0.85, bankroll_used=500.0)
     assert inserted == 2
     rows = patched_db.execute(
@@ -281,7 +282,7 @@ def test_log_gaps_unsticks_voided_on_rescan(patched_db):
     find the row. Snapshot columns stay frozen (freeze-on-first-insert).
     Regression for: silent 'Placed 0 bet(s)' toast when a stale voided
     row blocks a live scan result."""
-    gap = _gap("stuck-mid", sector="nba")
+    gap = _gap("stuck-mid", sector="wnba")
     assert log_gaps([gap], sharp_weight_used=0.85, bankroll_used=500.0) == 1
 
     # Simulate cleanup voiding the row + the user not yet picking it.
@@ -451,8 +452,19 @@ class TestHasFullBlend:
         assert has_full_blend("tennis", "sharp") is False
 
     def test_unlisted_sector_always_passes(self):
-        assert has_full_blend("nba", "sharp") is True
+        assert has_full_blend("baseball", "sharp") is True
         assert has_full_blend(None, None) is True
+
+    def test_ladder_sector_spread_needs_the_books_own_rung(self):
+        # NBA joined the layered spread stack 2026-11-16: a spread rung priced by
+        # a model is backend-only; one priced off Pinnacle's own rung is eligible.
+        # Other market types are untouched, and no market type fails closed.
+        assert has_full_blend("nba", "sharp+spread_pmf", "spread") is False
+        assert has_full_blend("nba", "sharp+spread_dist", "spread") is False
+        assert has_full_blend("nba", "sharp+sharp_ladder", "spread") is True
+        assert has_full_blend("nba", "sharp", "moneyline") is True
+        assert has_full_blend("nba", "sharp+total_pmf", "total") is True
+        assert has_full_blend("nba", "sharp") is False
 
 
 class TestMinNonsharpFloor:
@@ -816,7 +828,7 @@ def test_log_scan_stats_writes_one_row_per_sector(patched_db):
             markets_fetched INTEGER NOT NULL DEFAULT 0,
             markets_matched INTEGER NOT NULL DEFAULT 0,
             ev_gaps INTEGER NOT NULL DEFAULT 0, error TEXT,
-            sharp_events INTEGER
+            sharp_events INTEGER, fetch_errors TEXT
         );
         """
     )
@@ -824,7 +836,8 @@ def test_log_scan_stats_writes_one_row_per_sector(patched_db):
 
     stats = {
         "ncaaf": {"markets_fetched": 500, "markets_matched": 0, "ev_gaps": 0, "error": None,
-                  "sharp_events": 64},
+                  "sharp_events": 64,
+                  "fetch_errors": "kalshi series failed markets:KXNCAAFSPREAD"},
         "soccer": {"markets_fetched": 190, "markets_matched": 130, "ev_gaps": 7, "error": None,
                    "sharp_events": 0},
         # Errored cycle: no Pinnacle count reported → NULL, never a fake 0.
@@ -833,12 +846,13 @@ def test_log_scan_stats_writes_one_row_per_sector(patched_db):
     assert log_scan_stats(stats, source="cli", scan_date=date(2026, 9, 5)) == 3
     rows = patched_db.execute(
         "SELECT sector, markets_fetched, markets_matched, ev_gaps, error, source, scan_date, "
-        "sharp_events FROM scan_sector_stats ORDER BY sector"
+        "sharp_events, fetch_errors FROM scan_sector_stats ORDER BY sector"
     ).fetchall()
     assert [tuple(r) for r in rows] == [
-        ("ncaaf", 500, 0, 0, None, "cli", "2026-09-05", 64),
-        ("nfl", 0, 0, 0, "timed out", "cli", "2026-09-05", None),
-        ("soccer", 190, 130, 7, None, "cli", "2026-09-05", 0),
+        ("ncaaf", 500, 0, 0, None, "cli", "2026-09-05", 64,
+         "kalshi series failed markets:KXNCAAFSPREAD"),
+        ("nfl", 0, 0, 0, "timed out", "cli", "2026-09-05", None, None),
+        ("soccer", 190, 130, 7, None, "cli", "2026-09-05", 0, None),
     ]
     assert log_scan_stats({}, source="cli") == 0
 

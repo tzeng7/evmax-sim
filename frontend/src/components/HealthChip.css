@@ -1,0 +1,36 @@
+.health-chip { position: relative; }
+.health-btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  height: var(--control-h); padding: 0 12px;
+  background: var(--panel); color: var(--text-dim);
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  font-size: 12px; cursor: pointer;
+}
+.health-btn:hover { background: var(--elevated); }
+.health-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+.health-btn.amber { color: var(--yellow); }
+.health-btn.red { color: var(--red); border-color: rgba(240, 97, 109, 0.4); }
+.health-btn.amber .health-dot { background: var(--yellow); }
+.health-btn.red .health-dot { background: var(--red); }
+.health-panel {
+  /* Placed by useAnchoredPanel (position: fixed, clamped to the viewport). */
+  z-index: 50;
+  width: 440px; max-width: calc(100vw - 32px); overflow: auto;
+  background: var(--panel); border: 1px solid var(--border);
+  border-radius: var(--radius); box-shadow: var(--shadow-lg); padding: 12px;
+  font-size: 12px;
+}
+.health-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+.health-age { color: var(--muted); font-size: 11px; margin-left: auto; }
+.health-opt { display: flex; gap: 6px; align-items: center; color: var(--text-dim); margin-bottom: 8px; }
+.health-err { color: var(--red); margin-bottom: 8px; }
+.health-list { list-style: none; margin: 0; padding: 0; }
+.health-row { padding: 6px 0; border-top: 1px solid var(--border-soft); }
+.health-row-top { display: flex; gap: 8px; align-items: center; }
+.health-check { font-weight: 600; }
+.health-sev { font-size: 11px; padding: 1px 6px; border-radius: 4px; background: var(--elevated); color: var(--muted); }
+.health-sev.ok, .health-sev.info { color: var(--green); background: var(--green-soft); }
+.health-sev.warning { color: var(--yellow); }
+.health-sev.critical { color: var(--red); background: var(--red-soft); }
+.health-msg { color: var(--text-dim); margin: 4px 0 0 2px; overflow-wrap: anywhere; }
+.health-ok { color: var(--muted); font-size: 11px; padding-top: 6px; border-top: 1px solid var(--border-soft); }

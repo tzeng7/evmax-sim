@@ -52,6 +52,9 @@ class SectorHandler(ABC):
     """
 
     name: str  # e.g. "nfl"
+    # Alias YAML stem under aliases/ — defaults to ``name``. A sector that
+    # shares another's name space (tennis_minor reads tennis.yaml) sets it.
+    alias_file_name: str | None = None
     sharp_source: str  # "pinnacle" (all sectors use the Pinnacle guest API)
     # When True, every name (and every alias key/target) is accent-folded
     # before lookup, so "CF Montréal" (ESPN) and "CF Montreal" (Pinnacle)
@@ -82,7 +85,7 @@ class SectorHandler(ABC):
 
     def _load_aliases(self) -> None:
         """Load team name aliases from YAML file."""
-        alias_file = ALIASES_DIR / f"{self.name}.yaml"
+        alias_file = ALIASES_DIR / f"{self.alias_file_name or self.name}.yaml"
         if alias_file.exists():
             with open(alias_file) as f:
                 data = yaml.safe_load(f) or {}

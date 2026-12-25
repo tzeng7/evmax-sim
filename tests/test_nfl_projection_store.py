@@ -265,10 +265,16 @@ def test_stored_weeks_newest_first(tmp_path):
 def test_run_week_feeds_its_game_projection_to_the_player_model(monkeypatch, tmp_path):
     from evmax.nfl_projections import live, pipeline
 
-    games = _games_proj().assign(home_qb_delta=0.0, away_qb_delta=0.0)   # project_week's QB columns (picks)
+    # run_week stamps "now" itself and log_games drops games already kicked off, so the fixture
+    # gamedays must be in the future or this test goes red the day after the hard-coded date.
+    games = _games_proj().assign(home_qb_delta=0.0, away_qb_delta=0.0,   # project_week's QB columns (picks)
+                                 gameday=[date(2099, 1, 3), date(2099, 1, 2)])
     seen = {}
     monkeypatch.setattr(live, "project_week", lambda *a, **k: games)
     monkeypatch.setattr(live, "fetch_espn_injury_reports", lambda: {})
+    # Pin the clock before the fixture's first kickoff (2026-10-15 20:15 ET): run_week reads the wall
+    # clock, and log_* skips games that already kicked off, so an unpinned run fails once real time passes.
+    monkeypatch.setattr(store, "_now_utc", lambda now=None: "2026-10-14T12:00+00:00")
 
     def players(season, week, **kw):
         seen.update(kw)

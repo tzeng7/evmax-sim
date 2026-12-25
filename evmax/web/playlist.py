@@ -19,10 +19,47 @@ scheduled scan process without loading the web app.
 
 from __future__ import annotations
 
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from typing import Any, Iterable, Optional
 
 from evmax.formatting import format_outcome_label_for_row
+
+
+def tip_time_iso(dt: Optional[datetime]) -> Optional[str]:
+    """UTC ISO-8601 start time for the dashboard's time-to-tip column, or None.
+
+    ``None`` when unknown. A Kalshi-ticker-derived ``event_date`` is anchored at
+    exactly 12:00:00 UTC (a date, not a start time), so that value is treated as
+    unknown rather than shown as a fake tip time.
+    """
+    if dt is None:
+        return None
+    utc = (dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)).astimezone(timezone.utc)
+    if (utc.hour, utc.minute, utc.second, utc.microsecond) == (12, 0, 0, 0):
+        return None
+    return utc.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def _parse_diagnostics(raw: Any) -> Optional[dict[str, Any]]:
+    """Decode EVGap.model_diagnostics (JSON string) into a compact dict."""
+    if not raw:
+        return None
+    if isinstance(raw, dict):
+        return raw
+    try:
+        import json
+        val = json.loads(raw)
+    except (TypeError, ValueError):
+        return None
+    return val if isinstance(val, dict) else None
+
+
+def _is_sharp_only(model_sources: Optional[str]) -> bool:
+    """True when no genuine model token contributed (sharp passthrough)."""
+    from evmax.agents.odds.ev_gap_agent import _NON_MODEL_TOKENS
+
+    toks = {t.strip() for t in (model_sources or "").split("+")}
+    return not (toks - _NON_MODEL_TOKENS)
 
 
 def gap_to_dict(g, bankroll: float) -> dict[str, Any]:
@@ -32,6 +69,7 @@ def gap_to_dict(g, bankroll: float) -> dict[str, Any]:
     ``kalshi_price`` / ``true_prob`` (display names) so downstream consumers can
     read either."""
     from evmax.agents.cleanup.logger import _gap_category_key
+    from evmax.agents.odds.ev_gap_agent import display_kelly_fraction
     from evmax.modes import get_mode
 
     label_row = {
@@ -133,17 +171,23 @@ def gap_to_dict(g, bankroll: float) -> dict[str, Any]:
         ),
         "kelly_pct": round(g.kelly_fraction * 100, 2),
         "kelly_fraction": round(g.kelly_fraction, 4),
-        # Shadow rows never stake bankroll: log_gaps persists them mode='shadow'
-        # and Kelly is not acted on. Mirror that here so the displayed stake
-        # matches the badge — otherwise a gap demoted to shadow by market-type
-        # (e.g. NFL spread, shadow_market_types) or maker-only, whose in-memory
-        # kelly_fraction was never zeroed upstream, shows a phantom stake
-        # (a "shadow" play advertising $20.20). Venue/league-firewalled gaps
-        # already read $0 because the coordinator zeroes their Kelly upstream.
-        "stake": 0.0 if gap_mode == "shadow" else round(bankroll * g.kelly_fraction, 2),
+        # Pre-zero Kelly of a gap a shadow gate zeroed (venue firewall /
+        # bankroll-venue scope, league shadow, partial blend). Display only.
+        "shadow_kelly_fraction": (
+            round(g.shadow_kelly_fraction, 4)
+            if getattr(g, "shadow_kelly_fraction", None) is not None else None
+        ),
+        # The stake this row would carry if its lane were live. A shadow row
+        # shows its would-be stake too (owner decision 2026-12-08): the mode
+        # badge, the disabled pick box and the live-only at-risk totals say it
+        # is not bankroll. Sizing never reads this field — the portfolio
+        # ledger and the exposure guard use kelly_fraction, which stays 0 for
+        # gated rows.
+        "stake": round(bankroll * display_kelly_fraction(g), 2),
         "model_sources": g.model_sources or "",
         "market_id": g.market_id or "",
         "event_date": str(g.event_date.astimezone().strftime("%Y-%m-%d") if g.event_date else ""),
+        "tip_time": tip_time_iso(g.event_date),
         "volume": g.volume_usd or 0,
         "volume_usd": g.volume_usd or 0,
         "mode": gap_mode,
@@ -170,6 +214,11 @@ def gap_to_dict(g, bankroll: float) -> dict[str, Any]:
             [gap_to_dict(leg, bankroll) for leg in g.venue_options]
             if getattr(g, "venue_options", None) else None
         ),
+        # Appended last so the existing key order stays stable. Why-not
+        # diagnostics (fired / gated+note / missing per configured model) and a
+        # sharp-only flag for the "Sharp only" badge.
+        "model_diagnostics": _parse_diagnostics(getattr(g, "model_diagnostics", None)),
+        "sharp_only": _is_sharp_only(g.model_sources),
     }
 
 
@@ -208,7 +257,7 @@ def dashboard_play_dicts(
     # "capped by $X cash". A stake that fits its venue's cash is never tagged.
     for r in rows:
         cash = capped.get(r.get("venue"))
-        if cash is not None and (r.get("stake") or 0.0) > 0:
+        if cash is not None and r.get("mode") == "live" and (r.get("stake") or 0.0) > 0:
             r["cash_capped"] = True
             r["cash_cap_usd"] = cash
     # Float actionable (live-badged) plays above shadow/watchlist rows so the

@@ -34,6 +34,7 @@ export interface Bet {
   id: number
   scan_date: string
   event_date: string
+  tip_time?: string | null  // UTC ISO start time; null/absent = unknown
   sector: string
   event_title: string
   yes_team: string
@@ -71,13 +72,26 @@ export interface ScanGap {
   league_display?: string | null
   kalshi_price: number
   true_prob: number
+  // Devigged sharp line (Pinnacle) before the models are blended in. true_prob
+  // minus this is the models' pull. Absent on rows from earlier scans.
+  sharp_true_prob?: number | null
   ev_pct: number
   kelly_pct: number
   kelly_fraction: number
+  // Pre-zero Kelly of a row a shadow gate zeroed; the would-be stake. Display only.
+  shadow_kelly_fraction?: number | null
   stake: number
   model_sources: string
+  // Why-not diagnostics: fired/gated(note)/missing per sector-configured model.
+  model_diagnostics?: {
+    fired?: Record<string, { conf?: number; n?: number }>
+    gated?: Record<string, { conf?: number; note?: string }>
+    missing?: string[]
+  } | null
+  sharp_only?: boolean
   market_id: string
   event_date: string
+  tip_time?: string | null  // UTC ISO start time; null = unknown
   volume: number
   mode?: string
   venue?: string
@@ -150,10 +164,9 @@ export interface PortfolioDetail extends Portfolio {
   bets: PortfolioBet[]
 }
 
+// Fields match DETAIL_BET_COLUMNS in evmax/portfolios.py.
 export interface PortfolioBet {
   id: number
-  portfolio_id: string
-  market_id: string
   scan_date: string
   event_date: string
   sector: string
@@ -164,12 +177,8 @@ export interface PortfolioBet {
   kalshi_yes_price: number
   blended_true_prob: number
   ev_pct: number
-  kelly_fraction: number
   stake: number
-  bankroll_at_scan: number
   line: number | null
-  volume_usd: number
-  model_sources: string
   outcome: number | null
   pnl: number | null
 }
@@ -250,6 +259,7 @@ export interface BoardGate {
 
 export interface BoardClv {
   n: number
+  games?: number
   mean_clv_pp: number
   frac_positive: number
   clears: boolean
@@ -361,6 +371,9 @@ export interface ProjectionPick {
   line: string | null
   /** True for the frozen pick a tracked record grades. */
   recorded: boolean
+  /** Calibrated P(win) of each pick (the backtest's win rate at that edge) — what stakes are sized on. */
+  spread_p?: number | null
+  total_p?: number | null
   /** Graded at `line`. */
   spread_result: PickResult | null
   spread_result_close: PickResult | null
@@ -421,6 +434,23 @@ export interface ProjectionSlate {
   footnote: string | null
   options?: ProjectionOptionValues
   elapsed_s?: number
+  /** Present when the engine's picks carry calibrated probabilities: turns on stake sizing. */
+  sizing?: ProjectionSizing | null
+}
+
+/** A place a pick could be bet, as American odds (fees included for exchanges). */
+export interface ProjectionPricePreset {
+  key: string
+  label: string
+  odds: number
+}
+
+export interface ProjectionSizing {
+  presets: ProjectionPricePreset[]
+  default_kelly: number
+  /** Hard cap on one stake, as a bankroll fraction. */
+  cap: number
+  note: string
 }
 
 export type ProjectionSection =
@@ -436,4 +466,59 @@ export interface ProjectionGameDetail {
   notes: string[]
   options?: ProjectionOptionValues
   elapsed_s?: number
+  /** Present when the engine's picks carry calibrated probabilities: turns on stake sizing. */
+  sizing?: ProjectionSizing | null
+}
+
+/** A place a pick could be bet, as American odds (fees included for exchanges). */
+export interface ProjectionPricePreset {
+  key: string
+  label: string
+  odds: number
+}
+
+export interface ProjectionSizing {
+  presets: ProjectionPricePreset[]
+  default_kelly: number
+  /** Hard cap on one stake, as a bankroll fraction. */
+  cap: number
+  note: string
+}
+
+// ── Eval tab (/api/eval = `evmax cleanup eval`, passed through unchanged) ──
+export type EvalBlock = Record<string, unknown>
+
+export interface EvalGroup {
+  group: Record<string, string>
+  funnel: { stage: string; n_rows: number; dropped: number | null }[]
+  roi_population: EvalBlock
+  clv_population: EvalBlock & { uncapped?: EvalBlock | null; empty_reason?: string | null }
+  realized: EvalBlock
+  roi_empty_reason: string | null
+  sector_rules: EvalBlock[]
+}
+
+export interface EvalResult {
+  spec: Record<string, unknown>
+  db: Record<string, unknown>
+  definitions: Record<string, string>
+  groups: EvalGroup[]
+}
+
+// ── Modes panel (/api/modes, evmax.mode_report) ──
+export interface ModeRow {
+  category: string
+  display_name: string
+  market_type: string
+  venue: string
+  yaml_mode: string
+  mode: string
+  reason: string
+}
+
+export interface ModesReport {
+  today: string
+  rows: ModeRow[]
+  shadow_leagues: string[]
+  polymarket_us: { enabled: boolean; master_live: boolean; live_sectors: string[] }
 }

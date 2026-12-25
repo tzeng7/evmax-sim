@@ -10,12 +10,13 @@ from __future__ import annotations
 
 import asyncio
 import json
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Optional
 
 import typer
 from rich.console import Console
+from rich.markup import escape
 from rich.table import Table
 from rich import box
 
@@ -264,6 +265,19 @@ def scan(
             f"[yellow]Mode overrides for this run:[/yellow] {override_summary}"
         )
 
+    # Default path only: do not fetch sectors whose effective mode is disabled
+    # (persistence is already dropped for them, so the fetch was pure cost).
+    # Runs AFTER the overrides above so `--shadow worldcup` still scans it.
+    if not sectors_explicit:
+        from evmax.modes import split_disabled_sectors
+        sector_list, _skipped_disabled = split_disabled_sectors(sector_list)
+        if _skipped_disabled:
+            console.print(
+                f"[dim]Skipping disabled sectors: {', '.join(_skipped_disabled)} "
+                f"(pass --sectors {','.join(_skipped_disabled)} or "
+                f"--shadow to force).[/dim]"
+            )
+
     # Warn on missing API keys before spinning up the pipeline
     _missing_keys = _get_settings().warn_missing_keys()
     for _key_warn in _missing_keys:
@@ -345,7 +359,9 @@ def scan(
 
     try:
         from evmax.agents.cleanup.resolver import backfill_clv
-        clv_result = backfill_clv()
+        # Recent rows only: `cleanup resolve` (twice daily) runs the full-history
+        # pass that late archive backfills depend on.
+        clv_result = backfill_clv(since=date.today() - timedelta(days=14))
         if clv_result["updated"]:
             avg = clv_result.get("avg_kalshi_clv", 0.0)
             color = "green" if avg > 0 else "red"
@@ -472,7 +488,7 @@ def scan(
             if n_props:
                 console.print(f"[dim]  Logged {n_props} prop line(s) to prop_observations[/dim]")
         except Exception as _log_err:
-            logger.warning("prop_log_failed", error=str(_log_err))
+            console.print(f"[bold red]  ERROR: Failed to log prop lines to DB: {escape(str(_log_err))}[/bold red]")
 
     # GAP 3: collapse the SAME bet quoted on both venues to one best-execution
     # row (the alternative venue annotated on the Outcome cell) so the scan
@@ -559,8 +575,8 @@ def scan(
         """True if this gap will be persisted as mode='shadow' (so its stake is
         not real bankroll). Mirrors log_gaps: category-shadow (nfl_props,
         ncaaf), a shadow_market_type (nfl spread/total), and maker-only rows all
-        log as shadow. Venue/league/full-blend shadows already have kelly zeroed
-        upstream, so their stake is $0 regardless."""
+        log as shadow. Venue/league shadows have kelly zeroed upstream and are
+        caught by the shadow_kelly_fraction check at the call site."""
         if getattr(gap, "maker_only", False):
             return True
         try:
@@ -572,12 +588,21 @@ def scan(
 
     total_stake = 0.0
     for i, gap in enumerate(gaps, 1):
-        logs_shadow = _gap_logs_shadow(gap)
-        # A shadow row is logged for calibration but stakes no bankroll — show
-        # $0.00 so "Total at risk" reflects only live plays (a shadow row used
-        # to display a real Kelly stake and inflate the at-risk total).
-        stake = 0.0 if logs_shadow else result.stake_for(gap)
-        total_stake += stake
+        # A gap a shadow gate zeroed upstream (venue firewall, league shadow)
+        # keeps its pre-zero Kelly in shadow_kelly_fraction.
+        logs_shadow = _gap_logs_shadow(gap) or (
+            gap.kelly_fraction <= 0 and (getattr(gap, "shadow_kelly_fraction", None) or 0) > 0
+        )
+        # A shadow row shows its WOULD-BE stake (dimmed) but stakes no
+        # bankroll, so "Total at risk" counts live plays only.
+        from evmax.agents.odds.ev_gap_agent import display_kelly_fraction
+        if getattr(gap, "maker_only", False):
+            # Maker-only: the suggested resting-order stake (as the dashboard seeds it).
+            stake = round(result.bankroll * min(gap.maker_bid_kelly_fraction or 0.0, 0.05), 2)
+        else:
+            stake = round(result.bankroll * display_kelly_fraction(gap), 2)
+        if not logs_shadow:
+            total_stake += stake
         is_prop = gap.market_type == "player_prop"
         # Flag suspiciously high EV on props (likely small sample / model artifact)
         min_vol = getattr(gap, "prop_minutes_volatile", False)

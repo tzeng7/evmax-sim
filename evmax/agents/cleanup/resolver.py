@@ -154,7 +154,7 @@ ESPN_SPORT_MAP: dict[str, tuple[str, str, dict]] = {
 # ground truth; result="scalar" → void — cancelled bout / walkover). Tennis
 # because ESPN doesn't return usable completed-match results; UFC because
 # fight outcomes aren't score-shaped.
-KALSHI_SETTLEMENT_SECTORS = {"tennis", "ufc"}
+KALSHI_SETTLEMENT_SECTORS = {"tennis", "tennis_minor", "ufc"}
 
 # Soccer league slugs for ESPN
 ESPN_SOCCER_LEAGUES = [
@@ -949,6 +949,8 @@ def _match_bo3(pred: dict, scores: list[dict]) -> Optional[int]:
 
 
 _POLYMARKET_US_ID_PREFIX = "polymarket_us:"
+# Venue prefixes whose ids are not Kalshi tickers. Unprefixed legacy ids are Kalshi's.
+_NON_KALSHI_ID_PREFIXES = (_POLYMARKET_US_ID_PREFIX, "novig:", "prophetx:")
 
 
 def _is_polymarket_us_row(pred: dict) -> bool:
@@ -1067,6 +1069,7 @@ async def _resolve_via_polymarket_us(
 
 async def _resolve_via_kalshi(
     preds: list[dict],
+    settled_only: bool = False,
 ) -> tuple[dict[str, Optional[int]], set[str]]:
     """Resolve predictions by fetching their Kalshi market settlement.
 
@@ -1078,6 +1081,12 @@ async def _resolve_via_kalshi(
         These have no binary outcome; the caller marks the ``ev_predictions``
         row voided=1 instead of writing an ``ev_outcomes`` row.
 
+    A NO-side row (``:no`` market_id suffix) is looked up under its YES ticker
+    and its outcome is inverted: the row wins when the YES contract loses.
+
+    ``settled_only`` accepts only a real settlement, never an open market whose
+    price looks decided (see ``KalshiClient.get_market_settlement``).
+
     Non-Kalshi rows are dropped defensively — a Polymarket US market_id is not
     a Kalshi ticker and would only produce garbage 404 lookups (route those
     through :func:`_resolve_via_polymarket_us` instead).
@@ -1086,13 +1095,19 @@ async def _resolve_via_kalshi(
 
     out: dict[str, Optional[int]] = {}
     voided: set[str] = set()
-    preds = [p for p in preds if not _is_polymarket_us_row(p)]
+    preds = [
+        p for p in preds
+        if not (p.get("market_id") or "").startswith(_NON_KALSHI_ID_PREFIXES)
+    ]
     if not preds:
         return out, voided
     async with KalshiClient() as client:
         async def _fetch_one(pred: dict) -> tuple[str, Optional[str]]:
-            ticker = pred["market_id"].removeprefix("kalshi:")
-            verdict = await client.get_market_settlement(ticker)
+            ticker, is_no_side = close_lookup_ticker(pred["market_id"])
+            kwargs = {"settled_only": True} if settled_only else {}
+            verdict = await client.get_market_settlement(ticker, **kwargs)
+            if is_no_side:
+                verdict = {"yes": "no", "no": "yes"}.get(verdict, verdict)
             return pred["market_id"], verdict
 
         results = await asyncio.gather(*(_fetch_one(p) for p in preds), return_exceptions=True)
@@ -1982,6 +1997,72 @@ def _resolve_nfl_prop_observations(
     return resolved
 
 
+def _props_resolution_enabled(sector: Optional[str]) -> bool:
+    """False when the sector's ``{sector}_props`` category is ``disabled``.
+
+    A disabled prop category logs no new rows, so its pending backlog can only
+    be old rows that already failed to grade. Fetching box scores for them on
+    every run costs minutes and resolves nothing. A sector with no prop
+    category (or no sector at all) stays enabled.
+    """
+    if not sector:
+        return True
+    try:
+        from evmax.modes import get_mode
+
+        return get_mode(f"{sector}_props") != "disabled"
+    except Exception:
+        return True
+
+
+# Prop sectors the basketball lookups (ESPN NBA boxscore, then nba_api) can
+# grade. Every other prop sector is graded in prop_observations.
+_NBA_PROP_SECTORS = frozenset({"nba"})
+
+
+def _copy_prop_observation_outcomes(
+    conn: sqlite3.Connection, preds: list[dict]
+) -> tuple[int, list[str]]:
+    """Grade non-NBA prop predictions from their ``prop_observations`` rows.
+
+    A portfolio scan writes NFL / baseball prop bets to ``portfolio_bets`` only.
+    The outcome resolver then saw them as pending predictions and sent each one
+    through the NBA lookups: an ESPN basketball boxscore that never lists the
+    player, then a stats.nba.com game log whenever the surname matched an
+    active NBA player. No row could resolve, so every run repeated the work
+    (11.7k NFL prop markets by 2026-11-15, zero ever graded).
+
+    The same market is logged in ``prop_observations`` and graded there by the
+    sector's own resolver (ESPN NFL boxscore + Kalshi settlement, MLB Stats
+    API). This copies that verdict into ``ev_outcomes`` and makes NO network
+    call. A market with no graded observation, or with observations that
+    disagree, stays pending.
+
+    Returns ``(resolved, unresolved_event_ids)``.
+    """
+    resolved = 0
+    unresolved: list[str] = []
+    for pred in preds:
+        outcomes = {
+            row[0]
+            for row in conn.execute(
+                "SELECT DISTINCT outcome FROM prop_observations "
+                "WHERE market_id = ? AND outcome IS NOT NULL",
+                (pred["market_id"],),
+            ).fetchall()
+        }
+        if len(outcomes) != 1:
+            if len(outcomes) > 1:
+                logger.warning(
+                    "prop_observation_outcomes_disagree", market_id=pred["market_id"]
+                )
+            unresolved.append(pred["event_id"])
+            continue
+        _write_outcome(conn, pred, int(outcomes.pop()), "prop_observations")
+        resolved += 1
+    return resolved, unresolved
+
+
 def _resolve_prop_observations(
     conn: sqlite3.Connection,
     target_date: date,
@@ -2035,6 +2116,8 @@ def _resolve_prop_observations(
             continue
         if gd < window_lo:
             skipped_stale += 1
+            continue
+        if not _props_resolution_enabled(r.get("sector")):
             continue
         if r.get("sector") == "baseball":
             baseball_by_date.setdefault(game_date, []).append(r)
@@ -2301,6 +2384,20 @@ async def resolve_outcomes_for_date(
     # extraction since those don't drift the same way.
     espn_stats_cache: dict[date, dict[str, dict[str, float]]] = {}
 
+    # Only NBA props use the basketball lookups below. NFL / baseball prop rows
+    # (portfolio-only bets) are graded from prop_observations after that table
+    # resolves — see _copy_prop_observation_outcomes.
+    deferred_props = [
+        p for p in prop_preds if (p.get("sector") or "nba") not in _NBA_PROP_SECTORS
+    ]
+    deferred_ids = {p["market_id"] for p in deferred_props}
+    # A disabled prop category never fetches (see _props_resolution_enabled).
+    prop_preds = [
+        p for p in prop_preds
+        if p["market_id"] not in deferred_ids
+        and _props_resolution_enabled(p.get("sector") or "nba")
+    ]
+
     for pred in prop_preds:
         parts = pred["event_id"].split("::")
         if len(parts) < 6:
@@ -2500,6 +2597,17 @@ async def resolve_outcomes_for_date(
     prop_obs_resolved = _resolve_prop_observations(conn, target_date)
     resolved += prop_obs_resolved
 
+    if deferred_props:
+        copied, still_open = _copy_prop_observation_outcomes(conn, deferred_props)
+        resolved += copied
+        # Ungraded rows of a disabled prop category are expected: not a failure.
+        still_open = [
+            eid for eid in still_open
+            if _props_resolution_enabled(eid.split("::")[0])
+        ]
+        failed += len(still_open)
+        unmatched.extend(still_open)
+
     conn.commit()
     conn.close()
 
@@ -2515,6 +2623,123 @@ async def resolve_outcomes_for_date(
                 voided=voided, prop_obs_resolved=prop_obs_resolved)
     return {"resolved": resolved, "failed": failed, "voided": voided,
             "unmatched": unmatched}
+
+
+# Backlog sweep window. Rows younger than the minimum age belong to the normal
+# per-date resolve; the lookback matches the integrity sweep's ``resolution`` check.
+BACKLOG_MIN_AGE_DAYS = 2
+BACKLOG_LOOKBACK_DAYS = 30
+
+
+async def resolve_backlog(
+    today: Optional[date] = None,
+    min_age_days: int = BACKLOG_MIN_AGE_DAYS,
+    lookback_days: int = BACKLOG_LOOKBACK_DAYS,
+    espn_cache: Optional[dict] = None,
+) -> dict:
+    """Second look at ESPN-resolved game rows that their own resolve run left open.
+
+    ``resolve_outcomes_for_date`` covers one date, so a row it cannot grade that
+    day used to stay open forever. Two cases need a later look:
+
+      * the game was never played — ESPN has nothing to match, and Kalshi
+        finalizes the market as a scalar refund, often a day or two later;
+      * a name fix (alias map) landed after the row's resolve run.
+
+    ESPN is retried first with the strict matcher. Kalshi rows that ESPN still
+    cannot grade use Kalshi's own settlement: a scalar refund voids the row and a
+    yes/no result grades it. A yes/no fallback means ESPN could not identify a
+    game that WAS played, so it is logged as a warning: the team name needs an
+    alias, and the row may have been priced for the wrong team.
+
+    Returns ``{"resolved", "voided", "open", "via_kalshi"}``; ``via_kalshi`` lists
+    the market ids graded by the fallback.
+    """
+    today = today or date.today()
+    sectors = [*ESPN_SPORT_MAP, *ESPN_SOCCER_LIKE_LEAGUES]
+    summary: dict = {"resolved": 0, "voided": 0, "open": 0, "via_kalshi": []}
+    conn = get_connection()
+    try:
+        rows = conn.execute(
+            f"""SELECT p.market_id, p.event_id, p.sector, p.yes_team, p.event_title,
+                       p.event_date, p.sharp_true_prob, p.blended_true_prob,
+                       p.market_type, p.line
+                FROM ev_predictions p
+                LEFT JOIN ev_outcomes o ON p.market_id = o.market_id
+                WHERE o.outcome IS NULL AND COALESCE(p.voided, 0) = 0
+                  AND p.event_date <= ? AND p.event_date >= ?
+                  AND p.event_id NOT LIKE '%::prop::%'
+                  AND p.sector IN ({",".join("?" * len(sectors))})
+                ORDER BY p.scan_date""",
+            (
+                (today - timedelta(days=min_age_days)).isoformat(),
+                (today - timedelta(days=lookback_days)).isoformat(),
+                *sectors,
+            ),
+        ).fetchall()
+        # One entry per market: the latest scan wins.
+        pending = list({r["market_id"]: dict(r) for r in rows}.values())
+        if not pending:
+            return summary
+
+        groups: dict[tuple[str, str], list[dict]] = {}
+        for pred in pending:
+            groups.setdefault((pred["sector"], pred["event_date"][:10]), []).append(pred)
+
+        still_open: list[dict] = []
+        async with httpx.AsyncClient(
+            timeout=httpx.Timeout(20.0),
+            headers={"User-Agent": _ESPN_HTTP_UA},
+            follow_redirects=True,
+        ) as client:
+            for (sector, day), preds in groups.items():
+                if sector in ESPN_SPORT_MAP:
+                    leagues = [ESPN_SPORT_MAP[sector]]
+                else:
+                    leagues = [("soccer", lg, {}) for lg in ESPN_SOCCER_LIKE_LEAGUES[sector]]
+                window = [
+                    (date.fromisoformat(day) + timedelta(days=d)).strftime("%Y%m%d")
+                    for d in (-1, 0, 1)
+                ]
+                fetched = await asyncio.gather(*(
+                    _fetch_espn_scores(client, sport, league, d, params or None,
+                                       cache=espn_cache, include_incomplete=True)
+                    for sport, league, params in leagues
+                    for d in window
+                ))
+                scores = [s for part in fetched for s in part]
+                for pred in preds:
+                    outcome = _match_espn(pred, scores)
+                    if outcome is None:
+                        still_open.append(pred)
+                    else:
+                        _write_outcome(conn, pred, outcome, "espn")
+                        summary["resolved"] += 1
+
+        results, voided = await _resolve_via_kalshi(still_open, settled_only=True)
+        for pred in still_open:
+            market_id = pred["market_id"]
+            outcome = results.get(market_id)
+            if market_id in voided:
+                _void_prediction(conn, pred)
+                summary["voided"] += 1
+            elif outcome is not None:
+                _write_outcome(conn, pred, outcome, "kalshi_settlement")
+                summary["resolved"] += 1
+                summary["via_kalshi"].append(market_id)
+                logger.warning(
+                    "backlog_graded_by_kalshi_settlement",
+                    market_id=market_id,
+                    event_id=pred["event_id"],
+                    yes_team=pred["yes_team"],
+                    outcome=outcome,
+                )
+            else:
+                summary["open"] += 1
+    finally:
+        conn.close()
+    logger.info("resolve_backlog_done", **{**summary, "via_kalshi": len(summary["via_kalshi"])})
+    return summary
 
 
 def close_lookup_ticker(market_id: Optional[str]) -> tuple[Optional[str], bool]:
@@ -2589,12 +2814,16 @@ def clv_near_tip_ok(placed: Optional[int], ticker: Optional[str]) -> bool:
 
     Placed bets may (their fill anchors the close; a late fill relaxes the
     window to tipoff). Polymarket US rows may (that venue is only snapshotted
-    in the final ~30 min, so every PolyUS close is near-tip). UNPLACED Kalshi
+    in the final ~30 min, so every PolyUS close is near-tip). Novig rows may:
+    the watch-novig poller fetches PRE-GAME events only and refreshes every
+    5 min inside 2 h of the start, so its last snapshot is never in-play. UNPLACED Kalshi
     rows may not: a scan logged in the last hour otherwise scored against
     (T-30, T) prints, which in tennis — whose scheduled start is an estimate —
     were in-play. Shared by ``backfill_clv`` and the shadow staleness filter.
     """
-    return bool(placed) or bool(ticker and ticker.startswith("polymarket_us:"))
+    return bool(placed) or bool(
+        ticker and ticker.startswith(("polymarket_us:", "novig:"))
+    )
 
 
 def backfill_clv(

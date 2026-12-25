@@ -583,13 +583,27 @@ def log_portfolio_bet(
     return inserted
 
 
+# What the dashboard's portfolio detail view reads (PortfolioBet in
+# frontend/src/lib/types.ts). Keep the two lists in step.
+DETAIL_BET_COLUMNS = (
+    "id", "scan_date", "event_date", "sector", "yes_team", "market_type",
+    "event_title", "display_label", "kalshi_yes_price", "blended_true_prob",
+    "ev_pct", "stake", "line", "outcome", "pnl",
+)
+
+
 def get_portfolio_bets(
     portfolio_id: str,
     status: Optional[str] = None,
+    columns: Optional[tuple[str, ...]] = None,
 ) -> list[dict[str, Any]]:
-    """Return bets for a portfolio. status: 'open', 'settled', or None (all)."""
+    """Return bets for a portfolio. status: 'open', 'settled', or None (all).
+
+    ``columns`` limits the returned fields (default: every column). The names go
+    into the SQL as is, so pass a constant, never request input.
+    """
     conn = _get_conn()
-    q = "SELECT * FROM portfolio_bets WHERE portfolio_id = ?"
+    q = f"SELECT {', '.join(columns) if columns else '*'} FROM portfolio_bets WHERE portfolio_id = ?"
     params: list[Any] = [portfolio_id]
     if status == "open":
         q += " AND outcome IS NULL"
@@ -601,38 +615,29 @@ def get_portfolio_bets(
     return [dict(r) for r in rows]
 
 
-def get_portfolio_stats(portfolio_id: str) -> dict[str, Any]:
-    """Compute summary stats for a portfolio."""
-    conn = _get_conn()
-    portfolio = conn.execute("SELECT * FROM portfolios WHERE id = ?", (portfolio_id,)).fetchone()
-    if not portfolio:
-        conn.close()
-        return {}
+# (outcome, pnl, stake, ev_pct) of one portfolio_bets row: all the stats need.
+_BetFields = tuple[Optional[int], Optional[float], Optional[float], Optional[float]]
 
-    bets = conn.execute(
-        "SELECT * FROM portfolio_bets WHERE portfolio_id = ?", (portfolio_id,)
-    ).fetchall()
-    conn.close()
 
-    bets = [dict(b) for b in bets]
-    settled = [b for b in bets if b["outcome"] is not None]
-    open_bets = [b for b in bets if b["outcome"] is None]
+def _portfolio_stats(p: Portfolio, bets: list[_BetFields]) -> dict[str, Any]:
+    """Summary stats for one portfolio. P&L and stake cover settled bets only."""
+    settled = [b for b in bets if b[0] is not None]
 
-    wins = sum(1 for b in settled if b["outcome"] == 1)
-    losses = sum(1 for b in settled if b["outcome"] == 0)
-    total_pnl = sum(b.get("pnl") or 0 for b in settled)
-    total_staked = sum(b.get("stake") or 0 for b in settled)
-    avg_ev = (sum(b.get("ev_pct") or 0 for b in bets) / len(bets) * 100) if bets else 0
+    wins = sum(1 for b in settled if b[0] == 1)
+    losses = sum(1 for b in settled if b[0] == 0)
+    total_pnl = sum(b[1] or 0 for b in settled)
+    total_staked = sum(b[2] or 0 for b in settled)
+    avg_ev = (sum(b[3] or 0 for b in bets) / len(bets) * 100) if bets else 0
 
     return {
-        "portfolio_id": portfolio_id,
-        "name": portfolio["name"],
-        "scenario": portfolio["scenario"],
-        "sectors": json.loads(portfolio["sectors"]),
-        "initial_bankroll": portfolio["initial_bankroll"],
-        "current_bankroll": portfolio["current_bankroll"],
+        "portfolio_id": p.id,
+        "name": p.name,
+        "scenario": p.scenario,
+        "sectors": p.sectors,
+        "initial_bankroll": p.initial_bankroll,
+        "current_bankroll": p.current_bankroll,
         "total_bets": len(bets),
-        "open_bets": len(open_bets),
+        "open_bets": len(bets) - len(settled),
         "settled_bets": len(settled),
         "wins": wins,
         "losses": losses,
@@ -642,6 +647,39 @@ def get_portfolio_stats(portfolio_id: str) -> dict[str, Any]:
         "roi_pct": round(100 * total_pnl / max(total_staked, 0.01), 2) if total_staked else 0,
         "avg_ev": round(avg_ev, 2),
     }
+
+
+def get_portfolio_stats(portfolio_id: str) -> dict[str, Any]:
+    """Compute summary stats for a portfolio."""
+    portfolio = get_portfolio(portfolio_id)
+    if not portfolio:
+        return {}
+    conn = _get_conn()
+    bets = conn.execute(
+        """SELECT outcome, pnl, stake, ev_pct FROM portfolio_bets
+           WHERE portfolio_id = ? ORDER BY market_id""",
+        (portfolio_id,),
+    ).fetchall()
+    conn.close()
+    return _portfolio_stats(portfolio, bets)
+
+
+def get_portfolio_stats_batch(portfolios: list[Portfolio]) -> dict[str, dict[str, Any]]:
+    """``get_portfolio_stats`` for many portfolios, keyed by id, from ONE bets query.
+
+    Sums in Python, in the same (market_id) row order as the single version, so
+    the floats match it exactly; SQLite's SUM could round differently.
+    """
+    bets: dict[str, list[_BetFields]] = {p.id: [] for p in portfolios}
+    conn = _get_conn()
+    for portfolio_id, *fields in conn.execute(
+        """SELECT portfolio_id, outcome, pnl, stake, ev_pct FROM portfolio_bets
+           ORDER BY portfolio_id, market_id"""
+    ):
+        if portfolio_id in bets:
+            bets[portfolio_id].append(tuple(fields))
+    conn.close()
+    return {p.id: _portfolio_stats(p, bets[p.id]) for p in portfolios}
 
 
 def resolve_portfolio_bet(portfolio_id: str, market_id: str, outcome: int) -> None:

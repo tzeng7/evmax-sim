@@ -8,6 +8,12 @@
 
 ## Recently Shipped
 
+### NBA 2026-27 season-start prep (2026-10-13; opener Tue 2026-10-20)
+- ✅ **Season rollover bug** — every NBA fetch hard-coded `season="2025-26"` (4 stat agents + `nba_stats` + `nba_props_cache`; ESPN year 2026). The live scan had already refetched full 2025-26 stats (gp 82–105), so from the opener the stat stack — and the possession-sim blend on live NBA spreads/totals and the projections tab — would have priced new-season games off last season at confidence 0.85. New `evmax/clients/nba_season.py`; states are season-stamped and another season's (or an unstamped) state never prices, even as the fetch-failure/breaker fallback. shot_quality/matchup got the 20-game floor.
+- ✅ **NBA Elo offseason regression** — keep=0.50 swept by `scripts/backtest_nba_elo_regression.py` (RANK 2018–23 −7.06/1000 z −3.85, CONFIRM 2024 −9.76, HOLDOUT 2025 −9.25); applied to `elo_state['nba']` with six orphan full-name keys + the All-Star sides dropped from elo/form. Early-K boost rejected.
+- OPEN (decision): weeks 1–5 the NBA blend is Elo + Form + sharp at a 30% model share (sharp_weight 0.70, no FLB) because the stat stack needs 20 games/team. Option: an NBA any-of gate (`efficiency`/`possession_sim` must fire for a live ML play, else shadow) until ~Nov 20–25. Not built — the regression above is the validated part; the gate is a policy call.
+- OPEN: full-season gains from regressing at the boundary (holdout −3.64/1000) suggest NBA Elo is over-dispersed in-season (K / MOV multiplier); untested.
+
 ### NFL 2026 season-start prep (PR #241, 2026-09-03)
 - ✅ **Pinnacle league-id drift** — NFL 258 → 889 (stale id = zero matchups = no sharp anchor, no NFL EV) and UCL 2186 → 2627, both caught by the new `scripts/check_pinnacle_leagues.py` (season-start checklist item 4; exit 1 on STALE).
 - ✅ **Props geo-block root cause** — Pinnacle 403s `BAD_LOCATION` from the US only for per-matchup market fetches of SPECIAL matchups; `get_prop_odds` now prices every special off the bulk `/sports/{id}/markets/straight` index (44/44 Week-1 NFL specials priced in 2 HTTP calls, was 0). `Total Receptions` / `Total Touchdown Passes` labels added.
@@ -770,7 +776,8 @@ never Brier.
 - `MarketSource.novig` / `.prophetx` + labels; firewall settings
   (`novig_*` / `prophetx_*`, default fully-up; `*_enabled` default False).
 - Fee models (`evmax/fees.py`, verified from public schedules): Novig quadratic
-  entry fee θ=0.03 + half-taker maker rebate; ProphetX 2% commission on net
+  entry fee θ=0.03, makers never pay and the pre-game maker credit is 0
+  (`NOVIG_MAKER_RATE_MULT = 0`, corrected in #541 from a half-taker rebate); ProphetX 2% commission on net
   WINNINGS (winners only) modeled as the breakeven-prob shift for EV and a
   winners-only profit commission for realized P&L. Validated (breakeven ⇒ EV 0).
 - Shin + multiplicative devig alternatives (`ev/devig.py`,
@@ -779,8 +786,16 @@ never Brier.
   runtime); `settings.devig_method` is only the global fallback / experiment
   lever.
 
-### VENUE-1 Novig market-data client [P1 — blocked on credentials]
-Novig is a CFTC-designated contract market (Aug 2026) with full order/market-data
+### VENUE-1 Novig market-data client [P1 — ✅ SHIPPED 2026-12-12, PR #541]
+**Shipped (shadow-only)** through Novig's PUBLIC, key-free routes
+(`api.novig.com/v3/public/catalog/{events,markets}` + `/markets/{id}/book`):
+`evmax/clients/novig.py`, `NOVIG_LEAGUE_MAP`, the `evmax cleanup watch-novig`
+book poller, `NovigOddsAgent`, close capture under `novig:` ids, and
+`tests/test_novig.py`. The blocker below (no public endpoint) turned out to be
+wrong; the plan is kept for history. Remaining: step 7 (promotion on Novig's own
+CLV) — every Novig row still logs `mode='shadow'`.
+
+Original plan: Novig is a CFTC-designated contract market (Aug 2026) with full order/market-data
 HTTP endpoints + real-time order book, BUT the API is account-gated — there is NO
 public unauthenticated endpoint like PolyUS's `/v2/leagues/{slug}/events`, and
 `docs.novig.com` is egress-blocked from the build sandbox. **Do NOT write the
@@ -830,7 +845,8 @@ The largest single EV lever (fees ≈ 2.5–4pp). Before any live maker order:
 1. Build an offline fill simulator over `archive.db` `archived_orderbook_depth`
    + Kalshi candlesticks (`scripts/backfill_kalshi_candles.py`): for each logged
    would-be bet, simulate resting a limit at `fair − target_edge` (net of the
-   maker fee/rebate — Novig/PolyUS makers are PAID) and mark it filled if the
+   maker fee/rebate — PolyUS makers may earn a tiered rebate; Novig makers pay
+   nothing and earn nothing) and mark it filled if the
    book traded through the post price before tip.
 2. Score **fill rate × net-of-fee CLV of fills** per (sector, venue), and compare
    to the taker CLV. Ship live maker orders only where maker CLV − taker CLV >

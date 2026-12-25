@@ -75,6 +75,7 @@ SECTOR_SPORT_LEAGUES: dict[str, tuple[int, list[int]]] = {
     "lol":      (12, []),
     "valorant": (12, []),
     "tennis":   (33, []),       # ATP/WTA — matched by league name (ATP Miami, WTA Miami, etc.)
+    "tennis_minor": (33, []),   # ATP Challenger / WTA 125 / ITF — matched by league name
 }
 
 # Sectors that use league-name matching instead of league IDs
@@ -87,6 +88,15 @@ NAME_MATCHED_LEAGUE_MAP: list[tuple[str, str]] = [
     ("Bellator", "ufc"),      # Bellator MMA also captured under ufc sector
     ("Formula 1", "f1"),
     ("Formula One", "f1"),
+    # Lower-tier tennis must come BEFORE the bare "ATP"/"WTA" keywords: the
+    # first matching keyword wins, and "ATP Challenger Trnava" / "WTA 125k
+    # Colina" contain them. Kalshi lists these tiers in separate series
+    # (KXATPCHALLENGERMATCH etc.), so tour-level tennis never matched them.
+    ("ATP Challenger", "tennis_minor"),
+    ("WTA Challenger", "tennis_minor"),
+    ("WTA 125", "tennis_minor"),
+    ("ITF Men", "tennis_minor"),
+    ("ITF Women", "tennis_minor"),
     ("ATP", "tennis"),
     ("WTA", "tennis"),
 ]
@@ -94,7 +104,7 @@ NAME_MATCHED_LEAGUE_MAP: list[tuple[str, str]] = [
 # All sectors this client can handle
 ALL_SECTORS = set(SECTOR_SPORT_LEAGUES.keys())
 # Sectors resolved by league name (not league ID list)
-NAME_MATCHED_SECTORS = {"cs2", "lol", "valorant", "ufc", "f1", "tennis"}
+NAME_MATCHED_SECTORS = {"cs2", "lol", "valorant", "ufc", "f1", "tennis", "tennis_minor"}
 ESPORTS_SECTORS = {"cs2", "lol", "valorant"}  # kept for backward compat
 # Scoring team sports that publish a Pinnacle game-total market. Anything
 # outside this set will have its `type == "total"` Pinnacle markets ignored,
@@ -215,6 +225,29 @@ def parse_prop_description(description: str) -> Optional[tuple[str, str]]:
         if stat_type is None:
             return None
         return player, stat_type
+    return None
+
+
+def market_max_stake(market: dict) -> Optional[float]:
+    """The market's maximum stake in dollars, or None when the feed has none.
+
+    Pinnacle's straight markets carry ``limits: [{"amount": 250, "type":
+    "maxRiskStake"}]`` (one entry per market on every sport checked
+    2026-12-09). Reads the ``maxRiskStake`` entry; a list without one, a
+    missing or non-numeric amount, or an amount <= 0 gives None. Never raises:
+    the limit is measurement data and must not cost a priced market.
+    """
+    limits = market.get("limits")
+    if not isinstance(limits, list):
+        return None
+    for entry in limits:
+        if not isinstance(entry, dict) or entry.get("type") != "maxRiskStake":
+            continue
+        try:
+            amount = float(entry.get("amount"))
+        except (TypeError, ValueError):
+            return None
+        return amount if amount > 0 and amount == amount else None
     return None
 
 
@@ -610,10 +643,14 @@ class PinnacleGuestClient(BaseAPIClient):
             event_date=event_date,
             prop_player_name=player_norm,
             prop_stat_type=stat_type,
+            max_stake=market_max_stake(ou_market),
         )
 
     async def get_odds(
-        self, sector: str, include_alternate_spreads: bool = False
+        self,
+        sector: str,
+        include_alternate_spreads: bool = False,
+        fresh: bool = False,
     ) -> list[SharpOdds]:
         """Fetch devigged Pinnacle moneyline odds for a sector.
 
@@ -627,6 +664,13 @@ class PinnacleGuestClient(BaseAPIClient):
         cache key so they can never leak into a live scan that reads the shared
         ``pinnacle_{sector}`` cache. Default False → pricing is byte-for-byte the
         old path.
+
+        ``fresh`` bypasses the cache READ so a live re-price (``agents pick`` /
+        ``cleanup prune-stale``, via ``reprice_rows``) re-blends against the
+        current Pinnacle line, not one up to ``cache_ttl_secs`` (120 s) old.
+        The result is still written to the cache. Ignored in offline_mode,
+        which has no live source to be fresh against. Mirrors
+        ``PolymarketUSClient.get_markets(fresh=True)``.
         """
         sector = sector.lower()
         if sector not in ALL_SECTORS:
@@ -644,7 +688,7 @@ class PinnacleGuestClient(BaseAPIClient):
             return [SharpOdds.model_validate(r) for r in raw]
 
         # Dev cache: skip API if fresh cached data exists
-        if cfg.cache_ttl_secs > 0:
+        if cfg.cache_ttl_secs > 0 and not fresh:
             raw = cache_get(cache_key, cfg.cache_ttl_secs)
             if raw is not None:
                 return [SharpOdds.model_validate(r) for r in raw]
@@ -938,6 +982,8 @@ class PinnacleGuestClient(BaseAPIClient):
             true_prob_b=prob_b,
             margin=ml_odds.margin,
             event_date=ml_odds.event_date,
+            # The limit of the regulation 3-way this record is derived from.
+            max_stake=ml_odds.max_stake,
         )
 
     def _parse_moneyline(
@@ -986,6 +1032,7 @@ class PinnacleGuestClient(BaseAPIClient):
             true_prob_draw=prob_draw,
             margin=margin,
             event_date=event_date,
+            max_stake=market_max_stake(market),
         )
 
     def _parse_spread(
@@ -1049,6 +1096,7 @@ class PinnacleGuestClient(BaseAPIClient):
             margin=margin,
             is_alternate=is_alternate,
             event_date=event_date,
+            max_stake=market_max_stake(market),
         )
 
     def _parse_totals(
@@ -1092,6 +1140,7 @@ class PinnacleGuestClient(BaseAPIClient):
             total_line=total_line,
             margin=margin,
             event_date=event_date,
+            max_stake=market_max_stake(market),
         )
 
     @staticmethod
