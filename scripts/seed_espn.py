@@ -782,99 +782,6 @@ async def seed_tennis(client: httpx.AsyncClient) -> None:
         agent.save_state()
 
 
-def seed_pitchers() -> None:
-    """Seed MLB pitcher ERA data for the pitcher model."""
-    from evmax.agents.models.pitcher_agent import PitcherModelAgent
-
-    print(f"\n{'='*60}")
-    print(f"  Seeding MLB PITCHER model (2025 season ERAs)")
-    print(f"{'='*60}")
-
-    agent = PitcherModelAgent()
-
-    # 2025 MLB starting pitcher data (top starters per team).
-    # Format: {pitcher_name: {era, ip, team, fip (optional)}}
-    #
-    # FIP support: PitcherModelAgent now blends 60% FIP + 40% ERA when both
-    # are present, falling back to ERA-only otherwise. Adding FIP here is
-    # the single biggest accuracy win available without rewriting the model
-    # — FIP strips defensive luck and is more predictive of forward run
-    # prevention. Source options when populating:
-    #   - FanGraphs leaderboards (manual, copy-paste)
-    #   - pybaseball (`pybaseball.pitching_stats(2025)` returns FIP per pitcher)
-    #   - Compute from box-score totals: (13·HR + 3·(BB+HBP) - 2·K) / IP + 3.10
-    pitchers = {
-        # AL East
-        "corbin burnes": {"era": 2.92, "ip": 194.2, "team": "orioles"},
-        "grayson rodriguez": {"era": 3.58, "ip": 170.1, "team": "orioles"},
-        "gerrit cole": {"era": 3.41, "ip": 185.0, "team": "yankees"},
-        "carlos rodon": {"era": 4.20, "ip": 150.0, "team": "yankees"},
-        "chris sale": {"era": 2.38, "ip": 177.2, "team": "red sox"},
-        "brayan bello": {"era": 4.50, "ip": 170.0, "team": "red sox"},
-        "kevin gausman": {"era": 3.75, "ip": 180.0, "team": "blue jays"},
-        "jose berrios": {"era": 3.65, "ip": 175.0, "team": "blue jays"},
-        "zack littell": {"era": 3.80, "ip": 165.0, "team": "rays"},
-        "ryan pepiot": {"era": 3.50, "ip": 140.0, "team": "rays"},
-        # AL Central
-        "tarik skubal": {"era": 2.39, "ip": 192.0, "team": "tigers"},
-        "reese olson": {"era": 3.50, "ip": 160.0, "team": "tigers"},
-        "seth lugo": {"era": 3.00, "ip": 206.2, "team": "royals"},
-        "cole ragans": {"era": 3.14, "ip": 186.1, "team": "royals"},
-        "dylan cease": {"era": 3.42, "ip": 187.0, "team": "padres"},
-        "garrett crochet": {"era": 3.58, "ip": 146.0, "team": "white sox"},
-        "shane bieber": {"era": 3.80, "ip": 120.0, "team": "guardians"},
-        "tanner bibee": {"era": 3.45, "ip": 175.0, "team": "guardians"},
-        "joe ryan": {"era": 3.70, "ip": 165.0, "team": "twins"},
-        "pablo lopez": {"era": 4.08, "ip": 180.0, "team": "twins"},
-        # AL West
-        "logan gilbert": {"era": 3.23, "ip": 190.0, "team": "mariners"},
-        "george kirby": {"era": 3.35, "ip": 185.0, "team": "mariners"},
-        "tyler anderson": {"era": 4.10, "ip": 155.0, "team": "angels"},
-        "reid detmers": {"era": 4.50, "ip": 140.0, "team": "angels"},
-        "nathan eovaldi": {"era": 3.35, "ip": 170.0, "team": "rangers"},
-        "jon gray": {"era": 4.20, "ip": 155.0, "team": "rangers"},
-        "jp sears": {"era": 4.15, "ip": 160.0, "team": "athletics"},
-        "hunter brown": {"era": 3.49, "ip": 175.0, "team": "astros"},
-        "framber valdez": {"era": 3.38, "ip": 195.0, "team": "astros"},
-        # NL East
-        "zack wheeler": {"era": 2.57, "ip": 200.0, "team": "phillies"},
-        "aaron nola": {"era": 3.57, "ip": 195.0, "team": "phillies"},
-        "spencer strider": {"era": 3.10, "ip": 130.0, "team": "braves"},
-        "reynaldo lopez": {"era": 1.83, "ip": 160.0, "team": "braves"},
-        "sandy alcantara": {"era": 4.20, "ip": 140.0, "team": "marlins"},
-        "kodai senga": {"era": 3.00, "ip": 100.0, "team": "mets"},
-        "sean manaea": {"era": 3.47, "ip": 181.2, "team": "mets"},
-        "mackenzie gore": {"era": 3.90, "ip": 155.0, "team": "nationals"},
-        # NL Central
-        "paul skenes": {"era": 1.96, "ip": 133.0, "team": "pirates"},
-        "jared jones": {"era": 3.48, "ip": 130.0, "team": "pirates"},
-        "shota imanaga": {"era": 2.91, "ip": 172.0, "team": "cubs"},
-        "justin steele": {"era": 3.06, "ip": 173.0, "team": "cubs"},
-        "hunter greene": {"era": 2.83, "ip": 170.2, "team": "reds"},
-        "andrew abbott": {"era": 3.66, "ip": 140.0, "team": "reds"},
-        "freddy peralta": {"era": 3.68, "ip": 185.0, "team": "brewers"},
-        "tobias myers": {"era": 3.11, "ip": 135.0, "team": "brewers"},
-        "sonny gray": {"era": 3.84, "ip": 180.0, "team": "cardinals"},
-        # NL West
-        "yoshinobu yamamoto": {"era": 3.00, "ip": 140.0, "team": "dodgers"},
-        "tyler glasnow": {"era": 3.32, "ip": 134.0, "team": "dodgers"},
-        "logan webb": {"era": 3.25, "ip": 212.0, "team": "giants"},
-        "yu darvish": {"era": 3.20, "ip": 175.0, "team": "padres"},
-        "joe musgrove": {"era": 3.80, "ip": 120.0, "team": "padres"},
-        "zac gallen": {"era": 3.65, "ip": 180.0, "team": "diamondbacks"},
-        "merrill kelly": {"era": 3.37, "ip": 175.0, "team": "diamondbacks"},
-        "cal quantrill": {"era": 3.90, "ip": 170.0, "team": "rockies"},
-    }
-
-    agent.seed_pitchers(pitchers, league_avg_era=4.08)
-    print(f"  Seeded {len(pitchers)} starting pitchers")
-    print(f"  League avg ERA: 4.08")
-
-    # Show top pitchers
-    top = sorted(pitchers.items(), key=lambda x: x[1]["era"])[:10]
-    print(f"  Top 10 by ERA: " + " | ".join(f"{n}: {d['era']}" for n, d in top))
-
-
 async def main(sectors: list[str], since: str | None = None) -> None:
     print(f"ESPN model seeder — sectors: {', '.join(sectors)}")
     print(f"Date: {date.today()}")
@@ -917,7 +824,7 @@ async def main(sectors: list[str], since: str | None = None) -> None:
                 await seed_tennis(client)
             elif sector == "baseball":
                 await seed_standard_sector(sector, cfg, client)
-                seed_pitchers()
+                print("  Pitcher state is not touched here — run scripts/seed_pitcher_fip.py")
             else:
                 await seed_standard_sector(sector, cfg, client)
 

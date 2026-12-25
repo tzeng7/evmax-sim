@@ -25,6 +25,7 @@ from typing import Optional
 import typer
 from rich import box
 from rich.console import Console
+from rich.markup import escape
 from rich.table import Table
 
 from evmax.models.market import is_prop_event
@@ -1462,6 +1463,25 @@ def board(
             )
 
 
+def _refuse_unreadable_gate(
+    gate: str, category: str, err: Exception, force: bool
+) -> None:
+    """Stop a promotion whose gate could not be evaluated, unless --force.
+
+    A database error is not "no data": treating it as such would skip the gate
+    and flip the category to live unchecked.
+    """
+    color = "yellow" if force else "red"
+    console.print(
+        f"[{color}]Could not evaluate the {gate} gate for {category}:[/{color}] "
+        f"{escape(f'{type(err).__name__}: {err}')}"
+    )
+    if not force:
+        console.print("[dim]Not promoted. Override with --force if intentional.[/dim]")
+        raise typer.Exit(1)
+    console.print(f"[yellow]--force set — skipping the {gate} gate.[/yellow]")
+
+
 @app.command("promote")
 def promote(
     category: str = typer.Argument(..., help="Category key to promote (e.g. 'nfl_props')."),
@@ -1520,7 +1540,8 @@ def promote(
     # Contamination gate: only promote on a sample that reflects current code.
     try:
         clean_n = _clean_resolved_count(category)
-    except Exception as _count_err:  # noqa: BLE001 — DB shape varies in tests
+    except Exception as e:  # noqa: BLE001 — an unreadable gate is a failed gate
+        _refuse_unreadable_gate("clean-sample", category, e, force)
         clean_n = None
     if clean_n is not None and clean_n < MIN_CLEAN_RESOLVED:
         msg = (
@@ -1543,7 +1564,8 @@ def promote(
     # to the count gate alone, unchanged.
     try:
         cstats = clv_stats(category, mode="shadow")
-    except Exception:  # noqa: BLE001 — DB shape varies in tests
+    except Exception as e:  # noqa: BLE001 — an unreadable gate is a failed gate
+        _refuse_unreadable_gate("CLV", category, e, force)
         cstats = {"n": 0, "clears": False}
     if cstats["n"] >= MIN_CLV_RESOLVED and not cstats["clears"]:
         cmsg = (

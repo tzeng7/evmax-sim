@@ -16,6 +16,7 @@ from typing import Optional
 
 import typer
 from rich.console import Console
+from rich.markup import escape
 from rich.table import Table
 from rich import box
 
@@ -487,7 +488,7 @@ def scan(
             if n_props:
                 console.print(f"[dim]  Logged {n_props} prop line(s) to prop_observations[/dim]")
         except Exception as _log_err:
-            logger.warning("prop_log_failed", error=str(_log_err))
+            console.print(f"[bold red]  ERROR: Failed to log prop lines to DB: {escape(str(_log_err))}[/bold red]")
 
     # GAP 3: collapse the SAME bet quoted on both venues to one best-execution
     # row (the alternative venue annotated on the Outcome cell) so the scan
