@@ -25,6 +25,7 @@ from typing import Optional
 import typer
 from rich import box
 from rich.console import Console
+from rich.markup import escape
 from rich.table import Table
 
 from evmax.models.market import is_prop_event
@@ -610,10 +611,10 @@ def _fetch_clv_rows(
             raise ValueError(f"side must be 'lay' or 'take', got {side!r}")
         where.append("p.line < 0" if side == "lay" else "p.line > 0")
     if venue is not None:
-        if venue not in ("kalshi", "polymarket_us"):
-            raise ValueError(
-                f"venue must be 'kalshi' or 'polymarket_us', got {venue!r}"
-            )
+        from evmax.categories import KNOWN_VENUES
+
+        if venue not in KNOWN_VENUES:
+            raise ValueError(f"venue must be one of {sorted(KNOWN_VENUES)}, got {venue!r}")
         where.append("p.venue = ?")
         params.append(venue)
     if max_staleness_h is not None and max_staleness_h < 0:
@@ -666,9 +667,10 @@ def _fetch_clv_rows(
         archiver = DataArchiver()
         fresh = []
         for r in kept:
-            # Staleness only applies to Kalshi close snapshots; PolyUS rows have
-            # no Kalshi close and are passed through untouched.
-            if (r["venue"] or "kalshi") != "kalshi":
+            # PolyUS is captured only in the last ~30 min, so its rows pass
+            # through untouched. Kalshi and Novig are captured from listing on,
+            # so their last snapshot can be hours before the start.
+            if r["venue"] == "polymarket_us":
                 fresh.append(r)
                 continue
             ticker, is_no = close_lookup_ticker(r["market_id"])
@@ -756,7 +758,7 @@ def clv_stats(
     WNBA spread audit found the two sides behave as different products — laying
     is ~breakeven CLV while scan-time taking bets buy a NO-side run-up and
     mean-revert — so promotion must be judged per side, not pooled.
-    `venue` ('kalshi' / 'polymarket_us') restricts to one exchange. Pooling is
+    `venue` ('kalshi' / 'polymarket_us' / 'novig') restricts to one exchange. Pooling is
     the default, but the venues sit behind separate shadow firewalls with their
     own promotion criteria — a single thin PolyUS market must not be able to
     flip the sign of a Kalshi-sized sample (2026-07-12 WNBA spread audit: pooled
@@ -766,9 +768,8 @@ def clv_stats(
     than this many hours before the T-30 target — a watch-closes capture gap,
     not a genuine flat market (2026-07-12 audit: 68% of the exact-zero WNBA
     spread CLV rows had a close snapshot 3-21h stale; those zeros drag
-    frac_positive down without measuring real near-tip price action). Only
-    'kalshi'-venue rows carry a Kalshi close snapshot, so this filter is
-    Kalshi-only; PolyUS rows are left untouched. Staleness is read from
+    frac_positive down without measuring real near-tip price action). It
+    applies to Kalshi and Novig rows; PolyUS rows are left untouched. Staleness is read from
     archive.db per surviving row, so the filter is off by default (no archive
     access, unchanged behaviour); pass a threshold to activate it.
     `sources_token` keeps only rows whose model_sources contains the token —
@@ -830,7 +831,7 @@ def clv(
     ),
     venue: Optional[str] = typer.Option(
         None, "--venue",
-        help="Restrict to one exchange: 'kalshi' or 'polymarket_us'. The venues "
+        help="Restrict to one exchange: 'kalshi', 'polymarket_us' or 'novig'. The venues "
              "have separate shadow firewalls — judge each on its own book so a "
              "thin PolyUS market can't flip a Kalshi-sized sample.",
     ),
@@ -927,7 +928,7 @@ def clv_tiers(
     ),
     venue: Optional[str] = typer.Option(
         None, "--venue",
-        help="Restrict to one exchange: 'kalshi' or 'polymarket_us'.",
+        help="Restrict to one exchange: 'kalshi', 'polymarket_us' or 'novig'.",
     ),
     max_staleness_h: Optional[float] = typer.Option(
         None, "--max-staleness-h",
@@ -1036,7 +1037,7 @@ def clv_prices(
     ),
     venue: Optional[str] = typer.Option(
         None, "--venue",
-        help="Restrict to one exchange: 'kalshi' or 'polymarket_us'.",
+        help="Restrict to one exchange: 'kalshi', 'polymarket_us' or 'novig'.",
     ),
     max_staleness_h: Optional[float] = typer.Option(
         None, "--max-staleness-h",
@@ -1170,7 +1171,7 @@ def clv_leagues(
     ),
     venue: Optional[str] = typer.Option(
         None, "--venue",
-        help="Restrict to one exchange: 'kalshi' or 'polymarket_us'.",
+        help="Restrict to one exchange: 'kalshi', 'polymarket_us' or 'novig'.",
     ),
     max_staleness_h: Optional[float] = typer.Option(
         None, "--max-staleness-h",
@@ -1380,7 +1381,7 @@ def board(
         show_lines=False,
     )
     _MKT_ABBR = {"moneyline": "ML", "spread": "spr", "total": "tot", "advance": "adv"}
-    _VEN_ABBR = {"kalshi": "kal", "polymarket_us": "pmus"}
+    _VEN_ABBR = {"kalshi": "kal", "polymarket_us": "pmus", "novig": "nov"}
 
     table.add_column("Sector", width=9)
     table.add_column("Mkt", width=4)
@@ -1462,6 +1463,25 @@ def board(
             )
 
 
+def _refuse_unreadable_gate(
+    gate: str, category: str, err: Exception, force: bool
+) -> None:
+    """Stop a promotion whose gate could not be evaluated, unless --force.
+
+    A database error is not "no data": treating it as such would skip the gate
+    and flip the category to live unchecked.
+    """
+    color = "yellow" if force else "red"
+    console.print(
+        f"[{color}]Could not evaluate the {gate} gate for {category}:[/{color}] "
+        f"{escape(f'{type(err).__name__}: {err}')}"
+    )
+    if not force:
+        console.print("[dim]Not promoted. Override with --force if intentional.[/dim]")
+        raise typer.Exit(1)
+    console.print(f"[yellow]--force set — skipping the {gate} gate.[/yellow]")
+
+
 @app.command("promote")
 def promote(
     category: str = typer.Argument(..., help="Category key to promote (e.g. 'nfl_props')."),
@@ -1520,7 +1540,8 @@ def promote(
     # Contamination gate: only promote on a sample that reflects current code.
     try:
         clean_n = _clean_resolved_count(category)
-    except Exception as _count_err:  # noqa: BLE001 — DB shape varies in tests
+    except Exception as e:  # noqa: BLE001 — an unreadable gate is a failed gate
+        _refuse_unreadable_gate("clean-sample", category, e, force)
         clean_n = None
     if clean_n is not None and clean_n < MIN_CLEAN_RESOLVED:
         msg = (
@@ -1543,7 +1564,8 @@ def promote(
     # to the count gate alone, unchanged.
     try:
         cstats = clv_stats(category, mode="shadow")
-    except Exception:  # noqa: BLE001 — DB shape varies in tests
+    except Exception as e:  # noqa: BLE001 — an unreadable gate is a failed gate
+        _refuse_unreadable_gate("CLV", category, e, force)
         cstats = {"n": 0, "clears": False}
     if cstats["n"] >= MIN_CLV_RESOLVED and not cstats["clears"]:
         cmsg = (

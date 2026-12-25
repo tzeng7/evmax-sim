@@ -40,6 +40,10 @@ const GATE_LABEL: Record<string, string> = {
   clv_frac_pos: 'Fraction of games with positive CLV',
 }
 
+const VENUE_LABEL: Record<string, string> = {
+  kalshi: 'Kalshi', polymarket_us: 'PolyUS', novig: 'Novig',
+}
+
 const MKT_ABBR: Record<string, string> = {
   moneyline: 'ML',
   spread: 'Spread',
@@ -114,6 +118,7 @@ export function PromotionBoard({ toast }: Props) {
           <option value="">All venues</option>
           <option value="kalshi">Kalshi</option>
           <option value="polymarket_us">PolyUS</option>
+          <option value="novig">Novig</option>
         </select>
         <select value={league} onChange={e => setLeague(e.target.value)} aria-label="Soccer league">
           <option value="">All leagues</option>
@@ -170,7 +175,7 @@ export function PromotionBoard({ toast }: Props) {
                 >
                   <td>{r.sector}</td>
                   <td>{MKT_ABBR[r.market_type] ?? r.market_type}</td>
-                  <td>{r.venue === 'polymarket_us' ? 'PolyUS' : 'Kalshi'}</td>
+                  <td>{VENUE_LABEL[r.venue] ?? r.venue}</td>
                   <td className="muted">{r.mode ?? '?'}</td>
                   <td style={{ textAlign: 'right' }}>
                     {r.n_clean_resolved}/{r.n_resolved}/{r.n_logged}
@@ -254,7 +259,7 @@ export function PromotionBoard({ toast }: Props) {
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
             <h3 style={{ margin: 0, flex: 1 }}>
-              {open.sector} · {MKT_ABBR[open.market_type] ?? open.market_type} · {open.venue === 'polymarket_us' ? 'PolyUS' : 'Kalshi'}
+              {open.sector} · {MKT_ABBR[open.market_type] ?? open.market_type} · {VENUE_LABEL[open.venue] ?? open.venue}
             </h3>
             <button type="button" onClick={() => setOpen(null)} aria-label="Close">✕</button>
           </div>

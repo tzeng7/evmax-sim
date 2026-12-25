@@ -1804,7 +1804,7 @@ class KalshiClient(BaseAPIClient):
             logger.warning("kalshi_get_market_failed", ticker=ticker, error=str(e))
             return None
 
-    async def get_market_settlement(self, ticker: str) -> Optional[str]:
+    async def get_market_settlement(self, ticker: str, settled_only: bool = False) -> Optional[str]:
         """Classify a market's settlement for outcome resolution.
 
         Like :meth:`get_market_price` but returns a discrete verdict instead of
@@ -1813,6 +1813,10 @@ class KalshiClient(BaseAPIClient):
         finalizes the binary market to a fair refund price (``result="scalar"``)
         rather than resolving Yes/No. Those have no binary outcome and must be
         voided, not scored.
+
+        ``settled_only`` ignores the open-market price rule below. A market that
+        is still open days after its listed date is usually a postponed game, so
+        a 0.99 price there is a heavy favourite, not a result.
 
         Returns:
             "yes"  — settled YES (or open but ≥0.99, effectively decided)
@@ -1833,6 +1837,8 @@ class KalshiClient(BaseAPIClient):
             # match / walkover / withdrawal before play). No binary outcome.
             if result == "scalar" or market.get("status") == "finalized":
                 return "void"
+            if settled_only:
+                return None
             # Still open — use mid-price to catch effectively-decided markets.
             # Prefer the new _dollars decimals; fall back to legacy cents.
             if market.get("yes_bid_dollars") is not None:

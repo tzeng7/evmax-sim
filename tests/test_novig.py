@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import asyncio
 from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 
 import pytest
 
@@ -242,6 +243,113 @@ class TestWatchRules:
         # both moneyline sides share ONE book, so budget 2 = the moneyline book + one more
         assert len({s.novig_market_id for s in chosen}) == 2
         assert {"novig:m-ml:home", "novig:m-ml:away"} <= {s.market.id for s in chosen}
+
+
+class TestTrackedPicks:
+    """A logged pick is followed to the start after the main line leaves it."""
+
+    LOGGED = {"novig:m-tt": GAME + "::total::215.5"}
+
+    def test_logged_rung_dropped_by_selection_is_tracked(self):
+        moved = _sharp(GAME + "::total::212.5", "Over", "Under", 0.5, total=212.5, p_over=0.5)
+        stubs = _stubs()
+        selected = novig_watch.select_stubs("nba", stubs, [ML_SHARP, moved])
+        assert "novig:m-tt" not in {s.market.id for s in selected}
+        tracked = novig_watch.tracked_stubs(stubs, selected, self.LOGGED)
+        assert [(s.market.id, s.market.event_id) for s in tracked] == list(self.LOGGED.items())
+
+    def test_selected_pick_is_not_duplicated(self):
+        stubs = _stubs()
+        selected = novig_watch.select_stubs("nba", stubs, [TOTAL_SHARP])
+        assert novig_watch.tracked_stubs(stubs, selected, self.LOGGED) == []
+
+    def test_logged_picks_are_fetched_before_the_budget_runs_out(self):
+        chosen = novig_watch.take_budget(_stubs(), budget=1, first=frozenset({"novig:m-tt"}))
+        assert [s.market.id for s in chosen] == ["novig:m-tt"]
+
+    def test_open_logged_ids(self, tmp_path, monkeypatch):
+        from evmax.agents.cleanup import db
+
+        monkeypatch.setattr(db, "DB_PATH", tmp_path / "predictions.db")
+        today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        rows = [  # market_id, venue, event_date, voided, void_reason, outcome
+            ("novig:open:no", "novig", today, 0, None, None),
+            ("novig:ml:home", "novig", today, 0, None, None),
+            ("novig:reverted", "novig", today, 1, "stale_reverted", None),
+            ("novig:cancelled", "novig", today, 1, None, None),
+            ("novig:done", "novig", today, 0, None, 1),
+            ("novig:old", "novig", "2026-01-01", 0, None, None),
+            ("kalshi:K", "kalshi", today, 0, None, None),
+        ]
+        with db.get_connection() as conn:
+            for mid, venue, day, voided, reason, outcome in rows:
+                conn.execute(
+                    """INSERT INTO ev_predictions (scan_date, market_id, event_id, sector,
+                       yes_team, market_type, event_date, ev_pct, kelly_fraction,
+                       kalshi_yes_price, sharp_true_prob, blended_true_prob, venue,
+                       voided, void_reason)
+                       VALUES (?,?,'ev','nba','t','total',?,0.1,0,0.5,0.5,0.5,?,?,?)""",
+                    (day, mid, day, venue, voided, reason),
+                )
+                if outcome is not None:
+                    conn.execute(
+                        "INSERT INTO ev_outcomes (market_id, event_id, event_date, sector,"
+                        " yes_team, outcome) VALUES (?,'ev',?,'nba','t',?)", (mid, day, outcome))
+        assert novig_watch.open_logged_ids() == {
+            "novig:open": "ev", "novig:ml:home": "ev", "novig:reverted": "ev"}
+
+    def test_db_errors_never_cost_the_sweep(self, monkeypatch):
+        def boom():
+            raise RuntimeError("locked")
+
+        monkeypatch.setattr("evmax.agents.cleanup.db.get_connection", boom)
+        monkeypatch.setattr("evmax.archiver._get_connection", boom)
+        assert novig_watch.open_logged_ids() == {}
+        assert novig_watch.last_archived(["novig:x"]) == {}
+
+    def test_sweep_archives_the_tracked_pick_but_hides_it_from_the_scan(
+        self, tmp_path, monkeypatch,
+    ):
+        from evmax import archiver
+
+        monkeypatch.setattr(archiver, "DB_PATH", tmp_path / "archive.db")
+        monkeypatch.setattr(novig_watch, "open_logged_ids", lambda: self.LOGGED)
+        start = datetime.now(timezone.utc) + timedelta(hours=1)
+        event = dict(_event(), startsTs=int(start.timestamp() * 1000))
+
+        class FakeNovig:
+            books: list[str] = []
+
+            async def get_catalog(self, sector, horizon):
+                return [event], [ML, TOTAL]
+
+            async def price_stubs(self, stubs):
+                self.books += sorted({s.novig_market_id for s in stubs})
+                return [s.market.model_copy(update={
+                    "yes_bid": 0.45, "fetched_at": datetime.now(timezone.utc)}) for s in stubs]
+
+        class FakePinnacle:
+            async def __aenter__(self):
+                return self
+
+            async def __aexit__(self, *a):
+                return None
+
+            async def get_odds(self, sector):
+                day = start.astimezone(ZoneInfo("America/New_York")).date()
+                return [ML_SHARP.model_copy(update={
+                    "event_id": f"nba::{day}::wizards_vs_hornets", "event_date": start})]
+
+        monkeypatch.setattr("evmax.clients.esports_pinnacle.PinnacleGuestClient", FakePinnacle)
+        client = FakeNovig()
+        stats = asyncio.run(novig_watch.run_sweep(["nba"], novig=client))
+        assert stats.sectors["nba"]["tracked"] == 1
+        assert {m.id for m in load_latest("nba", 900)} == {"novig:m-ml:home", "novig:m-ml:away"}
+        assert "novig:m-tt" in novig_watch.last_archived(["novig:m-tt"])
+        # Refreshed on the same schedule: a second sweep right away fetches nothing.
+        client.books.clear()
+        asyncio.run(novig_watch.run_sweep(["nba"], novig=client))
+        assert client.books == []
 
 
 # ---------------------------------------------------------------- comparison

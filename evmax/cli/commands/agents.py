@@ -10,12 +10,13 @@ from __future__ import annotations
 
 import asyncio
 import json
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Optional
 
 import typer
 from rich.console import Console
+from rich.markup import escape
 from rich.table import Table
 from rich import box
 
@@ -358,7 +359,9 @@ def scan(
 
     try:
         from evmax.agents.cleanup.resolver import backfill_clv
-        clv_result = backfill_clv()
+        # Recent rows only: `cleanup resolve` (twice daily) runs the full-history
+        # pass that late archive backfills depend on.
+        clv_result = backfill_clv(since=date.today() - timedelta(days=14))
         if clv_result["updated"]:
             avg = clv_result.get("avg_kalshi_clv", 0.0)
             color = "green" if avg > 0 else "red"
@@ -485,7 +488,7 @@ def scan(
             if n_props:
                 console.print(f"[dim]  Logged {n_props} prop line(s) to prop_observations[/dim]")
         except Exception as _log_err:
-            logger.warning("prop_log_failed", error=str(_log_err))
+            console.print(f"[bold red]  ERROR: Failed to log prop lines to DB: {escape(str(_log_err))}[/bold red]")
 
     # GAP 3: collapse the SAME bet quoted on both venues to one best-execution
     # row (the alternative venue annotated on the Outcome cell) so the scan

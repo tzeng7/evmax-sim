@@ -6,6 +6,8 @@ import os
 from pathlib import Path
 
 import pytest
+import uvicorn
+from typer.testing import CliRunner
 
 from evmax.cli.commands import dashboard
 
@@ -90,3 +92,33 @@ def test_maybe_build_installs_deps_when_missing(fake_frontend, monkeypatch):
     dashboard._maybe_build_spa(rebuild=False)
     assert ["npm", "install"] in calls
     assert ["npm", "run", "build"] in calls
+
+
+def _serve_kwargs(monkeypatch, *args: str) -> dict:
+    """Run `serve` with uvicorn stubbed out; return what uvicorn.run received."""
+    captured: dict = {}
+    monkeypatch.setattr(uvicorn, "run", lambda target, **kw: captured.update(kw, app=target))
+    result = CliRunner().invoke(dashboard.app, ["--no-build", *args])
+    assert result.exit_code == 0, result.output
+    return captured
+
+
+def test_serve_reloads_by_default_watching_only_the_package(monkeypatch):
+    kwargs = _serve_kwargs(monkeypatch)
+    assert kwargs["reload"] is True
+    assert kwargs["reload_dirs"] == [str(dashboard.ROOT / "evmax")]
+
+
+def test_serve_no_reload_passes_no_watch_dirs(monkeypatch):
+    kwargs = _serve_kwargs(monkeypatch, "--no-reload")
+    assert kwargs["reload"] is False
+    assert not kwargs["reload_dirs"]
+
+
+def test_uvicorn_resolves_the_watch_list_to_only_the_package(monkeypatch, tmp_path):
+    """The real Config must not add the cwd (.venv, worktrees) back to the watch list."""
+    kwargs = _serve_kwargs(monkeypatch)
+    monkeypatch.chdir(tmp_path)
+    package = (dashboard.ROOT / "evmax").resolve()
+    assert (package / "web" / "app.py").is_file()
+    assert uvicorn.Config(**kwargs).reload_dirs == [package]

@@ -92,6 +92,7 @@ export function EvalPage({ toast }: Props) {
           <option value="">any venue</option>
           <option value="kalshi">kalshi</option>
           <option value="polymarket_us">polymarket_us</option>
+          <option value="novig">novig</option>
         </select>
         <select value={p.mode ?? ''} onChange={set('mode')}>
           <option value="">live + shadow</option>

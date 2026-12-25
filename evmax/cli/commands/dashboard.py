@@ -88,4 +88,13 @@ def serve(
     if build or rebuild:  # --rebuild forces a build even with --no-build
         _maybe_build_spa(rebuild)
     typer.echo(f"evmax dashboard → http://{host}:{port}/")
-    uvicorn.run("evmax.web.app:app", host=host, port=port, reload=reload)
+    # Watch only the package: uvicorn's default (the whole cwd) makes StatReload stat
+    # every .py under .venv and .claude/worktrees on each pass, ~90% of a core.
+    uvicorn.run(
+        "evmax.web.app:app",
+        host=host,
+        port=port,
+        reload=reload,
+        reload_dirs=[str(ROOT / "evmax")] if reload else None,
+        reload_delay=1.0,
+    )

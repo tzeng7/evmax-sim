@@ -9,8 +9,8 @@
 #   - `persist-credentials: false` on checkout — no ambient git token on disk.
 #   - Job timeouts + per-ref concurrency cancellation bound runner usage.
 #
-# The pytest suite needs no .env / secrets (verified 2026-07-11: 2090 passed,
-# 7 skipped, ~55s locally) and tests/conftest.py isolates all model-state
+# The pytest suite needs no .env / secrets (verified 2026-12-24: 6446 passed,
+# 4 skipped, run on 4 xdist workers) and tests/conftest.py isolates all model-state
 # writes to tmp dirs.
 
 name: CI
@@ -50,7 +50,7 @@ jobs:
         run: uv run evmax categories validate
 
       - name: Run test suite
-        run: uv run pytest tests/ -q
+        run: uv run pytest tests/ -q -n 4
 
   frontend:
     name: Frontend typecheck + build + tests

@@ -328,6 +328,16 @@ class TestGroupingAndFilters:
         venues = {r["venue"] for r in rows}
         assert venues == {"kalshi", "polymarket_us"}
 
+    def test_novig_clv_is_not_pooled_with_other_venues(self, patched):
+        """A Novig lane showed every venue's CLV (nfl total: 329 rows, 5 resolved)."""
+        for i in range(4):
+            _insert(patched, f"k{i}", venue="kalshi", clv=-3.0)
+        _insert(patched, "novig:n1", venue="novig", clv=2.0)
+        patched.commit()
+        row = next(r for r in _board(sector="wnba") if r["venue"] == "novig")
+        assert row["clv"]["n"] == 1
+        assert row["clv"]["mean_clv_pp"] == pytest.approx(2.0)
+
     def test_contaminated_rows_excluded_from_clean(self, patched):
         # Soccer sharp-only ML = contaminated (pre-guard); with-model = clean.
         _insert(patched, "c1", sector="soccer", sources="sharp", outcome=1)

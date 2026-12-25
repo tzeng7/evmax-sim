@@ -45,22 +45,47 @@ export function HealthChip() {
   // ran ~320px off-screen.
   const { anchorRef, panelRef, style: panelStyle } = useAnchoredPanel<HTMLButtonElement, HTMLDivElement>(open, { align: 'end' })
 
-  const load = useCallback(async (pinnacle: boolean) => {
+  const load = useCallback(async (pinnacle: boolean, signal: AbortSignal) => {
     try {
-      const res = await fetch(`/api/integrity${pinnacle ? '?check_pinnacle=true' : ''}`)
+      const res = await fetch(`/api/integrity${pinnacle ? '?check_pinnacle=true' : ''}`, { signal })
       if (!res.ok) throw new Error(String(res.status))
       setData((await res.json()) as Integrity)
       setFailed(false)
     } catch {
+      if (signal.aborted) return
       setFailed(true)
     }
     setNow(Date.now())
   }, [])
 
+  // Visibility-aware poll (as in useDashboard): each request can cost the server
+  // a full sweep, so there is no timer while the tab is hidden. `sync` refreshes
+  // only when it (re)starts the timer, so focus + visibilitychange together send
+  // one request. Toggling the probe re-runs the effect: it aborts the pending
+  // request and starts with a fresh `inFlight`, so the probe is never skipped.
   useEffect(() => {
-    void load(withPinnacle)
-    const id = window.setInterval(() => void load(withPinnacle), REFRESH_MS)
-    return () => window.clearInterval(id)
+    const ctl = new AbortController()
+    let timer: number | null = null
+    let inFlight = false
+    const refresh = () => {
+      if (inFlight) return
+      inFlight = true
+      void load(withPinnacle, ctl.signal).finally(() => { inFlight = false })
+    }
+    const stop = () => { if (timer !== null) { window.clearInterval(timer); timer = null } }
+    const sync = () => {
+      if (document.hidden) { stop() }
+      else if (timer === null) { timer = window.setInterval(refresh, REFRESH_MS); refresh() }
+    }
+    sync()
+    document.addEventListener('visibilitychange', sync)
+    window.addEventListener('focus', sync)
+    return () => {
+      ctl.abort()
+      stop()
+      document.removeEventListener('visibilitychange', sync)
+      window.removeEventListener('focus', sync)
+    }
   }, [load, withPinnacle])
 
   useEffect(() => {

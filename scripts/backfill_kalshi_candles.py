@@ -57,7 +57,11 @@ def _parse_ts(raw: str) -> datetime:
 
 
 def discover_tickers(sector: str, market_types: tuple[str, ...], refresh: bool) -> list[dict]:
-    """One representative context row per archived laddered ticker."""
+    """One representative context row per archived laddered Kalshi ticker.
+
+    The archive also holds ``polymarket_us:`` / ``novig:`` ids, which Kalshi's
+    candlestick endpoint 404s on; every Kalshi ticker starts with ``KX``.
+    """
     placeholders = ",".join("?" * len(market_types))
     with _get_connection() as conn:
         rows = conn.execute(
@@ -67,6 +71,7 @@ def discover_tickers(sector: str, market_types: tuple[str, ...], refresh: bool) 
                        MAX(event_date) AS event_date, MAX(event_id) AS event_id
                 FROM archived_kalshi_markets
                 WHERE sector = ? AND market_type IN ({placeholders})
+                  AND ticker LIKE 'KX%'
                   AND session_id NOT LIKE 'candlebf%'
                 GROUP BY ticker""",
             (sector, *market_types),
