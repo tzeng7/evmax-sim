@@ -329,6 +329,24 @@ def resolve(
         + f"  [dim]({_resolve_s:.1f}s)[/dim]"
     )
 
+    # Second look at older open rows (cancelled games, late name fixes). Runs
+    # before the CLV backfill so newly graded rows get their CLV in this run.
+    try:
+        from evmax.agents.cleanup.resolver import resolve_backlog
+
+        backlog = asyncio.run(resolve_backlog(espn_cache=espn_cache))
+        if any(backlog.values()):
+            console.print(
+                f"  [green]Backlog:[/green] {backlog['resolved']} resolved  "
+                f"{backlog['voided']} voided  {backlog['open']} still open"
+            )
+        for market_id in backlog["via_kalshi"]:
+            console.print(
+                f"    [yellow]ESPN name mismatch, graded by Kalshi settlement:[/yellow] {market_id}"
+            )
+    except Exception as _bl_err:
+        console.print(f"  [yellow]Warning: backlog resolve failed:[/yellow] {_bl_err}")
+
     try:
         from evmax.agents.cleanup.resolver import backfill_clv
         _t0 = time.perf_counter()
