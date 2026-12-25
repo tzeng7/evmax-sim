@@ -74,3 +74,8 @@ def test_eval_does_not_write(client):
     client.get("/api/eval", params={"sector": "wnba"})
     assert client.get("/api/eval").json()["db"] == before
     assert json.loads(client.get("/api/eval").text)["db"]["predictions"] == 3
+
+
+def test_eval_accepts_novig(client):
+    r = client.get("/api/eval", params={"venue": "novig"})
+    assert r.status_code == 200 and r.json()["spec"]["venue"] == "novig"

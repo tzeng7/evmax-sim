@@ -343,8 +343,10 @@ def compute_promotion_board(
             sec,
             market_type=mt,
             mode=None,
-            venue=ven if ven in ("kalshi", "polymarket_us") else None,
-            max_staleness_h=staleness_h if ven == "kalshi" else None,
+            # Always the lane's own venue: None would pool every exchange's CLV
+            # into this row (it did for Novig until 2026-12-24).
+            venue=ven,
+            max_staleness_h=None if ven == "polymarket_us" else staleness_h,
             league=league,
             price_bucket=price_bucket,
             live_eligible_only=True,

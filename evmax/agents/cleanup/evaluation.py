@@ -43,6 +43,8 @@ import random
 from dataclasses import asdict, dataclass
 from typing import Optional
 
+from evmax.categories import KNOWN_VENUES
+
 POPULATIONS = ("gate", "clean", "raw")
 BOOTSTRAP_REPS = 2000
 BOOTSTRAP_SEED = 20261018
@@ -78,8 +80,8 @@ class EvalSpec:
             raise ValueError("side must be 'lay' or 'take'")
         if self.mode not in (None, "live", "shadow"):
             raise ValueError("mode must be 'live' or 'shadow'")
-        if self.venue not in (None, "kalshi", "polymarket_us"):
-            raise ValueError("venue must be 'kalshi' or 'polymarket_us'")
+        if self.venue is not None and self.venue not in KNOWN_VENUES:
+            raise ValueError(f"venue must be one of {sorted(KNOWN_VENUES)}")
         bad = [g for g in self.group_by if g not in GROUP_FIELDS]
         if bad:
             raise ValueError(f"group_by fields must be in {GROUP_FIELDS}, got {bad}")
@@ -186,8 +188,8 @@ def _roi_stages(rows: list[dict], spec: EvalSpec) -> tuple[list[dict], list[tupl
 def _fresh_close(rows: list[dict], max_staleness_h: float) -> tuple[list[dict], int]:
     """Close-snapshot staleness filter, applied to EVERY venue the same way.
 
-    The close lives in archived_kalshi_markets for both venues (PolyUS under its
-    venue-prefixed id, `resolver.close_lookup_ticker`); `shadow._fetch_clv_rows`
+    The close lives in archived_kalshi_markets for every venue (PolyUS and Novig
+    under their venue-prefixed id, `resolver.close_lookup_ticker`); `shadow._fetch_clv_rows`
     exempts PolyUS rows from the cap, the eval deliberately does not, so the
     rule is identical for every sector AND venue.
     """

@@ -13,7 +13,10 @@ Each sweep:
      ``MAX_RUNGS_PER_TYPE`` per game and market type, nearest 50/50 first;
   3. refreshes a contract only when it is due (:func:`refresh_interval_secs`:
      every 5 min inside 2 h of the start, 15 min inside 24 h, hourly beyond);
-  4. fetches the due books soonest game first, up to ``budget`` books;
+  4. fetches the due books soonest game first, up to ``budget`` books, after
+     the contracts we already logged (:func:`tracked_stubs`): those are followed
+     to the start even when the main line moves off them, because their last
+     snapshot is the row's CLV close;
   5. writes the prices to the store the scan reads and archives every snapshot
      to archive.db (``archived_kalshi_markets`` + ``archived_orderbook_depth``,
      keyed by the full ``novig:...`` id like Polymarket US rows).
@@ -129,6 +132,70 @@ def select_stubs(
     return out
 
 
+def open_logged_ids() -> dict[str, str]:
+    """``{archive ticker: event_id}`` of logged Novig rows still waiting for a close.
+
+    ``stale_reverted`` voids stay in: the CLV lenses keep scoring them. Returns
+    ``{}`` on any DB error, because tracking must never cost the sweep.
+    """
+    from evmax.agents.cleanup.db import get_connection
+    from evmax.agents.cleanup.resolver import close_lookup_ticker
+
+    since = (datetime.now(timezone.utc) - timedelta(days=1)).strftime("%Y-%m-%d")
+    try:
+        with get_connection() as conn:
+            rows = conn.execute(
+                """SELECT p.market_id, p.event_id FROM ev_predictions p
+                   LEFT JOIN ev_outcomes o ON o.market_id = p.market_id
+                   WHERE p.venue = 'novig' AND o.outcome IS NULL
+                     AND p.event_date >= ?
+                     AND (COALESCE(p.voided, 0) = 0 OR p.void_reason = 'stale_reverted')""",
+                (since,),
+            ).fetchall()
+    except Exception as e:  # noqa: BLE001
+        logger.warning("novig_watch_tracking_failed", error=str(e))
+        return {}
+    return {close_lookup_ticker(r["market_id"])[0]: r["event_id"] for r in rows}
+
+
+def last_archived(ids: list[str]) -> dict[str, datetime]:
+    """Newest archived snapshot per ticker (tracked stubs are not in the store)."""
+    if not ids:
+        return {}
+    from evmax.archiver import _get_connection
+
+    try:
+        with _get_connection() as conn:
+            rows = conn.execute(
+                "SELECT ticker, MAX(fetched_at) FROM archived_kalshi_markets "
+                f"WHERE ticker IN ({','.join('?' * len(ids))}) GROUP BY ticker",
+                ids,
+            ).fetchall()
+        return {t: datetime.fromisoformat(at) for t, at in rows}
+    except Exception as e:  # noqa: BLE001
+        logger.warning("novig_watch_last_archived_failed", error=str(e))
+        return {}
+
+
+def tracked_stubs(
+    stubs: list[NovigStub], selected: list[NovigStub], logged: dict[str, str],
+) -> list[NovigStub]:
+    """Logged contracts that :func:`select_stubs` no longer picks.
+
+    A pick logged at total 136.5 leaves the selection when the main line moves
+    to 133.5 (2026-12-16), which froze its last snapshot hours before the start.
+    """
+    have = {s.market.id for s in selected}
+    return [
+        NovigStub(
+            s.novig_market_id, s.yes_outcome_id, s.no_outcome_id,
+            s.market.model_copy(update={"event_id": logged[s.market.id]}),
+        )
+        for s in stubs
+        if s.market.id in logged and s.market.id not in have
+    ]
+
+
 def due_stubs(
     stubs: list[NovigStub],
     last_fetched: dict[str, datetime],
@@ -147,12 +214,17 @@ def due_stubs(
     return out
 
 
-def take_budget(stubs: list[NovigStub], budget: int) -> list[NovigStub]:
-    """Soonest games first; stop before the distinct-book count passes ``budget``.
+def take_budget(
+    stubs: list[NovigStub], budget: int, first: frozenset[str] = frozenset(),
+) -> list[NovigStub]:
+    """Contracts in ``first`` (logged picks), then soonest games; stop before the
+    distinct-book count passes ``budget``.
 
     A moneyline is two stubs on ONE book, so the budget counts books.
     """
-    ordered = sorted(stubs, key=lambda s: (s.market.event_date, s.novig_market_id))
+    ordered = sorted(stubs, key=lambda s: (
+        s.market.id not in first, s.market.event_date, s.novig_market_id,
+    ))
     chosen: list[NovigStub] = []
     books: set[str] = set()
     for s in ordered:
@@ -183,6 +255,7 @@ async def run_sweep(
 
     stats = SweepStats()
     now = datetime.now(timezone.utc)
+    logged = open_logged_ids()
 
     async def _sector_inputs(client: NovigClient, pin: PinnacleGuestClient, sector: str):
         horizon = timedelta(days=HORIZON_DAYS.get(sector, DEFAULT_HORIZON_DAYS))
@@ -192,9 +265,10 @@ async def run_sweep(
             )
         except Exception as e:  # noqa: BLE001 — one sector never stops the sweep
             logger.warning("novig_watch_sector_failed", sector=sector, error=str(e))
-            return sector, [], 0
+            return sector, [], [], 0
         stubs = build_stubs(sector, events, markets)
-        return sector, select_stubs(sector, stubs, sharp), len(stubs)
+        selected = select_stubs(sector, stubs, sharp)
+        return sector, selected, tracked_stubs(stubs, selected, logged), len(stubs)
 
     own = novig is None
     client = novig or NovigClient()
@@ -204,12 +278,19 @@ async def run_sweep(
         async with PinnacleGuestClient() as pin:
             results = await asyncio.gather(*(_sector_inputs(client, pin, s) for s in sectors))
         due_all: list[NovigStub] = []
-        for sector, selected, n_stubs in results:
+        # Tracked-only contracts are archived but never stored: the scan must
+        # keep seeing only contracts Pinnacle prices directly.
+        archive_only = {s.market.id for _, _, tracked, _ in results for s in tracked}
+        archived_at = last_archived(sorted(archive_only))
+        for sector, selected, tracked, n_stubs in results:
             last = {m.id: m.fetched_at for m in _read_store(_store_path(sector))}
-            due = due_stubs(selected, last, now)
-            stats.sectors[sector] = {"listed": n_stubs, "selected": len(selected), "due": len(due)}
+            due = due_stubs(selected, last, now) + due_stubs(tracked, archived_at, now)
+            stats.sectors[sector] = {
+                "listed": n_stubs, "selected": len(selected),
+                "tracked": len(tracked), "due": len(due),
+            }
             due_all.extend(due)
-        chosen = take_budget(due_all, budget)
+        chosen = take_budget(due_all, budget, first=frozenset(logged))
         stats.books = len({s.novig_market_id for s in chosen})
         priced = await client.price_stubs(chosen)
     finally:
@@ -221,7 +302,7 @@ async def run_sweep(
     for m in priced:
         by_sector.setdefault(m.sector, []).append(m)
     for sector, markets in by_sector.items():
-        save_latest(sector, markets)
+        save_latest(sector, [m for m in markets if m.id not in archive_only])
         stats.sectors[sector]["priced"] = len(markets)
         if archive:
             stats.archived += _archive(sector, markets)
