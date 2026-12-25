@@ -42,9 +42,10 @@ import structlog
 from evmax.agents.base import Agent, AgentBus, AgentMessage, AgentRequest, AgentResponse
 from evmax.archiver import DataArchiver
 from evmax.agents.odds.kalshi_agent import KalshiOddsAgent
+from evmax.agents.odds.novig_agent import NovigOddsAgent
 from evmax.agents.odds.polymarket_us_agent import PolymarketUSOddsAgent
 from evmax.agents.odds.sharp_agent import SharpOddsAgent
-from evmax.agents.odds.ev_gap_agent import EVGapAgent, EVGap
+from evmax.agents.odds.ev_gap_agent import EVGapAgent, EVGap, zero_live_kelly
 from evmax.ev.maker_pilot import cap_maker_pilot_game_exposure
 from evmax.agents.models.elo_agent import EloModelAgent
 from evmax.agents.models.form_agent import FormModelAgent
@@ -645,6 +646,7 @@ class AgentCoordinator:
         # Odds checker agents
         self.kalshi_agent = KalshiOddsAgent()
         self.polymarket_us_agent = PolymarketUSOddsAgent()
+        self.novig_agent = NovigOddsAgent()
         self.sharp_agent = SharpOddsAgent()
         self.ev_gap_agent = EVGapAgent()
 
@@ -811,7 +813,7 @@ class AgentCoordinator:
 
     def _all_agents(self) -> list[Agent]:
         return [
-            self.kalshi_agent, self.polymarket_us_agent,
+            self.kalshi_agent, self.polymarket_us_agent, self.novig_agent,
             self.sharp_agent, self.ev_gap_agent,
             self.injury_agent, self.standings_agent, self.playoff_agent,
             self.elo_agent, self.form_agent, self.poisson_agent,
@@ -890,6 +892,10 @@ class AgentCoordinator:
                 "markets_matched": int(sr.get("markets_matched", 0)),
                 "ev_gaps": len(sr.get("ev_gaps", [])),
                 "error": None,
+                # Partial fetch (some Kalshi series failed): the sector ran on
+                # what it got. Kept out of `error` so the match-rate check,
+                # which skips errored rows, still sees this sector.
+                "fetch_errors": sr.get("fetch_errors"),
                 # Game-level Pinnacle records this cycle could match against
                 # (props excluded, like the match step) — lets the integrity
                 # zero-match streak tell a parser break from "nothing posted".
@@ -916,7 +922,7 @@ class AgentCoordinator:
         # budget, so pull them out before sizing and re-attach after with
         # kelly zeroed.
         partial_blend_gaps = [
-            dataclasses.replace(g, kelly_fraction=0.0)
+            zero_live_kelly(g)
             for g in result.ev_gaps if not g.full_blend
         ]
         if partial_blend_gaps:
@@ -944,7 +950,7 @@ class AgentCoordinator:
             )
 
         shadow_venue_gaps = [
-            dataclasses.replace(g, kelly_fraction=0.0)
+            zero_live_kelly(g)
             for g in result.ev_gaps
             if not _venue_gap_live(g)
         ]
@@ -967,7 +973,7 @@ class AgentCoordinator:
         from evmax.sectors.soccer_tiers import league_is_live as _league_is_live
 
         shadow_league_gaps = [
-            dataclasses.replace(g, kelly_fraction=0.0)
+            zero_live_kelly(g)
             for g in result.ev_gaps
             if not _league_is_live(getattr(g, "league", None))
         ]
@@ -1066,6 +1072,19 @@ class AgentCoordinator:
                 sector,
                 list(sr.get("sharp_odds", [])) + list(sr.get("prop_anchor_odds", [])),
             )
+            # The models' own probability per game, for the model-information
+            # report (does the models' disagreement with Pinnacle predict
+            # results / line moves?). Archive-only; a failure never costs the
+            # scan.
+            try:
+                self._archiver.archive_model_forecasts(
+                    correlation_id,
+                    sector,
+                    sr.get("blended_predictions") or {},
+                    list(sr.get("sharp_odds", [])),
+                )
+            except Exception as exc:  # noqa: BLE001
+                self.log.warning("model_forecast_archive_failed", sector=sector, error=str(exc))
         self._archiver.close_session(
             correlation_id,
             int(result.cycle_duration_s * 1000),
@@ -1167,6 +1186,11 @@ class AgentCoordinator:
         fetch_polymarket = get_settings().polymarket_us_enabled
         if fetch_polymarket:
             fetch_tasks.append(self.polymarket_us_agent(req))
+        # Third venue: Novig, read from the watch-novig store (no network).
+        # Appended after Polymarket for the same index-stable unpacking.
+        fetch_novig = get_settings().novig_enabled
+        if fetch_novig:
+            fetch_tasks.append(self.novig_agent(req))
 
         prop_task = None
         if sector.lower() in self._PROP_SECTORS and self._props_enabled(sector):
@@ -1186,6 +1210,9 @@ class AgentCoordinator:
         playoff_resp = fetch_results[_idx]
         _idx += 1
         polymarket_resp = fetch_results[_idx] if fetch_polymarket else None
+        if fetch_polymarket:
+            _idx += 1
+        novig_resp = fetch_results[_idx] if fetch_novig else None
 
         markets: list[PredictionMarket] = (
             kalshi_resp.data if not isinstance(kalshi_resp, Exception) else []
@@ -1205,9 +1232,61 @@ class AgentCoordinator:
                 sector=sector,
                 count=len(polymarket_markets),
             )
+        novig_markets: list[PredictionMarket] = (
+            novig_resp.data
+            if novig_resp is not None and not isinstance(novig_resp, Exception)
+            else []
+        ) or []
+        if novig_markets:
+            markets = markets + novig_markets
+            self.log.info("novig_merged", sector=sector, count=len(novig_markets))
+        elif isinstance(novig_resp, Exception):
+            self.log.error("novig_failed", sector=sector, error=str(novig_resp))
         sharp_odds: list[SharpOdds] = (
             sharp_resp.data if not isinstance(sharp_resp, Exception) else []
         ) or []
+
+        # Model anchor: a sector the sharp book does not post (women's college
+        # basketball outside March) would otherwise match nothing. When the
+        # sharp fetch returned NOTHING for such a sector, the sector's own
+        # model blend stands in as the anchor. Those rows are tagged
+        # `model_anchor`, which has_full_blend rejects: shadow only, never sized.
+        # Soft anchor comes first: another book's line for the game
+        # (evmax/clients/soft_anchor.py; tag `soft_anchor`). Games it does not
+        # cover fall back to the model anchor. Both are shadow-only.
+        anchored_tokens: dict[str, str] = {}
+        if not sharp_odds and markets and not isinstance(sharp_resp, Exception):
+            from evmax.agents.models.model_anchor import (
+                MODEL_ANCHOR_TOKEN, base_event_id, model_anchor_enabled, model_anchor_odds,
+            )
+            from evmax.clients.soft_anchor import (
+                SOFT_ANCHOR_TOKEN, fetch_espn_start_times, soft_anchor_enabled, soft_anchor_odds,
+            )
+            anchors: list[SharpOdds] = []
+            espn_events: list[dict] = []
+            if soft_anchor_enabled(sector):
+                try:
+                    anchors = await soft_anchor_odds(sector, markets, espn_events=espn_events)
+                except Exception as e:  # noqa: BLE001
+                    self.log.warning("soft_anchor_failed", sector=sector, error=str(e))
+                    anchors = []
+                for a in anchors:
+                    anchored_tokens[base_event_id(a.event_id)] = SOFT_ANCHOR_TOKEN
+            if model_anchor_enabled(sector):
+                n_soft = len(anchored_tokens)
+                # Real ESPN start times for the stubs (reuses the soft anchor's
+                # scoreboard payload): the Kalshi noon-UTC ticker date is not a
+                # tip-off, and the close lookup + pre-start gate read it as one.
+                start_times = await fetch_espn_start_times(sector, markets, espn_events)
+                for a in await model_anchor_odds(self.ensemble_agent, sector, markets,
+                                                 start_times=start_times):
+                    if base_event_id(a.event_id) not in anchored_tokens:
+                        anchors.append(a)
+                        anchored_tokens[base_event_id(a.event_id)] = MODEL_ANCHOR_TOKEN
+                self.log.info("anchor_used", sector=sector, soft_games=n_soft,
+                              model_games=len(anchored_tokens) - n_soft)
+            if anchors:
+                sharp_odds = anchors
 
         # Merge prop markets and prop odds if available. Props run concurrently
         # with the main fetch (create_task above), so this timeout only gates
@@ -1261,6 +1340,15 @@ class AgentCoordinator:
 
         if isinstance(kalshi_resp, Exception):
             self.log.error("kalshi_failed", sector=sector, error=str(kalshi_resp))
+        # Partial Kalshi fetch: some series failed and their markets are missing.
+        # The sector still prices what it got; the failed prefixes ride into
+        # scan_sector_stats.fetch_errors so the integrity sweep can see them.
+        fetch_errors: Optional[str] = (
+            getattr(kalshi_resp, "error", None)
+            if not isinstance(kalshi_resp, Exception)
+            and getattr(kalshi_resp, "status", "ok") == "partial"
+            else None
+        )
         if isinstance(polymarket_resp, Exception):
             self.log.error(
                 "polymarket_us_failed", sector=sector, error=str(polymarket_resp)
@@ -1285,6 +1373,7 @@ class AgentCoordinator:
                 "sharp_odds": sharp_odds,
                 "prop_sharp_pairs": prop_sharp_pairs,
                 "prop_anchor_odds": prop_anchor_odds,
+                "fetch_errors": fetch_errors,
             }
 
         # Step 4: Match non-prop markets → sharp events (for model ensemble)
@@ -1367,6 +1456,12 @@ class AgentCoordinator:
             for event_id, blend in blended.items():
                 # Store full objects; EVGapAgent will pick correct side per YES alignment
                 model_sources[event_id] = blend.model_sources
+            if anchored_tokens:
+                from evmax.agents.models.model_anchor import base_event_id, retag_sources
+                for event_id in list(model_sources):
+                    token = anchored_tokens.get(base_event_id(event_id))
+                    if token:
+                        model_sources[event_id] = retag_sources(model_sources[event_id], token)
 
         # Step 7: EV gap analysis — pass full blended predictions for correct side alignment
         ev_req = AgentRequest(
@@ -1388,6 +1483,9 @@ class AgentCoordinator:
         )
         ev_resp = await self.ev_gap_agent(ev_req)
         ev_gaps: list[EVGap] = ev_resp.data or []
+        if anchored_tokens:
+            from evmax.agents.models.model_anchor import demote_anchored_gaps
+            demote_anchored_gaps(ev_gaps, anchored_tokens)
 
         return {
             "markets_fetched": len(markets),
@@ -1399,6 +1497,7 @@ class AgentCoordinator:
             "sharp_odds": sharp_odds,
             "prop_sharp_pairs": prop_sharp_pairs,
             "prop_anchor_odds": prop_anchor_odds,
+            "fetch_errors": fetch_errors,
         }
 
     async def _fetch_props(

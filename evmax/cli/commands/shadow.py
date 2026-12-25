@@ -25,6 +25,7 @@ from typing import Optional
 import typer
 from rich import box
 from rich.console import Console
+from rich.markup import escape
 from rich.table import Table
 
 from evmax.models.market import is_prop_event
@@ -292,7 +293,7 @@ def metrics(
     a wrong promote decision. The count of excluded rows is reported; pass
     --include-contaminated to score the raw sample instead.
     """
-    from evmax.agents.cleanup.contamination import is_contaminated
+    from evmax.agents.cleanup.contamination import is_contaminated_row
     from evmax.agents.cleanup.db import get_connection
 
     since = (date.today() - timedelta(days=days)).isoformat()
@@ -311,6 +312,7 @@ def metrics(
 
     sql = f"""
         SELECT p.sector, p.event_id, p.market_type, p.model_sources, p.line,
+               p.logged_at, p.venue, p.league,
                p.captured_yes_price, p.blended_true_prob,
                p.ev_pct, p.kelly_fraction, p.volume_usd, o.outcome
         FROM ev_predictions p
@@ -331,7 +333,7 @@ def metrics(
     if not include_contaminated:
         kept = []
         for r in rows:
-            if is_contaminated(r["sector"], r["market_type"], r["model_sources"], r["line"]):
+            if is_contaminated_row(r):
                 key = r["sector"] or "unknown"
                 if is_prop_event(r["event_id"]):
                     key = f"{key}_props"
@@ -472,7 +474,7 @@ MIN_CLEAN_RESOLVED = 30
 def _clean_resolved_count(category: str) -> int:
     """Count resolved shadow rows for a category that survive the contamination
     filter — i.e. were produced by the current code state."""
-    from evmax.agents.cleanup.contamination import is_contaminated
+    from evmax.agents.cleanup.contamination import is_contaminated_row
     from evmax.agents.cleanup.db import get_connection
 
     where = ["p.mode = 'shadow'", "o.outcome IS NOT NULL"]
@@ -484,17 +486,15 @@ def _clean_resolved_count(category: str) -> int:
         where.append("p.sector = ?")
         params.append(category)
     sql = f"""
-        SELECT p.sector, p.market_type, p.model_sources, p.line
+        SELECT p.sector, p.market_type, p.model_sources, p.line,
+               p.logged_at, p.venue, p.league
         FROM ev_predictions p
         INNER JOIN ev_outcomes o ON p.market_id = o.market_id
         WHERE {' AND '.join(where)}
     """
     with get_connection() as conn:
         rows = conn.execute(sql, params).fetchall()
-    return sum(
-        1 for r in rows
-        if not is_contaminated(r["sector"], r["market_type"], r["model_sources"], r["line"])
-    )
+    return sum(1 for r in rows if not is_contaminated_row(r))
 
 
 # ---------------------------------------------------------------------------
@@ -553,6 +553,7 @@ def _fetch_clv_rows(
     league: Optional[str] = None,
     price_bucket: Optional[str] = None,
     live_eligible_only: bool = False,
+    event_since: Optional[str] = None,
 ) -> tuple[list, int]:
     """Fetch a category's current-code resolved CLV rows.
 
@@ -565,7 +566,7 @@ def _fetch_clv_rows(
     ``clv_stats`` for the per-parameter semantics. Returns
     ``(kept_rows, excluded_stale)``.
     """
-    from evmax.agents.cleanup.contamination import is_contaminated
+    from evmax.agents.cleanup.contamination import is_contaminated_row
     from evmax.agents.cleanup.db import get_connection
     from evmax.agents.cleanup.price_buckets import bucket_for_row, validate_bucket
 
@@ -599,15 +600,21 @@ def _fetch_clv_rows(
     if since is not None:
         where.append("p.scan_date >= ?")
         params.append(since)
+    if event_since is not None:
+        # Game-date window, matching the promotion board's other columns
+        # (``compute_promotion_board`` windows on event_date). Rows with no
+        # event_date are kept, exactly as the board keeps them.
+        where.append("(p.event_date >= ? OR p.event_date IS NULL)")
+        params.append(event_since)
     if side is not None:
         if side not in ("lay", "take"):
             raise ValueError(f"side must be 'lay' or 'take', got {side!r}")
         where.append("p.line < 0" if side == "lay" else "p.line > 0")
     if venue is not None:
-        if venue not in ("kalshi", "polymarket_us"):
-            raise ValueError(
-                f"venue must be 'kalshi' or 'polymarket_us', got {venue!r}"
-            )
+        from evmax.categories import KNOWN_VENUES
+
+        if venue not in KNOWN_VENUES:
+            raise ValueError(f"venue must be one of {sorted(KNOWN_VENUES)}, got {venue!r}")
         where.append("p.venue = ?")
         params.append(venue)
     if max_staleness_h is not None and max_staleness_h < 0:
@@ -632,10 +639,7 @@ def _fetch_clv_rows(
     with get_connection() as conn:
         rows = conn.execute(sql, params).fetchall()
 
-    kept = [
-        r for r in rows
-        if not is_contaminated(r["sector"], r["market_type"], r["model_sources"], r["line"])
-    ]
+    kept = [r for r in rows if not is_contaminated_row(r)]
     if live_eligible_only:
         # Same rule the scanner applies before a row may log live (ev_gap_agent
         # sets full_blend from it; logger/coordinator demote the rest). Runs
@@ -663,9 +667,10 @@ def _fetch_clv_rows(
         archiver = DataArchiver()
         fresh = []
         for r in kept:
-            # Staleness only applies to Kalshi close snapshots; PolyUS rows have
-            # no Kalshi close and are passed through untouched.
-            if (r["venue"] or "kalshi") != "kalshi":
+            # PolyUS is captured only in the last ~30 min, so its rows pass
+            # through untouched. Kalshi and Novig are captured from listing on,
+            # so their last snapshot can be hours before the start.
+            if r["venue"] == "polymarket_us":
                 fresh.append(r)
                 continue
             ticker, is_no = close_lookup_ticker(r["market_id"])
@@ -735,6 +740,7 @@ def clv_stats(
     league: Optional[str] = None,
     price_bucket: Optional[str] = None,
     live_eligible_only: bool = False,
+    event_since: Optional[str] = None,
 ) -> dict:
     """Aggregate kalshi_clv_pct for a category's current-code resolved bets.
 
@@ -752,7 +758,7 @@ def clv_stats(
     WNBA spread audit found the two sides behave as different products — laying
     is ~breakeven CLV while scan-time taking bets buy a NO-side run-up and
     mean-revert — so promotion must be judged per side, not pooled.
-    `venue` ('kalshi' / 'polymarket_us') restricts to one exchange. Pooling is
+    `venue` ('kalshi' / 'polymarket_us' / 'novig') restricts to one exchange. Pooling is
     the default, but the venues sit behind separate shadow firewalls with their
     own promotion criteria — a single thin PolyUS market must not be able to
     flip the sign of a Kalshi-sized sample (2026-07-12 WNBA spread audit: pooled
@@ -762,9 +768,8 @@ def clv_stats(
     than this many hours before the T-30 target — a watch-closes capture gap,
     not a genuine flat market (2026-07-12 audit: 68% of the exact-zero WNBA
     spread CLV rows had a close snapshot 3-21h stale; those zeros drag
-    frac_positive down without measuring real near-tip price action). Only
-    'kalshi'-venue rows carry a Kalshi close snapshot, so this filter is
-    Kalshi-only; PolyUS rows are left untouched. Staleness is read from
+    frac_positive down without measuring real near-tip price action). It
+    applies to Kalshi and Novig rows; PolyUS rows are left untouched. Staleness is read from
     archive.db per surviving row, so the filter is off by default (no archive
     access, unchanged behaviour); pass a threshold to activate it.
     `sources_token` keeps only rows whose model_sources contains the token —
@@ -791,12 +796,16 @@ def clv_stats(
     can never go live (2026-10-07: 285 of 294 resolved Kalshi NFL spread CLV
     rows were ``spread_pmf``). Off by default; the promotion board and the
     integrity gate watches opt in.
+    `event_since` (YYYY-MM-DD) keeps rows whose GAME date is on/after it (rows
+    with no event_date are kept). `since` filters on scan date instead. The
+    promotion board passes its window here so its CLV gate covers the same
+    games as its count and Brier columns.
     """
     kept, excluded_stale = _fetch_clv_rows(
         category, market_type=market_type, mode=mode, since=since,
         side=side, venue=venue, max_staleness_h=max_staleness_h,
         sources_token=sources_token, league=league, price_bucket=price_bucket,
-        live_eligible_only=live_eligible_only,
+        live_eligible_only=live_eligible_only, event_since=event_since,
     )
     return _aggregate_clv(kept, excluded_stale)
 
@@ -822,7 +831,7 @@ def clv(
     ),
     venue: Optional[str] = typer.Option(
         None, "--venue",
-        help="Restrict to one exchange: 'kalshi' or 'polymarket_us'. The venues "
+        help="Restrict to one exchange: 'kalshi', 'polymarket_us' or 'novig'. The venues "
              "have separate shadow firewalls — judge each on its own book so a "
              "thin PolyUS market can't flip a Kalshi-sized sample.",
     ),
@@ -919,7 +928,7 @@ def clv_tiers(
     ),
     venue: Optional[str] = typer.Option(
         None, "--venue",
-        help="Restrict to one exchange: 'kalshi' or 'polymarket_us'.",
+        help="Restrict to one exchange: 'kalshi', 'polymarket_us' or 'novig'.",
     ),
     max_staleness_h: Optional[float] = typer.Option(
         None, "--max-staleness-h",
@@ -1028,7 +1037,7 @@ def clv_prices(
     ),
     venue: Optional[str] = typer.Option(
         None, "--venue",
-        help="Restrict to one exchange: 'kalshi' or 'polymarket_us'.",
+        help="Restrict to one exchange: 'kalshi', 'polymarket_us' or 'novig'.",
     ),
     max_staleness_h: Optional[float] = typer.Option(
         None, "--max-staleness-h",
@@ -1162,7 +1171,7 @@ def clv_leagues(
     ),
     venue: Optional[str] = typer.Option(
         None, "--venue",
-        help="Restrict to one exchange: 'kalshi' or 'polymarket_us'.",
+        help="Restrict to one exchange: 'kalshi', 'polymarket_us' or 'novig'.",
     ),
     max_staleness_h: Optional[float] = typer.Option(
         None, "--max-staleness-h",
@@ -1336,7 +1345,7 @@ def board(
     detector. This is the 'which sectors can I rely on' view; also served at
     GET /api/promotion-board on the dashboard.
     """
-    from evmax.agents.cleanup.promotion_board import compute_promotion_board
+    from evmax.agents.cleanup.promotion_board import BLOCKER_WINDOW_DAYS, compute_promotion_board
 
     rows = compute_promotion_board(
         days=days,
@@ -1372,7 +1381,7 @@ def board(
         show_lines=False,
     )
     _MKT_ABBR = {"moneyline": "ML", "spread": "spr", "total": "tot", "advance": "adv"}
-    _VEN_ABBR = {"kalshi": "kal", "polymarket_us": "pmus"}
+    _VEN_ABBR = {"kalshi": "kal", "polymarket_us": "pmus", "novig": "nov"}
 
     table.add_column("Sector", width=9)
     table.add_column("Mkt", width=4)
@@ -1440,7 +1449,9 @@ def board(
         f"{0.5:.1f}pp are sharp-passthrough (no independent model signal). "
         "Gates: clean-n≥30 · CLV n≥30 · mean≥0 · %pos≥55, scored on "
         "live-eligible rows only (has_full_blend: rows the scanner would still "
-        "demote to shadow after a promotion are not counted).[/dim]"
+        "demote to shadow after a promotion are not counted). Model blockers "
+        "(missing/gated) count rows logged in the last "
+        f"{BLOCKER_WINDOW_DAYS} days only.[/dim]"
     )
     ready = [r for r in rows if r.get("promote_hint")]
     if ready:
@@ -1450,6 +1461,25 @@ def board(
                 f"  {r['sector']} {r['market_type']} [{r['venue']}]: {r['promote_hint']}",
                 markup=False,
             )
+
+
+def _refuse_unreadable_gate(
+    gate: str, category: str, err: Exception, force: bool
+) -> None:
+    """Stop a promotion whose gate could not be evaluated, unless --force.
+
+    A database error is not "no data": treating it as such would skip the gate
+    and flip the category to live unchecked.
+    """
+    color = "yellow" if force else "red"
+    console.print(
+        f"[{color}]Could not evaluate the {gate} gate for {category}:[/{color}] "
+        f"{escape(f'{type(err).__name__}: {err}')}"
+    )
+    if not force:
+        console.print("[dim]Not promoted. Override with --force if intentional.[/dim]")
+        raise typer.Exit(1)
+    console.print(f"[yellow]--force set — skipping the {gate} gate.[/yellow]")
 
 
 @app.command("promote")
@@ -1510,7 +1540,8 @@ def promote(
     # Contamination gate: only promote on a sample that reflects current code.
     try:
         clean_n = _clean_resolved_count(category)
-    except Exception as _count_err:  # noqa: BLE001 — DB shape varies in tests
+    except Exception as e:  # noqa: BLE001 — an unreadable gate is a failed gate
+        _refuse_unreadable_gate("clean-sample", category, e, force)
         clean_n = None
     if clean_n is not None and clean_n < MIN_CLEAN_RESOLVED:
         msg = (
@@ -1533,7 +1564,8 @@ def promote(
     # to the count gate alone, unchanged.
     try:
         cstats = clv_stats(category, mode="shadow")
-    except Exception:  # noqa: BLE001 — DB shape varies in tests
+    except Exception as e:  # noqa: BLE001 — an unreadable gate is a failed gate
+        _refuse_unreadable_gate("CLV", category, e, force)
         cstats = {"n": 0, "clears": False}
     if cstats["n"] >= MIN_CLV_RESOLVED and not cstats["clears"]:
         cmsg = (

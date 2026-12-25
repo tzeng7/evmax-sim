@@ -6,12 +6,10 @@ import { useToast } from './hooks/useToast'
 import { KpiCards } from './components/KpiCards'
 import { ProfitChart } from './components/ProfitChart'
 import { ActionBar } from './components/ActionBar'
-import { ScanResults } from './components/ScanResults'
-import { PlacedBets } from './components/PlacedBets'
+import { Plays } from './components/Plays'
+import { Portfolio } from './components/Portfolio'
+import { useRestingOrders } from './hooks/useRestingOrders'
 import { SectorPerformance } from './components/SectorPerformance'
-import { OpenPositions } from './components/OpenPositions'
-import { RestingOrders } from './components/RestingOrders'
-import { RecentSettled } from './components/RecentSettled'
 import { MetricsPage } from './components/MetricsPage'
 import { PromotionBoard } from './components/PromotionBoard'
 import { ProjectionsPage } from './components/ProjectionsPage'
@@ -36,13 +34,19 @@ function RefreshChip({ updatedAt, paused, onTogglePause, onRefresh }: {
   }, [])
   const age = updatedAt === null ? null : Math.max(0, Math.round((Math.max(now, updatedAt) - updatedAt) / 1000))
   return (
-    <span className="refresh-chip" data-testid="refresh-chip" style={{ display: 'inline-flex', gap: 6, alignItems: 'center', fontSize: 12, opacity: 0.8 }}>
-      <span>{age === null ? 'Loading…' : `Updated ${age}s ago`}{paused ? ' (paused)' : ''}</span>
-      <button className="seg" onClick={onRefresh} aria-label="Refresh now" title="Refresh now">↻</button>
-      <button className="seg" onClick={onTogglePause} aria-pressed={paused} aria-label={paused ? 'Resume auto-refresh' : 'Pause auto-refresh'} title={paused ? 'Resume auto-refresh' : 'Pause auto-refresh'}>{paused ? '▶' : '⏸'}</button>
+    <span className="refresh-chip" data-testid="refresh-chip">
+      <span className="muted">{age === null ? 'Loading…' : `Updated ${age}s ago`}{paused ? ' · paused' : ''}</span>
+      <button className="btn btn-sm" onClick={onRefresh}>Refresh</button>
+      <button className="btn btn-sm" onClick={onTogglePause} aria-pressed={paused}
+        title={paused ? 'Resume auto-refresh' : 'Stop the dashboard refreshing itself'}>{paused ? 'Resume' : 'Pause'}</button>
     </span>
   )
 }
+
+const NAV: [Page['kind'], string][] = [
+  ['dashboard', 'Dashboard'], ['metrics', 'Metrics'], ['board', 'Board'], ['eval', 'Eval'],
+  ['arb', 'Arb'], ['projections', 'Projections'], ['portfolios', 'Portfolios'],
+]
 
 export default function App() {
   const [route, updateRoute] = useHashRoute()
@@ -50,11 +54,13 @@ export default function App() {
   const setPage = (p: Page) => updateRoute({ page: p })
   const setView = (v: 'all' | 'placed') => updateRoute({ view: v })
   const dash = useDashboard(page.kind === 'dashboard')
+  const resting = useRestingOrders(page.kind === 'dashboard')
+  const refreshAll = () => { void dash.refresh(); void resting.refresh() }
   const { toast, activity, ...toastProps } = useToast()
   // Top-bar slot that ActionBar portals its Scan/Resolve verbs into, so the
   // primary actions sit with navigation rather than trailing the toolbar.
   const [actionsSlot, setActionsSlot] = useState<HTMLDivElement | null>(null)
-  // Lifted to App so ScanResults can re-size stakes live when these change
+  // Lifted to App so Plays can re-size stakes live when these change
   // without forcing a re-scan. ActionBar still owns the inputs.
   const [bankrollStr, setBankrollStr] = usePersistedState('bankroll', '250')
   const [kelly, setKelly] = usePersistedState('kelly', 0.5)
@@ -76,72 +82,37 @@ export default function App() {
               onClick={() => setPage({ kind: 'dashboard' })}
               onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setPage({ kind: 'dashboard' }) } }}
             >evmax</h1>
-            <span className="subtitle">+EV prediction market dashboard</span>
           </div>
+          <nav className="tabs nav-tabs" aria-label="Main">
+            {NAV.map(([kind, label]) => {
+              const on = page.kind === kind || (kind === 'portfolios' && page.kind === 'portfolio')
+              return (
+                <button key={kind} className={`tab ${on ? 'active' : ''}`} aria-current={on ? 'page' : undefined}
+                  onClick={() => setPage({ kind } as Page)}>
+                  {label}
+                </button>
+              )
+            })}
+          </nav>
           <div className="topbar-right">
             <HealthChip />
-            <nav className="segmented" aria-label="Main">
-              <button
-                className={`seg ${page.kind === 'dashboard' ? 'active' : ''}`}
-                aria-current={page.kind === 'dashboard' ? 'page' : undefined}
-                onClick={() => setPage({ kind: 'dashboard' })}
-              >
-                Dashboard
-              </button>
-              <button
-                className={`seg ${page.kind === 'metrics' ? 'active' : ''}`}
-                aria-current={page.kind === 'metrics' ? 'page' : undefined}
-                onClick={() => setPage({ kind: 'metrics' })}
-              >
-                Metrics
-              </button>
-              <button
-                className={`seg ${page.kind === 'board' ? 'active' : ''}`}
-                aria-current={page.kind === 'board' ? 'page' : undefined}
-                onClick={() => setPage({ kind: 'board' })}
-              >
-                Board
-              </button>
-              <button
-                className={`seg ${page.kind === 'eval' ? 'active' : ''}`}
-                onClick={() => setPage({ kind: 'eval' })}
-              >
-                Eval
-              </button>
-              <button
-                className={`seg ${page.kind === 'arb' ? 'active' : ''}`}
-                aria-current={page.kind === 'arb' ? 'page' : undefined}
-                onClick={() => setPage({ kind: 'arb' })}
-              >
-                Arb
-              </button>
-              <button
-                className={`seg ${page.kind === 'projections' ? 'active' : ''}`}
-                aria-current={page.kind === 'projections' ? 'page' : undefined}
-                onClick={() => setPage({ kind: 'projections' })}
-              >
-                Projections
-              </button>
-              <button
-                className={`seg ${page.kind === 'portfolios' || page.kind === 'portfolio' ? 'active' : ''}`}
-                aria-current={page.kind === 'portfolios' || page.kind === 'portfolio' ? 'page' : undefined}
-                onClick={() => setPage({ kind: 'portfolios' })}
-              >
-                Portfolios
-              </button>
-            </nav>
             <ActivityLog entries={activity} />
             {page.kind === 'dashboard' && (
               <>
-                <span className="topbar-div" aria-hidden="true" />
-                <div className="topbar-actions" ref={setActionsSlot} />
                 <RefreshChip updatedAt={dash.updatedAt} paused={dash.paused} onTogglePause={() => dash.setPaused(!dash.paused)} onRefresh={() => { void dash.refresh() }} />
+                <div className="topbar-actions" ref={setActionsSlot} />
               </>
             )}
           </div>
         </div>
+      </header>
+
+      <div className="content">
+      <ErrorBoundary>
+        {/* The scan controls stay mounted while the dashboard data loads so the
+            Scan / Resolve verbs in the top bar never flicker out. */}
         {page.kind === 'dashboard' && (
-          <div className="topbar-tools">
+          <div className="scanbar">
             <ActionBar
               bankrollStr={bankrollStr}
               setBankrollStr={setBankrollStr}
@@ -154,41 +125,45 @@ export default function App() {
             />
           </div>
         )}
-      </header>
-
-      <div className="content">
-      <ErrorBoundary>
         {loadingDash && <DashboardSkeleton />}
         {!loadingDash && page.kind === 'dashboard' && (
           <>
-            <div className="segmented" style={{ marginBottom: 16 }}>
-              <button aria-pressed={view === 'all'} className={`seg ${view === 'all' ? 'active' : ''}`} onClick={() => setView('all')}>All Scanned</button>
-              <button aria-pressed={view === 'placed'} className={`seg ${view === 'placed' ? 'active' : ''}`} onClick={() => setView('placed')}>Placed Only</button>
-            </div>
-
-            <KpiCards summary={summary} onOpenEval={() => setPage({ kind: 'eval' })} />
-            <ProfitChart seriesAll={dash.seriesAll} seriesPlaced={dash.seriesPlaced} view={view} />
-
-            <ScanResults
+            {/* Workflow order, like an exchange: what to bet (Plays + ticket)
+                -> what you hold or wait on (Portfolio) -> how it has gone. */}
+            <Plays
               gaps={dash.scanGaps}
+              openBets={dash.openBets}
               meta={dash.scanMeta}
+              scanAt={dash.scanAt}
               bankroll={bankroll}
               kelly={kelly}
               scanKelly={dash.scanKelly}
+              resting={resting.orders}
               toast={toast}
-              onPicked={dash.refresh}
+              onChanged={refreshAll}
             />
 
-            <RestingOrders toast={toast} onChanged={dash.refresh} />
+            <Portfolio
+              placed={dash.placedBets}
+              resting={resting.orders}
+              settled={dash.recent}
+              toast={toast}
+              onChanged={refreshAll}
+            />
 
-            <PlacedBets bets={dash.placedBets} toast={toast} onChanged={dash.refresh} />
-
-            <div className="two-col">
-              <SectorPerformance sectors={dash.sectors} />
-              <OpenPositions bets={dash.openBets} scanGaps={dash.scanGaps} bankroll={bankroll} kelly={kelly} scanKelly={dash.scanKelly} toast={toast} onPicked={dash.refresh} />
+            <div className="section-head">
+              <h2>Performance</h2>
+              <div className="segmented" role="group" aria-label="Performance scope">
+                <button aria-pressed={view === 'all'} className={`seg ${view === 'all' ? 'active' : ''}`} onClick={() => setView('all')}
+                  title="Every logged live play, sized at its scan-time Kelly stake">All scanned</button>
+                <button aria-pressed={view === 'placed'} className={`seg ${view === 'placed' ? 'active' : ''}`} onClick={() => setView('placed')}
+                  title="Only bets you logged, at your recorded fill">Placed only</button>
+              </div>
             </div>
+            <KpiCards summary={summary} onOpenEval={() => setPage({ kind: 'eval' })} />
+            <ProfitChart seriesAll={dash.seriesAll} seriesPlaced={dash.seriesPlaced} view={view} />
 
-            <RecentSettled bets={dash.recent} />
+            <SectorPerformance sectors={dash.sectors} />
           </>
         )}
 
@@ -227,13 +202,14 @@ export default function App() {
 function DashboardSkeleton() {
   return (
     <>
+      <div className="skeleton" style={{ height: 150, marginBottom: 18 }} />
+      <div className="skeleton" style={{ height: 200, marginBottom: 18 }} />
       <div className="grid-kpi">
         {Array.from({ length: 6 }).map((_, i) => (
           <div key={i} className="skeleton" style={{ height: 74 }} />
         ))}
       </div>
-      <div className="skeleton" style={{ height: 320, marginBottom: 18 }} />
-      <div className="skeleton" style={{ height: 200 }} />
+      <div className="skeleton" style={{ height: 320 }} />
     </>
   )
 }

@@ -113,6 +113,8 @@ def decide_actions(
     - ``skip_no_start`` — a live ask but no fresh Pinnacle start time, so we
       can't confirm the game is upcoming. Fail-safe skip.
     - ``skip_inplay`` — the game has started (start ≤ now).
+    - ``skip_gap_cap`` — the live gap is above the oversized-gap cap
+      (evmax/ev/gap_cap.py): not stakeable, but not a reverted edge either.
     - ``skip_future`` — the game is beyond the lookahead window.
     - ``noop`` — an open row still live, or a voided row not yet recovered.
 
@@ -137,6 +139,11 @@ def decide_actions(
             action, reason = "skip_inplay", "event already started"
         elif horizon is not None and es > horizon:
             action, reason = "skip_future", "beyond lookahead window"
+        elif b.get("gap_capped"):
+            # The gap WIDENED past the oversized-gap cap (evmax/ev/gap_cap.py):
+            # pick will not stake it, but it is not a reverted edge, so it is
+            # never voided under the stale_reverted label.
+            action, reason = "skip_gap_cap", "live gap above the oversized-gap cap"
         elif open_row and not b.get("is_live"):
             action = "void"
             reason = (

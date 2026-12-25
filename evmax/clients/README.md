@@ -8,7 +8,7 @@ API clients for external data sources.
 - RSA-signed authentication against the Kalshi REST API
 - `get_markets(series_tickers)` — fetches open markets for a list of series tickers
 - `get_orderbook(market_ticker)` — WebSocket orderbook snapshot for live price verification
-- Rate limiting: `AsyncLimiter(10, 1.0)` from `aiolimiter` (token bucket, 10 req/s)
+- Rate limiting: `AsyncLimiter(20, 1.0)` from `aiolimiter` (token bucket, 20 req/s, one token per attempt incl. retries); every read is RSA-signed when key material is configured (unsigned reads get Kalshi's ~8 req/s anonymous bucket)
 - Used by: `KalshiOddsAgent`
 
 ### `esports_pinnacle.py` — `PinnacleGuestClient`
@@ -19,6 +19,15 @@ The file was originally written for esports but was extended to cover every spor
 - Sport/league IDs are hardcoded; see the module docstring for the full mapping
 - 3-way soccer markets are devigged with `devig_three_way()`
 - Used by: `SharpOddsAgent` (scan pipeline) and `evmax project slate` (standalone projections)
+
+### `novig.py` — `NovigClient`
+- Novig's public catalog + order-book routes (`api.novig.com/v3/public/...`) — no key, no account
+- `get_catalog(sector)` → events + markets; `build_stubs()` turns them into `PredictionMarket`s
+  (moneyline per side, spread YES = home at its handicap, total YES = over)
+- `get_book(market_id)` / `price_stub()` — every order buys one outcome, so YES ask = 1 − best bid on the other
+- The book route allows ~2 req/s, so books are fetched by the `evmax cleanup watch-novig` poller,
+  which writes `data/novig/latest_<sector>.json`; `load_latest()` is what the scan reads
+- Used by: `NovigOddsAgent` (store only, no network), `evmax venues compare`
 
 ### `mlb_statsapi.py` — `MLBStatsClient`
 - Official MLB Stats API (`statsapi.mlb.com`) — free, no credentials

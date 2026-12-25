@@ -329,6 +329,24 @@ def resolve(
         + f"  [dim]({_resolve_s:.1f}s)[/dim]"
     )
 
+    # Second look at older open rows (cancelled games, late name fixes). Runs
+    # before the CLV backfill so newly graded rows get their CLV in this run.
+    try:
+        from evmax.agents.cleanup.resolver import resolve_backlog
+
+        backlog = asyncio.run(resolve_backlog(espn_cache=espn_cache))
+        if any(backlog.values()):
+            console.print(
+                f"  [green]Backlog:[/green] {backlog['resolved']} resolved  "
+                f"{backlog['voided']} voided  {backlog['open']} still open"
+            )
+        for market_id in backlog["via_kalshi"]:
+            console.print(
+                f"    [yellow]ESPN name mismatch, graded by Kalshi settlement:[/yellow] {market_id}"
+            )
+    except Exception as _bl_err:
+        console.print(f"  [yellow]Warning: backlog resolve failed:[/yellow] {_bl_err}")
+
     try:
         from evmax.agents.cleanup.resolver import backfill_clv
         _t0 = time.perf_counter()
@@ -553,7 +571,7 @@ def watch_closes(
     import asyncio
     import time
     from evmax.agents.cleanup.db import get_connection
-    from evmax.archiver import DataArchiver
+    from evmax.archiver import DataArchiver, upcoming_sharp_events
     from evmax.archiver import _get_connection as get_archive_conn
     from evmax.clients.esports_pinnacle import PinnacleGuestClient
     from evmax.clients.kalshi import KalshiClient
@@ -629,14 +647,7 @@ def watch_closes(
     async def _sweep() -> tuple[int, int, int]:
         # 1. From archive.db: events tipping off in [now, now + lookahead]
         with get_archive_conn() as ac:
-            upcoming = ac.execute(
-                """SELECT DISTINCT event_id, sector, event_date
-                   FROM archived_sharp_odds
-                   WHERE event_date IS NOT NULL
-                     AND datetime(event_date) >= datetime('now')
-                     AND datetime(event_date) <= datetime('now', ?)""",
-                (f"+{lookahead} minutes",),
-            ).fetchall()
+            upcoming = upcoming_sharp_events(ac, lookahead)
 
         if not upcoming:
             return (0, 0, 0)
@@ -777,6 +788,111 @@ def listing_window_markets(
     return out
 
 
+async def capture_polymarket_us_listings(
+    session_id: str,
+    sector: str,
+    market_types: set[str],
+    window_hours: int,
+    book_budget: int = 40,
+) -> tuple[int, int, int]:
+    """Archive Polymarket US prices + best bid/ask + depth for one sector's window.
+
+    The Polymarket US half of a ``watch-listings`` sweep. Markets come from
+    the same league-events fetch the scanner uses (cache bypassed), filtered
+    by ``listing_window_markets``. Every market in the window gets:
+
+      * a price row in ``archived_kalshi_markets`` (YES ask + NO ask), and
+      * a depth row in ``archived_orderbook_depth`` with ``yes_ask`` and
+        ``yes_bid``. The feed quotes an ask per side, so the YES bid is
+        1 − the NO ask. These rows have NULL sizes and
+        ``source='polymarket_us_feed'``.
+
+    Sizes need the per-slug order book, and that endpoint allows only about 5
+    requests per 10 s. So at most ``book_budget`` distinct slugs per call
+    (soonest event first) are fetched; their rows carry the book's own prices
+    and resting dollars with ``source='polymarket_us_rest'``. A slug without a
+    book, with a non-open book, or without a known long side keeps its feed
+    row. ``book_budget=0`` skips the book requests entirely.
+
+    Both tables are keyed by the full venue-prefixed market id
+    (``polymarket_us:slug[:side]``) — the id ``ev_predictions`` stores and the
+    key ``watch-closes`` already uses for PolyUS closes.
+
+    Returns ``(price_rows, depth_rows, sized_rows)``. All zero when the venue
+    kill-switch is off, the sector has no PolyUS league, or nothing is in the
+    window. Raises nothing: a failure is printed and reported as zeros so the
+    Kalshi half of the sweep is unaffected.
+    """
+    from evmax.settings import get_settings
+
+    if not get_settings().polymarket_us_enabled:
+        return (0, 0, 0)
+
+    from evmax.archiver import DataArchiver
+    from evmax.clients.polymarket_us import (
+        POLYMARKET_US_LEAGUE_MAP,
+        PolymarketUSClient,
+        polymarket_book_depth_metrics,
+    )
+
+    if not POLYMARKET_US_LEAGUE_MAP.get(sector):
+        return (0, 0, 0)
+    try:
+        async with PolymarketUSClient() as client:
+            markets = await client.get_markets(sector, fresh=True)
+            wanted = [
+                m for m in listing_window_markets(markets, market_types, window_hours)
+                if m.yes_price is not None and m.no_price is not None
+                and 0.0 < m.yes_price < 0.99
+            ]
+            if not wanted:
+                return (0, 0, 0)
+            wanted.sort(key=lambda m: m.event_date)
+            slugs = list(dict.fromkeys(m.ticker for m in wanted if m.ticker))
+            books = (
+                await client.get_market_books_batch(slugs[:book_budget])
+                if book_budget > 0 else {}
+            )
+    except Exception as perr:  # noqa: BLE001 — never abort the sweep
+        console.print(f"[yellow]  \\[{sector}] polymarket_us sweep failed: {perr}[/yellow]")
+        return (0, 0, 0)
+
+    snapshots, depth_rows, n_sized = [], [], 0
+    for m in wanted:
+        mt = m.market_type.value if hasattr(m.market_type, "value") else str(m.market_type)
+        snapshots.append({
+            "ticker": m.id,  # venue-prefixed on purpose — see docstring
+            "yes_price": m.yes_price,
+            "no_price": m.no_price,
+            "event_id": m.event_id,
+            "event_date": m.event_date.isoformat() if m.event_date else None,
+            "market_type": mt,
+            "yes_team": m.yes_team,
+            "line": m.line,
+        })
+        book = books.get(m.ticker)
+        metrics = (
+            polymarket_book_depth_metrics(book, long=m.venue_long)
+            if book is not None and m.venue_long is not None else None
+        )
+        if metrics is not None and metrics["yes_ask"] is not None:
+            depth_rows.append({"ticker": m.id, **metrics, "source": "polymarket_us_rest"})
+            n_sized += 1
+            continue
+        yes_bid = round(1.0 - m.no_price, 6)
+        depth_rows.append({
+            "ticker": m.id,
+            "yes_ask": m.yes_price,
+            "yes_bid": yes_bid if 0.0 < yes_bid < m.yes_price else None,
+            "source": "polymarket_us_feed",
+        })
+
+    archiver = DataArchiver()
+    n_prices = archiver.archive_kalshi_snapshot(session_id, sector, snapshots)
+    n_depth = archiver.archive_orderbook_depth(session_id, sector, depth_rows)
+    return (n_prices, n_depth, n_sized)
+
+
 def capture_types_for_sector(
     type_set: set[str], sector: str, moneyline_sectors: set[str]
 ) -> set[str]:
@@ -792,6 +908,69 @@ def capture_types_for_sector(
     if type_set and sector in moneyline_sectors:
         return type_set | {"moneyline"}
     return type_set
+
+
+@app.command("watch-novig")
+def watch_novig(
+    sectors: str = typer.Option(
+        "all", "--sectors", "-s",
+        help="Comma-separated sectors, or 'all' (nfl, nba, ncaab, ncaaw, ncaaf, nhl, "
+             "baseball, wnba — the two-way team sports Novig is wired for).",
+    ),
+    budget: int = typer.Option(
+        300, "--budget", "-b",
+        help="Most order books to fetch per sweep. Novig's public book route allows "
+             "~2 requests/second, so 300 books take about 2.5 minutes.",
+    ),
+    interval: int = typer.Option(
+        300, "--interval", "-i",
+        help="Seconds to sleep between sweeps (default 5 min).",
+    ),
+    once: bool = typer.Option(False, "--once", help="Run one sweep and exit."),
+    no_archive: bool = typer.Option(
+        False, "--no-archive", help="Update the scan's price store only; write nothing to archive.db.",
+    ),
+) -> None:
+    """Capture Novig prices for the scan, the archive and Novig CLV.
+
+    Novig's order books are public (no account) but limited to ~2 requests per
+    second, so this runs in the background instead of inside a scan. Each sweep
+    selects moneylines and the spread/total rungs Pinnacle also posts, refreshes
+    each one on a schedule that tightens toward the start (5 min inside 2 h, 15 min
+    inside 24 h, hourly beyond), keeps following every logged pick until its
+    game starts even when the main line moves off it, writes the prices to the store the scan reads
+    (data/novig/), and archives every snapshot to archive.db under its
+    ``novig:...`` id. The near-start refreshes are the Novig close for CLV.
+
+    Read-only toward Novig: no account, no orders.
+    """
+    import asyncio
+    import time
+
+    from evmax.agents.cleanup.novig_watch import default_sectors, run_sweep
+
+    chosen = default_sectors() if sectors.strip().lower() == "all" else [
+        s.strip().lower() for s in sectors.split(",") if s.strip()
+    ]
+    while True:
+        t0 = time.monotonic()
+        try:
+            stats = asyncio.run(run_sweep(chosen, budget=budget, archive=not no_archive))
+            per = "  ".join(
+                f"{sec} {v.get('priced', 0)}/{v['due']}/{v['selected']}"
+                + (f"+{v['tracked']} tracked" if v.get("tracked") else "")
+                for sec, v in stats.sectors.items() if v.get("selected") or v.get("tracked")
+            )
+            console.print(
+                f"[dim]{datetime.now():%H:%M:%S}[/dim] novig sweep: {stats.books} books, "
+                f"{stats.priced} priced, {stats.archived} archived "
+                f"({time.monotonic() - t0:.0f}s)  [dim]priced/due/selected: {per or 'none'}[/dim]"
+            )
+        except Exception as e:  # noqa: BLE001 — the loop must survive one bad sweep
+            console.print(f"[yellow]novig sweep failed: {e}[/yellow]")
+        if once:
+            return
+        time.sleep(max(0.0, interval - (time.monotonic() - t0)))
 
 
 def resolve_watch_sectors(sectors: str) -> list[str]:
@@ -868,6 +1047,22 @@ def watch_listings(
              "archive holds only the main line and the ladder replay is n/a. "
              "Inert unless 'spread' is in --market-types.",
     ),
+    polymarket: bool = typer.Option(
+        True, "--polymarket/--no-polymarket",
+        help="Also archive Polymarket US prices + best bid/ask for the same sectors "
+             "(one league-events call per league; depth source 'polymarket_us_feed'). "
+             "Rows are keyed by the full 'polymarket_us:slug[:side]' market id. "
+             "Archive-only: it never feeds --log-entries. Moneyline is always "
+             "included for this venue. Honors the polymarket_us_enabled kill-switch.",
+    ),
+    polymarket_book_budget: int = typer.Option(
+        25, "--polymarket-book-budget",
+        help="Per sector per sweep, fetch the full order book (resting sizes) for "
+             "at most this many Polymarket US slugs, soonest event first (depth "
+             "source 'polymarket_us_rest'). The book endpoint allows ~5 requests "
+             "per 10 s, so 25 slugs take about a minute. The Polymarket US half "
+             "runs concurrently with the Kalshi half. 0 = bid/ask only.",
+    ),
 ) -> None:
     """Capture the listing→scan window: prices + order-book DEPTH + sharp anchor.
 
@@ -914,6 +1109,39 @@ def watch_listings(
         session_id = "watchlist-" + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S")
         archiver = DataArchiver()
         stats: dict[str, tuple[int, int, int]] = {}
+
+        async def _polymarket_half() -> None:
+            # Moneyline is Polymarket US's main product (its feed often lists
+            # nothing else), so it is always captured there, whatever
+            # --moneyline-sectors says for Kalshi. Empty set = all types.
+            pm_types = (type_set | {"moneyline"}) if type_set else type_set
+            for pm_sector in sector_list:
+                pm_prices, pm_depth, pm_sized = await capture_polymarket_us_listings(
+                    session_id, pm_sector, pm_types, window,
+                    book_budget=polymarket_book_budget,
+                )
+                if pm_prices or pm_depth:
+                    console.print(
+                        f"[dim]  \\[{pm_sector}] polymarket_us markets {pm_prices}  "
+                        f"bid/ask {pm_depth}  with sizes {pm_sized}[/dim]"
+                    )
+
+        # The Polymarket US half runs CONCURRENTLY with the Kalshi loop: its
+        # book requests are throttled to ~0.4/s, and running them inline would
+        # delay every later sector's Kalshi snapshot by minutes. It shares no
+        # rate limiter or endpoint with the Kalshi/Pinnacle half.
+        pm_task = asyncio.create_task(_polymarket_half()) if polymarket else None
+        try:
+            await _kalshi_half(session_id, archiver, stats)
+        finally:
+            if pm_task is not None:
+                try:
+                    await pm_task
+                except Exception as pm_err:  # noqa: BLE001 — never abort the sweep
+                    console.print(f"[yellow]  polymarket_us half failed: {pm_err}[/yellow]")
+        return stats
+
+    async def _kalshi_half(session_id, archiver, stats) -> None:
         for sector in sector_list:
             # 1. Kalshi markets in the listing window → price snapshot
             try:
@@ -985,7 +1213,6 @@ def watch_listings(
                     )
 
             stats[sector] = (n_mkts, n_depth, n_sharp)
-        return stats
 
     def _print_stats(stats: dict[str, tuple[int, int, int]]) -> None:
         ts = datetime.now().strftime("%H:%M:%S")
@@ -1133,6 +1360,134 @@ def listings_eval(
             f"{s.median_lead_h:.1f}h",
         )
     console.print(st)
+
+
+@app.command("line-moves")
+def line_moves_cmd(
+    sector: str = typer.Option("nba", "--sector", "-s", help="Sector to read (one at a time)."),
+    venue: str = typer.Option("kalshi", "--venue", help="kalshi or polymarket_us."),
+    days: int = typer.Option(30, "--days", help="Look back this many days (ignored when --since is set)."),
+    since: Optional[str] = typer.Option(None, "--since", help="Only snapshots fetched on/after this ISO date."),
+    until: Optional[str] = typer.Option(None, "--until", help="Only snapshots fetched before this ISO date."),
+    pair_tol_min: float = typer.Option(
+        20.0, "--pair-tol-min",
+        help="A venue snapshot pairs with the nearest Pinnacle snapshot within this many minutes.",
+    ),
+    top: int = typer.Option(6, "--top", help="Largest Pinnacle moves to list."),
+    as_json: bool = typer.Option(False, "--json", help="Emit the raw report as JSON."),
+) -> None:
+    """How Pinnacle and a venue's moneyline prices move toward tip-off.
+
+    Read-only on archive.db. Four lenses: the venue-vs-Pinnacle gap per
+    time-to-tip bucket, which side closes a gap, lead-lag between the two
+    books, and the first-snapshot-to-close drift. Moneyline only; resolution
+    is the archive's snapshot cadence (see agents/cleanup/line_moves.py).
+    """
+    import json as _json
+
+    from evmax.agents.cleanup.line_moves import analyze
+    from evmax.archiver import _get_connection
+
+    if venue not in ("kalshi", "polymarket_us"):
+        console.print(f"[red]unknown venue {venue!r}[/red] (kalshi | polymarket_us)")
+        raise typer.Exit(2)
+    if since is None:
+        since = (date.today() - timedelta(days=days)).isoformat()
+    conn = _get_connection()
+    try:
+        rep = analyze(conn, sector, venue=venue, since=since, until=until,
+                      pair_tol_min=pair_tol_min, top=top)
+    finally:
+        conn.close()
+
+    if as_json:
+        print(_json.dumps(rep, indent=2, default=str))
+        return
+
+    vlabel = venue_label(venue)
+    console.print(
+        f"[bold]{sector}[/bold] moneyline, {vlabel} vs Pinnacle, since {since}: "
+        f"{rep['games']} games, {rep['snapshots']} paired pre-tip snapshots "
+        f"(median {rep['median_snapshots_per_game']}/game)"
+    )
+    if not rep["games"]:
+        console.print("[yellow]No paired series.[/yellow] Check the sector, venue and date range.")
+        return
+
+    def _f(v, spec="+.2f", suffix=""):
+        return "—" if v is None else f"{v:{spec}}{suffix}"
+
+    bt = Table(title="Gap and distance to close, by time to tip", box=box.SIMPLE)
+    bt.add_column("To tip")
+    bt.add_column("Games", justify="right")
+    bt.add_column(f"|{vlabel} − Pin|", justify="right")
+    bt.add_column(f"{vlabel} − Pin", justify="right")
+    bt.add_column(f"{vlabel} spread", justify="right")
+    bt.add_column("Pin → close", justify="right")
+    bt.add_column(f"{vlabel} → close", justify="right")
+    for b in rep["buckets"]:
+        bt.add_row(
+            b["bucket"], str(b["games"]), f"{b['abs_gap_pp']:.2f}pp",
+            f"{b['signed_gap_pp']:+.2f}pp", f"{b['venue_spread_pp']:.2f}pp",
+            f"{b['pinnacle_to_close_pp']:.2f}pp", f"{b['venue_to_close_pp']:.2f}pp",
+        )
+    console.print(bt)
+
+    ct = Table(title="Share of a gap closed by the next snapshot (game-clustered t)", box=box.SIMPLE)
+    ct.add_column("Window")
+    ct.add_column("Intervals", justify="right")
+    ct.add_column("Games", justify="right")
+    ct.add_column(f"{vlabel} → Pin", justify="right")
+    ct.add_column("t", justify="right")
+    ct.add_column(f"Pin → {vlabel}", justify="right")
+    ct.add_column("t", justify="right")
+    for key, label in (("all", "all"), ("over_6h", "6h+ to tip"), ("under_6h", "under 6h")):
+        c = rep["closure"][key]
+        if c is None:
+            continue
+        ct.add_row(
+            label, str(c["n"]), str(c["games"]),
+            f"{c['venue_toward_pinnacle']:+.3f}", _f(c["venue_t"], "+.1f"),
+            f"{c['pinnacle_toward_venue']:+.3f}", _f(c["pinnacle_t"], "+.1f"),
+        )
+    console.print(ct)
+
+    ll = rep["lead_lag"]
+    if ll:
+        pv, vp = ll["pinnacle_leads_venue"], ll["venue_leads_pinnacle"]
+        console.print(
+            f"Lead-lag (n={pv['n']}, {pv['games']} games): Pinnacle move → next {vlabel} move "
+            f"slope {pv['slope']:+.3f} (t {_f(pv['t'], '+.1f')}); {vlabel} move → next Pinnacle move "
+            f"slope {vp['slope']:+.3f} (t {_f(vp['t'], '+.1f')})"
+        )
+
+    d = rep["drift"]
+    if d:
+        console.print(
+            f"Drift, first snapshot (6h+ out) to close, {d['games']} games: mean |Pinnacle move| "
+            f"{d['mean_abs_move_pp']:.2f}pp, median {d['median_abs_move_pp']:.2f}pp, "
+            f"{d['moves_ge_3pp']} moved 3pp+; favorite drift {d['favorite_drift_pp']:+.2f}pp "
+            f"(z {_f(d['favorite_drift_z'], '+.1f')}), favorite shortened in "
+            f"{d['favorite_shortened_pct']:.0f}%"
+        )
+        lt = Table(title="Largest Pinnacle moves", box=box.SIMPLE)
+        lt.add_column("Event", no_wrap=False, min_width=24)
+        lt.add_column("Outcome", no_wrap=False)
+        lt.add_column("Game date")
+        lt.add_column("Pin first → close", justify="right")
+        lt.add_column(f"{vlabel} first → close", justify="right")
+        lt.add_column("First seen", justify="right")
+        for r in d["largest"]:
+            parts = r["event_id"].split("::")
+            lt.add_row(
+                f"{r['team'].title()} vs {r['opponent'].title()}",
+                f"{r['team'].title()} ML",
+                parts[1] if len(parts) > 1 else "",
+                f"{r['pinnacle_first']:.3f} → {r['pinnacle_close']:.3f}",
+                f"{r['venue_first']:.3f} → {r['venue_close']:.3f}",
+                f"{r['first_lead_h']:.0f}h out",
+            )
+        console.print(lt)
 
 
 def _stale_unmatched_candidates(conn, cutoff_str: str):
@@ -1526,6 +1881,137 @@ def prune_stale(
         console.print("\n[dim]prune-stale stopped.[/dim]")
 
 
+def _fmt_ci(ci) -> str:
+    return f"[{ci[0]:+.0f}, {ci[1]:+.0f}]" if ci else "—"
+
+
+def _fmt_num(v, fmt: str = "{:+.2f}") -> str:
+    return "—" if v is None else fmt.format(v)
+
+
+def render_eval(result: dict) -> None:
+    """Print a run_eval result: spec, summary per group, funnel per group.
+
+    Formatting only. Every number is read from ``result`` unchanged, so the
+    table and ``--json`` always describe the same rows.
+    """
+    spec = {k: v for k, v in result["spec"].items() if v not in (None, (), [])}
+    db = result["db"]
+    console.print(f"[bold]evmax cleanup eval[/bold]  spec={spec}")
+    console.print(
+        f"[dim]db: {db['predictions']} predictions, {db['resolved']} resolved, "
+        f"last resolved {db['last_resolved_at']}[/dim]"
+    )
+    console.print(
+        "[dim]ROI = $1 flat per row on its own side at entry (fill else scan ask); "
+        "net = minus the venue taker fee. CI95 = game-clustered bootstrap. "
+        "CLV gate counts GAMES.[/dim]"
+    )
+
+    groups = result["groups"]
+    group_cols = list(result["spec"].get("group_by") or [])
+
+    def label(g: dict) -> list[str]:
+        return [str(g["group"].get(c) or "—") for c in group_cols] or ["ALL"]
+
+    # Two tables of ~10 columns each: one 17-column table collapses into "…"
+    # cells in a normal-width terminal.
+    def table(title: str, cols: tuple[str, ...]) -> Table:
+        t = Table(title=title, box=box.SIMPLE, padding=(0, 0), pad_edge=False)
+        for c in group_cols or ["group"]:
+            t.add_column(c, no_wrap=True)
+        for c in cols:
+            t.add_column(c, justify="right", no_wrap=True)
+        return t
+
+    roi_t = table("Resolved rows: ROI and Brier",
+                  ("Rows", "Games", "Win%", "Entry", "ROI gross", "ROI net",
+                   "Net CI95", "ΔBrier/1k"))
+    clv_t = table("CLV vs the gate, and placed bets",
+                  ("CLV g", "CLV net pp", "%pos", "Gate(net)",
+                   "Placed", "Staked", "P&L", "Placed ROI"))
+    for g in groups:
+        p, c, q = g["roi_population"], g["clv_population"], g["realized"]
+        cn = c.get("net_of_fees") or {}
+        win = p.get("win_rate")
+        roi_t.add_row(
+            *label(g),
+            str(p["n_rows"]), str(p["n_games"]),
+            _fmt_num(None if win is None else 100 * win, "{:.1f}"),
+            _fmt_num(p.get("mean_entry_price"), "{:.3f}"),
+            _fmt_num(p.get("roi_gross_pct"), "{:+.1f}%"),
+            _fmt_num(p.get("roi_net_pct"), "{:+.1f}%"),
+            _fmt_ci(p.get("roi_net_ci95_pct")),
+            _fmt_num(p.get("brier_delta_per_1000"), "{:+.2f}"),
+        )
+        clv_t.add_row(
+            *label(g),
+            str(c.get("n_games") or 0),
+            _fmt_num(cn.get("mean_pp"), "{:+.2f}"),
+            _fmt_num(None if cn.get("frac_positive") is None else 100 * cn["frac_positive"], "{:.0f}%"),
+            "[green]pass[/green]" if c.get("clears_net") else "fail",
+            str(q["n_bets"]),
+            _fmt_num(q.get("staked_usd"), "${:,.2f}"),
+            _fmt_num(q.get("pnl_est_usd"), "${:+,.2f}"),
+            _fmt_num(q.get("roi_est_on_stake_pct"), "{:+.1f}%"),
+        )
+    console.print(roi_t)
+    console.print(clv_t)
+
+    # One line per group: a wide stage-per-column table wraps the stage names.
+    console.print("[bold]Funnel[/bold] (rows left after each stage)")
+    for g in groups:
+        chain = " → ".join(f"{s['stage']} {s['n_rows']}" for s in g["funnel"])
+        console.print(f"  {' / '.join(label(g))}: {chain}", soft_wrap=True)
+
+    for g in groups:
+        if g.get("roi_empty_reason"):
+            console.print(f"[yellow]{' / '.join(label(g))}: {g['roi_empty_reason']}[/yellow]")
+
+
+@app.command("eval")
+def eval_cmd(
+    sector: Optional[str] = typer.Option(None, "--sector", "-s", help="Sector key (nba, nfl, ...)."),
+    market: Optional[str] = typer.Option(None, "--market", "-m", help="Market type (moneyline/spread/total/...)."),
+    venue: Optional[str] = typer.Option(None, "--venue", help="kalshi | polymarket_us | novig."),
+    mode: Optional[str] = typer.Option(None, "--mode", help="live | shadow (default: both)."),
+    league: Optional[str] = typer.Option(None, "--league", "-l", help="Soccer league key."),
+    side: Optional[str] = typer.Option(None, "--side", help="lay | take (spread line sign)."),
+    sources_token: Optional[str] = typer.Option(None, "--sources-token", help="Only rows whose model_sources contain this token."),
+    since: Optional[str] = typer.Option(None, "--since", help="event_date >= YYYY-MM-DD (inclusive)."),
+    until: Optional[str] = typer.Option(None, "--until", help="event_date <= YYYY-MM-DD (inclusive)."),
+    population: str = typer.Option("gate", "--population", help="gate (clean + live-eligible) | clean | raw."),
+    max_staleness_h: float = typer.Option(3.0, "--max-staleness-h", help="Close-snapshot staleness cap for the CLV population (hours)."),
+    group_by: str = typer.Option("", "--group-by", "-g", help="Comma list of sector,market_type,venue."),
+    as_json: bool = typer.Option(False, "--json", help="Print the raw result (byte-identical to GET /api/eval)."),
+) -> None:
+    """Canonical ROI / CLV / Brier evaluation (read-only).
+
+    The single source for performance claims: prints the spec, the row funnel,
+    ROI gross and net of fees with game-clustered CIs, CLV vs the promotion
+    gate, and placed-bet P&L. Same evaluation as the dashboard Eval tab.
+    """
+    from evmax.agents.cleanup import evaluation as ev
+
+    try:
+        spec = ev.EvalSpec(
+            sector=sector, market_type=market, venue=venue, mode=mode,
+            league=league, side=side, sources_token=sources_token,
+            since=since, until=until, population=population,
+            max_staleness_h=max_staleness_h,
+            group_by=tuple(g.strip() for g in group_by.split(",") if g.strip()),
+        )
+    except ValueError as exc:
+        console.print(f"[red]Invalid spec: {exc}[/red]")
+        raise typer.Exit(code=2)
+
+    result = ev.run_eval(spec)
+    if as_json:
+        typer.echo(ev.to_json(result))
+        return
+    render_eval(result)
+
+
 @app.command("metrics")
 def metrics(
     weeks: int = typer.Option(1, "--weeks", "-w", help="Look-back window in weeks."),
@@ -1809,11 +2295,75 @@ def devig_clear(
     console.print(f"[green]{sector.lower()} reverted to power[/green].")
 
 
+@app.command("improve-triggers")
+def improve_triggers_cmd(
+    trigger: Optional[list[str]] = typer.Option(
+        None, "--trigger", "-t",
+        help="Run only these triggers (repeatable): passthrough, model_coverage, "
+             "close_capture, calibration_bucket. Default: all.",
+    ),
+    board_days: int = typer.Option(30, "--board-days", help="Promotion-board window (passthrough)."),
+    as_json: bool = typer.Option(False, "--json", help="Emit raw JSON (for the model-improve graph)."),
+) -> None:
+    """Read-only triggers for the model-improve graph beyond the value-audit rule.
+
+    Lists LIVE sharp-passthrough lanes, configured models missing/gated on most
+    recent rows, resolved Kalshi rows without a captured close, and entry-price
+    buckets where the blend is miscalibrated beyond the sharp line. Each finding
+    names the metric that judges a fix (rows priced, CLV coverage, bucket
+    calibration). The graph keeps these triggers shadow-only unless a run enables
+    them; see evmax/agents/cleanup/improve_triggers.py.
+    """
+    import json as _json
+
+    from evmax.agents.cleanup.improve_triggers import compute_improve_triggers
+
+    try:
+        out = compute_improve_triggers(trigger or None, board_days=board_days)
+    except ValueError as e:
+        console.print(f"[red]{e}[/red]")
+        raise typer.Exit(2)
+
+    if as_json:
+        # Plain stdout, not console.print_json: Rich would re-wrap long strings.
+        sys.stdout.write(_json.dumps(out) + "\n")
+        return
+
+    if not out["findings"]:
+        console.print(f"[green]No improve-trigger findings[/green] (ran: {', '.join(out['ran'])}).")
+    else:
+        table = Table(title="Model-improve triggers (read-only)", box=box.SIMPLE)
+        table.add_column("Trigger", style="bold")
+        table.add_column("Sector")
+        table.add_column("Lane", no_wrap=False)
+        table.add_column("n", justify="right")
+        table.add_column("Value", justify="right")
+        table.add_column("Judge on")
+        table.add_column("Evidence", no_wrap=False)
+        for f in out["findings"]:
+            lane = " ".join(str(x) for x in (
+                f.get("market_type"), f.get("venue") and f"[{f['venue']}]",
+                f.get("model"), f.get("bucket") and f"{f['bucket']}c",
+            ) if x)
+            table.add_row(
+                f["trigger"], f["sector"], lane or "—", str(f["n"]),
+                f"{f['value']}", f["judge_metric"], f["evidence"],
+            )
+        console.print(table)
+    for t, err in out["failed"].items():
+        console.print(f"[red]trigger {t} failed: {err}[/red]")
+
+
 @app.command("value-audit")
 def value_audit(
     weeks: int = typer.Option(12, "--weeks", "-w", help="Look-back window in weeks."),
     sector: Optional[str] = typer.Option(None, "--sector", help="Restrict to one sector."),
     as_json: bool = typer.Option(False, "--json", help="Emit raw JSON (for agents/scripts)."),
+    live_only: bool = typer.Option(
+        False, "--live-only",
+        help="Score live rows only (the pre-2026-12-09 population). Default scores "
+             "clean live AND shadow rows: blend-vs-sharp Brier is mode-agnostic.",
+    ),
 ) -> None:
     """Per-sector model-blend VALUE audit: Brier vs entry-sharp AND vs close, with
     significance (paired z / 95% CI), CLV, calibration bias, and an actionability verdict.
@@ -1821,10 +2371,13 @@ def value_audit(
     Unlike `metrics`, this distinguishes a real model gap from noise: a sector is only
     flagged `actionable` when the blend is significantly worse than the sharp line, or has
     a systematic calibration bias — both fixable in the MODELS, never by gating plays.
+
+    Scores clean, live-eligible, model-priced rows of both modes; z is clustered by game
+    and the 30-sample floor counts games (see value_audit.py).
     """
     from evmax.agents.cleanup.value_audit import compute_value_audit
 
-    audit = compute_value_audit(weeks=weeks)
+    audit = compute_value_audit(weeks=weeks, include_shadow=not live_only)
     if sector:
         audit = [a for a in audit if a["sector"] == sector.lower()]
 
@@ -1834,12 +2387,21 @@ def value_audit(
         return
 
     if not audit:
-        console.print(f"[yellow]No resolved live predictions in the last {weeks} week(s).[/yellow]")
+        scope = "live" if live_only else "live or shadow"
+        console.print(
+            f"[yellow]No resolved {scope} model-priced predictions in the last "
+            f"{weeks} week(s).[/yellow]"
+        )
         return
 
-    table = Table(title=f"Model-Blend Value Audit — last {weeks}w", box=box.SIMPLE)
+    table = Table(
+        title=f"Model-Blend Value Audit — last {weeks}w"
+              + (" (live only)" if live_only else " (live + shadow)"),
+        box=box.SIMPLE,
+    )
     table.add_column("Sector", style="bold")
-    table.add_column("N", justify="right")
+    table.add_column("Games\n(rows)", justify="right")
+    table.add_column("Live/\nShadow", justify="right")
     table.add_column("Brier\nModel", justify="right")
     table.add_column("Brier\nSharp", justify="right")
     table.add_column("Brier\nClose", justify="right")
@@ -1873,7 +2435,8 @@ def value_audit(
         }.get(v["tag"], "white")
         verdict_str = f"[{vcol}]{v['tag']}[/{vcol}]" + (" ⚑" if v["actionable"] else "")
         table.add_row(
-            a["sector"], str(a["n"]),
+            a["sector"], f"{a.get('n_games', a['n'])}\n({a['n']})",
+            f"{a.get('n_live', 0)}/{a.get('n_shadow', 0)}",
             _bn(a["brier_model"]), _bn(a["brier_sharp"]), _bn(a["brier_close"]),
             _z(a["edge_vs_sharp"]), _z(a["edge_vs_close"]),
             clv_str,
@@ -1882,6 +2445,29 @@ def value_audit(
             verdict_str,
         )
     console.print(table)
+
+    excl = {a["sector"]: a.get("n_excluded_contaminated", 0) for a in audit}
+    excl = {s: n for s, n in excl.items() if n}
+    if excl:
+        console.print(
+            "[dim]Excluded superseded-code rows (contamination.py, incl. the pre-#315 "
+            "0.40 sharp-weight blends): "
+            + ", ".join(f"{s} {n}" for s, n in sorted(excl.items()))
+            + "[/dim]"
+        )
+    unpriced = {
+        a["sector"]: (a.get("n_excluded_not_live_eligible", 0),
+                      a.get("n_excluded_not_model_priced", 0))
+        for a in audit
+    }
+    unpriced = {s: v for s, v in unpriced.items() if any(v)}
+    if unpriced:
+        console.print(
+            "[dim]Not scored (not live-eligible / no model priced it — spreads, totals, "
+            "sharp-only): "
+            + ", ".join(f"{s} {a}/{b}" for s, (a, b) in sorted(unpriced.items()))
+            + "[/dim]"
+        )
 
     actionable = [a for a in audit if a["verdict"]["actionable"]]
     console.print(

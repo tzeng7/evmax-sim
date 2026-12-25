@@ -249,9 +249,10 @@ Opening weeks — what to expect and check:
       per team (`MIN_GAMES = 4` in `efficiency_agent.py`, `shot_quality_agent.py`
       and `matchup_agent.py`; lowered from 20 → 10 → 4 between 2026-10-25 and
       2026-11-06), so the full blend fires from about the second week, and Form
-      is stale-gated until the first results are fed. NBA blends at
-      sharp_weight 0.70 with no FLB re-blend, so the model side is 30% and in
-      week 1 that 30% is Elo (+Form). Expect `model_sources` without
+      is stale-gated until the first results are fed. NBA blends at sharp_weight
+      0.85 with the FLB re-blend like every sector (≈2% model share; it was 0.70
+      with no FLB, ≈30%, until 2026-12-09), and in week 1 that small share is
+      Elo (+Form). Expect `model_sources` without
       `efficiency`/`possession_sim` until then; NBA spreads/totals price
       sharp-only (no sim blend) over the same window.
 - [ ] Before Oct 20 the `nba_api` regular-season query returns 0 rows, so

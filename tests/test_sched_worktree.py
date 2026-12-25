@@ -370,3 +370,121 @@ def test_ship_no_pr_never_merges(repos, tmp_path, monkeypatch):
                      "--merge-when-green", "--title", "t",
                      "--", "data/models/elo_state.json"])
     assert rc == 0
+
+
+# --------------------------------------------------------------------------- #
+# concurrent rolling runs (2026-11-09: four state tasks started at once)
+# --------------------------------------------------------------------------- #
+def _open_default(work: Path, capsys) -> Path:
+    rc = sched.main(["open", "--repo", str(work), "--branch", "bot/model-state",
+                     "--rolling", "--print-path"])
+    assert rc == 0
+    return Path(capsys.readouterr().out.strip())
+
+
+def test_default_worktree_paths_are_unique_per_run(repos, tmp_path, monkeypatch, capsys):
+    work, _ = repos
+    monkeypatch.setattr(sched, "SCHED_BASE", tmp_path / "sched")
+    wt1 = _open_default(work, capsys)
+    wt2 = _open_default(work, capsys)
+    # The second open must not remove or reuse the first run's tree.
+    assert wt1 != wt2
+    assert wt1.exists() and wt2.exists()
+    assert wt1.parent == tmp_path / "sched"
+
+
+def test_concurrent_rolling_runs_both_ship(repos, tmp_path, monkeypatch, capsys):
+    work, origin = repos
+    monkeypatch.setattr(sched, "SCHED_BASE", tmp_path / "sched")
+    # Both tasks open BEFORE either ships — the overlap that broke 2026-11-09.
+    wtA = _open_default(work, capsys)
+    wtB = _open_default(work, capsys)
+    # Rolling worktrees are detached, so neither holds the local branch.
+    assert _git(wtA, "rev-parse", "--abbrev-ref", "HEAD") == "HEAD"
+    _write(wtA, "data/models/elo_state.json", '{"v": 7}\n')
+    _write(wtB, "data/models/form_state.json", '{"v": 6}\n')
+    for wt, owned in ((wtA, "data/models/elo_state.json"),
+                      (wtB, "data/models/form_state.json")):
+        rc = sched.main(
+            ["ship", "--repo", str(work), "--branch", "bot/model-state",
+             "--rolling", "--worktree", str(wt), "--no-pr",
+             "--title", "chore(models): rolling refresh", "--", owned]
+        )
+        assert rc == 0
+        assert not wt.exists()
+    # The second shipper rebased onto the first: both owners' files are there.
+    assert _file_on_ref(origin, "bot/model-state", "data/models/elo_state.json") == '{"v": 7}\n'
+    assert _file_on_ref(origin, "bot/model-state", "data/models/form_state.json") == '{"v": 6}\n'
+
+
+def test_open_reports_git_error_instead_of_raising(repos, tmp_path, capsys):
+    work, _ = repos
+    # A non-empty, non-worktree directory makes `git worktree add` fail.
+    wt = tmp_path / "occupied"
+    _write(wt, "junk.txt", "x\n")
+    rc = sched.main(["open", "--repo", str(work), "--branch", "topic/occ",
+                     "--worktree", str(wt)])
+    assert rc == 2
+    err = capsys.readouterr().err
+    assert "FATAL" in err and "already exists" in err
+
+
+# --------------------------------------------------------------------------- #
+# discard (the model-improve revert path)
+# --------------------------------------------------------------------------- #
+def test_discard_removes_worktree_and_local_branch(repos, tmp_path):
+    work, origin = repos
+    wt = tmp_path / "wt-discard"
+    sched.main(["open", "--repo", str(work), "--branch", "model-improve/x",
+                "--worktree", str(wt)])
+    _write(wt, "README.md", "rejected change\n")
+    # An unrelated uncommitted file in the SHARED checkout must survive.
+    _write(work, "other_task.txt", "keep me\n")
+
+    rc = sched.main(["discard", "--repo", str(work), "--branch", "model-improve/x",
+                     "--worktree", str(wt)])
+    assert rc == 0
+    assert not wt.exists()
+    assert _git(work, "branch", "--list", "model-improve/x") == ""
+    assert (work / "other_task.txt").read_text() == "keep me\n"
+    assert (work / "README.md").read_text() == "base\n"
+    assert not _origin_has_branch(origin, "model-improve/x")
+
+
+def test_discard_is_idempotent_when_worktree_is_gone(repos, tmp_path):
+    work, _ = repos
+    rc = sched.main(["discard", "--repo", str(work), "--branch", "model-improve/never",
+                     "--worktree", str(tmp_path / "missing")])
+    assert rc == 0
+
+
+def test_discard_refuses_shared_checkout_and_base_branch(repos):
+    work, _ = repos
+    assert sched.main(["discard", "--repo", str(work), "--branch", "topic/a",
+                       "--worktree", str(work)]) == 2
+    assert sched.main(["discard", "--repo", str(work), "--branch", "main",
+                       "--worktree", str(work / "nowhere")]) == 2
+    assert work.exists() and (work / "README.md").exists()
+
+
+def test_discard_refuses_a_worktree_on_another_branch(repos, tmp_path):
+    work, _ = repos
+    wt = tmp_path / "wt-other-session"
+    sched.main(["open", "--repo", str(work), "--branch", "claude/other-session",
+                "--worktree", str(wt)])
+    _write(wt, "README.md", "another session's uncommitted work\n")
+    rc = sched.main(["discard", "--repo", str(work), "--branch", "model-improve/x",
+                     "--worktree", str(wt)])
+    assert rc == 2
+    assert (wt / "README.md").read_text() == "another session's uncommitted work\n"
+
+
+def test_discard_refuses_a_plain_directory_and_the_rolling_branch(repos, tmp_path):
+    work, _ = repos
+    plain = tmp_path / "not-a-worktree"
+    plain.mkdir()
+    (plain / "keep.txt").write_text("x")
+    assert sched.main(["discard", "--repo", str(work), "--branch", "model-improve/x",
+                       "--worktree", str(plain)]) == 2
+    assert (plain / "keep.txt").exists()
+    assert sched.main(["discard", "--repo", str(work), "--worktree", str(tmp_path / "gone")]) == 2

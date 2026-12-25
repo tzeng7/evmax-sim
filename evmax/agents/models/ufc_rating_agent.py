@@ -581,6 +581,11 @@ class UFCRatingAgent(ModelAgent):
             self._state["feature_model"] = feature_model
         last = max((f.get("date") or "")[:10] for f in fights)
         self._state["last_updated"] = last
+        # ``last_updated`` is the last FIGHT date: it ages through weeks with no
+        # card even when the weekly reseed runs. ``seeded_at`` records the run
+        # itself, so the integrity seed-state check can tell a dead reseed from
+        # a quiet calendar (2026-11-30: reseed ran, no new card, flagged 15d).
+        self._state["seeded_at"] = date.today().isoformat()
         self.save_state()
         self.log.info("ufc_ratings_seeded", fighters=len(fighters), through=last)
         return len(fighters)

@@ -22,6 +22,17 @@ from evmax.models.odds import SharpOdds, SharpBook
 # Fixtures
 # ---------------------------------------------------------------------------
 
+@pytest.fixture(autouse=True)
+def _freeze_prestart_gate_clock(monkeypatch):
+    """Fixtures here use fixed 2026-03-15 game dates; pin the EV agent's pre-start
+    gate clock before them so the games count as upcoming."""
+    import evmax.agents.odds.ev_gap_agent as ev_gap_agent
+
+    monkeypatch.setattr(
+        ev_gap_agent, "_scan_now", lambda: datetime(2026, 3, 15, 12, 0, tzinfo=timezone.utc)
+    )
+
+
 def make_market(
     yes_price: float = 0.45,
     team_home: str = "lakers",
@@ -196,7 +207,9 @@ class TestEVGapAgent:
     @pytest.mark.asyncio
     async def test_finds_positive_ev(self):
         agent = EVGapAgent()
-        market = make_market(yes_price=0.45, yes_team="lakers")
+        # A within-cap edge (~3pp net of fee). A 0.45 ask vs 0.58 would be an
+        # oversized gap, demoted by evmax/ev/gap_cap.py (tests/test_gap_cap.py).
+        market = make_market(yes_price=0.53, yes_team="lakers")
         sharp = make_sharp(prob_a=0.58, team_a="lakers")
 
         # Bypass matching engine — inject pre-matched data
@@ -1498,8 +1511,7 @@ class TestEnsembleModelAgent:
         """FLB correction should suppress model inflation at extreme probs.
 
         Uses sector='nfl' because:
-          - FLB is skipped for NBA/WNBA (their advanced models produce
-            already-well-calibrated extremes)
+          - NBA/WNBA carry SECTOR_WEIGHT_OVERRIDES that would confound it
           - tennis has sharp_weight=1.00 which makes FLB a no-op
           - baseball was in this slot historically but now has both a
             SECTOR_WEIGHT_OVERRIDES entry AND an isotonic calibration that

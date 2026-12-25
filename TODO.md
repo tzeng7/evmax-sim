@@ -776,7 +776,8 @@ never Brier.
 - `MarketSource.novig` / `.prophetx` + labels; firewall settings
   (`novig_*` / `prophetx_*`, default fully-up; `*_enabled` default False).
 - Fee models (`evmax/fees.py`, verified from public schedules): Novig quadratic
-  entry fee θ=0.03 + half-taker maker rebate; ProphetX 2% commission on net
+  entry fee θ=0.03, makers never pay and the pre-game maker credit is 0
+  (`NOVIG_MAKER_RATE_MULT = 0`, corrected in #541 from a half-taker rebate); ProphetX 2% commission on net
   WINNINGS (winners only) modeled as the breakeven-prob shift for EV and a
   winners-only profit commission for realized P&L. Validated (breakeven ⇒ EV 0).
 - Shin + multiplicative devig alternatives (`ev/devig.py`,
@@ -785,8 +786,16 @@ never Brier.
   runtime); `settings.devig_method` is only the global fallback / experiment
   lever.
 
-### VENUE-1 Novig market-data client [P1 — blocked on credentials]
-Novig is a CFTC-designated contract market (Aug 2026) with full order/market-data
+### VENUE-1 Novig market-data client [P1 — ✅ SHIPPED 2026-12-12, PR #541]
+**Shipped (shadow-only)** through Novig's PUBLIC, key-free routes
+(`api.novig.com/v3/public/catalog/{events,markets}` + `/markets/{id}/book`):
+`evmax/clients/novig.py`, `NOVIG_LEAGUE_MAP`, the `evmax cleanup watch-novig`
+book poller, `NovigOddsAgent`, close capture under `novig:` ids, and
+`tests/test_novig.py`. The blocker below (no public endpoint) turned out to be
+wrong; the plan is kept for history. Remaining: step 7 (promotion on Novig's own
+CLV) — every Novig row still logs `mode='shadow'`.
+
+Original plan: Novig is a CFTC-designated contract market (Aug 2026) with full order/market-data
 HTTP endpoints + real-time order book, BUT the API is account-gated — there is NO
 public unauthenticated endpoint like PolyUS's `/v2/leagues/{slug}/events`, and
 `docs.novig.com` is egress-blocked from the build sandbox. **Do NOT write the
@@ -836,7 +845,8 @@ The largest single EV lever (fees ≈ 2.5–4pp). Before any live maker order:
 1. Build an offline fill simulator over `archive.db` `archived_orderbook_depth`
    + Kalshi candlesticks (`scripts/backfill_kalshi_candles.py`): for each logged
    would-be bet, simulate resting a limit at `fair − target_edge` (net of the
-   maker fee/rebate — Novig/PolyUS makers are PAID) and mark it filled if the
+   maker fee/rebate — PolyUS makers may earn a tiered rebate; Novig makers pay
+   nothing and earn nothing) and mark it filled if the
    book traded through the post price before tip.
 2. Score **fill rate × net-of-fee CLV of fills** per (sector, venue), and compare
    to the taker CLV. Ship live maker orders only where maker CLV − taker CLV >

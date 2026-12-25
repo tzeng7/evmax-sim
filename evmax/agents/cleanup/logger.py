@@ -78,7 +78,7 @@ def stamped_sharp_weight(
     """The BASE sharp weight the coordinator blended ``gap`` at.
 
     This is the weight handed to the ensemble, not the final sharp share: the
-    disagreement ramp and the FLB re-blend (non-NBA) push the true share toward
+    disagreement ramp and the FLB re-blend push the true share toward
     1 − (1 − sw)². Mirrors ``AgentCoordinator.run_cycle``: soccer takes its league-tier weight
     (``soccer_tiers.sharp_weight_for_market`` — league first, Kalshi ticker
     series as the fallback); every other sector takes its
@@ -643,8 +643,8 @@ def log_scan_stats(
                     """
                     INSERT INTO scan_sector_stats
                         (scan_date, source, sector, markets_fetched, markets_matched,
-                         ev_gaps, error, sharp_events)
-                    VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                         ev_gaps, error, sharp_events, fetch_errors)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
                     """,
                     (
                         sd, source, sector,
@@ -655,6 +655,7 @@ def log_scan_stats(
                         # None (NULL) when the cycle didn't report it (errored
                         # sector) — "unknown", never a fabricated 0.
                         (int(st["sharp_events"]) if st.get("sharp_events") is not None else None),
+                        st.get("fetch_errors"),
                     ),
                 )
                 written += 1
