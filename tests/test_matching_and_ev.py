@@ -1411,29 +1411,18 @@ class TestNoSideSpread:
         no_gaps = [g for g in resp.data if g.market_id.endswith(":no")]
         assert len(no_gaps) == 0
 
-    def test_no_side_below_5pct_floor_not_emitted(self):
-        """NO-side EV between 2% and 5% must not emit. 2026-05-07: NO-side
-        floor was raised from 2% to 5% after archive backtest showed sigma=14
-        EV>=2% lost -11c/$1 while EV>=5% cleared breakeven.
-        """
+    def _no_side_gaps(self, no_price: float) -> list[EVGap]:
         from evmax.agents.base import AgentRequest
-        from unittest.mock import patch
         import asyncio
 
-        # Construct a NO-side scenario where Pinnacle's spread distribution
-        # makes Pistons covering -8.5 ~52%, so sharp NO ~48%. With NO ask 0.45,
-        # NO EV = 0.48/0.45 - 1 ≈ +6.7% — would have passed the old 2% floor
-        # but we want it to land in the 2-5% gap region. Tune until in-band.
         market = _market(
             team_home="pistons", team_away="warriors",
-            yes_price=0.55, no_price=0.46,  # NO ask 0.46
+            yes_price=0.55, no_price=no_price,
             yes_team="pistons",
             market_type=MarketType.spread,
             line=-8.5,
             sector="nba",
         )
-        # spread_line=-7.5 with true_prob_a=0.52 → cover at -8.5 slightly lower,
-        # putting NO prob in the high-40s%, EV around +3-4%.
         sharp = _spread_sharp(
             event_id="nba::2026-03-21::pistons_vs_warriors::spread",
             outcome_a="pistons", outcome_b="warriors",
@@ -1444,19 +1433,28 @@ class TestNoSideSpread:
             self.agent._matching, "match_all",
             return_value=[(market, sharp, 95.0)],
         ):
-            req = AgentRequest(
+            resp = asyncio.run(self.agent(AgentRequest(
                 sector="nba",
                 params={"kalshi_markets": [market], "sharp_odds": [sharp]},
-            )
-            resp = asyncio.run(self.agent(req))
+            )))
+        return [g for g in resp.data if g.market_id.endswith(":no")]
 
-        no_gaps = [g for g in resp.data if g.market_id.endswith(":no")]
-        # Must be either zero (filtered) or — if construction landed above 5% —
-        # at least confirm any emitted NO gap respects the floor.
-        for g in no_gaps:
-            assert g.ev_pct >= 0.05, (
-                f"NO-side gap with ev_pct={g.ev_pct:.4f} should have been filtered"
-            )
+    def test_no_side_below_5pct_floor_not_emitted(self):
+        """NO-side EV between 2% and 5% must not emit. 2026-05-07: NO-side
+        floor was raised from 2% to 5% after archive backtest showed sigma=14
+        EV>=2% lost -11c/$1 while EV>=5% cleared breakeven.
+        """
+        from evmax.ev.calculator import dual_ev
+
+        # Same game at a cheaper NO ask clears 5%, so the price alone decides.
+        [above] = self._no_side_gaps(no_price=0.46)
+        assert above.ev_pct >= 0.05
+
+        # 0.489 sits inside 2-5% on BOTH fee bases. A gap also passes on its
+        # maker EV, so an ask whose maker EV is above 5% would still emit.
+        in_band = dual_ev(0.489, above.blended_true_prob, "kalshi", 0.05)
+        assert 0.02 < in_band.taker_ev < in_band.maker_ev < 0.05
+        assert self._no_side_gaps(no_price=0.489) == []
 
     def test_no_side_skipped_for_moneyline(self):
         """Moneyline tickers have a separate YES per team — NO would double-count."""
@@ -1502,32 +1500,31 @@ class TestResolverPositiveSpreadLine:
     margin > threshold.
     """
 
-    def _resolve(self, line: float, yes_score: int, opp_score: int) -> int:
-        threshold = abs(float(line))
-        margin = yes_score - opp_score
-        cover_threshold = -threshold if line > 0 else threshold
-        return 1 if margin > cover_threshold else 0
+    @pytest.mark.parametrize("yes_is_home", [True, False], ids=["home", "away"])
+    @pytest.mark.parametrize("line, yes_score, opp_score, expected", [
+        (+9.5, 110, 115, 1),  # loses by 5: covers
+        (+9.5, 100, 112, 0),  # loses by 12: does not cover
+        (+9.5, 110, 107, 1),  # wins outright: covers
+        (+9.5, 100, 109, 1),  # loses by 9: last covering margin
+        (+9.5, 100, 110, 0),  # loses by 10: first losing margin
+        (-7.5, 110, 102, 1),  # favorite wins by 8: covers
+        (-7.5, 110, 103, 0),  # favorite wins by 7: does not cover
+    ])
+    def test_spread_cover(self, line, yes_score, opp_score, expected, yes_is_home):
+        from evmax.agents.cleanup.resolver import _match_espn
 
-    def test_positive_line_yes_loses_by_less_than_threshold_covers(self):
-        # +9.5: yes loses by 5 → covers
-        assert self._resolve(line=+9.5, yes_score=110, opp_score=115) == 1
-
-    def test_positive_line_yes_loses_by_more_than_threshold_does_not_cover(self):
-        # +9.5: yes loses by 12 → does NOT cover
-        assert self._resolve(line=+9.5, yes_score=100, opp_score=112) == 0
-
-    def test_positive_line_yes_wins_outright_covers(self):
-        # +9.5: yes wins by 3 → covers
-        assert self._resolve(line=+9.5, yes_score=110, opp_score=107) == 1
-
-    def test_positive_line_loss_by_exactly_ten_does_not_cover(self):
-        # +9.5: yes loses by 10 (110 vs 100) → does NOT cover
-        assert self._resolve(line=+9.5, yes_score=100, opp_score=110) == 0
-
-    def test_negative_line_unchanged_behavior(self):
-        # -7.5 (favorite cover): win by 8 → cover; win by 7 → no cover
-        assert self._resolve(line=-7.5, yes_score=110, opp_score=102) == 1
-        assert self._resolve(line=-7.5, yes_score=110, opp_score=103) == 0
+        yes, opp = ("Detroit Pistons", yes_score), ("Washington Wizards", opp_score)
+        home, away = (yes, opp) if yes_is_home else (opp, yes)
+        score = {
+            "home_name": home[0], "home_score": home[1],
+            "away_name": away[0], "away_score": away[1],
+            "home_won": home[1] > away[1],
+        }
+        pred = {
+            "event_id": "nba::2026-03-19::pistons_vs_wizards::spread",
+            "yes_team": "pistons", "market_type": "spread", "line": line,
+        }
+        assert _match_espn(pred, [score]) == expected
 
 
 # ---------------------------------------------------------------------------

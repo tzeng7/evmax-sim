@@ -190,7 +190,8 @@ class TestNbaGameCycle:
             team_home="Los Angeles Lakers",
             team_away="Golden State Warriors",
             yes_team="Los Angeles Lakers",
-            yes_price=0.45,
+            # Within the oversized-gap cap (evmax/ev/gap_cap.py): ~5pp net.
+            yes_price=0.48,
         ),
     ]
 
@@ -252,7 +253,7 @@ class TestNbaGameCycle:
 
         gap = result.ev_gaps[0]
         assert gap.sector == "nba"
-        assert gap.ev_pct > 0.05  # ~22% EV from 0.45 vs 0.55
+        assert gap.ev_pct > 0.05  # ~10% EV from 0.48 vs 0.55 (net of fee)
         assert gap.blended_true_prob >= 0.50
         assert gap.kelly_fraction > 0
 
@@ -263,6 +264,34 @@ class TestNbaGameCycle:
         result = _run(coord.run_cycle())
         assert result.bankroll == 500.0
         assert result.kelly_fraction == 0.5
+
+    @patch("evmax.agents.coordinator._load_steam_cache", return_value={})
+    @patch("evmax.agents.coordinator._save_steam_cache")
+    def test_partial_kalshi_fetch_lands_in_sector_stats(self, _save, _load):
+        """A partial Kalshi fetch (some series failed) still prices what it got,
+        keeps `error` NULL (so the match-rate check still reads the sector) and
+        records the failed series in `fetch_errors` for the integrity sweep."""
+        coord = self._build_coord()
+        markets = self.NBA_MARKETS
+
+        async def _partial(req):
+            return AgentResponse(
+                agent_name="kalshi_odds", sector=req.sector, data=markets,
+                status="partial", error="kalshi series failed markets:KXNBATOTAL",
+            )
+
+        coord.kalshi_agent = _partial
+        result = _run(coord.run_cycle())
+        st = result.sector_stats["nba"]
+        assert st["error"] is None
+        assert st["fetch_errors"] == "kalshi series failed markets:KXNBATOTAL"
+        assert st["markets_fetched"] == 1 and len(result.ev_gaps) >= 1
+
+    @patch("evmax.agents.coordinator._load_steam_cache", return_value={})
+    @patch("evmax.agents.coordinator._save_steam_cache")
+    def test_clean_kalshi_fetch_has_no_fetch_errors(self, _save, _load):
+        result = _run(self._build_coord().run_cycle())
+        assert result.sector_stats["nba"]["fetch_errors"] is None
 
 
 # ---------------------------------------------------------------------------
@@ -923,7 +952,8 @@ class TestPolymarketUsVenueCycle:
             team_home="Los Angeles Lakers",
             team_away="Golden State Warriors",
             yes_team="Los Angeles Lakers",
-            yes_price=0.45,
+            # Both venues within the oversized-gap cap (evmax/ev/gap_cap.py).
+            yes_price=0.48,
         ),
     ]
 
@@ -934,7 +964,7 @@ class TestPolymarketUsVenueCycle:
             team_home="Los Angeles Lakers",
             team_away="Golden State Warriors",
             yes_team="Los Angeles Lakers",
-            yes_price=0.44,
+            yes_price=0.485,
             source=MarketSource.polymarket_us,
         ),
     ]
@@ -1009,6 +1039,8 @@ class TestPolymarketUsVenueCycle:
         assert pm_gap.ev_pct > 0.05
         # Shadow firewall: kelly zeroed, excluded from bankroll sizing
         assert pm_gap.kelly_fraction == 0.0
+        # ...but the pre-zero Kelly is kept for the would-be stake display.
+        assert pm_gap.shadow_kelly_fraction is not None and pm_gap.shadow_kelly_fraction > 0
         # Kalshi gap unaffected
         assert by_venue["kalshi"].kelly_fraction > 0
 
@@ -1042,4 +1074,59 @@ class TestPolymarketUsVenueCycle:
             settings.polymarket_us_enabled = original
 
         assert result.markets_fetched == 1  # kalshi only
+        assert all(g.venue == "kalshi" for g in result.ev_gaps)
+
+
+class TestNovigVenueCycle:
+    """Novig markets (read from the watch-novig store) merge into the scan and
+    stay shadow: novig_live is False by default, so Kelly is zeroed."""
+
+    KALSHI = TestPolymarketUsVenueCycle.KALSHI_MARKETS
+    NOVIG = [
+        _make_market(
+            market_id="novig:m-lal:home",
+            sector="nba",
+            team_home="Los Angeles Lakers",
+            team_away="Golden State Warriors",
+            yes_team="Los Angeles Lakers",
+            yes_price=0.485,
+            source=MarketSource.novig,
+        ),
+    ]
+
+    def _build_coord(self) -> AgentCoordinator:
+        coord = TestPolymarketUsVenueCycle()._build_coord()
+
+        async def _empty_poly(req):
+            return _resp("polymarket_us", req.sector, [])
+
+        async def _novig_stub(req):
+            return _resp("novig", req.sector, self.NOVIG)
+
+        coord.polymarket_us_agent = _empty_poly
+        coord.novig_agent = _novig_stub
+        return coord
+
+    @patch("evmax.agents.coordinator._load_steam_cache", return_value={})
+    @patch("evmax.agents.coordinator._save_steam_cache")
+    def test_novig_gap_merges_as_shadow(self, _save, _load):
+        result = _run(self._build_coord().run_cycle())
+        assert result.markets_fetched == 2
+        by_venue = {g.venue: g for g in result.ev_gaps}
+        assert set(by_venue) == {"kalshi", "novig"}
+        assert by_venue["novig"].kelly_fraction == 0.0
+        assert by_venue["kalshi"].kelly_fraction > 0
+
+    @patch("evmax.agents.coordinator._load_steam_cache", return_value={})
+    @patch("evmax.agents.coordinator._save_steam_cache")
+    def test_novig_disabled_skips_the_store(self, _save, _load):
+        from evmax.settings import get_settings
+        settings = get_settings()
+        original = settings.novig_enabled
+        settings.novig_enabled = False
+        try:
+            result = _run(self._build_coord().run_cycle())
+        finally:
+            settings.novig_enabled = original
+        assert result.markets_fetched == 1
         assert all(g.venue == "kalshi" for g in result.ev_gaps)

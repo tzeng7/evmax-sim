@@ -42,7 +42,7 @@ export function ModesPanel() {
     <section style={{ marginTop: 32 }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap', marginBottom: 8 }}>
         <h2 style={{ margin: 0 }}>Modes</h2>
-        <span className="muted">Effective mode per category · market · venue, and why (read-only)</span>
+        <span className="muted">Effective mode for each category, market and venue, and why</span>
         <div style={{ flex: 1 }} />
         <label className="muted" style={{ fontSize: 12 }}>
           <input type="checkbox" checked={onlyOverrides} onChange={e => setOnlyOverrides(e.target.checked)} />{' '}

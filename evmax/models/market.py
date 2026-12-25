@@ -32,11 +32,11 @@ class MarketSource(str, enum.Enum):
     polymarket_us = "polymarket_us"    # Polymarket US (CFTC-regulated exchange)
     # P2P sports exchanges (CFTC-regulated as of Aug 2026). Both sit behind the
     # per-venue shadow firewall (settings.venue_sector_live) exactly like
-    # polymarket_us; a market-data client for each is pending an authenticated
-    # account (docs.prophetx.co Market Data API / docs.novig.com), so no scan
-    # emits these sources yet — the enum, fee models (evmax/fees.py) and
-    # firewall are in place so wiring a client in is a bounded change.
-    novig = "novig"                    # Novig exchange (0% commission, taker θ=0.03)
+    # polymarket_us. Novig is wired (2026-12-12) through its PUBLIC, key-free
+    # catalog + order-book routes (evmax/clients/novig.py; the background
+    # `cleanup watch-novig` poller feeds the scan's store). ProphetX has no
+    # unauthenticated endpoint, so no scan emits it until the owner has a key.
+    novig = "novig"                    # Novig exchange (taker c·P(1−P), c=0.03 pregame; makers pay 0)
     prophetx = "prophetx"              # ProphetX exchange (2% commission on net winnings)
 
 

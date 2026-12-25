@@ -5,8 +5,7 @@ formula with a year-specific cFIP constant tuned to the season's actual
 league-average ERA — so the resulting FIP values land on the same numeric
 scale as ERA (a 3.50 FIP reads like a 3.50 ERA).
 
-This replaces the hand-curated dict in scripts/seed_espn.py::seed_pitchers
-with an automated pull of every qualified MLB pitcher.
+This is the only pitcher seeder: scripts/seed_espn.py leaves pitcher state alone.
 
 v2 additions (2026-07-19, WS2a):
   - RELIEVERS: pitchers with >= 3 relief appearances (G − GS) or GS/G < 0.5

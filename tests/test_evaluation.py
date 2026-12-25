@@ -126,8 +126,11 @@ def test_roi_gross_own_side_math(db):
 
 
 def test_no_side_row_uses_same_formula(db):
+    # NBA spreads are layered since 2026-11-16: only a rung priced off Pinnacle's
+    # own rung (`sharp_ladder`) is live-eligible, so the row must carry it to be
+    # in the ROI population.
     _ins(db, "kalshi:KXNBASPREAD-X-A:no", outcome=1, price=0.8, mt="spread", sector="nba",
-         line=-5.5)
+         line=-5.5, sources="sharp+sharp_ladder+no_side")
     r = _group(_spec())["roi_population"]
     assert r["roi_gross_pct"] == pytest.approx(25.0)  # 1/0.8 - 1
 
@@ -348,9 +351,11 @@ def test_staleness_cap_applies_to_every_venue(db, monkeypatch):
     class FakeArchiver:
         def get_kalshi_close_staleness_h(self, ticker, event_id, **kw):
             seen.append(ticker)
-            return {"kfresh": 1.0, "kstale": 9.0, "pfresh": 0.5, "pstale": 9.0}.get(
-                ticker.split(":")[-1].lower(), None
-            )
+            return {
+                "KFRESH": 1.0, "KSTALE": 9.0,
+                "polymarket_us:pfresh": 0.5, "polymarket_us:pstale": 9.0,
+                "novig:nfresh": 0.5, "novig:nstale:home": 9.0,
+            }.get(ticker)
 
     monkeypatch.setattr(archiver_mod, "DataArchiver", FakeArchiver)
     _ins(db, "kalshi:KFRESH", venue="kalshi")
@@ -358,8 +363,32 @@ def test_staleness_cap_applies_to_every_venue(db, monkeypatch):
     _ins(db, "polymarket_us:pfresh", venue="polymarket_us")
     _ins(db, "polymarket_us:pstale", venue="polymarket_us")
     _ins(db, "polymarket_us:pmissing", venue="polymarket_us")
+    _ins(db, "novig:nfresh:no", venue="novig")
+    _ins(db, "novig:nstale:home", venue="novig")
     c = _group(ev.EvalSpec(max_staleness_h=3.0))["clv_population"]
-    assert c["n_rows"] == 2                      # kfresh + pfresh only
-    assert c["uncapped"]["n_rows"] == 5
+    assert c["n_rows"] == 3                      # the three fresh ones only
+    assert c["uncapped"]["n_rows"] == 7
     assert set(seen) == {"KFRESH", "KSTALE", "polymarket_us:pfresh",
-                         "polymarket_us:pstale", "polymarket_us:pmissing"}
+                         "polymarket_us:pstale", "polymarket_us:pmissing",
+                         "novig:nfresh", "novig:nstale:home"}
+
+
+def test_novig_venue_filters_and_uses_its_own_fee(db):
+    """`venue="novig"` was refused, so the Novig lane could not be scored."""
+    _ins(db, "novig:1:no", venue="novig", clv=2.0, price=0.5, outcome=1)
+    _ins(db, "novig:2", venue="novig", clv=None, price=0.5, outcome=None)
+    _ins(db, "kalshi:K", venue="kalshi", clv=9.0, price=0.5, outcome=0)
+    g = _group(_spec(venue="novig"))
+    assert g["roi_population"]["n_rows"] == 1            # Kalshi row out, open row out
+    assert g["roi_population"]["win_rate"] == 1.0        # `:no` outcome is own-side
+    # c·p·(1−p) with c=0.03 → 0.75pp at 50c (Kalshi's would be 1.75pp).
+    assert g["clv_population"]["net_of_fees"]["mean_pp"] == pytest.approx(1.25, abs=1e-3)
+    assert g["roi_population"]["roi_gross_pct"] == 100.0
+    assert 95.0 < g["roi_population"]["roi_net_pct"] < 100.0
+
+
+def test_every_eval_venue_has_a_fee_model():
+    """`_fee_prob` turns an unknown venue into a zero fee, which would hide a gap."""
+    for v in ev.KNOWN_VENUES:
+        assert venue_fee_prob(v, 0.5) > 0
+

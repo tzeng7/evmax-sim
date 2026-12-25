@@ -247,8 +247,9 @@ Done 2026-10-13 (prep audit):
 Opening weeks — what to expect and check:
 - [ ] **Weeks 1–5 run on Elo + Form + sharp.** The stat models need 20 games
       per team (≈ Nov 20–25), and Form is stale-gated until the first results
-      are fed. NBA blends at sharp_weight 0.70 with no FLB re-blend, so the
-      model side is 30% and that 30% is Elo (+Form). Expect `model_sources`
+      are fed. NBA blends at sharp_weight 0.85 with the FLB re-blend like
+      every sector (≈2% model share; it was 0.70 with no FLB, ≈30%, until
+      2026-12-09), and that small share is Elo (+Form). Expect `model_sources`
       without `efficiency`/`possession_sim` until then; NBA spreads/totals
       price sharp-only (no sim blend) over the same window.
 - [ ] Before Oct 20 the `nba_api` regular-season query returns 0 rows, so

@@ -75,7 +75,7 @@ export function ProfitChart({ seriesAll, seriesPlaced, view }: Props) {
         data: isPlaced ? dataPlaced : dataAll,
         borderColor: lineColor,
         backgroundColor: fillColor,
-        fill: true, tension: 0.35, pointRadius: 0, pointHoverRadius: 5, borderWidth: 2.5,
+        fill: true, tension: 0.35, pointRadius: 0, pointHoverRadius: 5, borderWidth: 2,
       },
     ],
   }
@@ -103,7 +103,7 @@ export function ProfitChart({ seriesAll, seriesPlaced, view }: Props) {
   return (
     <div className="panel">
       <div className="panel-header">
-        <h2>Cumulative Profit</h2>
+        <h2>Cumulative profit</h2>
         <div className="actions" style={{ gap: 4 }}>
           {RANGES.map(r => (
             <button
@@ -114,9 +114,9 @@ export function ProfitChart({ seriesAll, seriesPlaced, view }: Props) {
           ))}
         </div>
       </div>
-      <div style={{ height: 280 }}>
-        <Line data={chartData} options={options} />
-      </div>
+      {dates.length === 0
+        ? <div className="empty-inline">No settled bets yet. The curve starts with the first result.</div>
+        : <div style={{ height: 280 }}><Line data={chartData} options={options} /></div>}
     </div>
   )
 }

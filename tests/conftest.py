@@ -42,3 +42,16 @@ def _isolate_model_state(tmp_path, monkeypatch):
 
     monkeypatch.setattr(model_base.ModelAgent, "save_state", diverted_save)
     monkeypatch.setattr(freshness, "_BREAKER_PATH", tmp_path / ".nba_api_breaker.json")
+
+
+@pytest.fixture(autouse=True)
+def _isolate_novig_store(tmp_path, monkeypatch):
+    """Point the watch-novig price store at a per-test tmp dir.
+
+    The scan's NovigOddsAgent reads data/novig/latest_<sector>.json. With the
+    poller running in the checkout, real Novig prices would otherwise leak into
+    every coordinator test.
+    """
+    from evmax.clients import novig
+
+    monkeypatch.setattr(novig, "_store_dir", lambda: tmp_path / "novig")

@@ -58,6 +58,10 @@ CREATE TABLE IF NOT EXISTS ev_predictions (
     maker_ev_pct        REAL,                       -- EV if opened as a resting limit order (maker fee); >= ev_pct
     maker_fill          INTEGER NOT NULL DEFAULT 0, -- 1=placed as a maker fill (P&L applies the maker fee, not taker)
     league              TEXT,                       -- league inside a multi-league sector (soccer: epl/ucl/mls/...); NULL elsewhere
+    order_status        TEXT,                       -- user-logged limit order: NULL | resting | filled | cancelled
+    order_price         REAL,                       -- limit price (prob 0-1) the user rested the order at
+    order_stake         REAL,                       -- dollar amount of the resting order
+    order_at            TEXT,                       -- ISO timestamp the order was logged
     UNIQUE(market_id)
 );
 
@@ -130,8 +134,10 @@ CREATE TABLE IF NOT EXISTS scan_sector_stats (
     markets_matched     INTEGER NOT NULL DEFAULT 0,
     ev_gaps             INTEGER NOT NULL DEFAULT 0,
     error               TEXT,                       -- sector exception text, NULL on success
-    sharp_events        INTEGER                     -- non-prop Pinnacle records the cycle fetched
+    sharp_events        INTEGER,                    -- non-prop Pinnacle records the cycle fetched
                                                     -- (NULL on pre-2026-09-22 rows / errored cycles)
+    fetch_errors        TEXT                        -- partial fetch: failed Kalshi series prefixes
+                                                    -- (sector still ran; NULL = clean / pre-2026-11-20)
 );
 CREATE INDEX IF NOT EXISTS idx_scan_sector_stats_date ON scan_sector_stats(scan_date, sector);
 """
@@ -342,6 +348,17 @@ def get_connection() -> sqlite3.Connection:
         # incident) from "Pinnacle posted nothing yet" (pre-season / stale
         # league id). NULL on older rows.
         "ALTER TABLE scan_sector_stats ADD COLUMN sharp_events INTEGER",
+        # 2026-11-20 — Kalshi series whose fetch failed (429 storm etc.). The
+        # sector ran on the rest, so `error` stays NULL; this column lets the
+        # integrity sweep see markets that were silently missing.
+        "ALTER TABLE scan_sector_stats ADD COLUMN fetch_errors TEXT",
+        # 2026-11-19 — limit orders the user logged from the dashboard order
+        # ticket (evmax/agents/cleanup/limit_orders.py). Record-only: evmax
+        # never places orders; these columns track what the user says rests.
+        "ALTER TABLE ev_predictions ADD COLUMN order_status TEXT",
+        "ALTER TABLE ev_predictions ADD COLUMN order_price REAL",
+        "ALTER TABLE ev_predictions ADD COLUMN order_stake REAL",
+        "ALTER TABLE ev_predictions ADD COLUMN order_at TEXT",
     ]:
         try:
             conn.execute(migration)

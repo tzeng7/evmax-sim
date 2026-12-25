@@ -85,21 +85,47 @@ class TestDashboardPlayDicts:
         assert [r["market_id"] for r in rows] == ["LIVE_HI", "LIVE_LO", "SHADOW_HI"]
         assert [r["mode"] for r in rows] == ["live", "live", "shadow"]
 
-    def test_shadow_market_type_gap_shows_zero_stake(self):
-        # Regression: an NFL spread gap is shadow via shadow_market_types, but
-        # its in-memory kelly_fraction is NOT zeroed upstream (only venue/league
-        # firewalls zero Kelly in the coordinator). The feed must still render
-        # stake $0 to match the shadow badge — otherwise a shadow play advertises
-        # a phantom stake (the observed "Patriots -10.5 shadow · stake $20.20").
+    def test_shadow_market_type_gap_shows_would_be_stake(self):
+        # An NFL spread gap is shadow via shadow_market_types and keeps its
+        # in-memory Kelly. Owner decision 2026-12-08: a shadow row shows the
+        # stake it would carry if its lane were live, not $0. The shadow badge
+        # (and the disabled pick box) say it is not bankroll.
         row = playlist.gap_to_dict(
             _gap("SPRD", sector="nfl", market_type="spread", kelly=0.02,
                  yes_team="patriots", event_id="nfl::2026-09-09::sea_vs_ne"),
             500.0,
         )
         assert row["mode"] == "shadow"
-        assert row["stake"] == 0.0
-        # kelly_fraction itself is still reported (diagnostic), only stake zeroes
+        assert row["stake"] == 10.0
         assert row["kelly_fraction"] == 0.02
+        assert row["shadow_kelly_fraction"] is None
+
+    def test_gate_zeroed_gap_shows_pre_zero_stake(self):
+        # The coordinator zeroes kelly_fraction for a venue-/league-shadowed
+        # gap (zero_live_kelly) and keeps the pre-zero value. The row shows
+        # that would-be stake; kelly_fraction stays 0 so the portfolio ledger
+        # and exposure guard still never size it.
+        from evmax.agents.odds.ev_gap_agent import zero_live_kelly
+
+        row = playlist.gap_to_dict(zero_live_kelly(_gap("PM", venue="polymarket_us", kelly=0.03)), 500.0)
+        assert row["mode"] == "shadow"
+        assert row["kelly_fraction"] == 0.0
+        assert row["shadow_kelly_fraction"] == 0.03
+        assert row["stake"] == 15.0
+
+    def test_cash_cap_note_never_tags_a_shadow_row(self):
+        # The cash cap scales live Kelly only; a shadow row's would-be stake is
+        # never "capped by cash".
+        from evmax.agents.odds.ev_gap_agent import zero_live_kelly
+
+        rows = playlist.dashboard_play_dicts(
+            _cycle([_gap("LIVEK", kelly=0.04), zero_live_kelly(_gap("SHK", kelly=0.04))]),
+            500.0, cash_by_venue={"kalshi": 5.0},
+        )
+        by_id = {r["market_id"]: r for r in rows}
+        assert by_id["LIVEK"].get("cash_capped") is True
+        assert "cash_capped" not in by_id["SHK"]
+        assert by_id["SHK"]["stake"] == 20.0
 
     def test_live_gap_stake_unchanged(self):
         row = playlist.gap_to_dict(_gap("LV", kelly=0.02), 500.0)
@@ -113,6 +139,7 @@ class TestDashboardPlayDicts:
         # display is coherent and live-first ordering sinks it below real plays.
         row = playlist.gap_to_dict(_gap("Z", kelly=0.0), 500.0)
         assert row["mode"] == "shadow"
+        # No pre-zero Kelly recorded (e.g. exposure guard drop) → nothing to show.
         assert row["stake"] == 0.0
         # The raw fraction is still reported for diagnostics.
         assert row["kelly_fraction"] == 0.0
@@ -302,9 +329,9 @@ class TestVenueShadowMarketTypes:
             500.0,
         )
 
-    def test_kalshi_total_is_shadow_with_zero_stake(self, monkeypatch):
+    def test_kalshi_total_is_shadow_with_would_be_stake(self, monkeypatch):
         row = self._row(monkeypatch, "kalshi")
-        assert row["mode"] == "shadow" and row["stake"] == 0.0
+        assert row["mode"] == "shadow" and row["stake"] == 10.0
 
     def test_polyus_total_stays_live(self, monkeypatch):
         row = self._row(monkeypatch, "polymarket_us")

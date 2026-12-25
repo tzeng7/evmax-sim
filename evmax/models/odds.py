@@ -15,6 +15,10 @@ from evmax.db import Base
 
 class SharpBook(str, enum.Enum):
     pinnacle = "pinnacle"
+    # Not a book: the sector's own model blend used as the anchor where no
+    # sharp line exists (evmax/agents/models/model_anchor.py). Archived under
+    # this name, so a query for book = 'pinnacle' never returns it.
+    evmax_model = "evmax_model"
     fanduel = "fanduel"
     draftkings = "draftkings"
     betmgm = "betmgm"
@@ -22,6 +26,8 @@ class SharpBook(str, enum.Enum):
     betonlineag = "betonlineag"
     bovada = "bovada"
     lowvig = "lowvig"
+    betrivers = "betrivers"
+    williamhill = "williamhill"   # Caesars
     consensus = "consensus"  # multi-book weighted average
 
 
@@ -99,6 +105,13 @@ class SharpOdds(BaseModel):
     derived: bool = False
     anchor_line: Optional[float] = None
     anchor_prob_over: Optional[float] = None
+
+    # The book's maximum stake on this market, in dollars (Pinnacle's
+    # ``limits[type=maxRiskStake].amount``), when the feed carries one. A high
+    # limit means the book stands behind the price; a low limit marks a thin,
+    # less reliable anchor. Archived for measurement only (2026-12-09): no
+    # pricing, matching or sizing path reads it yet. None = unknown.
+    max_stake: Optional[float] = None
 
     # Multi-book consensus: how many books contributed to this estimate
     book_count: int = 1

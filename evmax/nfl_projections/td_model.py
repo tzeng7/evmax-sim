@@ -116,6 +116,34 @@ def expected_tds(rz: pd.DataFrame, r_rush: np.ndarray, r_tgt: np.ndarray) -> tup
     return rz[RUSH_OPP].to_numpy() @ r_rush, rz[TGT_OPP].to_numpy() @ r_tgt
 
 
+def expected_tds_by_position(rz: pd.DataFrame, positions: pd.Series,
+                             prior_touches: float) -> tuple[np.ndarray, np.ndarray]:
+    """(rushing xTD, receiving xTD) per row at POSITION-specific bucket TD rates.
+
+    Conversion inside a bucket differs by position: over 2019-25 a QB carry
+    scored 1.29x the pooled rate (sneaks, designed runs) and an RB target 0.71x
+    (checkdowns, screens), so pooled rates move TD share from QBs and WRs to
+    RBs. Each position's rate is shrunk toward the pooled rate with
+    ``prior_touches`` pseudo-touches per bucket, so a sparse cell (a WR carry
+    inside the 5) stays near the league rate. ``positions`` aligns with ``rz``.
+    """
+    r_rush, r_tgt = bucket_td_rates(rz)
+    pos = positions.fillna("").to_numpy()
+    x_rush = np.zeros(len(rz))
+    x_rec = np.zeros(len(rz))
+    for p in np.unique(pos):
+        m = pos == p
+        sub = rz[m]
+        rates = []
+        for td_cols, opp_cols, pooled in ((RUSH_TD, RUSH_OPP, r_rush), (REC_TD, TGT_OPP, r_tgt)):
+            num = sub[td_cols].sum().to_numpy() + prior_touches * pooled
+            den = sub[opp_cols].sum().to_numpy() + prior_touches
+            # a bucket this position never touched keeps the pooled rate
+            rates.append(np.divide(num, den, out=pooled.astype(float).copy(), where=den > 0))
+        x_rush[m], x_rec[m] = expected_tds(sub, *rates)
+    return x_rush, x_rec
+
+
 def poisson_at_least(lam: np.ndarray, k: int) -> np.ndarray:
     """P(N >= k) for N ~ Poisson(lam)."""
     lam = np.asarray(lam, dtype=float)

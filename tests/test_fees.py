@@ -93,10 +93,10 @@ class TestNovigFees:
     def test_taker_prob_at_longshot(self):
         assert novig_fee_prob(0.10) == pytest.approx(0.03 * 0.10 * 0.90)
 
-    def test_maker_is_half_taker_rebate(self):
-        # Makers pay nothing and earn a credit up to HALF the taker fee.
-        assert novig_fee_prob(0.5, maker=True) == pytest.approx(-0.5 * 0.0075)
-        assert novig_fee_prob(0.5, maker=True) < 0
+    def test_pregame_maker_pays_and_earns_nothing(self):
+        # docs.novig.com/api/concepts/fees: makers never pay; the pre-game
+        # maker credit is 0 (the 10% credit is in-game only).
+        assert novig_fee_prob(0.5, maker=True) == 0.0
 
     def test_cheaper_than_kalshi_and_poly_at_every_price(self):
         for p in (0.1, 0.3, 0.5, 0.7, 0.9):
@@ -105,8 +105,13 @@ class TestNovigFees:
     def test_order_fee_100_contracts(self):
         assert novig_order_fee(0.5, 100) == pytest.approx(0.75)
 
-    def test_maker_order_fee_negative(self):
-        assert novig_order_fee(0.5, 100, maker=True) < 0
+    def test_maker_order_fee_zero(self):
+        assert novig_order_fee(0.5, 100, maker=True) == 0.0
+
+    def test_order_fee_rounds_up_to_hundred_thousandth(self):
+        # 0.03 × 0.33 × 0.67 × 7 = 0.046431 → rounded UP to $0.04644, no cent minimum.
+        assert novig_order_fee(0.33, 7) == pytest.approx(0.04644)
+        assert novig_order_fee(0.5, 1) == pytest.approx(0.0075)
 
     def test_price_out_of_range_raises(self):
         with pytest.raises(ValueError):

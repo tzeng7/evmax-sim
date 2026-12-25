@@ -34,6 +34,7 @@ from typing import Optional
 import numpy as np
 import structlog
 
+from evmax.agents.models._sim_memo import BatchSimMemoMixin
 from evmax.agents.models._team_lookup import resolve_team_key
 from evmax.agents.models.base import ModelAgent, ModelAgentPrediction
 from evmax.agents.models.efficiency_agent import MIN_GAMES
@@ -66,7 +67,7 @@ AVG_FT_PCT = 0.785
 AVG_OREB_RATE = 0.27      # offensive rebound rate
 
 
-class PossessionSimAgent(ModelAgent):
+class PossessionSimAgent(BatchSimMemoMixin, ModelAgent):
     """Monte Carlo possession-level NBA game simulator."""
 
     name = "possession_sim"
@@ -365,7 +366,7 @@ class PossessionSimAgent(ModelAgent):
         team_a = (sharp_odds.outcome_a_label or market.team_home or "").lower().strip()
         team_b = (sharp_odds.outcome_b_label or market.team_away or "").lower().strip()
 
-        sim = self.simulate_matchup(
+        sim = self._simulate_once(
             team_a, team_b, event_id=sharp_odds.event_id, game_date=market.event_date,
         )
         if sim is None:

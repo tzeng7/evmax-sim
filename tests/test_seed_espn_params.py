@@ -74,3 +74,25 @@ def test_fetch_without_extra_params_is_unfiltered():
     client = _FakeClient()
     asyncio.run(seed.fetch_espn_games(client, "basketball", "nba", "202601"))
     assert "groups" not in client.calls[0]
+
+
+def test_baseball_seed_leaves_pitcher_state_alone(monkeypatch):
+    """A baseball reseed used to overwrite FIP/xERA records with a hand-typed
+    2025 ERA table. scripts/seed_pitcher_fip.py owns pitcher state."""
+    from evmax.agents.models.pitcher_agent import PitcherModelAgent
+
+    seeded: list[str] = []
+    pitcher_writes: list[str] = []
+
+    async def _fake_sector(sector, cfg, client):
+        seeded.append(sector)
+
+    monkeypatch.setattr(seed, "seed_standard_sector", _fake_sector)
+    for method in ("seed_pitchers", "save_state"):
+        monkeypatch.setattr(
+            PitcherModelAgent, method,
+            lambda self, *_a, _m=method, **_k: pitcher_writes.append(_m),
+        )
+    asyncio.run(seed.main(["baseball"]))
+    assert seeded == ["baseball"]
+    assert pitcher_writes == []
