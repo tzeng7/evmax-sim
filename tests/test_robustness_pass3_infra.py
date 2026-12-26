@@ -10,6 +10,9 @@ Covers:
 
 import json
 import logging
+from datetime import datetime, timedelta, timezone
+from types import SimpleNamespace
+
 import pytest
 from unittest.mock import AsyncMock, MagicMock, patch
 
@@ -159,7 +162,9 @@ class TestSteamCacheErrorHandling:
 
     def test_save_and_load_roundtrip(self, tmp_path):
         cache_file = tmp_path / "steam_cache.json"
-        data = {"nba::2026-03-22::lakers_vs_celtics": 0.62}
+        # Today's game: entries for long-past dates are pruned on save.
+        today = datetime.now(timezone.utc).date().isoformat()
+        data = {f"nba::{today}::lakers_vs_celtics": 0.62}
 
         from evmax.agents import coordinator as coord_mod
         original_path = coord_mod._STEAM_CACHE_PATH
@@ -170,6 +175,71 @@ class TestSteamCacheErrorHandling:
             assert loaded == data
         finally:
             coord_mod._STEAM_CACHE_PATH = original_path
+
+
+class TestSteamCachePrune:
+    @pytest.fixture
+    def coord(self, tmp_path, monkeypatch):
+        from evmax.agents import coordinator as coord_mod
+        monkeypatch.setattr(coord_mod, "_STEAM_CACHE_PATH", tmp_path / "steam_cache.json")
+        return coord_mod
+
+    @staticmethod
+    def _key(days: int, suffix: str = "a_vs_b") -> str:
+        day = datetime.now(timezone.utc).date() + timedelta(days=days)
+        return f"nba::{day.isoformat()}::{suffix}"
+
+    def test_old_dates_dropped_recent_and_future_kept(self, coord):
+        # -2 and -3 sit on the boundary, so the frozen-clock test below covers them.
+        keep = {self._key(d): 0.5 for d in (-1, 0, 1, 200)}
+        keep[self._key(0, "a_vs_b::spread::-3.5")] = 0.4
+        drop = {self._key(d): 0.5 for d in (-4, -30, -400)}
+        coord._save_steam_cache({**drop, **keep})
+        assert coord._load_steam_cache() == keep
+
+    def test_cutoff_is_exactly_two_days(self, coord, monkeypatch):
+        class FrozenDatetime(datetime):
+            @classmethod
+            def now(cls, tz=None):
+                return cls(2026, 3, 10, 0, 5, tzinfo=tz)
+
+        monkeypatch.setattr(coord, "datetime", FrozenDatetime)
+        coord._save_steam_cache({
+            "nba::2026-03-07::a_vs_b": 0.5,
+            "nba::2026-03-08::a_vs_b": 0.6,
+            "nba::2026-03-10::a_vs_b": 0.7,
+        })
+        assert coord._load_steam_cache() == {
+            "nba::2026-03-08::a_vs_b": 0.6,
+            "nba::2026-03-10::a_vs_b": 0.7,
+        }
+
+    def test_keys_without_a_parseable_date_kept(self, coord):
+        odd = {"nba::2026::event1": 0.5, "nodate": 0.4, "nba::": 0.3, "nba::2020-13-45::x": 0.2}
+        coord._save_steam_cache(odd)
+        assert coord._load_steam_cache() == odd
+
+    def test_steam_detected_across_two_scans(self, coord):
+        moved, flat = self._key(1, "a_vs_b"), self._key(1, "c_vs_d")
+        coord._save_steam_cache({self._key(-30): 0.5, moved: 0.50, flat: 0.50})
+        second = [
+            SimpleNamespace(event_id=moved, true_prob_a=0.55),
+            SimpleNamespace(event_id=flat, true_prob_a=0.505),
+        ]
+        assert coord._detect_steam(second, coord._load_steam_cache()) == {moved}
+
+    def test_failed_write_keeps_old_file_and_leaves_no_temp(self, coord, monkeypatch):
+        good = {self._key(0): 0.5}
+        coord._save_steam_cache(good)
+        path_type = type(coord._STEAM_CACHE_PATH)
+
+        def boom(self, target):
+            raise OSError("disk full")
+
+        monkeypatch.setattr(path_type, "replace", boom)
+        coord._save_steam_cache({self._key(0): 0.9})  # must not raise
+        assert coord._load_steam_cache() == good
+        assert [p.name for p in coord._STEAM_CACHE_PATH.parent.iterdir()] == ["steam_cache.json"]
 
 
 # ---------------------------------------------------------------------------
