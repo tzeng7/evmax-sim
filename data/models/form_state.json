@@ -3004,6 +3004,14 @@
     ],
     "broncos": [
       {
+        "date": "2026-12-25",
+        "won": false,
+        "opp": "bills",
+        "home": true,
+        "drew": false,
+        "margin": -4.0
+      },
+      {
         "date": "2026-12-20",
         "won": true,
         "opp": "raiders",
@@ -3143,12 +3151,6 @@
         "date": "2025-12-21",
         "won": false,
         "opp": "jaguars",
-        "home": true
-      },
-      {
-        "date": "2025-12-14",
-        "won": true,
-        "opp": "packers",
         "home": true
       }
     ],
@@ -3304,6 +3306,14 @@
     ],
     "seahawks": [
       {
+        "date": "2026-12-25",
+        "won": true,
+        "opp": "rams",
+        "home": true,
+        "drew": false,
+        "margin": 7.0
+      },
+      {
         "date": "2026-12-19",
         "won": true,
         "opp": "eagles",
@@ -3444,12 +3454,6 @@
         "won": true,
         "opp": "panthers",
         "home": false
-      },
-      {
-        "date": "2025-12-19",
-        "won": true,
-        "opp": "rams",
-        "home": true
       }
     ],
     "49ers": [
@@ -3604,6 +3608,14 @@
     ],
     "packers": [
       {
+        "date": "2026-12-25",
+        "won": false,
+        "opp": "bears",
+        "home": false,
+        "drew": false,
+        "margin": -2.0
+      },
+      {
         "date": "2026-12-20",
         "won": true,
         "opp": "dolphins",
@@ -3744,12 +3756,6 @@
         "won": false,
         "opp": "broncos",
         "home": false
-      },
-      {
-        "date": "2025-12-07",
-        "won": true,
-        "opp": "bears",
-        "home": true
       }
     ],
     "lions": [
@@ -3904,6 +3910,14 @@
     ],
     "rams": [
       {
+        "date": "2026-12-25",
+        "won": false,
+        "opp": "seahawks",
+        "home": false,
+        "drew": false,
+        "margin": -7.0
+      },
+      {
         "date": "2026-12-20",
         "won": true,
         "opp": "cowboys",
@@ -4043,12 +4057,6 @@
         "date": "2025-12-30",
         "won": false,
         "opp": "falcons",
-        "home": false
-      },
-      {
-        "date": "2025-12-19",
-        "won": false,
-        "opp": "seahawks",
         "home": false
       }
     ],
@@ -4206,6 +4214,14 @@
     ],
     "bills": [
       {
+        "date": "2026-12-25",
+        "won": true,
+        "opp": "broncos",
+        "home": false,
+        "drew": false,
+        "margin": 4.0
+      },
+      {
         "date": "2026-12-19",
         "won": true,
         "opp": "bears",
@@ -4345,12 +4361,6 @@
         "date": "2025-12-21",
         "won": true,
         "opp": "browns",
-        "home": false
-      },
-      {
-        "date": "2025-12-14",
-        "won": true,
-        "opp": "patriots",
         "home": false
       }
     ],
@@ -4506,6 +4516,14 @@
     ],
     "bears": [
       {
+        "date": "2026-12-25",
+        "won": true,
+        "opp": "packers",
+        "home": true,
+        "drew": false,
+        "margin": 2.0
+      },
+      {
         "date": "2026-12-19",
         "won": false,
         "opp": "bills",
@@ -4645,12 +4663,6 @@
         "date": "2025-12-21",
         "won": true,
         "opp": "packers",
-        "home": true
-      },
-      {
-        "date": "2025-12-14",
-        "won": true,
-        "opp": "browns",
         "home": true
       }
     ],
@@ -41144,6 +41156,14 @@
   "nba": {
     "thunder": [
       {
+        "date": "2026-12-25",
+        "won": true,
+        "opp": "timberwolves",
+        "home": false,
+        "drew": false,
+        "margin": 7.0
+      },
+      {
         "date": "2026-12-23",
         "won": true,
         "opp": "pelicans",
@@ -41294,14 +41314,6 @@
         "home": false,
         "drew": false,
         "margin": -10.0
-      },
-      {
-        "date": "2026-11-10",
-        "won": false,
-        "opp": "trail blazers",
-        "home": false,
-        "drew": false,
-        "margin": -20.0
       }
     ],
     "rockets": [
@@ -41468,6 +41480,14 @@
     ],
     "lakers": [
       {
+        "date": "2026-12-25",
+        "won": false,
+        "opp": "76ers",
+        "home": true,
+        "drew": false,
+        "margin": -22.0
+      },
+      {
         "date": "2026-12-23",
         "won": false,
         "opp": "nuggets",
@@ -41618,17 +41638,17 @@
         "home": false,
         "drew": false,
         "margin": 10.0
-      },
-      {
-        "date": "2026-11-08",
-        "won": true,
-        "opp": "pistons",
-        "home": false,
-        "drew": false,
-        "margin": 5.0
       }
     ],
     "warriors": [
+      {
+        "date": "2026-12-25",
+        "won": false,
+        "opp": "nuggets",
+        "home": true,
+        "drew": false,
+        "margin": -8.0
+      },
       {
         "date": "2026-12-23",
         "won": false,
@@ -41780,17 +41800,17 @@
         "home": false,
         "drew": false,
         "margin": -7.0
-      },
-      {
-        "date": "2026-11-09",
-        "won": true,
-        "opp": "pelicans",
-        "home": true,
-        "drew": false,
-        "margin": 51.0
       }
     ],
     "knicks": [
+      {
+        "date": "2026-12-25",
+        "won": false,
+        "opp": "spurs",
+        "home": true,
+        "drew": false,
+        "margin": -2.0
+      },
       {
         "date": "2026-12-23",
         "won": false,
@@ -41942,14 +41962,6 @@
         "home": false,
         "drew": false,
         "margin": -2.0
-      },
-      {
-        "date": "2026-11-11",
-        "won": false,
-        "opp": "cavaliers",
-        "home": true,
-        "drew": false,
-        "margin": -8.0
       }
     ],
     "cavaliers": [
@@ -42602,6 +42614,14 @@
     ],
     "heat": [
       {
+        "date": "2026-12-25",
+        "won": false,
+        "opp": "celtics",
+        "home": false,
+        "drew": false,
+        "margin": -46.0
+      },
+      {
         "date": "2026-12-23",
         "won": false,
         "opp": "bulls",
@@ -42752,14 +42772,6 @@
         "home": true,
         "drew": false,
         "margin": 12.0
-      },
-      {
-        "date": "2026-11-10",
-        "won": true,
-        "opp": "jazz",
-        "home": false,
-        "drew": false,
-        "margin": 6.0
       }
     ],
     "hawks": [
@@ -43088,6 +43100,14 @@
     ],
     "celtics": [
       {
+        "date": "2026-12-25",
+        "won": true,
+        "opp": "heat",
+        "home": true,
+        "drew": false,
+        "margin": 46.0
+      },
+      {
         "date": "2026-12-23",
         "won": true,
         "opp": "trail blazers",
@@ -43238,17 +43258,17 @@
         "home": true,
         "drew": false,
         "margin": 37.0
-      },
-      {
-        "date": "2026-11-11",
-        "won": true,
-        "opp": "raptors",
-        "home": false,
-        "drew": false,
-        "margin": 5.0
       }
     ],
     "76ers": [
+      {
+        "date": "2026-12-25",
+        "won": true,
+        "opp": "lakers",
+        "home": false,
+        "drew": false,
+        "margin": 22.0
+      },
       {
         "date": "2026-12-23",
         "won": false,
@@ -43400,14 +43420,6 @@
         "home": true,
         "drew": false,
         "margin": -22.0
-      },
-      {
-        "date": "2026-11-08",
-        "won": true,
-        "opp": "bulls",
-        "home": false,
-        "drew": false,
-        "margin": 6.0
       }
     ],
     "bulls": [
@@ -44870,6 +44882,14 @@
     ],
     "spurs": [
       {
+        "date": "2026-12-25",
+        "won": true,
+        "opp": "knicks",
+        "home": false,
+        "drew": false,
+        "margin": 2.0
+      },
+      {
         "date": "2026-12-23",
         "won": true,
         "opp": "nets",
@@ -45020,14 +45040,6 @@
         "home": true,
         "drew": false,
         "margin": -12.0
-      },
-      {
-        "date": "2026-11-15",
-        "won": true,
-        "opp": "jazz",
-        "home": false,
-        "drew": false,
-        "margin": 8.0
       }
     ],
     "suns": [
@@ -45518,6 +45530,14 @@
     ],
     "timberwolves": [
       {
+        "date": "2026-12-25",
+        "won": false,
+        "opp": "thunder",
+        "home": true,
+        "drew": false,
+        "margin": -7.0
+      },
+      {
         "date": "2026-12-23",
         "won": true,
         "opp": "bucks",
@@ -45668,14 +45688,6 @@
         "home": true,
         "drew": false,
         "margin": -11.0
-      },
-      {
-        "date": "2026-11-12",
-        "won": true,
-        "opp": "mavericks",
-        "home": true,
-        "drew": false,
-        "margin": 39.0
       }
     ],
     "pacers": [
@@ -45842,6 +45854,14 @@
     ],
     "nuggets": [
       {
+        "date": "2026-12-25",
+        "won": true,
+        "opp": "warriors",
+        "home": false,
+        "drew": false,
+        "margin": 8.0
+      },
+      {
         "date": "2026-12-23",
         "won": true,
         "opp": "lakers",
@@ -45992,14 +46012,6 @@
         "home": false,
         "drew": false,
         "margin": 5.0
-      },
-      {
-        "date": "2026-11-09",
-        "won": false,
-        "opp": "rockets",
-        "home": false,
-        "drew": false,
-        "margin": -10.0
       }
     ]
   },
