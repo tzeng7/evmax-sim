@@ -7,8 +7,9 @@ line, in two tiers:
   1. **The Odds API** (``basketball_wncaab``) when ``ODDS_API_KEY`` is set.
      One request returns moneyline, spread and total for every listed game.
      Books are taken in ``ODDS_API_BOOK_PREFERENCE`` order (sharpest first).
-     Each request costs ``markets x regions`` credits, so responses are cached
-     on disk for ``soft_anchor_cache_ttl_secs`` (default 1 hour).
+     Each request costs 3 credits (3 markets x 1 group of up to 10 books), so
+     responses are cached on disk for ``soft_anchor_cache_ttl_secs`` (default
+     1 hour).
   2. **ESPN's scoreboard** (free, no key). It carries one retail book's line
      (DraftKings) inline, for a minority of games and only near game day
      (2 of 33 games on 2026-11-16). One request per calendar day.
@@ -51,7 +52,9 @@ ODDS_API_SPORT: dict[str, str] = {"ncaaw": "basketball_wncaab"}
 ESPN_SCOREBOARD: dict[str, tuple[str, dict[str, Any]]] = {
     "ncaaw": ("basketball/womens-college-basketball", {"groups": 50, "limit": 500}),
 }
-# Sharpest first. A book missing from SharpBook is ignored.
+# Sharpest first. A book missing from SharpBook is ignored. The request names
+# exactly these books; The Odds API bills each group of 10 as one region, so an
+# 11th book doubles the credit cost of every request.
 ODDS_API_BOOK_PREFERENCE: tuple[str, ...] = (
     "pinnacle", "betonlineag", "lowvig", "draftkings", "fanduel", "betmgm",
     "williamhill", "betrivers", "bovada",
@@ -259,7 +262,8 @@ async def _fetch_odds_api(sector: str, api_key: str, ttl: int) -> Optional[list[
     try:
         async with httpx.AsyncClient(timeout=20.0) as client:
             r = await client.get(ODDS_API_URL.format(sport=sport), params={
-                "apiKey": api_key, "regions": "us,eu", "markets": "h2h,spreads,totals",
+                "apiKey": api_key, "bookmakers": ",".join(ODDS_API_BOOK_PREFERENCE),
+                "markets": "h2h,spreads,totals",
                 "oddsFormat": "decimal", "dateFormat": "iso",
             })
         if r.status_code != 200:
@@ -267,6 +271,7 @@ async def _fetch_odds_api(sector: str, api_key: str, ttl: int) -> Optional[list[
             return None
         data = r.json()
         logger.info("soft_anchor_odds_api_fetched", sector=sector, events=len(data),
+                    requests_last=r.headers.get("x-requests-last"),
                     credits_remaining=r.headers.get("x-requests-remaining"))
     except Exception as e:  # noqa: BLE001
         logger.warning("soft_anchor_odds_api_failed", sector=sector, error=str(e))
