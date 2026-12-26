@@ -21,17 +21,17 @@
       "giants": 1500.28,
       "jaguars": 1627.69,
       "panthers": 1533.55,
-      "broncos": 1619.74,
+      "broncos": 1601.8,
       "titans": 1359.93,
-      "seahawks": 1630.42,
+      "seahawks": 1645.86,
       "49ers": 1718.82,
-      "packers": 1529.19,
+      "packers": 1521.19,
       "lions": 1616.46,
-      "rams": 1568.77,
+      "rams": 1553.33,
       "texans": 1493.87,
-      "bills": 1690.22,
+      "bills": 1708.16,
       "ravens": 1424.19,
-      "bears": 1656.01,
+      "bears": 1664.01,
       "vikings": 1594.72
     },
     "game_counts": {
@@ -55,25 +55,25 @@
       "giants": 31,
       "jaguars": 32,
       "panthers": 32,
-      "broncos": 33,
+      "broncos": 34,
       "titans": 31,
-      "seahawks": 34,
+      "seahawks": 35,
       "49ers": 33,
-      "packers": 32,
+      "packers": 33,
       "lions": 31,
-      "rams": 34,
+      "rams": 35,
       "texans": 34,
-      "bills": 33,
+      "bills": 34,
       "ravens": 31,
-      "bears": 33,
+      "bears": 34,
       "vikings": 31
     },
     "season_games": {
       "49ers": 14,
-      "bears": 14,
+      "bears": 15,
       "bengals": 14,
-      "bills": 14,
-      "broncos": 14,
+      "bills": 15,
+      "broncos": 15,
       "browns": 14,
       "buccaneers": 14,
       "cardinals": 14,
@@ -89,14 +89,14 @@
       "jaguars": 14,
       "jets": 14,
       "lions": 14,
-      "packers": 14,
+      "packers": 15,
       "panthers": 14,
       "patriots": 14,
       "raiders": 14,
-      "rams": 14,
+      "rams": 15,
       "ravens": 14,
       "saints": 14,
-      "seahawks": 14,
+      "seahawks": 15,
       "steelers": 14,
       "texans": 15,
       "titans": 14,
@@ -434,9 +434,9 @@
         "games": 1
       },
       "bears::packers": {
-        "a_wins": 0,
+        "a_wins": 1,
         "b_wins": 1,
-        "games": 1
+        "games": 2
       },
       "texans::titans": {
         "a_wins": 1,
@@ -1112,6 +1112,16 @@
         "a_wins": 0,
         "b_wins": 1,
         "games": 1
+      },
+      "bills::broncos": {
+        "a_wins": 1,
+        "b_wins": 0,
+        "games": 1
+      },
+      "rams::seahawks": {
+        "a_wins": 0,
+        "b_wins": 1,
+        "games": 1
       }
     },
     "offseason_regression": {
@@ -1123,7 +1133,7 @@
       ],
       "moves": 0
     },
-    "last_updated": "2026-12-24"
+    "last_updated": "2026-12-25"
   },
   "lol": {
     "ratings": {
@@ -11343,20 +11353,20 @@
   },
   "nba": {
     "ratings": {
-      "thunder": 1528.08,
+      "thunder": 1550.84,
       "rockets": 1671.66,
-      "lakers": 1675.42,
-      "warriors": 1467.59,
-      "knicks": 1500.75,
+      "lakers": 1638.22,
+      "warriors": 1452.53,
+      "knicks": 1494.07,
       "cavaliers": 1484.62,
       "hornets": 1484.4,
       "nets": 1411.65,
       "magic": 1510.04,
-      "heat": 1592.2,
+      "heat": 1578.8,
       "hawks": 1581.28,
       "raptors": 1445.4,
-      "celtics": 1722.25,
-      "76ers": 1503.13,
+      "celtics": 1735.65,
+      "76ers": 1540.33,
       "bulls": 1482.88,
       "pistons": 1549.94,
       "grizzlies": 1542.5,
@@ -11366,29 +11376,29 @@
       "jazz": 1348.24,
       "la clippers": 1358.95,
       "mavericks": 1547.45,
-      "spurs": 1717.81,
+      "spurs": 1724.49,
       "suns": 1499.97,
       "kings": 1281.21,
       "trail blazers": 1533.8,
-      "timberwolves": 1604.81,
+      "timberwolves": 1582.05,
       "pacers": 1500.3,
-      "nuggets": 1560.43
+      "nuggets": 1575.49
     },
     "game_counts": {
-      "thunder": 118,
+      "thunder": 119,
       "rockets": 116,
-      "lakers": 116,
-      "warriors": 112,
-      "knicks": 119,
+      "lakers": 117,
+      "warriors": 113,
+      "knicks": 120,
       "cavaliers": 118,
       "hornets": 111,
       "nets": 112,
       "magic": 116,
-      "heat": 112,
+      "heat": 113,
       "hawks": 116,
       "raptors": 116,
-      "celtics": 118,
-      "76ers": 117,
+      "celtics": 119,
+      "76ers": 118,
       "bulls": 112,
       "pistons": 117,
       "grizzlies": 114,
@@ -11398,13 +11408,13 @@
       "jazz": 113,
       "la clippers": 111,
       "mavericks": 111,
-      "spurs": 123,
+      "spurs": 124,
       "suns": 115,
       "kings": 111,
       "trail blazers": 116,
-      "timberwolves": 118,
+      "timberwolves": 119,
       "pacers": 112,
-      "nuggets": 115
+      "nuggets": 116
     },
     "h2h": {
       "rockets::thunder": {
@@ -11483,9 +11493,9 @@
         "games": 3
       },
       "nuggets::warriors": {
-        "a_wins": 2,
+        "a_wins": 3,
         "b_wins": 4,
-        "games": 6
+        "games": 7
       },
       "bucks::raptors": {
         "a_wins": 2,
@@ -12478,9 +12488,9 @@
         "games": 4
       },
       "thunder::timberwolves": {
-        "a_wins": 2,
+        "a_wins": 3,
         "b_wins": 3,
-        "games": 5
+        "games": 6
       },
       "rockets::warriors": {
         "a_wins": 3,
@@ -12683,9 +12693,9 @@
         "games": 2
       },
       "76ers::lakers": {
-        "a_wins": 0,
+        "a_wins": 1,
         "b_wins": 2,
-        "games": 2
+        "games": 3
       },
       "kings::pacers": {
         "a_wins": 1,
@@ -12744,8 +12754,8 @@
       },
       "knicks::spurs": {
         "a_wins": 2,
-        "b_wins": 1,
-        "games": 3
+        "b_wins": 2,
+        "games": 4
       },
       "grizzlies::timberwolves": {
         "a_wins": 3,
@@ -12783,9 +12793,9 @@
         "games": 6
       },
       "celtics::heat": {
-        "a_wins": 4,
+        "a_wins": 5,
         "b_wins": 0,
-        "games": 4
+        "games": 5
       },
       "76ers::knicks": {
         "a_wins": 4,
@@ -13669,20 +13679,20 @@
       }
     },
     "season_games": {
-      "thunder": 30,
+      "thunder": 31,
       "rockets": 30,
-      "lakers": 30,
-      "warriors": 30,
-      "knicks": 30,
+      "lakers": 31,
+      "warriors": 31,
+      "knicks": 31,
       "cavaliers": 31,
       "hornets": 29,
       "nets": 30,
       "magic": 29,
-      "heat": 30,
+      "heat": 31,
       "hawks": 29,
       "raptors": 30,
-      "celtics": 31,
-      "76ers": 30,
+      "celtics": 32,
+      "76ers": 31,
       "bulls": 30,
       "pistons": 30,
       "grizzlies": 32,
@@ -13692,13 +13702,13 @@
       "jazz": 31,
       "la clippers": 29,
       "mavericks": 29,
-      "spurs": 33,
+      "spurs": 34,
       "suns": 30,
       "kings": 29,
       "trail blazers": 30,
-      "timberwolves": 31,
+      "timberwolves": 32,
       "pacers": 30,
-      "nuggets": 28
+      "nuggets": 29
     },
     "offseason_regression": {
       "applied_on": "2026-10-13",
@@ -13725,7 +13735,7 @@
         "celtics": -10.0
       }
     },
-    "last_updated": "2026-12-23"
+    "last_updated": "2026-12-25"
   },
   "worldcup": {
     "ratings": {
