@@ -1781,7 +1781,371 @@
       "ekaterina yashina": 1105.3,
       "alba rey garcia": 1073.5,
       "sapfo sakellaridi": 1045.3,
-      "michaela bayerlova": 1040.3
+      "michaela bayerlova": 1040.3,
+      "popyrin a.": 1761.86,
+      "o connell c.": 1545.72,
+      "shevchenko a.": 1658.38,
+      "van assche l.": 1490.57,
+      "safiullin r.": 1577.51,
+      "shelton b.": 1883.79,
+      "rune h.": 1919.17,
+      "purcell m.": 1652.15,
+      "dimitrov g.": 1969.14,
+      "murray a.": 1524.49,
+      "shang j.": 1706.18,
+      "djere l.": 1664.55,
+      "kotov p.": 1646.32,
+      "borges n.": 1766.81,
+      "ruusuvuori e.": 1563.18,
+      "bonzi b.": 1705.66,
+      "van de zandschulp b.": 1629.38,
+      "mochizuki s.": 1532.08,
+      "hanfmann y.": 1718.94,
+      "korda s.": 1898.16,
+      "klein l.": 1552.74,
+      "baez s.": 1600.77,
+      "duckworth j.": 1616.44,
+      "wolf j.j.": 1438.59,
+      "altmaier d.": 1670.08,
+      "tu l.": 1469.23,
+      "machac t.": 1804.1,
+      "etcheverry t.": 1688.24,
+      "thompson j.": 1684.14,
+      "vukic a.": 1653.94,
+      "kubler j.": 1486.39,
+      "karatsev a.": 1471.0,
+      "arnaldi m.": 1713.51,
+      "fucsovics m.": 1796.69,
+      "nadal r.": 1617.99,
+      "thiem d.": 1421.34,
+      "hijikata r.": 1584.48,
+      "kokkinakis t.": 1747.31,
+      "kecmanovic m.": 1685.63,
+      "daniel t.": 1533.49,
+      "broady l.": 1486.36,
+      "cachin p.": 1421.89,
+      "ofner s.": 1604.57,
+      "mcdonald m.": 1526.68,
+      "struff j.l.": 1746.97,
+      "cilic m.": 1716.99,
+      "bautista agut r.": 1712.73,
+      "marozsan f.": 1717.64,
+      "huesler m.a.": 1497.43,
+      "sachko v.": 1580.26,
+      "fils a.": 1910.72,
+      "gojo b.": 1607.28,
+      "musetti l.": 1965.95,
+      "wong c.": 1628.72,
+      "humbert u.": 1779.54,
+      "michelsen a.": 1685.65,
+      "tiafoe f.": 1734.69,
+      "khachanov k.": 1853.99,
+      "cerundolo f.": 1784.04,
+      "rublev a.": 1784.08,
+      "giron m.": 1787.75,
+      "draper j.": 2087.29,
+      "lajovic d.": 1610.47,
+      "zapata miralles b.": 1457.3,
+      "tabilo a.": 1809.68,
+      "eubanks c.": 1539.78,
+      "muller a.": 1705.86,
+      "monfils g.": 1793.58,
+      "carballes baena r.": 1614.9,
+      "rinderknech a.": 1774.77,
+      "bolt a.": 1553.61,
+      "seyboth wild t.": 1644.97,
+      "diaz acosta f.": 1567.39,
+      "sonego l.": 1721.71,
+      "lehecka j.": 1924.17,
+      "walton a.": 1620.82,
+      "bublik a.": 1865.4,
+      "mccabe j.": 1377.21,
+      "evans d.": 1556.66,
+      "shapovalov d.": 1752.15,
+      "pannu k.": 1488.93,
+      "gasquet r.": 1522.22,
+      "auger-aliassime f.": 1905.44,
+      "jarry n.": 1625.42,
+      "paul t.": 1960.05,
+      "norrie c.": 1804.68,
+      "munar j.": 1757.06,
+      "sinner j.": 2335.62,
+      "sweeny d.": 1544.5,
+      "garin c.": 1651.44,
+      "de jong j.": 1654.67,
+      "fritz t.": 2027.02,
+      "galan d.e.": 1484.19,
+      "halys q.": 1659.6,
+      "harris l.": 1714.57,
+      "djokovic n.": 2102.79,
+      "prizmic d.": 1734.07,
+      "coric b.": 1468.1,
+      "kopriva v.": 1600.44,
+      "kypson p.": 1636.59,
+      "cobolli f.": 1792.38,
+      "gaston h.": 1559.91,
+      "medvedev d.": 1954.6,
+      "atmane t.": 1699.79,
+      "davidovich fokina a.": 1824.63,
+      "lestienne c.": 1448.46,
+      "polmans m.": 1424.01,
+      "mannarino a.": 1623.39,
+      "wawrinka s.": 1574.64,
+      "tsitsipas s.": 1796.37,
+      "bergs z.": 1718.69,
+      "mensik j.": 1826.03,
+      "kovacevic a.": 1557.32,
+      "zhang zh.": 1651.37,
+      "coria f.": 1494.63,
+      "goffin d.": 1603.2,
+      "marterer m.": 1427.45,
+      "grenier h.": 1480.84,
+      "de minaur a.": 1956.83,
+      "raonic m.": 1577.78,
+      "hurkacz h.": 1928.13,
+      "jasika o.": 1465.9,
+      "watanuki y.": 1693.82,
+      "varillas j. p.": 1494.58,
+      "cazaux a.": 1764.04,
+      "vesely j.": 1497.13,
+      "griekspoor t.": 1823.95,
+      "zeppieri g.": 1455.89,
+      "ruud c.": 1897.28,
+      "ramos-vinolas a.": 1470.93,
+      "valkusz m.": 1488.75,
+      "kwon s.w.": 1478.42,
+      "nishioka y.": 1551.95,
+      "nagal s.": 1488.35,
+      "barrere g.": 1509.2,
+      "zverev a.": 1984.54,
+      "koepfer d.": 1587.61,
+      "alcaraz c.": 2294.6,
+      "mmoh m.": 1630.85,
+      "paire b.": 1500.31,
+      "martinez p.": 1609.75,
+      "escoffier a.": 1489.19,
+      "blanchet u.": 1506.52,
+      "mayot h.": 1567.53,
+      "pouille l.": 1517.98,
+      "llamas ruiz p.": 1528.57,
+      "svrcina d.": 1680.62,
+      "bagnis f.": 1561.5,
+      "cerundolo j.m.": 1571.43,
+      "dellien h.": 1566.27,
+      "gomez f.": 1536.6,
+      "darderi l.": 1670.46,
+      "barrios m.": 1474.32,
+      "navone m.": 1629.23,
+      "burruchaga r.": 1641.67,
+      "schwartzman d.": 1445.84,
+      "varillas j.p.": 1473.17,
+      "krueger m.": 1474.21,
+      "sandgren t.": 1494.84,
+      "svajda z.": 1650.08,
+      "moreno de alboran n.": 1509.23,
+      "johnson s.": 1448.47,
+      "nava e.": 1675.78,
+      "cressy m.": 1477.88,
+      "tirante t.a.": 1554.87,
+      "comesana f.": 1692.87,
+      "neff a.": 1490.96,
+      "kudla d.": 1483.96,
+      "albot r.": 1446.28,
+      "quinn e.": 1669.07,
+      "diallo g.": 1813.43,
+      "vavassori a.": 1698.69,
+      "ugo carabelli c.": 1562.77,
+      "shelbayh a.": 1522.41,
+      "heide g.": 1597.61,
+      "holt b.": 1424.2,
+      "escobedo e.": 1481.09,
+      "moutet c.": 1755.39,
+      "meligeni alves f.": 1460.25,
+      "pacheco mendez r.": 1499.26,
+      "monteiro t.": 1558.99,
+      "fonseca j.": 1822.08,
+      "passaro f.": 1650.06,
+      "molcan a.": 1770.07,
+      "nakashima b.": 1776.22,
+      "rodionov j.": 1619.17,
+      "hong s.": 1393.4,
+      "fognini f.": 1521.76,
+      "nardi l.": 1598.62,
+      "blanch d.": 1580.32,
+      "berrettini m.": 1907.05,
+      "damm m.": 1705.87,
+      "nishikori k.": 1719.52,
+      "landaluce m.": 1632.47,
+      "ajdukovic d.": 1455.49,
+      "benchetrit e.": 1478.14,
+      "dougaz a.": 1430.82,
+      "ritschard a.": 1567.27,
+      "brouwer g.": 1484.51,
+      "gigante m.": 1557.65,
+      "choinski j.": 1662.46,
+      "jorda sanchis d.": 1506.93,
+      "faria j.": 1635.74,
+      "sousa j.": 1496.76,
+      "rocha h.": 1611.69,
+      "wu y.": 1568.54,
+      "vacherot v.": 1904.76,
+      "rincon d.": 1501.75,
+      "trungelliti m.": 1636.89,
+      "hardt n.": 1460.14,
+      "rehberg m.": 1480.73,
+      "moro canas a.": 1493.03,
+      "molleker r.": 1398.5,
+      "taberner c.": 1577.64,
+      "gakhov i.": 1392.2,
+      "topo m.": 1412.94,
+      "hassan b.": 1441.73,
+      "medjedovic h.": 1745.01,
+      "napolitano s.": 1479.51,
+      "sanchez izquierdo n.": 1493.64,
+      "barranco cosano j.": 1487.93,
+      "mpetshi g.": 1682.72,
+      "fanselow s.": 1485.69,
+      "kukushkin m.": 1539.86,
+      "squire h.": 1488.42,
+      "kovalik j.": 1529.31,
+      "misolic f.": 1579.55,
+      "virtanen o.": 1705.24,
+      "bellucci m.": 1666.73,
+      "carreno busta p.": 1573.22,
+      "herbert p.h.": 1493.46,
+      "martineau m.": 1515.89,
+      "schoolkate t.": 1576.28,
+      "van rijthoven t.": 1492.82,
+      "otte o.": 1497.88,
+      "harris b.": 1558.77,
+      "fearnley j.": 1711.45,
+      "hussey g.": 1449.06,
+      "searle h.": 1502.09,
+      "jubb p.": 1421.42,
+      "broom c.": 1456.85,
+      "janvier m.": 1248.94,
+      "fery a.": 1738.06,
+      "lajal m.": 1674.65,
+      "stricker d.": 1585.04,
+      "ymer e.": 1486.63,
+      "riedi l.": 1713.95,
+      "droguet t.": 1750.02,
+      "opelka r.": 1729.19,
+      "skatov t.": 1528.1,
+      "yevseyev d.": 1324.11,
+      "borg l.": 1357.06,
+      "pellegrino a.": 1584.97,
+      "spizzirri e.": 1770.0,
+      "mikrut l.": 1595.27,
+      "collarini a.": 1415.91,
+      "schwaerzler j.": 1462.74,
+      "andreozzi g.": 1491.28,
+      "poljicak m.": 1393.33,
+      "dodig m.": 1669.19,
+      "couacaud e.": 1492.1,
+      "neumayer l.": 1582.43,
+      "martin a.": 1392.52,
+      "tseng c. h.": 1513.43,
+      "pospisil v.": 1483.16,
+      "kirchheimer s.": 1491.14,
+      "tien l.": 1823.22,
+      "kumar o.": 1489.14,
+      "mejia n.": 1531.26,
+      "bu y.": 1508.69,
+      "kasnikowski m.": 1489.27,
+      "jacquet k.": 1697.77,
+      "forbes m.": 1492.14,
+      "sun f.": 1399.83,
+      "zhou y.": 1519.96,
+      "tseng c.h.": 1464.06,
+      "kachmazov a.": 1523.51,
+      "dzumhur d.": 1605.76,
+      "uchiyama y.": 1493.33,
+      "gerasimov e.": 1486.67,
+      "ramanathan r.": 1490.61,
+      "zhukayev b.": 1428.14,
+      "engel j.": 1470.06,
+      "collignon r.": 1718.48,
+      "vatutin a.": 1491.1,
+      "blockx a.": 1778.26,
+      "bailly g.": 1404.08,
+      "kym j.": 1754.81,
+      "djuric b.": 1342.6,
+      "papamalamis t.": 1490.67,
+      "guinard m.": 1498.97,
+      "kyrgios n.": 1486.47,
+      "basavareddy n.": 1671.08,
+      "becroft i.": 1493.49,
+      "habib h.": 1490.27,
+      "onclin g.": 1469.53,
+      "basilashvili n.": 1677.91,
+      "brooksby j.": 1847.75,
+      "samrej k.": 1416.59,
+      "boyer t.": 1597.26,
+      "majchrzak k.": 1754.5,
+      "rottgering m.": 1603.92,
+      "svajda t.": 1416.66,
+      "trotter j.k.": 1487.87,
+      "chidekh c.": 1704.35,
+      "gea a.": 1817.83,
+      "herbert p.": 1590.94,
+      "buse i.": 1771.0,
+      "ficovich j.p.": 1496.37,
+      "smith c.": 1483.6,
+      "cina f.": 1549.08,
+      "sakamoto r.": 1626.53,
+      "jianu f.c.": 1510.72,
+      "baadi t.": 1489.86,
+      "klizan m.": 1489.29,
+      "denolly c.": 1345.57,
+      "lalami laaroussi y.": 1485.63,
+      "ramos a.": 1493.34,
+      "dedura-palomero d.": 1511.16,
+      "moller e.": 1534.21,
+      "gaubas v.": 1605.57,
+      "dedura d.": 1495.5,
+      "sell k.": 1492.86,
+      "royer v.": 1667.63,
+      "gomez f.a.": 1508.83,
+      "tabur c.": 1610.66,
+      "loffhagen g.": 1516.81,
+      "pinnington jones j.": 1499.95,
+      "tomic b.": 1550.75,
+      "tarvet o.": 1685.88,
+      "crawford o.": 1454.29,
+      "rodesch c.": 1632.94,
+      "monday j.": 1498.4,
+      "clarke j.": 1426.9,
+      "holmgren a.": 1541.19,
+      "rejchtman vinciguerra w.": 1490.01,
+      "budkov kjaer n.": 1496.96,
+      "hemery c.": 1427.21,
+      "hernandez a.": 1509.3,
+      "ymer m.": 1448.08,
+      "zahraj p.": 1260.25,
+      "nanda g.": 1507.07,
+      "magadan a.": 1350.72,
+      "alvarez valdes l.c.": 1497.91,
+      "schwaerzler j.j.": 1461.17,
+      "gombos n.": 1499.13,
+      "guillen meza a.": 1485.88,
+      "cassone m.": 1451.36,
+      "martin d.": 1300.09,
+      "draxl l.": 1640.04,
+      "galarneau a.": 1531.84,
+      "arseneault n.": 1342.75,
+      "blanch dar.": 1495.52,
+      "suresh d.": 1478.89,
+      "dostanic s.": 1488.31,
+      "piros z.": 1653.42,
+      "shimabukuro s.": 1641.65,
+      "bailly g.a.": 1515.0,
+      "bertola r.": 1484.38,
+      "bernet h.": 1479.53,
+      "sakellaridis s.": 1535.96,
+      "ivanov i.": 1379.86,
+      "added d.": 1346.07,
+      "echargui m.": 1454.3
     },
     "hard": {
       "jannik sinner": 2233.7,
@@ -2929,7 +3293,303 @@
       "ekaterina yashina": 1101.6,
       "alba rey garcia": 1068.0,
       "sapfo sakellaridi": 1013.2,
-      "michaela bayerlova": 1032.0
+      "michaela bayerlova": 1032.0,
+      "popyrin a.": 1725.61,
+      "o connell c.": 1660.79,
+      "shevchenko a.": 1617.0,
+      "van assche l.": 1555.84,
+      "safiullin r.": 1651.85,
+      "shelton b.": 1873.58,
+      "rune h.": 1869.93,
+      "purcell m.": 1583.13,
+      "dimitrov g.": 1884.83,
+      "murray a.": 1581.78,
+      "shang j.": 1689.0,
+      "djere l.": 1616.66,
+      "kotov p.": 1557.04,
+      "borges n.": 1731.96,
+      "ruusuvuori e.": 1626.14,
+      "bonzi b.": 1667.19,
+      "van de zandschulp b.": 1655.52,
+      "mochizuki s.": 1486.18,
+      "hanfmann y.": 1727.36,
+      "korda s.": 1791.04,
+      "klein l.": 1577.45,
+      "baez s.": 1523.47,
+      "duckworth j.": 1593.41,
+      "wolf j.j.": 1407.41,
+      "altmaier d.": 1675.03,
+      "tu l.": 1463.83,
+      "machac t.": 1806.93,
+      "etcheverry t.": 1689.57,
+      "thompson j.": 1748.15,
+      "vukic a.": 1594.29,
+      "kubler j.": 1477.31,
+      "karatsev a.": 1478.86,
+      "arnaldi m.": 1704.35,
+      "fucsovics m.": 1699.9,
+      "nadal r.": 1528.21,
+      "thiem d.": 1440.92,
+      "hijikata r.": 1625.62,
+      "kokkinakis t.": 1755.73,
+      "kecmanovic m.": 1648.98,
+      "daniel t.": 1515.4,
+      "broady l.": 1487.31,
+      "cachin p.": 1434.6,
+      "ofner s.": 1487.61,
+      "mcdonald m.": 1483.06,
+      "struff j.l.": 1632.24,
+      "cilic m.": 1672.53,
+      "bautista agut r.": 1545.71,
+      "marozsan f.": 1725.94,
+      "huesler m.a.": 1484.64,
+      "sachko v.": 1530.57,
+      "fils a.": 1846.72,
+      "gojo b.": 1599.5,
+      "musetti l.": 1805.02,
+      "wong c.": 1598.53,
+      "humbert u.": 1867.15,
+      "michelsen a.": 1699.57,
+      "tiafoe f.": 1745.02,
+      "khachanov k.": 1770.6,
+      "cerundolo f.": 1773.14,
+      "rublev a.": 1751.83,
+      "giron m.": 1674.59,
+      "draper j.": 1974.74,
+      "lajovic d.": 1546.14,
+      "zapata miralles b.": 1439.04,
+      "tabilo a.": 1722.74,
+      "eubanks c.": 1543.29,
+      "muller a.": 1614.32,
+      "monfils g.": 1802.75,
+      "carballes baena r.": 1600.17,
+      "rinderknech a.": 1752.62,
+      "bolt a.": 1518.32,
+      "seyboth wild t.": 1597.97,
+      "diaz acosta f.": 1540.35,
+      "sonego l.": 1702.01,
+      "lehecka j.": 1851.25,
+      "walton a.": 1584.03,
+      "bublik a.": 1745.65,
+      "mccabe j.": 1360.43,
+      "evans d.": 1582.97,
+      "shapovalov d.": 1797.25,
+      "pannu k.": 1481.56,
+      "gasquet r.": 1497.62,
+      "auger-aliassime f.": 1927.77,
+      "jarry n.": 1571.48,
+      "paul t.": 1824.13,
+      "norrie c.": 1741.56,
+      "munar j.": 1745.93,
+      "sinner j.": 2328.65,
+      "sweeny d.": 1501.71,
+      "garin c.": 1570.89,
+      "de jong j.": 1594.75,
+      "fritz t.": 1906.78,
+      "galan d.e.": 1497.62,
+      "halys q.": 1556.26,
+      "harris l.": 1670.41,
+      "djokovic n.": 2020.61,
+      "prizmic d.": 1639.53,
+      "coric b.": 1465.04,
+      "kopriva v.": 1533.6,
+      "kypson p.": 1613.71,
+      "cobolli f.": 1679.51,
+      "gaston h.": 1541.06,
+      "medvedev d.": 1910.39,
+      "atmane t.": 1686.05,
+      "davidovich fokina a.": 1792.91,
+      "lestienne c.": 1473.84,
+      "polmans m.": 1392.01,
+      "mannarino a.": 1672.77,
+      "wawrinka s.": 1611.02,
+      "tsitsipas s.": 1765.22,
+      "bergs z.": 1764.16,
+      "mensik j.": 1825.2,
+      "kovacevic a.": 1545.61,
+      "zhang zh.": 1529.36,
+      "coria f.": 1367.28,
+      "goffin d.": 1663.38,
+      "marterer m.": 1443.85,
+      "grenier h.": 1460.21,
+      "de minaur a.": 1933.95,
+      "raonic m.": 1560.15,
+      "hurkacz h.": 1806.97,
+      "jasika o.": 1433.74,
+      "watanuki y.": 1699.37,
+      "varillas j. p.": 1490.97,
+      "cazaux a.": 1653.79,
+      "vesely j.": 1495.22,
+      "griekspoor t.": 1744.61,
+      "zeppieri g.": 1480.23,
+      "ruud c.": 1798.55,
+      "ramos-vinolas a.": 1485.24,
+      "valkusz m.": 1481.24,
+      "kwon s.w.": 1493.41,
+      "nishioka y.": 1609.92,
+      "nagal s.": 1391.78,
+      "barrere g.": 1471.21,
+      "zverev a.": 1979.14,
+      "koepfer d.": 1626.04,
+      "alcaraz c.": 2158.73,
+      "mmoh m.": 1628.38,
+      "paire b.": 1505.69,
+      "martinez p.": 1539.18,
+      "escoffier a.": 1481.99,
+      "blanchet u.": 1492.31,
+      "mayot h.": 1527.92,
+      "pouille l.": 1495.15,
+      "llamas ruiz p.": 1498.94,
+      "svrcina d.": 1678.62,
+      "krueger m.": 1463.17,
+      "sandgren t.": 1491.4,
+      "svajda z.": 1616.92,
+      "moreno de alboran n.": 1479.74,
+      "johnson s.": 1419.76,
+      "nava e.": 1596.65,
+      "cressy m.": 1453.18,
+      "neff a.": 1484.94,
+      "kudla d.": 1478.96,
+      "albot r.": 1447.21,
+      "quinn e.": 1620.77,
+      "diallo g.": 1667.73,
+      "shelbayh a.": 1487.08,
+      "holt b.": 1402.34,
+      "escobedo e.": 1468.48,
+      "schwartzman d.": 1444.53,
+      "pacheco mendez r.": 1498.75,
+      "nakashima b.": 1748.72,
+      "rodionov j.": 1569.78,
+      "hong s.": 1422.3,
+      "fognini f.": 1472.89,
+      "nardi l.": 1617.86,
+      "darderi l.": 1491.46,
+      "blanch d.": 1550.98,
+      "vavassori a.": 1689.02,
+      "berrettini m.": 1759.7,
+      "damm m.": 1671.19,
+      "nishikori k.": 1698.08,
+      "landaluce m.": 1644.73,
+      "harris b.": 1462.99,
+      "bellucci m.": 1648.32,
+      "opelka r.": 1705.72,
+      "martin a.": 1307.47,
+      "ugo carabelli c.": 1489.69,
+      "ymer e.": 1468.21,
+      "mpetshi g.": 1668.92,
+      "carreno busta p.": 1635.19,
+      "navone m.": 1532.69,
+      "pospisil v.": 1471.94,
+      "moutet c.": 1715.82,
+      "comesana f.": 1615.75,
+      "stricker d.": 1569.2,
+      "kirchheimer s.": 1485.23,
+      "tien l.": 1870.04,
+      "schoolkate t.": 1588.29,
+      "kumar o.": 1481.91,
+      "mejia n.": 1445.31,
+      "monteiro t.": 1476.24,
+      "choinski j.": 1509.59,
+      "bu y.": 1620.69,
+      "kasnikowski m.": 1441.68,
+      "jacquet k.": 1668.06,
+      "skatov t.": 1447.66,
+      "virtanen o.": 1660.88,
+      "spizzirri e.": 1697.95,
+      "forbes m.": 1486.9,
+      "medjedovic h.": 1729.49,
+      "sun f.": 1364.22,
+      "kukushkin m.": 1523.93,
+      "zhou y.": 1502.05,
+      "tseng c.h.": 1466.33,
+      "kachmazov a.": 1510.75,
+      "gomez f.": 1512.23,
+      "dzumhur d.": 1492.94,
+      "trungelliti m.": 1525.09,
+      "wu y.": 1627.26,
+      "yevseyev d.": 1302.54,
+      "uchiyama y.": 1475.25,
+      "gerasimov e.": 1477.78,
+      "ramanathan r.": 1484.35,
+      "zhukayev b.": 1399.56,
+      "engel j.": 1438.57,
+      "hassan b.": 1412.37,
+      "fearnley j.": 1633.67,
+      "borg l.": 1367.55,
+      "tirante t.a.": 1524.87,
+      "kym j.": 1732.13,
+      "schwaerzler j.": 1430.35,
+      "djuric b.": 1337.67,
+      "herbert p.h.": 1505.34,
+      "papamalamis t.": 1484.45,
+      "guinard m.": 1498.31,
+      "droguet t.": 1694.23,
+      "ajdukovic d.": 1395.08,
+      "kyrgios n.": 1477.43,
+      "basavareddy n.": 1670.09,
+      "moro canas a.": 1489.45,
+      "passaro f.": 1599.98,
+      "becroft i.": 1489.16,
+      "habib h.": 1483.8,
+      "gigante m.": 1524.56,
+      "onclin g.": 1445.82,
+      "basilashvili n.": 1635.05,
+      "dougaz a.": 1407.63,
+      "faria j.": 1626.53,
+      "brooksby j.": 1718.45,
+      "samrej k.": 1392.21,
+      "boyer t.": 1601.36,
+      "majchrzak k.": 1699.77,
+      "fonseca j.": 1851.58,
+      "rottgering m.": 1565.33,
+      "svajda t.": 1383.0,
+      "collignon r.": 1709.4,
+      "trotter j.k.": 1479.8,
+      "chidekh c.": 1676.88,
+      "gea a.": 1787.78,
+      "herbert p.": 1575.32,
+      "smith c.": 1405.57,
+      "cina f.": 1528.67,
+      "blockx a.": 1695.02,
+      "sakamoto r.": 1574.98,
+      "ficovich j.p.": 1512.44,
+      "hernandez a.": 1515.5,
+      "nanda g.": 1511.78,
+      "magadan a.": 1359.0,
+      "alvarez valdes l.c.": 1496.52,
+      "cassone m.": 1418.6,
+      "bagnis f.": 1539.44,
+      "martin d.": 1257.12,
+      "draxl l.": 1600.93,
+      "dellien h.": 1442.44,
+      "galarneau a.": 1492.27,
+      "barrios m.": 1479.85,
+      "arseneault n.": 1325.84,
+      "riedi l.": 1726.55,
+      "royer v.": 1670.77,
+      "blanch dar.": 1492.52,
+      "misolic f.": 1458.58,
+      "suresh d.": 1438.48,
+      "dostanic s.": 1498.4,
+      "piros z.": 1602.07,
+      "moller e.": 1459.69,
+      "cerundolo j.m.": 1522.39,
+      "shimabukuro s.": 1595.75,
+      "holmgren a.": 1473.33,
+      "vacherot v.": 1960.1,
+      "tomic b.": 1508.14,
+      "topo m.": 1412.18,
+      "lajal m.": 1615.24,
+      "budkov kjaer n.": 1481.36,
+      "ymer m.": 1414.37,
+      "fery a.": 1688.26,
+      "bertola r.": 1424.34,
+      "bernet h.": 1421.42,
+      "sakellaridis s.": 1501.83,
+      "tabur c.": 1600.4,
+      "ivanov i.": 1380.07,
+      "added d.": 1325.09,
+      "echargui m.": 1426.76
     },
     "clay": {
       "jannik sinner": 2186.4,
@@ -4077,7 +4737,280 @@
       "ekaterina yashina": 1088.4,
       "alba rey garcia": 1089.5,
       "sapfo sakellaridi": 1055.9,
-      "michaela bayerlova": 1038.1
+      "michaela bayerlova": 1038.1,
+      "munar j.": 1648.54,
+      "galan d.e.": 1487.35,
+      "bagnis f.": 1593.6,
+      "cerundolo j.m.": 1654.31,
+      "dellien h.": 1543.63,
+      "seyboth wild t.": 1629.77,
+      "ramos-vinolas a.": 1464.85,
+      "cachin p.": 1420.83,
+      "diaz acosta f.": 1580.27,
+      "gomez f.": 1482.72,
+      "coria f.": 1551.03,
+      "altmaier d.": 1598.18,
+      "darderi l.": 1846.08,
+      "barrios m.": 1466.7,
+      "carballes baena r.": 1607.1,
+      "navone m.": 1724.07,
+      "zapata miralles b.": 1477.49,
+      "garin c.": 1653.46,
+      "burruchaga r.": 1618.54,
+      "schwartzman d.": 1454.45,
+      "hanfmann y.": 1692.28,
+      "varillas j.p.": 1455.3,
+      "tirante t.a.": 1601.51,
+      "comesana f.": 1658.84,
+      "cerundolo f.": 1840.96,
+      "etcheverry t.": 1686.81,
+      "ofner s.": 1626.79,
+      "baez s.": 1684.29,
+      "djere l.": 1750.19,
+      "cilic m.": 1617.97,
+      "wawrinka s.": 1490.4,
+      "tabilo a.": 1697.8,
+      "vavassori a.": 1626.09,
+      "ugo carabelli c.": 1656.93,
+      "lajovic d.": 1617.74,
+      "fils a.": 1866.08,
+      "jarry n.": 1565.66,
+      "norrie c.": 1782.12,
+      "alcaraz c.": 2203.0,
+      "heide g.": 1572.78,
+      "moutet c.": 1643.37,
+      "meligeni alves f.": 1455.95,
+      "monteiro t.": 1611.01,
+      "fonseca j.": 1763.25,
+      "martinez p.": 1635.73,
+      "passaro f.": 1634.07,
+      "molcan a.": 1697.78,
+      "bautista agut r.": 1698.12,
+      "kecmanovic m.": 1647.02,
+      "thiem d.": 1426.71,
+      "marterer m.": 1454.59,
+      "borges n.": 1745.13,
+      "pouille l.": 1494.5,
+      "nakashima b.": 1681.0,
+      "ajdukovic d.": 1476.71,
+      "bergs z.": 1592.87,
+      "kypson p.": 1540.31,
+      "van assche l.": 1466.83,
+      "kotov p.": 1648.13,
+      "benchetrit e.": 1463.58,
+      "dougaz a.": 1391.87,
+      "hijikata r.": 1471.39,
+      "eubanks c.": 1490.05,
+      "wolf j.j.": 1466.29,
+      "ritschard a.": 1571.73,
+      "kudla d.": 1486.27,
+      "paire b.": 1477.27,
+      "duckworth j.": 1536.83,
+      "brouwer g.": 1391.6,
+      "purcell m.": 1504.12,
+      "michelsen a.": 1593.67,
+      "mmoh m.": 1504.71,
+      "kovacevic a.": 1468.21,
+      "kokkinakis t.": 1656.85,
+      "vukic a.": 1488.15,
+      "muller a.": 1714.64,
+      "nagal s.": 1540.31,
+      "cobolli f.": 1829.69,
+      "shelbayh a.": 1361.56,
+      "berrettini m.": 1916.79,
+      "shevchenko a.": 1638.89,
+      "fognini f.": 1560.64,
+      "gaston h.": 1584.54,
+      "moreno de alboran n.": 1527.48,
+      "gigante m.": 1569.58,
+      "goffin d.": 1582.35,
+      "rinderknech a.": 1643.87,
+      "fucsovics m.": 1741.72,
+      "choinski j.": 1698.86,
+      "llamas ruiz p.": 1553.08,
+      "koepfer d.": 1549.17,
+      "jorda sanchis d.": 1511.55,
+      "faria j.": 1602.67,
+      "rodionov j.": 1588.31,
+      "sousa j.": 1494.59,
+      "monfils g.": 1645.92,
+      "rocha h.": 1602.07,
+      "van de zandschulp b.": 1581.44,
+      "giron m.": 1624.72,
+      "shapovalov d.": 1619.57,
+      "thompson j.": 1560.36,
+      "wu y.": 1481.38,
+      "sonego l.": 1573.12,
+      "gasquet r.": 1541.23,
+      "hurkacz h.": 1870.99,
+      "musetti l.": 1948.86,
+      "ruud c.": 1960.58,
+      "shelton b.": 1826.75,
+      "evans d.": 1423.43,
+      "tiafoe f.": 1740.35,
+      "struff j.l.": 1689.39,
+      "griekspoor t.": 1756.52,
+      "coric b.": 1493.8,
+      "bublik a.": 1866.89,
+      "fritz t.": 1797.99,
+      "auger-aliassime f.": 1777.1,
+      "nardi l.": 1505.61,
+      "popyrin a.": 1720.25,
+      "arnaldi m.": 1726.32,
+      "dimitrov g.": 1775.41,
+      "vacherot v.": 1679.14,
+      "tsitsipas s.": 1890.5,
+      "o connell c.": 1535.67,
+      "khachanov k.": 1827.52,
+      "safiullin r.": 1591.1,
+      "humbert u.": 1607.4,
+      "zhang zh.": 1692.88,
+      "de minaur a.": 1836.75,
+      "korda s.": 1709.16,
+      "davidovich fokina a.": 1706.01,
+      "draper j.": 1827.58,
+      "djokovic n.": 1968.62,
+      "zverev a.": 1960.31,
+      "rublev a.": 1826.99,
+      "sinner j.": 2139.85,
+      "medvedev d.": 1881.15,
+      "rune h.": 1840.67,
+      "rincon d.": 1460.58,
+      "cazaux a.": 1744.94,
+      "trungelliti m.": 1629.82,
+      "mayot h.": 1548.63,
+      "hardt n.": 1457.67,
+      "landaluce m.": 1542.22,
+      "bonzi b.": 1639.97,
+      "rehberg m.": 1417.82,
+      "kopriva v.": 1639.08,
+      "moro canas a.": 1513.29,
+      "molleker r.": 1398.58,
+      "grenier h.": 1363.93,
+      "nishioka y.": 1472.64,
+      "machac t.": 1727.95,
+      "shang j.": 1557.64,
+      "nadal r.": 1675.86,
+      "albot r.": 1439.54,
+      "taberner c.": 1619.27,
+      "daniel t.": 1523.96,
+      "gakhov i.": 1339.17,
+      "huesler m.a.": 1535.41,
+      "topo m.": 1377.89,
+      "marozsan f.": 1687.83,
+      "barrere g.": 1537.79,
+      "karatsev a.": 1475.7,
+      "hassan b.": 1420.31,
+      "klein l.": 1525.18,
+      "ruusuvuori e.": 1486.29,
+      "mensik j.": 1807.28,
+      "medjedovic h.": 1679.06,
+      "blanch d.": 1496.85,
+      "paul t.": 1939.47,
+      "lehecka j.": 1827.09,
+      "mannarino a.": 1437.28,
+      "atmane t.": 1598.02,
+      "napolitano s.": 1480.26,
+      "zeppieri g.": 1463.64,
+      "mcdonald m.": 1407.63,
+      "sanchez izquierdo n.": 1489.39,
+      "barranco cosano j.": 1479.87,
+      "murray a.": 1490.83,
+      "mpetshi g.": 1637.85,
+      "fanselow s.": 1476.16,
+      "de jong j.": 1691.66,
+      "mochizuki s.": 1459.08,
+      "nishikori k.": 1615.26,
+      "diallo g.": 1688.72,
+      "kukushkin m.": 1498.02,
+      "kwon s.w.": 1484.09,
+      "squire h.": 1478.03,
+      "kovalik j.": 1548.87,
+      "misolic f.": 1672.97,
+      "virtanen o.": 1581.16,
+      "bellucci m.": 1568.24,
+      "carreno busta p.": 1497.34,
+      "walton a.": 1525.63,
+      "lestienne c.": 1478.01,
+      "herbert p.h.": 1496.51,
+      "riedi l.": 1603.25,
+      "droguet t.": 1713.32,
+      "blanchet u.": 1436.4,
+      "skatov t.": 1534.6,
+      "yevseyev d.": 1324.05,
+      "ymer e.": 1452.65,
+      "borg l.": 1340.96,
+      "pellegrino a.": 1566.92,
+      "halys q.": 1728.36,
+      "stricker d.": 1528.52,
+      "mikrut l.": 1609.39,
+      "collarini a.": 1394.08,
+      "schwaerzler j.": 1422.68,
+      "andreozzi g.": 1485.46,
+      "poljicak m.": 1397.31,
+      "dodig m.": 1644.53,
+      "couacaud e.": 1486.84,
+      "neumayer l.": 1551.28,
+      "tseng c. h.": 1522.39,
+      "collignon r.": 1684.09,
+      "vatutin a.": 1485.17,
+      "blockx a.": 1797.61,
+      "bailly g.": 1343.6,
+      "dzumhur d.": 1704.69,
+      "tseng c.h.": 1501.51,
+      "bu y.": 1479.06,
+      "buse i.": 1726.44,
+      "ficovich j.p.": 1461.89,
+      "jianu f.c.": 1517.86,
+      "basavareddy n.": 1607.12,
+      "brooksby j.": 1749.95,
+      "baadi t.": 1483.11,
+      "klizan m.": 1482.16,
+      "tien l.": 1666.07,
+      "denolly c.": 1316.28,
+      "holt b.": 1446.53,
+      "smith c.": 1479.46,
+      "quinn e.": 1652.3,
+      "majchrzak k.": 1653.7,
+      "lalami laaroussi y.": 1476.04,
+      "herbert p.": 1491.35,
+      "krueger m.": 1416.53,
+      "boyer t.": 1518.24,
+      "gojo b.": 1571.65,
+      "fearnley j.": 1702.63,
+      "ramos a.": 1488.89,
+      "harris b.": 1386.63,
+      "opelka r.": 1598.09,
+      "engel j.": 1342.59,
+      "dedura-palomero d.": 1518.6,
+      "cina f.": 1510.87,
+      "wong c.": 1490.89,
+      "moller e.": 1512.47,
+      "gaubas v.": 1587.22,
+      "dedura d.": 1492.49,
+      "sell k.": 1488.09,
+      "sachko v.": 1510.27,
+      "schoolkate t.": 1450.87,
+      "royer v.": 1567.49,
+      "nava e.": 1680.19,
+      "jacquet k.": 1589.64,
+      "gomez f.a.": 1514.71,
+      "basilashvili n.": 1590.49,
+      "harris l.": 1584.46,
+      "tabur c.": 1524.85,
+      "rejchtman vinciguerra w.": 1483.35,
+      "svrcina d.": 1569.2,
+      "budkov kjaer n.": 1518.98,
+      "kym j.": 1649.67,
+      "hemery c.": 1416.59,
+      "ymer m.": 1435.67,
+      "zahraj p.": 1190.57,
+      "schwaerzler j.j.": 1462.38,
+      "gombos n.": 1497.61,
+      "guillen meza a.": 1476.47,
+      "prizmic d.": 1755.48,
+      "bailly g.a.": 1525.01,
+      "spizzirri e.": 1615.52
     },
     "grass": {
       "jannik sinner": 2100.1,
@@ -5225,7 +6158,203 @@
       "ekaterina yashina": 1187.8,
       "alba rey garcia": 1211.7,
       "sapfo sakellaridi": 1197.6,
-      "michaela bayerlova": 1195.1
+      "michaela bayerlova": 1195.1,
+      "draper j.": 1802.39,
+      "ofner s.": 1638.77,
+      "koepfer d.": 1594.11,
+      "zhang zh.": 1594.1,
+      "hanfmann y.": 1583.84,
+      "squire h.": 1333.51,
+      "medjedovic h.": 1610.26,
+      "marozsan f.": 1572.02,
+      "nardi l.": 1424.18,
+      "goffin d.": 1542.25,
+      "musetti l.": 1845.11,
+      "mpetshi g.": 1604.61,
+      "duckworth j.": 1558.91,
+      "herbert p.h.": 1479.01,
+      "nakashima b.": 1755.79,
+      "eubanks c.": 1522.58,
+      "berrettini m.": 1768.4,
+      "safiullin r.": 1628.16,
+      "rinderknech a.": 1707.0,
+      "michelsen a.": 1680.31,
+      "shapovalov d.": 1617.69,
+      "martineau m.": 1431.8,
+      "giron m.": 1722.7,
+      "murray a.": 1511.48,
+      "struff j.l.": 1712.05,
+      "cobolli f.": 1743.55,
+      "mannarino a.": 1595.67,
+      "napolitano s.": 1430.63,
+      "brouwer g.": 1495.58,
+      "mensik j.": 1637.98,
+      "mcdonald m.": 1567.49,
+      "van de zandschulp b.": 1510.47,
+      "fils a.": 1803.62,
+      "cazaux a.": 1660.45,
+      "raonic m.": 1585.62,
+      "thompson j.": 1653.34,
+      "vukic a.": 1629.65,
+      "purcell m.": 1641.8,
+      "griekspoor t.": 1755.13,
+      "kecmanovic m.": 1616.73,
+      "bautista agut r.": 1665.55,
+      "huesler m.a.": 1498.45,
+      "popyrin a.": 1575.01,
+      "hijikata r.": 1574.89,
+      "korda s.": 1729.39,
+      "schoolkate t.": 1521.76,
+      "bergs z.": 1652.27,
+      "van rijthoven t.": 1488.04,
+      "tiafoe f.": 1723.27,
+      "bublik a.": 1822.48,
+      "humbert u.": 1686.44,
+      "gasquet r.": 1486.09,
+      "shelton b.": 1796.29,
+      "paul t.": 1833.86,
+      "khachanov k.": 1752.4,
+      "de minaur a.": 1795.03,
+      "auger-aliassime f.": 1637.27,
+      "sonego l.": 1685.29,
+      "medvedev d.": 1862.18,
+      "borges n.": 1643.88,
+      "hurkacz h.": 1796.43,
+      "dimitrov g.": 1746.75,
+      "rune h.": 1648.22,
+      "norrie c.": 1704.74,
+      "machac t.": 1655.12,
+      "fonseca j.": 1698.34,
+      "rublev a.": 1702.67,
+      "martinez p.": 1443.58,
+      "sinner j.": 2117.45,
+      "zverev a.": 1914.73,
+      "otte o.": 1496.48,
+      "tsitsipas s.": 1634.24,
+      "fritz t.": 1981.98,
+      "daniel t.": 1459.61,
+      "arnaldi m.": 1526.64,
+      "tabilo a.": 1749.63,
+      "davidovich fokina a.": 1628.56,
+      "baez s.": 1475.06,
+      "alcaraz c.": 2108.84,
+      "cerundolo f.": 1619.27,
+      "harris b.": 1631.7,
+      "etcheverry t.": 1492.02,
+      "evans d.": 1572.64,
+      "navone m.": 1485.59,
+      "darderi l.": 1572.01,
+      "carballes baena r.": 1568.52,
+      "carreno busta p.": 1478.99,
+      "fearnley j.": 1649.94,
+      "djere l.": 1490.17,
+      "shang j.": 1638.18,
+      "fognini f.": 1529.25,
+      "shevchenko a.": 1449.0,
+      "lestienne c.": 1445.68,
+      "munar j.": 1654.87,
+      "monfils g.": 1647.82,
+      "thiem d.": 1465.6,
+      "ruusuvuori e.": 1580.25,
+      "seyboth wild t.": 1578.12,
+      "mccabe j.": 1400.1,
+      "nishioka y.": 1527.78,
+      "broady l.": 1435.48,
+      "hussey g.": 1459.23,
+      "searle h.": 1546.43,
+      "jubb p.": 1493.23,
+      "marterer m.": 1431.45,
+      "walton a.": 1542.05,
+      "broom c.": 1392.55,
+      "van assche l.": 1496.46,
+      "garin c.": 1595.86,
+      "ruud c.": 1667.7,
+      "bolt a.": 1541.52,
+      "coric b.": 1528.34,
+      "meligeni alves f.": 1476.83,
+      "lajovic d.": 1469.27,
+      "jarry n.": 1650.82,
+      "kotov p.": 1503.33,
+      "janvier m.": 1288.33,
+      "fucsovics m.": 1714.97,
+      "kovacevic a.": 1485.43,
+      "wawrinka s.": 1564.37,
+      "muller a.": 1475.68,
+      "gaston h.": 1504.14,
+      "altmaier d.": 1577.31,
+      "fery a.": 1661.35,
+      "lajal m.": 1585.94,
+      "harris l.": 1653.72,
+      "galan d.e.": 1466.94,
+      "virtanen o.": 1692.65,
+      "nagal s.": 1382.01,
+      "choinski j.": 1529.41,
+      "albot r.": 1456.8,
+      "monteiro t.": 1439.25,
+      "comesana f.": 1509.09,
+      "bellucci m.": 1654.5,
+      "moro canas a.": 1490.25,
+      "coria f.": 1350.64,
+      "djokovic n.": 1986.7,
+      "kopriva v.": 1528.15,
+      "stricker d.": 1543.52,
+      "kwon s.w.": 1486.6,
+      "ymer e.": 1461.02,
+      "diaz acosta f.": 1527.18,
+      "o connell c.": 1486.58,
+      "halys q.": 1634.7,
+      "karatsev a.": 1477.3,
+      "pouille l.": 1545.0,
+      "nishikori k.": 1568.72,
+      "kokkinakis t.": 1579.27,
+      "mayot h.": 1501.94,
+      "cressy m.": 1500.32,
+      "wong c.": 1488.82,
+      "opelka r.": 1675.22,
+      "mochizuki s.": 1580.09,
+      "diallo g.": 1739.42,
+      "paire b.": 1513.85,
+      "svajda z.": 1619.99,
+      "quinn e.": 1661.17,
+      "polmans m.": 1445.09,
+      "spizzirri e.": 1622.18,
+      "tu l.": 1480.71,
+      "nava e.": 1528.12,
+      "lehecka j.": 1850.55,
+      "bonzi b.": 1603.91,
+      "basavareddy n.": 1501.11,
+      "herbert p.": 1551.1,
+      "dzumhur d.": 1492.63,
+      "engel j.": 1479.5,
+      "tien l.": 1684.37,
+      "moutet c.": 1698.61,
+      "blockx a.": 1641.32,
+      "de jong j.": 1530.42,
+      "brooksby j.": 1728.25,
+      "ugo carabelli c.": 1504.93,
+      "bu y.": 1502.67,
+      "tseng c.h.": 1469.45,
+      "loffhagen g.": 1416.27,
+      "pinnington jones j.": 1499.91,
+      "holt b.": 1477.22,
+      "tomic b.": 1540.77,
+      "tarvet o.": 1660.04,
+      "riedi l.": 1606.76,
+      "crawford o.": 1438.27,
+      "moller e.": 1502.92,
+      "royer v.": 1565.39,
+      "rodesch c.": 1534.01,
+      "misolic f.": 1503.43,
+      "majchrzak k.": 1768.5,
+      "faria j.": 1639.92,
+      "monday j.": 1423.38,
+      "basilashvili n.": 1623.59,
+      "zeppieri g.": 1471.04,
+      "clarke j.": 1322.74,
+      "holmgren a.": 1575.77,
+      "zhukayev b.": 1475.98,
+      "cilic m.": 1760.19,
+      "collignon r.": 1620.33
     },
     "indoor": {
       "jannik sinner": 2233.7,
@@ -6377,577 +7506,106 @@
     }
   },
   "wta_rankings": {
-    "elena rybakina": 1,
-    "aryna sabalenka": 3,
-    "coco gauff": 4,
-    "mirra andreeva": 2,
+    "swiatek": 1,
+    "iga swiatek": 1,
+    "sabalenka": 2,
+    "aryna sabalenka": 2,
+    "gauff": 3,
+    "coco gauff": 3,
+    "rybakina": 4,
+    "elena rybakina": 4,
+    "pegula": 5,
     "jessica pegula": 5,
-    "iga swiatek": 9,
-    "linda noskova": 7,
-    "elina svitolina": 6,
-    "naomi osaka": 17,
-    "diana shnaider": 11,
-    "marta kostyuk": 10,
-    "madison keys": 19,
-    "karolina muchova": 8,
-    "qinwen zheng": 22,
-    "iva jovic": 13,
-    "alexandra eala": 15,
-    "belinda bencic": 20,
-    "amanda anisimova": 23,
-    "sorana cirstea": 16,
-    "anna kalinskaya": 26,
-    "leylah fernandez": 18,
-    "sonay kartal": 51,
-    "elise mertens": 14,
-    "emma navarro": 27,
-    "marie bouzkova": 24,
-    "maja chwalinska": 12,
-    "victoria mboko": 21,
-    "nikola bartunkova": 30,
-    "barbora krejcikova": 48,
-    "taylor townsend": 90,
-    "ekaterina alexandrova": 32,
-    "katerina siniakova": 45,
-    "anastasia potapova": 28,
-    "ann li": 31,
-    "karolina pliskova": 52,
-    "maria sakkari": 29,
-    "jelena ostapenko": 25,
-    "hailey baptiste": 44,
-    "sara bejlek": 33,
-    "jasmine paolini": 35,
-    "ashlyn krueger": 41,
-    "emma raducanu": 107,
-    "jaqueline cristian": 81,
-    "caty mcnally": 63,
-    "bianca andreescu": 76,
-    "elena gabriela ruse": 67,
-    "lilli tagger": 53,
-    "yulia putintseva": 61,
-    "varvara gracheva": 228,
-    "alina korneeva": 77,
-    "tereza valentova": 85,
-    "liudmila samsonova": 40,
-    "paula badosa": 55,
-    "katie boulter": 49,
-    "aliaksandra sasnovich": 88,
-    "xiyu wang": 82,
-    "kristina liutova": 105,
-    "magda linette": 43,
-    "daria snigur": 42,
-    "katie volynets": 80,
-    "anastasia pavlyuchenkova": 653,
-    "kamilla rakhimova": 58,
-    "mia pohankova": 123,
-    "maria timofeeva": 70,
-    "mccartney kessler": 108,
-    "maya joint": 89,
-    "kaitlin quevedo": 69,
-    "camila osorio": 68,
-    "zeynep sonmez": 60,
-    "daria kasatkina": 73,
-    "laura siegemund": 193,
-    "sinja kraus": 92,
-    "claire liu": 66,
-    "donna vekic": 39,
-    "clara tauson": 56,
-    "elisabetta cocciaretto": 71,
-    "alina charaeva": 83,
-    "janice tjen": 59,
-    "clara burel": 124,
-    "dayana yastremska": 99,
-    "talia gibson": 37,
-    "joanna garland": 137,
-    "peyton stearns": 36,
-    "viktorija golubic": 91,
-    "anhelina kalinina": 65,
-    "lanlana tararudee": 62,
-    "magdalena frech": 50,
-    "diane parry": 34,
-    "mayar sherif": 75,
-    "xin yu wang": 38,
-    "hanne vandewinkel": 111,
-    "ajla tomljanovic": 151,
-    "sloane stephens": 116,
-    "kimberly birrell": 46,
-    "jessica bouzas maneiro": 100,
-    "polina kudermetova": 87,
-    "alexandra shubladze": 126,
-    "antonia ruzic": 84,
-    "robin montgomery": 135,
-    "anna blinkova": 97,
-    "reese brantmeier": 181,
-    "tatjana maria": 64,
-    "anna bondar": 74,
-    "shuai zhang": 95,
-    "harriet dart": 86,
-    "marina stakusic": 439,
-    "greet minnen": 186,
-    "cristina bucsa": 47,
-    "tatiana prozorova": 120,
-    "mary stoiana": 128,
-    "caroline dolehide": 187,
-    "kaja juvan": 459,
-    "leolia jeanjean": 106,
-    "elizara yaneva": 129,
-    "vera zvonareva": 361,
-    "yuliia starodubtseva": 54,
-    "katie swan": 139,
-    "rebeka masarova": 133,
-    "eva lys": 174,
-    "mananchaya sawangkaew": 79,
-    "anastasia zakharova": 98,
-    "han shi": 146,
-    "fiona ferro": 101,
-    "julieta pareja": 200,
-    "jil teichmann": 153,
-    "elina avanesyan": 156,
-    "suzan lamens": 157,
-    "storm hunter": 178,
-    "hannah klugman": 234,
-    "petra marcinko": 109,
-    "lois boisson": 260,
-    "rebecca sramkova": 154,
-    "tamara korpatsch": 72,
-    "lin zhu": 263,
-    "renata zarazua": 113,
-    "leyre romero gormaz": 102,
-    "lucrezia stefanini": 110,
-    "guiomar maristany zuleta de reales": 134,
-    "alice tubello": 143,
-    "francesca jones": 96,
-    "darja vidmanova": 93,
-    "taylah preston": 94,
-    "veronika podrez": 121,
-    "alycia parks": 57,
-    "julia grabher": 112,
-    "lisa pigato": 115,
-    "panna udvardy": 103,
-    "aliona falei": 166,
-    "celine naef": 235,
-    "katarzyna kawa": 117,
-    "teodora kostovic": 140,
-    "sofia kenin": 191,
-    "alisa oktiabreva": 246,
-    "hanyu guo": 214,
-    "solana sierra": 104,
-    "oleksandra oliynykova": 78,
-    "emerson jones": 147,
-    "nadia podoroska": 172,
-    "julia riera": 130,
-    "jennifer brady": 617,
-    "carol young suh lee": 144,
-    "lulu sun": 391,
-    "sara sorribes tormo": 184,
-    "fiona crawley": 209,
-    "kayla day": 125,
-    "xinran sun": 320,
-    "oksana selekhmeteva": 122,
-    "jeline vandromme": 142,
-    "gabriela andrea knutson": 165,
-    "ane mintegi del olmo": 194,
-    "vendula valdmannova": 177,
-    "noma noha akugue": 118,
-    "dominika salkova": 136,
-    "dalma galfi": 159,
-    "marina bassols ribera": 132,
-    "harmony tan": 215,
-    "viktoriya tomova": 392,
-    "ella mcdonald": 318,
-    "beatriz haddad maia": 427,
-    "simona waltert": 141,
-    "andrea lazaro garcia": 138,
-    "anna siskova": 163,
-    "tamara zidansek": 149,
-    "laura samson": 114,
-    "martyna kubka": 161,
-    "moyuka uchijima": 119,
-    "nuria brancaccio": 164,
-    "malaika rapolu": 242,
-    "olivia gadecki": 359,
-    "himeno sakatsume": 152,
-    "elena pridankina": 185,
-    "lucia bronzetti": 131,
-    "maddison inglis": 155,
-    "tereza martincova": 331,
-    "rebecca marino": 632,
-    "zhuoxuan bai": 203,
-    "heather watson": 322,
-    "veronika erjavec": 148,
-    "polina iatcenko": 176,
-    "yue yuan": 168,
-    "elizabeth mandlik": 192,
-    "samira de stefano": 206,
-    "ayla aksu": 158,
-    "alicia herrero linana": 211,
-    "erika andreeva": 225,
-    "carole monnet": 197,
-    "mariam bolkvadze": 293,
-    "mai hontama": 160,
-    "elsa jacquemot": 150,
-    "nauhany vitoria leme da silva": 489,
-    "jessika ponchet": 272,
-    "nastasja schunk": 267,
-    "tyra caterina grant": 162,
-    "anastasiya soboleva": 169,
-    "francesca curmi": 195,
-    "alevtina ibragimova": 198,
-    "nao hibino": 204,
-    "darya astakhova": 183,
-    "susan bandecchi": 167,
-    "ipek oz": 189,
-    "noemi basiletti": 241,
-    "madison brengle": 175,
-    "kajsa rinaldo persson": 226,
-    "ekaterine gorgodze": 190,
-    "akasha urhobo": 182,
-    "elvina kalieva": 127,
-    "lucie havlickova": 250,
-    "emiliana arango": 171,
-    "anouk koevermans": 255,
-    "varvara lepchenko": 244,
-    "danka kovinic": 704,
-    "polona hercog": 251,
-    "mona barthel": 212,
-    "mika stojsavljevic": 324,
-    "jana kovackova": 428,
-    "iryna shymanovich": 219,
-    "kyoka okamura": 213,
-    "martha matoula": 220,
-    "martina trevisan": 282,
-    "en shuo liang": 346,
-    "rositsa dencheva": 199,
-    "oceane dodin": 256,
-    "aoi ito": 275,
-    "irene burillo escorihuela": 179,
-    "alicia dudeney": 202,
-    "rada zolotareva": 325,
-    "darja semenistaja": 145,
-    "priscilla hon": 294,
-    "mia ristic": 180,
-    "anastasia gasanova": 221,
-    "astra sharma": 448,
-    "jazmin ortenzi": 188,
-    "yeon woo ku": 210,
-    "barbora palicova": 196,
-    "ella seidel": 231,
-    "linda fruhvirtova": 173,
-    "tiantsoa sarah rakotomanga rajaonah": 533,
-    "aliona bolsova": 675,
-    "ida wobker": 507,
-    "katarina zavatska": 245,
-    "joelle lilly sophie steur": 261,
-    "anna lena friedsam": 309,
-    "daria khomutsianskaya": 305,
-    "kayla cross": 223,
-    "xinyu gao": 253,
-    "eva vedder": 205,
-    "alena kovackova": 286,
-    "ariana geerlings": 270,
-    "tessa johanna brockmann": 290,
-    "berfu cengiz": 236,
-    "federica urgesi": 224,
-    "lucciana perez alarcon": 295,
-    "sofya lansere": 218,
-    "viktoria hruncakova": 237,
-    "barbara gatica": 558,
-    "arantxa rus": 254,
-    "jodie burrage": 446,
-    "maria garcia cid": 393,
-    "luisina giovannini": 239,
-    "laura pigossi": 230,
-    "sachia vickery": 790,
-    "daria egorova": 273,
-    "louisa chirico": 745,
-    "lea boskovic": 299,
-    "francisca jorge": 252,
-    "victoria jimenez kasintseva": 216,
-    "maria lourdes carle": 232,
-    "fangran tian": 308,
-    "ekaterina perelygina": 374,
-    "lucie nguyen tan": 365,
-    "lola radivojevic": 271,
-    "charo esquiva banuls": 382,
-    "sofia costoulas": 170,
-    "eva guerrero alvarez": 579,
-    "matilde paoletti": 552,
-    "caijsa wilda hennemann": 269,
-    "elena malygina": 301,
-    "katherine sebov": 247,
-    "sijia wei": 410,
-    "gina feistel": 283,
-    "raluka serban": 321,
-    "linda klimovicova": 276,
-    "whitney osuigwe": 227,
-    "matilde jorge": 248,
-    "camilla rosatello": 772,
-    "xiaodi you": 217,
-    "angela fita boluda": 222,
-    "mathilde lollia": 584,
-    "valentina steiner": 372,
-    "naiktha bains": 358,
-    "yasmine kabbaj": 249,
-    "ayana akli": 268,
-    "julia avdeeva": 201,
-    "xinxin yao": 238,
-    "luna vujovic": 386,
-    "loes ebeling koning": 363,
-    "anastasia kulikova": 296,
-    "lea ma": 287,
-    "denisa zoldakova": 381,
-    "sara saito": 257,
-    "clervie ngounoue": 534,
-    "ilinca dalina amariei": 464,
-    "cadence brace": 284,
-    "francesca pace": 385,
-    "margaux rouvroy": 340,
-    "weronika falkowska": 240,
-    "julie struplova": 310,
-    "anastasia zolotareva": 289,
-    "hayu kinoshita": 207,
-    "wushuang zheng": 425,
-    "jennifer ruggeri": 258,
-    "valeriya strakhova": 278,
-    "ye xin ma": 208,
-    "manon leonard": 356,
-    "chloe paquet": 349,
-    "mina hodzic": 281,
-    "hiromi abe": 259,
-    "lisa zaar": 279,
-    "justina mikulskyte": 229,
-    "kristina mladenovic": 796,
-    "julie belgraver": 529,
-    "katrina scott": 376,
-    "carmen gallardo guevara": 440,
-    "aneta kladivova": 518,
-    "antonia stoyanov": 527,
-    "emma dong": 773,
-    "angelina voloshchuk": 336,
-    "anastasia tikhonova": 334,
-    "ena shibahara": 483,
-    "lina gjorcheska": 375,
-    "sada nahimana": 370,
-    "ruth roura llaverias": 350,
-    "mariia tkacheva": 746,
-    "elena micic": 304,
-    "sayaka ishii": 520,
-    "lucija ciric bagaric": 421,
-    "eryn cayetano": 476,
-    "ena koike": 288,
-    "weronika ewald": 329,
-    "haruka kaji": 292,
-    "yufei ren": 285,
-    "laima vladson": 574,
-    "kathinka von deichmann": 362,
-    "hong yi cody wong": 690,
-    "caroline uebelhoer": 297,
-    "aurora zantedeschi": 265,
-    "nuria parrizas diaz": 733,
-    "anja stankovic": 441,
-    "savannah broadus": 291,
-    "georgia pedone": 264,
-    "emily appleton": 387,
-    "lidia encheva": 311,
-    "lizette cabrera": 298,
-    "varvara panshina": 342,
-    "allura zamarripa": 781,
-    "adrienn nagy": 477,
-    "carmen andreea herea": 608,
-    "vivian wolff": 262,
-    "despina papamichail": 266,
-    "yuriko miyazaki": 645,
-    "iva ivanova": 540,
-    "dalayna hewitt": 647,
-    "jule niemeier": 420,
-    "zhibek kulambayeva": 360,
-    "yuki naito": 233,
-    "jessica pieri": 364,
-    "kylie collins": 312,
-    "dalila spiteri": 378,
-    "elina nepliy": 431,
-    "amandine hesse": 426,
-    "sakura hosogi": 313,
-    "gabriela lee": 919,
-    "ksenia zaytseva": 345,
-    "diletta cherubini": 330,
-    "sonja zhiyenbayeva": 413,
-    "misaki matsuda": 511,
-    "mingge xu": 620,
-    "miriam bianca bulgaru": 368,
-    "amarissa kiara toth": 493,
-    "margaux maquet": 468,
-    "deborah chiesa": 373,
-    "selena janicijevic": 351,
-    "sofia johnson": 343,
-    "clara vlasselaer": 497,
-    "valentina ryser": 243,
-    "kanon sawashiro": 444,
-    "elena milovanovic": 326,
-    "victoria rodriguez": 501,
-    "valeria savinykh": 528,
-    "maria golovina": 357,
-    "hikaru sato": 355,
-    "alessandra mazzola": 339,
-    "elena ruxandra bertea": 316,
-    "maria aran teixido garcia": 352,
-    "miho kuramochi": 415,
-    "beatrise zeltina": 409,
-    "madison sieg": 314,
-    "haley giavara": 618,
-    "anna kubareva": 424,
-    "ekaterina maklakova": 470,
-    "gaia maduzzi": 491,
-    "rasheeda mcadoo": 559,
-    "ariana arseneault": 341,
-    "yujia huang": 348,
-    "dalila jakupovic": 401,
-    "gabriela ce": 337,
-    "miriana tona": 353,
-    "carol zhao": 738,
-    "eunhye lee": 563,
-    "victoria allen": 557,
-    "hanna chang": 274,
-    "julia stusek": 344,
-    "katarina kuzmova": 300,
-    "britt du pree": 302,
-    "jia jing lu": 366,
-    "aneta laboutkova": 335,
-    "sohyun park": 328,
-    "jenny lim": 323,
-    "amandine monnot": 367,
-    "isis louise van den broek": 478,
-    "yelyzaveta kotliar": 354,
-    "tahlia kokkinis": 453,
-    "maria sara popa": 461,
-    "viktoria morvayova": 347,
-    "lina glushko": 549,
-    "kira pavlova": 412,
-    "cagla buyukakcay": 460,
-    "hina inoue": 397,
-    "kristiana sidorova": 379,
-    "carlota martinez cirez": 333,
-    "zongyu li": 303,
-    "alina granwehr": 388,
-    "lea nilsson": 390,
-    "yidi yang": 394,
-    "ayano shimizu": 548,
-    "alice rame": 435,
-    "georgina garcia perez": 710,
-    "lola giza": 700,
-    "mei yamaguchi": 307,
-    "thea frodin": 479,
-    "daria yesypchuk": 462,
-    "iva primorac": 384,
-    "valentini grammatikopoulou": 405,
-    "carolina alves": 277,
-    "julie pastikova": 576,
-    "ana sofia sanchez": 317,
-    "ekaterina ovcharenko": 597,
-    "petra sedlackova": 657,
-    "alana smith": 490,
-    "momoko kobori": 452,
-    "meiqi guo": 691,
-    "carson tanguilig": 434,
-    "eva bennemann": 411,
-    "carolina kuhl": 598,
-    "vaishnavi adkar": 306,
-    "esther adeshina": 447,
-    "ekaterina kazionova": 525,
-    "sonja zhenikhova": 651,
-    "marie vogt": 383,
-    "jiayi wang": 418,
-    "hibah shaikh": 400,
-    "isabella shinikova": 416,
-    "tilwith di girolami": 510,
-    "lucia cortez llorca": 369,
-    "tena lukas": 442,
-    "diana martynov": 398,
-    "tiphanie fiquet": 430,
-    "tatiana pieri": 484,
-    "dunja maric": 531,
-    "indianna spink": 633,
-    "andreea prisacariu": 506,
-    "amelia rajecki": 389,
-    "martina capurro taborda": 315,
-    "eri shimizu": 517,
-    "natsumi kawaguchi": 458,
-    "priska madelyn nugroho": 371,
-    "jiaqi wang": 449,
-    "lia karatancheva": 436,
-    "nellie taraba wallberg": 514,
-    "elena korokozidi": 626,
-    "anna sinclair rogers": 521,
-    "jo yee chan": 556,
-    "radka zelnickova": 402,
-    "rina saigo": 338,
-    "jessica hinojosa gomez": 676,
-    "marta lombardini": 492,
-    "carolyn ansari": 319,
-    "anouck vrancken peeters": 475,
-    "yasmine mansouri": 539,
-    "sahaja yamalapalli": 423,
-    "peangtarn plipuech": 756,
-    "fernanda labrana": 437,
-    "antonia vergara rivera": 465,
-    "pia lovric": 488,
-    "katerina tsygourova": 422,
-    "yaroslava bartashevich": 522,
-    "ankita raina": 601,
-    "nahia berecoechea": 536,
-    "laura mair": 433,
-    "maria florencia urrutia": 469,
-    "reina goto": 496,
-    "briana szabo": 613,
-    "sarah iliev": 562,
-    "astrid lew yan foon": 583,
-    "liv boulard": 722,
-    "laura hietaranta": 473,
-    "dayeon back": 280,
-    "gina marie dittmann": 585,
-    "adelina lachinova": 705,
-    "ilay yoruk": 706,
-    "julia adams": 515,
-    "enola chiesa": 602,
-    "mell elizabeth reasco gonzalez": 380,
-    "amelie van impe": 637,
-    "sofia elena cabezas dominguez": 603,
-    "sarah van emst": 567,
-    "martina okalova": 698,
-    "victoria bosio": 332,
-    "ying zhang": 839,
-    "zuzanna pawlikowska": 327,
-    "martina colmegna": 404,
-    "sara cakarevic": 686,
-    "merel hoedt": 644,
-    "isabella maria serban": 500,
-    "chengyiyi yuan": 377,
-    "victoria hu": 523,
-    "jana otzipka": 532,
-    "denislava glushkova": 502,
-    "kristina novak": 672,
-    "boyoung jeong": 466,
-    "rinko matsuda": 454,
-    "anastasiia firman": 652,
-    "celia cervino ruiz": 467,
-    "gabriella da silva fick": 804,
-    "maria fernanda herazo gonzalez": 635,
-    "maria martinez vaquero": 545,
-    "sofia shapatava": 660,
-    "vittoria paganetti": 526,
-    "dune vaissaud": 546,
-    "jasmijn gimbrere": 509,
-    "demi tran": 586,
-    "ikumi yamazaki": 655,
-    "alja senica": 636,
-    "stephanie judith visscher": 417,
-    "ana grubor": 554,
-    "ekaterina yashina": 516,
-    "alba rey garcia": 717,
-    "sapfo sakellaridi": 455,
-    "michaela bayerlova": 734,
-    "katherine hui": 1067,
-    "venus williams": 599
+    "zheng": 6,
+    "qinwen zheng": 6,
+    "ostapenko": 7,
+    "jelena ostapenko": 7,
+    "keys": 8,
+    "madison keys": 8,
+    "kasatkina": 9,
+    "daria kasatkina": 9,
+    "navarro": 10,
+    "emma navarro": 10,
+    "badosa": 11,
+    "paula badosa": 11,
+    "paolini": 12,
+    "jasmine paolini": 12,
+    "alexandrova": 13,
+    "ekaterina alexandrova": 13,
+    "collins": 14,
+    "danielle collins": 14,
+    "muchova": 15,
+    "karolina muchova": 15,
+    "krejcikova": 16,
+    "barbora krejcikova": 16,
+    "haddad maia": 17,
+    "beatriz haddad maia": 17,
+    "linette": 18,
+    "magda linette": 18,
+    "fernandez": 19,
+    "leylah fernandez": 19,
+    "shnaider": 20,
+    "diana shnaider": 20,
+    "samsonova": 21,
+    "liudmila samsonova": 21,
+    "sakkari": 22,
+    "maria sakkari": 22,
+    "bencic": 23,
+    "belinda bencic": 23,
+    "andreeva": 24,
+    "mirra andreeva": 24,
+    "vekic": 25,
+    "donna vekic": 25,
+    "mertens": 26,
+    "elise mertens": 26,
+    "potapova": 27,
+    "anastasia potapova": 27,
+    "putintseva": 28,
+    "yulia putintseva": 28,
+    "fruhvirtova": 29,
+    "linda fruhvirtova": 29,
+    "dolehide": 30,
+    "caroline dolehide": 30,
+    "svitolina": 31,
+    "elina svitolina": 31,
+    "boulter": 32,
+    "katie boulter": 32,
+    "todoni": 33,
+    "sara errani": 33,
+    "yuan": 34,
+    "yue yuan": 34,
+    "stearns": 35,
+    "peyton stearns": 35,
+    "wozniacki": 36,
+    "caroline wozniacki": 36,
+    "kvitova": 37,
+    "petra kvitova": 37,
+    "cirstea": 38,
+    "sorana cirstea": 38,
+    "maria": 39,
+    "tatjana maria": 39,
+    "volynets": 40,
+    "katie volynets": 40,
+    "bouzkova": 41,
+    "marie bouzkova": 41,
+    "sorribes tormo": 42,
+    "sara sorribes tormo": 42,
+    "anisimova": 43,
+    "amanda anisimova": 43,
+    "kerber": 44,
+    "angelique kerber": 44,
+    "kalinina": 45,
+    "anhelina kalinina": 45,
+    "jabeur": 46,
+    "ons jabeur": 46,
+    "townsend": 47,
+    "taylor townsend": 47,
+    "wang": 48,
+    "xinyu wang": 48,
+    "raducanu": 49,
+    "emma raducanu": 49,
+    "kostyuk": 50,
+    "marta kostyuk": 50
   },
   "game_counts": {
     "jannik sinner": {
@@ -14971,6 +15629,1863 @@
       "indoor": 12,
       "clay": 12,
       "hard": 12
+    },
+    "popyrin a.": {
+      "hard": 98,
+      "overall": 164,
+      "clay": 46,
+      "grass": 20
+    },
+    "o connell c.": {
+      "hard": 114,
+      "overall": 144,
+      "clay": 22,
+      "grass": 8
+    },
+    "shevchenko a.": {
+      "hard": 86,
+      "overall": 150,
+      "clay": 56,
+      "grass": 8
+    },
+    "van assche l.": {
+      "hard": 34,
+      "overall": 54,
+      "clay": 18,
+      "grass": 2
+    },
+    "safiullin r.": {
+      "hard": 88,
+      "overall": 126,
+      "clay": 20,
+      "grass": 18
+    },
+    "shelton b.": {
+      "hard": 168,
+      "overall": 254,
+      "clay": 50,
+      "grass": 36
+    },
+    "rune h.": {
+      "hard": 162,
+      "overall": 242,
+      "clay": 62,
+      "grass": 18
+    },
+    "purcell m.": {
+      "hard": 42,
+      "overall": 68,
+      "clay": 10,
+      "grass": 16
+    },
+    "dimitrov g.": {
+      "hard": 122,
+      "overall": 184,
+      "clay": 42,
+      "grass": 20
+    },
+    "murray a.": {
+      "hard": 26,
+      "overall": 36,
+      "clay": 4,
+      "grass": 6
+    },
+    "shang j.": {
+      "hard": 96,
+      "overall": 114,
+      "clay": 8,
+      "grass": 10
+    },
+    "djere l.": {
+      "hard": 32,
+      "overall": 106,
+      "clay": 60,
+      "grass": 14
+    },
+    "kotov p.": {
+      "hard": 42,
+      "overall": 84,
+      "clay": 40,
+      "grass": 2
+    },
+    "borges n.": {
+      "hard": 124,
+      "overall": 208,
+      "clay": 60,
+      "grass": 24
+    },
+    "ruusuvuori e.": {
+      "hard": 40,
+      "overall": 62,
+      "clay": 12,
+      "grass": 10
+    },
+    "bonzi b.": {
+      "hard": 66,
+      "overall": 92,
+      "clay": 16,
+      "grass": 10
+    },
+    "van de zandschulp b.": {
+      "hard": 82,
+      "overall": 142,
+      "clay": 50,
+      "grass": 10
+    },
+    "mochizuki s.": {
+      "hard": 22,
+      "overall": 30,
+      "clay": 2,
+      "grass": 6
+    },
+    "hanfmann y.": {
+      "hard": 44,
+      "overall": 116,
+      "clay": 60,
+      "grass": 12
+    },
+    "korda s.": {
+      "hard": 122,
+      "overall": 182,
+      "clay": 40,
+      "grass": 20
+    },
+    "klein l.": {
+      "hard": 26,
+      "overall": 36,
+      "clay": 10
+    },
+    "baez s.": {
+      "hard": 54,
+      "overall": 178,
+      "clay": 118,
+      "grass": 6
+    },
+    "duckworth j.": {
+      "hard": 58,
+      "overall": 86,
+      "clay": 8,
+      "grass": 20
+    },
+    "wolf j.j.": {
+      "hard": 12,
+      "overall": 20,
+      "clay": 8
+    },
+    "altmaier d.": {
+      "hard": 88,
+      "overall": 162,
+      "clay": 62,
+      "grass": 12
+    },
+    "tu l.": {
+      "hard": 14,
+      "overall": 16,
+      "grass": 2
+    },
+    "machac t.": {
+      "hard": 124,
+      "overall": 180,
+      "clay": 40,
+      "grass": 16
+    },
+    "etcheverry t.": {
+      "hard": 86,
+      "overall": 204,
+      "clay": 98,
+      "grass": 20
+    },
+    "thompson j.": {
+      "hard": 122,
+      "overall": 178,
+      "clay": 28,
+      "grass": 28
+    },
+    "vukic a.": {
+      "hard": 108,
+      "overall": 172,
+      "clay": 32,
+      "grass": 32
+    },
+    "kubler j.": {
+      "hard": 6,
+      "overall": 6
+    },
+    "karatsev a.": {
+      "hard": 14,
+      "overall": 26,
+      "clay": 10,
+      "grass": 2
+    },
+    "arnaldi m.": {
+      "hard": 118,
+      "overall": 186,
+      "clay": 58,
+      "grass": 10
+    },
+    "fucsovics m.": {
+      "hard": 54,
+      "overall": 114,
+      "clay": 46,
+      "grass": 14
+    },
+    "nadal r.": {
+      "hard": 6,
+      "overall": 34,
+      "clay": 28
+    },
+    "thiem d.": {
+      "hard": 8,
+      "overall": 20,
+      "clay": 10,
+      "grass": 2
+    },
+    "hijikata r.": {
+      "hard": 82,
+      "overall": 124,
+      "clay": 18,
+      "grass": 24
+    },
+    "kokkinakis t.": {
+      "hard": 44,
+      "overall": 60,
+      "clay": 12,
+      "grass": 4
+    },
+    "kecmanovic m.": {
+      "hard": 136,
+      "overall": 202,
+      "clay": 40,
+      "grass": 26
+    },
+    "daniel t.": {
+      "hard": 60,
+      "overall": 82,
+      "clay": 16,
+      "grass": 6
+    },
+    "broady l.": {
+      "hard": 6,
+      "overall": 10,
+      "grass": 4
+    },
+    "cachin p.": {
+      "hard": 8,
+      "overall": 34,
+      "clay": 26
+    },
+    "ofner s.": {
+      "hard": 38,
+      "overall": 122,
+      "clay": 60,
+      "grass": 24
+    },
+    "mcdonald m.": {
+      "hard": 52,
+      "overall": 86,
+      "clay": 12,
+      "grass": 22
+    },
+    "struff j.l.": {
+      "hard": 76,
+      "overall": 164,
+      "clay": 58,
+      "grass": 30
+    },
+    "cilic m.": {
+      "hard": 48,
+      "overall": 62,
+      "clay": 6,
+      "grass": 8
+    },
+    "bautista agut r.": {
+      "hard": 66,
+      "overall": 160,
+      "clay": 58,
+      "grass": 36
+    },
+    "marozsan f.": {
+      "hard": 124,
+      "overall": 194,
+      "clay": 50,
+      "grass": 20
+    },
+    "huesler m.a.": {
+      "hard": 8,
+      "overall": 18,
+      "clay": 8,
+      "grass": 2
+    },
+    "sachko v.": {
+      "hard": 10,
+      "overall": 12,
+      "clay": 2
+    },
+    "fils a.": {
+      "hard": 98,
+      "overall": 184,
+      "clay": 68,
+      "grass": 18
+    },
+    "gojo b.": {
+      "hard": 6,
+      "overall": 14,
+      "clay": 8
+    },
+    "musetti l.": {
+      "hard": 136,
+      "overall": 248,
+      "clay": 80,
+      "grass": 32
+    },
+    "wong c.": {
+      "hard": 30,
+      "overall": 34,
+      "grass": 2,
+      "clay": 2
+    },
+    "humbert u.": {
+      "hard": 130,
+      "overall": 198,
+      "clay": 34,
+      "grass": 34
+    },
+    "michelsen a.": {
+      "hard": 148,
+      "overall": 218,
+      "clay": 32,
+      "grass": 38
+    },
+    "tiafoe f.": {
+      "hard": 134,
+      "overall": 208,
+      "clay": 56,
+      "grass": 18
+    },
+    "khachanov k.": {
+      "hard": 144,
+      "overall": 228,
+      "clay": 54,
+      "grass": 30
+    },
+    "cerundolo f.": {
+      "hard": 94,
+      "overall": 224,
+      "clay": 120,
+      "grass": 10
+    },
+    "rublev a.": {
+      "hard": 174,
+      "overall": 256,
+      "clay": 66,
+      "grass": 16
+    },
+    "giron m.": {
+      "hard": 114,
+      "overall": 202,
+      "clay": 50,
+      "grass": 38
+    },
+    "draper j.": {
+      "hard": 108,
+      "overall": 190,
+      "clay": 52,
+      "grass": 30
+    },
+    "lajovic d.": {
+      "hard": 30,
+      "overall": 98,
+      "clay": 64,
+      "grass": 4
+    },
+    "zapata miralles b.": {
+      "hard": 8,
+      "overall": 18,
+      "clay": 10
+    },
+    "tabilo a.": {
+      "hard": 86,
+      "overall": 162,
+      "clay": 58,
+      "grass": 18
+    },
+    "eubanks c.": {
+      "hard": 38,
+      "overall": 74,
+      "clay": 16,
+      "grass": 20
+    },
+    "muller a.": {
+      "hard": 94,
+      "overall": 172,
+      "clay": 68,
+      "grass": 10
+    },
+    "monfils g.": {
+      "hard": 106,
+      "overall": 158,
+      "clay": 30,
+      "grass": 22
+    },
+    "carballes baena r.": {
+      "hard": 72,
+      "overall": 156,
+      "clay": 78,
+      "grass": 6
+    },
+    "rinderknech a.": {
+      "hard": 104,
+      "overall": 186,
+      "clay": 48,
+      "grass": 34
+    },
+    "bolt a.": {
+      "hard": 4,
+      "overall": 16,
+      "grass": 12
+    },
+    "seyboth wild t.": {
+      "hard": 38,
+      "overall": 112,
+      "clay": 66,
+      "grass": 8
+    },
+    "diaz acosta f.": {
+      "hard": 24,
+      "overall": 82,
+      "clay": 56,
+      "grass": 2
+    },
+    "sonego l.": {
+      "hard": 128,
+      "overall": 198,
+      "clay": 40,
+      "grass": 30
+    },
+    "lehecka j.": {
+      "hard": 138,
+      "overall": 202,
+      "clay": 46,
+      "grass": 18
+    },
+    "walton a.": {
+      "hard": 72,
+      "overall": 94,
+      "clay": 10,
+      "grass": 12
+    },
+    "bublik a.": {
+      "hard": 116,
+      "overall": 206,
+      "clay": 62,
+      "grass": 28
+    },
+    "mccabe j.": {
+      "hard": 10,
+      "overall": 14,
+      "grass": 4
+    },
+    "evans d.": {
+      "hard": 42,
+      "overall": 76,
+      "clay": 12,
+      "grass": 22
+    },
+    "shapovalov d.": {
+      "hard": 124,
+      "overall": 178,
+      "clay": 36,
+      "grass": 18
+    },
+    "pannu k.": {
+      "hard": 2,
+      "overall": 2
+    },
+    "gasquet r.": {
+      "hard": 24,
+      "overall": 54,
+      "clay": 28,
+      "grass": 2
+    },
+    "auger-aliassime f.": {
+      "hard": 144,
+      "overall": 236,
+      "clay": 68,
+      "grass": 24
+    },
+    "jarry n.": {
+      "hard": 54,
+      "overall": 130,
+      "clay": 62,
+      "grass": 14
+    },
+    "paul t.": {
+      "hard": 124,
+      "overall": 206,
+      "clay": 52,
+      "grass": 30
+    },
+    "norrie c.": {
+      "hard": 98,
+      "overall": 182,
+      "clay": 60,
+      "grass": 24
+    },
+    "munar j.": {
+      "hard": 82,
+      "overall": 172,
+      "clay": 72,
+      "grass": 18
+    },
+    "sinner j.": {
+      "hard": 168,
+      "overall": 256,
+      "clay": 54,
+      "grass": 34
+    },
+    "sweeny d.": {
+      "hard": 2,
+      "overall": 2
+    },
+    "garin c.": {
+      "hard": 10,
+      "overall": 54,
+      "clay": 38,
+      "grass": 6
+    },
+    "de jong j.": {
+      "hard": 26,
+      "overall": 72,
+      "clay": 38,
+      "grass": 8
+    },
+    "fritz t.": {
+      "hard": 158,
+      "overall": 264,
+      "clay": 52,
+      "grass": 54
+    },
+    "galan d.e.": {
+      "hard": 16,
+      "overall": 60,
+      "clay": 42,
+      "grass": 2
+    },
+    "halys q.": {
+      "hard": 66,
+      "overall": 110,
+      "grass": 18,
+      "clay": 26
+    },
+    "harris l.": {
+      "hard": 6,
+      "overall": 16,
+      "grass": 8,
+      "clay": 2
+    },
+    "djokovic n.": {
+      "hard": 94,
+      "overall": 172,
+      "clay": 52,
+      "grass": 26
+    },
+    "prizmic d.": {
+      "hard": 10,
+      "overall": 16,
+      "clay": 6
+    },
+    "coric b.": {
+      "hard": 52,
+      "overall": 72,
+      "clay": 16,
+      "grass": 4
+    },
+    "kopriva v.": {
+      "hard": 18,
+      "overall": 54,
+      "clay": 32,
+      "grass": 4
+    },
+    "kypson p.": {
+      "hard": 14,
+      "overall": 16,
+      "clay": 2
+    },
+    "cobolli f.": {
+      "hard": 116,
+      "overall": 222,
+      "clay": 74,
+      "grass": 32
+    },
+    "gaston h.": {
+      "hard": 48,
+      "overall": 112,
+      "clay": 60,
+      "grass": 4
+    },
+    "medvedev d.": {
+      "hard": 170,
+      "overall": 250,
+      "clay": 48,
+      "grass": 32
+    },
+    "atmane t.": {
+      "hard": 34,
+      "overall": 50,
+      "clay": 16
+    },
+    "davidovich fokina a.": {
+      "hard": 144,
+      "overall": 210,
+      "clay": 50,
+      "grass": 16
+    },
+    "lestienne c.": {
+      "hard": 28,
+      "overall": 36,
+      "clay": 2,
+      "grass": 6
+    },
+    "polmans m.": {
+      "hard": 2,
+      "overall": 4,
+      "grass": 2
+    },
+    "mannarino a.": {
+      "hard": 106,
+      "overall": 138,
+      "clay": 10,
+      "grass": 22
+    },
+    "wawrinka s.": {
+      "hard": 42,
+      "overall": 82,
+      "clay": 36,
+      "grass": 4
+    },
+    "tsitsipas s.": {
+      "hard": 100,
+      "overall": 190,
+      "clay": 76,
+      "grass": 14
+    },
+    "bergs z.": {
+      "hard": 102,
+      "overall": 160,
+      "clay": 36,
+      "grass": 22
+    },
+    "mensik j.": {
+      "hard": 110,
+      "overall": 172,
+      "clay": 36,
+      "grass": 26
+    },
+    "kovacevic a.": {
+      "hard": 94,
+      "overall": 132,
+      "clay": 26,
+      "grass": 12
+    },
+    "zhang zh.": {
+      "hard": 72,
+      "overall": 118,
+      "clay": 30,
+      "grass": 16
+    },
+    "coria f.": {
+      "hard": 8,
+      "overall": 60,
+      "clay": 50,
+      "grass": 2
+    },
+    "goffin d.": {
+      "hard": 96,
+      "overall": 128,
+      "clay": 26,
+      "grass": 6
+    },
+    "marterer m.": {
+      "hard": 18,
+      "overall": 38,
+      "clay": 16,
+      "grass": 4
+    },
+    "grenier h.": {
+      "hard": 18,
+      "overall": 20,
+      "clay": 2
+    },
+    "de minaur a.": {
+      "hard": 176,
+      "overall": 268,
+      "clay": 64,
+      "grass": 28
+    },
+    "raonic m.": {
+      "hard": 12,
+      "overall": 22,
+      "grass": 10
+    },
+    "hurkacz h.": {
+      "hard": 74,
+      "overall": 150,
+      "clay": 58,
+      "grass": 18
+    },
+    "jasika o.": {
+      "hard": 4,
+      "overall": 4
+    },
+    "watanuki y.": {
+      "hard": 22,
+      "overall": 22
+    },
+    "varillas j. p.": {
+      "hard": 2,
+      "overall": 2
+    },
+    "cazaux a.": {
+      "hard": 70,
+      "overall": 106,
+      "clay": 26,
+      "grass": 10
+    },
+    "vesely j.": {
+      "hard": 2,
+      "overall": 2
+    },
+    "griekspoor t.": {
+      "hard": 116,
+      "overall": 204,
+      "clay": 64,
+      "grass": 24
+    },
+    "zeppieri g.": {
+      "hard": 14,
+      "overall": 26,
+      "clay": 10,
+      "grass": 2
+    },
+    "ruud c.": {
+      "hard": 132,
+      "overall": 230,
+      "clay": 94,
+      "grass": 4
+    },
+    "ramos-vinolas a.": {
+      "hard": 4,
+      "overall": 24,
+      "clay": 20
+    },
+    "valkusz m.": {
+      "hard": 2,
+      "overall": 2
+    },
+    "kwon s.w.": {
+      "hard": 8,
+      "overall": 16,
+      "clay": 6,
+      "grass": 2
+    },
+    "nishioka y.": {
+      "hard": 88,
+      "overall": 120,
+      "clay": 18,
+      "grass": 14
+    },
+    "nagal s.": {
+      "hard": 22,
+      "overall": 46,
+      "clay": 22,
+      "grass": 2
+    },
+    "barrere g.": {
+      "hard": 10,
+      "overall": 24,
+      "clay": 14
+    },
+    "zverev a.": {
+      "hard": 168,
+      "overall": 302,
+      "clay": 100,
+      "grass": 34
+    },
+    "koepfer d.": {
+      "hard": 34,
+      "overall": 68,
+      "clay": 26,
+      "grass": 8
+    },
+    "alcaraz c.": {
+      "hard": 138,
+      "overall": 250,
+      "clay": 74,
+      "grass": 38
+    },
+    "mmoh m.": {
+      "hard": 20,
+      "overall": 28,
+      "clay": 8
+    },
+    "paire b.": {
+      "hard": 4,
+      "overall": 10,
+      "clay": 2,
+      "grass": 4
+    },
+    "martinez p.": {
+      "hard": 64,
+      "overall": 162,
+      "clay": 82,
+      "grass": 16
+    },
+    "escoffier a.": {
+      "hard": 2,
+      "overall": 2
+    },
+    "blanchet u.": {
+      "hard": 14,
+      "overall": 20,
+      "clay": 6
+    },
+    "mayot h.": {
+      "hard": 22,
+      "overall": 36,
+      "clay": 12,
+      "grass": 2
+    },
+    "pouille l.": {
+      "hard": 10,
+      "overall": 18,
+      "clay": 2,
+      "grass": 6
+    },
+    "llamas ruiz p.": {
+      "hard": 6,
+      "overall": 22,
+      "clay": 16
+    },
+    "svrcina d.": {
+      "hard": 16,
+      "overall": 18,
+      "clay": 2
+    },
+    "bagnis f.": {
+      "clay": 18,
+      "overall": 22,
+      "hard": 4
+    },
+    "cerundolo j.m.": {
+      "clay": 36,
+      "overall": 40,
+      "hard": 4
+    },
+    "dellien h.": {
+      "clay": 22,
+      "overall": 28,
+      "hard": 6
+    },
+    "gomez f.": {
+      "clay": 2,
+      "overall": 8,
+      "hard": 6
+    },
+    "darderi l.": {
+      "clay": 116,
+      "overall": 204,
+      "hard": 66,
+      "grass": 22
+    },
+    "barrios m.": {
+      "clay": 20,
+      "overall": 22,
+      "hard": 2
+    },
+    "navone m.": {
+      "clay": 98,
+      "overall": 158,
+      "grass": 10,
+      "hard": 50
+    },
+    "burruchaga r.": {
+      "clay": 20,
+      "overall": 20
+    },
+    "schwartzman d.": {
+      "clay": 12,
+      "overall": 20,
+      "hard": 8
+    },
+    "varillas j.p.": {
+      "clay": 16,
+      "overall": 16
+    },
+    "krueger m.": {
+      "hard": 18,
+      "overall": 20,
+      "clay": 2
+    },
+    "sandgren t.": {
+      "hard": 2,
+      "overall": 2
+    },
+    "svajda z.": {
+      "hard": 32,
+      "overall": 34,
+      "grass": 2
+    },
+    "moreno de alboran n.": {
+      "hard": 8,
+      "overall": 30,
+      "clay": 22
+    },
+    "johnson s.": {
+      "hard": 2,
+      "overall": 2
+    },
+    "nava e.": {
+      "hard": 28,
+      "overall": 34,
+      "grass": 2,
+      "clay": 4
+    },
+    "cressy m.": {
+      "hard": 6,
+      "overall": 10,
+      "grass": 4
+    },
+    "tirante t.a.": {
+      "clay": 28,
+      "overall": 36,
+      "hard": 8
+    },
+    "comesana f.": {
+      "clay": 52,
+      "overall": 98,
+      "grass": 10,
+      "hard": 36
+    },
+    "neff a.": {
+      "hard": 2,
+      "overall": 2
+    },
+    "kudla d.": {
+      "hard": 6,
+      "overall": 8,
+      "clay": 2
+    },
+    "albot r.": {
+      "hard": 12,
+      "overall": 22,
+      "clay": 6,
+      "grass": 4
+    },
+    "quinn e.": {
+      "hard": 38,
+      "overall": 66,
+      "grass": 12,
+      "clay": 16
+    },
+    "diallo g.": {
+      "hard": 74,
+      "overall": 122,
+      "clay": 22,
+      "grass": 26
+    },
+    "vavassori a.": {
+      "clay": 10,
+      "overall": 18,
+      "hard": 8
+    },
+    "ugo carabelli c.": {
+      "clay": 62,
+      "overall": 102,
+      "hard": 34,
+      "grass": 6
+    },
+    "shelbayh a.": {
+      "hard": 6,
+      "overall": 8,
+      "clay": 2
+    },
+    "heide g.": {
+      "clay": 16,
+      "overall": 16
+    },
+    "holt b.": {
+      "hard": 14,
+      "overall": 22,
+      "clay": 2,
+      "grass": 6
+    },
+    "escobedo e.": {
+      "hard": 4,
+      "overall": 4
+    },
+    "moutet c.": {
+      "clay": 58,
+      "overall": 160,
+      "hard": 80,
+      "grass": 22
+    },
+    "meligeni alves f.": {
+      "clay": 12,
+      "overall": 14,
+      "grass": 2
+    },
+    "pacheco mendez r.": {
+      "hard": 12,
+      "overall": 12
+    },
+    "monteiro t.": {
+      "clay": 46,
+      "overall": 54,
+      "grass": 2,
+      "hard": 6
+    },
+    "fonseca j.": {
+      "clay": 46,
+      "overall": 92,
+      "grass": 14,
+      "hard": 32
+    },
+    "passaro f.": {
+      "clay": 26,
+      "overall": 36,
+      "hard": 10
+    },
+    "molcan a.": {
+      "clay": 2,
+      "overall": 2
+    },
+    "nakashima b.": {
+      "hard": 132,
+      "overall": 218,
+      "clay": 46,
+      "grass": 40
+    },
+    "rodionov j.": {
+      "hard": 4,
+      "overall": 10,
+      "clay": 6
+    },
+    "hong s.": {
+      "hard": 8,
+      "overall": 8
+    },
+    "fognini f.": {
+      "hard": 18,
+      "overall": 64,
+      "clay": 32,
+      "grass": 14
+    },
+    "nardi l.": {
+      "hard": 50,
+      "overall": 76,
+      "clay": 18,
+      "grass": 8
+    },
+    "blanch d.": {
+      "hard": 2,
+      "overall": 4,
+      "clay": 2
+    },
+    "berrettini m.": {
+      "hard": 80,
+      "overall": 146,
+      "clay": 46,
+      "grass": 20
+    },
+    "damm m.": {
+      "hard": 10,
+      "overall": 10
+    },
+    "nishikori k.": {
+      "hard": 48,
+      "overall": 66,
+      "clay": 16,
+      "grass": 2
+    },
+    "landaluce m.": {
+      "hard": 10,
+      "overall": 18,
+      "clay": 8
+    },
+    "ajdukovic d.": {
+      "clay": 14,
+      "overall": 16,
+      "hard": 2
+    },
+    "benchetrit e.": {
+      "clay": 4,
+      "overall": 4
+    },
+    "dougaz a.": {
+      "clay": 2,
+      "overall": 8,
+      "hard": 6
+    },
+    "ritschard a.": {
+      "clay": 4,
+      "overall": 4
+    },
+    "brouwer g.": {
+      "clay": 2,
+      "overall": 10,
+      "grass": 8
+    },
+    "gigante m.": {
+      "clay": 16,
+      "overall": 26,
+      "hard": 10
+    },
+    "choinski j.": {
+      "clay": 4,
+      "overall": 10,
+      "grass": 2,
+      "hard": 4
+    },
+    "jorda sanchis d.": {
+      "clay": 4,
+      "overall": 4
+    },
+    "faria j.": {
+      "clay": 22,
+      "overall": 30,
+      "hard": 6,
+      "grass": 2
+    },
+    "sousa j.": {
+      "clay": 2,
+      "overall": 2
+    },
+    "rocha h.": {
+      "clay": 12,
+      "overall": 12
+    },
+    "wu y.": {
+      "clay": 2,
+      "overall": 30,
+      "hard": 28
+    },
+    "vacherot v.": {
+      "clay": 12,
+      "overall": 34,
+      "hard": 22
+    },
+    "rincon d.": {
+      "clay": 2,
+      "overall": 2
+    },
+    "trungelliti m.": {
+      "clay": 16,
+      "overall": 18,
+      "hard": 2
+    },
+    "hardt n.": {
+      "clay": 4,
+      "overall": 4
+    },
+    "rehberg m.": {
+      "clay": 2,
+      "overall": 2
+    },
+    "moro canas a.": {
+      "clay": 4,
+      "overall": 8,
+      "grass": 2,
+      "hard": 2
+    },
+    "molleker r.": {
+      "clay": 6,
+      "overall": 6
+    },
+    "taberner c.": {
+      "clay": 18,
+      "overall": 18
+    },
+    "gakhov i.": {
+      "clay": 4,
+      "overall": 4
+    },
+    "topo m.": {
+      "clay": 2,
+      "overall": 4,
+      "hard": 2
+    },
+    "hassan b.": {
+      "clay": 4,
+      "overall": 6,
+      "hard": 2
+    },
+    "medjedovic h.": {
+      "clay": 32,
+      "overall": 94,
+      "grass": 12,
+      "hard": 50
+    },
+    "napolitano s.": {
+      "clay": 8,
+      "overall": 10,
+      "grass": 2
+    },
+    "sanchez izquierdo n.": {
+      "clay": 2,
+      "overall": 2
+    },
+    "barranco cosano j.": {
+      "clay": 2,
+      "overall": 2
+    },
+    "mpetshi g.": {
+      "clay": 36,
+      "overall": 138,
+      "grass": 22,
+      "hard": 80
+    },
+    "fanselow s.": {
+      "clay": 2,
+      "overall": 2
+    },
+    "kukushkin m.": {
+      "clay": 2,
+      "overall": 14,
+      "hard": 12
+    },
+    "squire h.": {
+      "clay": 4,
+      "overall": 8,
+      "grass": 4
+    },
+    "kovalik j.": {
+      "clay": 8,
+      "overall": 8
+    },
+    "misolic f.": {
+      "clay": 28,
+      "overall": 40,
+      "grass": 2,
+      "hard": 10
+    },
+    "virtanen o.": {
+      "clay": 10,
+      "overall": 34,
+      "grass": 8,
+      "hard": 16
+    },
+    "bellucci m.": {
+      "clay": 16,
+      "overall": 86,
+      "grass": 14,
+      "hard": 56
+    },
+    "carreno busta p.": {
+      "clay": 16,
+      "overall": 62,
+      "grass": 2,
+      "hard": 44
+    },
+    "herbert p.h.": {
+      "clay": 2,
+      "overall": 8,
+      "grass": 2,
+      "hard": 4
+    },
+    "martineau m.": {
+      "grass": 2,
+      "overall": 2
+    },
+    "schoolkate t.": {
+      "grass": 2,
+      "overall": 38,
+      "hard": 34,
+      "clay": 2
+    },
+    "van rijthoven t.": {
+      "grass": 2,
+      "overall": 2
+    },
+    "otte o.": {
+      "grass": 2,
+      "overall": 2
+    },
+    "harris b.": {
+      "grass": 32,
+      "overall": 44,
+      "hard": 10,
+      "clay": 2
+    },
+    "fearnley j.": {
+      "grass": 20,
+      "overall": 76,
+      "hard": 32,
+      "clay": 24
+    },
+    "hussey g.": {
+      "grass": 4,
+      "overall": 4
+    },
+    "searle h.": {
+      "grass": 6,
+      "overall": 6
+    },
+    "jubb p.": {
+      "grass": 10,
+      "overall": 10
+    },
+    "broom c.": {
+      "grass": 4,
+      "overall": 4
+    },
+    "janvier m.": {
+      "grass": 2,
+      "overall": 2
+    },
+    "fery a.": {
+      "grass": 6,
+      "overall": 8,
+      "hard": 2
+    },
+    "lajal m.": {
+      "grass": 8,
+      "overall": 10,
+      "hard": 2
+    },
+    "stricker d.": {
+      "grass": 2,
+      "overall": 28,
+      "clay": 8,
+      "hard": 18
+    },
+    "ymer e.": {
+      "grass": 2,
+      "overall": 20,
+      "clay": 8,
+      "hard": 10
+    },
+    "riedi l.": {
+      "clay": 4,
+      "overall": 16,
+      "grass": 2,
+      "hard": 10
+    },
+    "droguet t.": {
+      "clay": 8,
+      "overall": 10,
+      "hard": 2
+    },
+    "opelka r.": {
+      "grass": 28,
+      "overall": 116,
+      "hard": 74,
+      "clay": 14
+    },
+    "skatov t.": {
+      "clay": 8,
+      "overall": 12,
+      "hard": 4
+    },
+    "yevseyev d.": {
+      "clay": 4,
+      "overall": 6,
+      "hard": 2
+    },
+    "borg l.": {
+      "clay": 2,
+      "overall": 8,
+      "hard": 6
+    },
+    "pellegrino a.": {
+      "clay": 6,
+      "overall": 6
+    },
+    "spizzirri e.": {
+      "grass": 4,
+      "overall": 24,
+      "hard": 14,
+      "clay": 6
+    },
+    "mikrut l.": {
+      "clay": 2,
+      "overall": 2
+    },
+    "collarini a.": {
+      "clay": 2,
+      "overall": 2
+    },
+    "schwaerzler j.": {
+      "clay": 2,
+      "overall": 4,
+      "hard": 2
+    },
+    "andreozzi g.": {
+      "clay": 2,
+      "overall": 2
+    },
+    "poljicak m.": {
+      "clay": 4,
+      "overall": 4
+    },
+    "dodig m.": {
+      "clay": 6,
+      "overall": 6
+    },
+    "couacaud e.": {
+      "clay": 2,
+      "overall": 2
+    },
+    "neumayer l.": {
+      "clay": 6,
+      "overall": 6
+    },
+    "martin a.": {
+      "hard": 2,
+      "overall": 2
+    },
+    "tseng c. h.": {
+      "clay": 4,
+      "overall": 4
+    },
+    "pospisil v.": {
+      "hard": 4,
+      "overall": 4
+    },
+    "kirchheimer s.": {
+      "hard": 2,
+      "overall": 2
+    },
+    "tien l.": {
+      "hard": 82,
+      "overall": 110,
+      "clay": 14,
+      "grass": 14
+    },
+    "kumar o.": {
+      "hard": 2,
+      "overall": 2
+    },
+    "mejia n.": {
+      "hard": 4,
+      "overall": 4
+    },
+    "bu y.": {
+      "hard": 86,
+      "overall": 104,
+      "clay": 14,
+      "grass": 4
+    },
+    "kasnikowski m.": {
+      "hard": 2,
+      "overall": 2
+    },
+    "jacquet k.": {
+      "hard": 8,
+      "overall": 10,
+      "clay": 2
+    },
+    "forbes m.": {
+      "hard": 2,
+      "overall": 2
+    },
+    "sun f.": {
+      "hard": 4,
+      "overall": 4
+    },
+    "zhou y.": {
+      "hard": 16,
+      "overall": 16
+    },
+    "tseng c.h.": {
+      "hard": 12,
+      "overall": 34,
+      "clay": 18,
+      "grass": 4
+    },
+    "kachmazov a.": {
+      "hard": 12,
+      "overall": 12
+    },
+    "dzumhur d.": {
+      "hard": 32,
+      "overall": 90,
+      "clay": 52,
+      "grass": 6
+    },
+    "uchiyama y.": {
+      "hard": 4,
+      "overall": 4
+    },
+    "gerasimov e.": {
+      "hard": 2,
+      "overall": 2
+    },
+    "ramanathan r.": {
+      "hard": 2,
+      "overall": 2
+    },
+    "zhukayev b.": {
+      "hard": 12,
+      "overall": 14,
+      "grass": 2
+    },
+    "engel j.": {
+      "hard": 4,
+      "overall": 20,
+      "clay": 8,
+      "grass": 8
+    },
+    "collignon r.": {
+      "clay": 18,
+      "overall": 30,
+      "hard": 10,
+      "grass": 2
+    },
+    "vatutin a.": {
+      "clay": 2,
+      "overall": 2
+    },
+    "blockx a.": {
+      "clay": 2,
+      "overall": 16,
+      "hard": 12,
+      "grass": 2
+    },
+    "bailly g.": {
+      "clay": 2,
+      "overall": 2
+    },
+    "kym j.": {
+      "hard": 8,
+      "overall": 14,
+      "clay": 6
+    },
+    "djuric b.": {
+      "hard": 2,
+      "overall": 2
+    },
+    "papamalamis t.": {
+      "hard": 2,
+      "overall": 2
+    },
+    "guinard m.": {
+      "hard": 8,
+      "overall": 8
+    },
+    "kyrgios n.": {
+      "hard": 10,
+      "overall": 10
+    },
+    "basavareddy n.": {
+      "hard": 34,
+      "overall": 42,
+      "clay": 2,
+      "grass": 6
+    },
+    "becroft i.": {
+      "hard": 2,
+      "overall": 2
+    },
+    "habib h.": {
+      "hard": 10,
+      "overall": 10
+    },
+    "onclin g.": {
+      "hard": 2,
+      "overall": 2
+    },
+    "basilashvili n.": {
+      "hard": 16,
+      "overall": 32,
+      "clay": 12,
+      "grass": 4
+    },
+    "brooksby j.": {
+      "hard": 42,
+      "overall": 72,
+      "clay": 14,
+      "grass": 16
+    },
+    "samrej k.": {
+      "hard": 2,
+      "overall": 2
+    },
+    "boyer t.": {
+      "hard": 22,
+      "overall": 28,
+      "clay": 6
+    },
+    "majchrzak k.": {
+      "hard": 28,
+      "overall": 54,
+      "clay": 18,
+      "grass": 8
+    },
+    "rottgering m.": {
+      "hard": 2,
+      "overall": 2
+    },
+    "svajda t.": {
+      "hard": 2,
+      "overall": 2
+    },
+    "trotter j.k.": {
+      "hard": 4,
+      "overall": 4
+    },
+    "chidekh c.": {
+      "hard": 2,
+      "overall": 2
+    },
+    "gea a.": {
+      "hard": 2,
+      "overall": 2
+    },
+    "herbert p.": {
+      "hard": 4,
+      "overall": 20,
+      "clay": 12,
+      "grass": 4
+    },
+    "buse i.": {
+      "clay": 12,
+      "overall": 12
+    },
+    "ficovich j.p.": {
+      "clay": 2,
+      "overall": 10,
+      "hard": 8
+    },
+    "smith c.": {
+      "hard": 10,
+      "overall": 16,
+      "clay": 6
+    },
+    "cina f.": {
+      "hard": 4,
+      "overall": 12,
+      "clay": 8
+    },
+    "sakamoto r.": {
+      "hard": 4,
+      "overall": 4
+    },
+    "jianu f.c.": {
+      "clay": 4,
+      "overall": 4
+    },
+    "baadi t.": {
+      "clay": 2,
+      "overall": 2
+    },
+    "klizan m.": {
+      "clay": 2,
+      "overall": 2
+    },
+    "denolly c.": {
+      "clay": 4,
+      "overall": 4
+    },
+    "lalami laaroussi y.": {
+      "clay": 2,
+      "overall": 2
+    },
+    "ramos a.": {
+      "clay": 4,
+      "overall": 4
+    },
+    "dedura-palomero d.": {
+      "clay": 4,
+      "overall": 4
+    },
+    "moller e.": {
+      "clay": 8,
+      "overall": 12,
+      "grass": 2,
+      "hard": 2
+    },
+    "gaubas v.": {
+      "clay": 6,
+      "overall": 6
+    },
+    "dedura d.": {
+      "clay": 2,
+      "overall": 2
+    },
+    "sell k.": {
+      "clay": 2,
+      "overall": 2
+    },
+    "royer v.": {
+      "clay": 6,
+      "overall": 34,
+      "grass": 4,
+      "hard": 24
+    },
+    "gomez f.a.": {
+      "clay": 4,
+      "overall": 4
+    },
+    "tabur c.": {
+      "clay": 2,
+      "overall": 8,
+      "hard": 6
+    },
+    "loffhagen g.": {
+      "grass": 4,
+      "overall": 4
+    },
+    "pinnington jones j.": {
+      "grass": 6,
+      "overall": 6
+    },
+    "tomic b.": {
+      "grass": 4,
+      "overall": 6,
+      "hard": 2
+    },
+    "tarvet o.": {
+      "grass": 2,
+      "overall": 2
+    },
+    "crawford o.": {
+      "grass": 2,
+      "overall": 2
+    },
+    "rodesch c.": {
+      "grass": 2,
+      "overall": 2
+    },
+    "monday j.": {
+      "grass": 2,
+      "overall": 2
+    },
+    "clarke j.": {
+      "grass": 2,
+      "overall": 2
+    },
+    "holmgren a.": {
+      "grass": 6,
+      "overall": 8,
+      "hard": 2
+    },
+    "rejchtman vinciguerra w.": {
+      "clay": 2,
+      "overall": 2
+    },
+    "budkov kjaer n.": {
+      "clay": 4,
+      "overall": 8,
+      "hard": 4
+    },
+    "hemery c.": {
+      "clay": 2,
+      "overall": 2
+    },
+    "hernandez a.": {
+      "hard": 4,
+      "overall": 4
+    },
+    "ymer m.": {
+      "clay": 2,
+      "overall": 4,
+      "hard": 2
+    },
+    "zahraj p.": {
+      "clay": 2,
+      "overall": 2
+    },
+    "nanda g.": {
+      "hard": 4,
+      "overall": 4
+    },
+    "magadan a.": {
+      "hard": 2,
+      "overall": 2
+    },
+    "alvarez valdes l.c.": {
+      "hard": 4,
+      "overall": 4
+    },
+    "schwaerzler j.j.": {
+      "clay": 2,
+      "overall": 2
+    },
+    "gombos n.": {
+      "clay": 4,
+      "overall": 4
+    },
+    "guillen meza a.": {
+      "clay": 2,
+      "overall": 2
+    },
+    "cassone m.": {
+      "hard": 2,
+      "overall": 2
+    },
+    "martin d.": {
+      "hard": 2,
+      "overall": 2
+    },
+    "draxl l.": {
+      "hard": 2,
+      "overall": 2
+    },
+    "galarneau a.": {
+      "hard": 4,
+      "overall": 4
+    },
+    "arseneault n.": {
+      "hard": 2,
+      "overall": 2
+    },
+    "blanch dar.": {
+      "hard": 6,
+      "overall": 6
+    },
+    "suresh d.": {
+      "hard": 2,
+      "overall": 2
+    },
+    "dostanic s.": {
+      "hard": 6,
+      "overall": 6
+    },
+    "piros z.": {
+      "hard": 2,
+      "overall": 2
+    },
+    "shimabukuro s.": {
+      "hard": 4,
+      "overall": 4
+    },
+    "bailly g.a.": {
+      "clay": 4,
+      "overall": 4
+    },
+    "bertola r.": {
+      "hard": 2,
+      "overall": 2
+    },
+    "bernet h.": {
+      "hard": 2,
+      "overall": 2
+    },
+    "sakellaridis s.": {
+      "hard": 2,
+      "overall": 2
+    },
+    "ivanov i.": {
+      "hard": 2,
+      "overall": 2
+    },
+    "added d.": {
+      "hard": 2,
+      "overall": 2
+    },
+    "echargui m.": {
+      "hard": 2,
+      "overall": 2
     }
   },
   "last_updated": "2026-12-14"
