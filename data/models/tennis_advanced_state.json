@@ -1,12 +1,12 @@
 {
   "stats": {
     "matteo arnaldi": {
-      "bp_won": 292,
-      "bp_faced": 775,
-      "return_pts": 9063,
-      "return_pts_won": 3316,
-      "total_pts": 18347,
-      "matches": 105,
+      "bp_won": 297,
+      "bp_faced": 784,
+      "return_pts": 9148,
+      "return_pts_won": 3352,
+      "total_pts": 18525,
+      "matches": 106,
       "unforced": 0,
       "winners": 0
     },
@@ -147,8 +147,8 @@
       "return_pts_won": 4897,
       "total_pts": 26854,
       "matches": 151,
-      "unforced": 452,
-      "winners": 534
+      "unforced": 471,
+      "winners": 558
     },
     "miomir kecmanovic": {
       "bp_won": 338,
@@ -172,11 +172,11 @@
     },
     "marin cilic": {
       "bp_won": 32,
-      "bp_faced": 122,
-      "return_pts": 2395,
-      "return_pts_won": 686,
-      "total_pts": 5022,
-      "matches": 32,
+      "bp_faced": 128,
+      "return_pts": 2473,
+      "return_pts_won": 712,
+      "total_pts": 5170,
+      "matches": 33,
       "unforced": 0,
       "winners": 0
     },
@@ -347,8 +347,8 @@
       "return_pts_won": 4493,
       "total_pts": 24977,
       "matches": 162,
-      "unforced": 278,
-      "winners": 302
+      "unforced": 287,
+      "winners": 333
     },
     "steven diez": {
       "bp_won": 10,
@@ -401,12 +401,12 @@
       "winners": 0
     },
     "jack draper": {
-      "bp_won": 47,
-      "bp_faced": 163,
-      "return_pts": 2492,
-      "return_pts_won": 795,
-      "total_pts": 4856,
-      "matches": 29,
+      "bp_won": 49,
+      "bp_faced": 168,
+      "return_pts": 2561,
+      "return_pts_won": 822,
+      "total_pts": 5015,
+      "matches": 30,
       "unforced": 0,
       "winners": 0
     },
@@ -441,12 +441,12 @@
       "winners": 0
     },
     "sebastian korda": {
-      "bp_won": 36,
-      "bp_faced": 139,
-      "return_pts": 2670,
-      "return_pts_won": 823,
-      "total_pts": 5327,
-      "matches": 33,
+      "bp_won": 39,
+      "bp_faced": 144,
+      "return_pts": 2769,
+      "return_pts_won": 858,
+      "total_pts": 5514,
+      "matches": 34,
       "unforced": 0,
       "winners": 0
     },
@@ -627,8 +627,8 @@
       "return_pts_won": 5006,
       "total_pts": 27501,
       "matches": 164,
-      "unforced": 521,
-      "winners": 395
+      "unforced": 556,
+      "winners": 438
     },
     "carlos alcaraz": {
       "bp_won": 753,
@@ -707,8 +707,8 @@
       "return_pts_won": 6477,
       "total_pts": 31133,
       "matches": 196,
-      "unforced": 1015,
-      "winners": 1275
+      "unforced": 1028,
+      "winners": 1308
     },
     "terence atmane": {
       "bp_won": 101,
@@ -727,8 +727,8 @@
       "return_pts_won": 5286,
       "total_pts": 28035,
       "matches": 176,
-      "unforced": 431,
-      "winners": 441
+      "unforced": 448,
+      "winners": 465
     },
     "dominic thiem": {
       "bp_won": 4,
@@ -807,8 +807,8 @@
       "return_pts_won": 4322,
       "total_pts": 23850,
       "matches": 141,
-      "unforced": 342,
-      "winners": 400
+      "unforced": 379,
+      "winners": 435
     },
     "denis shapovalov": {
       "bp_won": 371,
@@ -837,16 +837,16 @@
       "return_pts_won": 6330,
       "total_pts": 29063,
       "matches": 189,
-      "unforced": 821,
-      "winners": 1199
+      "unforced": 850,
+      "winners": 1238
     },
     "karen khachanov": {
-      "bp_won": 448,
-      "bp_faced": 1087,
-      "return_pts": 12802,
-      "return_pts_won": 4773,
-      "total_pts": 25123,
-      "matches": 148,
+      "bp_won": 450,
+      "bp_faced": 1090,
+      "return_pts": 12863,
+      "return_pts_won": 4792,
+      "total_pts": 25248,
+      "matches": 149,
       "unforced": 376,
       "winners": 376
     },
@@ -987,8 +987,8 @@
       "return_pts_won": 3524,
       "total_pts": 18513,
       "matches": 117,
-      "unforced": 0,
-      "winners": 0
+      "unforced": 389,
+      "winners": 321
     },
     "roman safiullin": {
       "bp_won": 183,
@@ -1251,12 +1251,12 @@
       "winners": 0
     },
     "luciano darderi": {
-      "bp_won": 414,
-      "bp_faced": 1054,
-      "return_pts": 11595,
-      "return_pts_won": 4328,
-      "total_pts": 23417,
-      "matches": 152,
+      "bp_won": 416,
+      "bp_faced": 1059,
+      "return_pts": 11693,
+      "return_pts_won": 4358,
+      "total_pts": 23615,
+      "matches": 153,
       "unforced": 257,
       "winners": 230
     },
@@ -1341,12 +1341,12 @@
       "winners": 0
     },
     "marcos giron": {
-      "bp_won": 296,
-      "bp_faced": 749,
-      "return_pts": 9346,
-      "return_pts_won": 3352,
-      "total_pts": 18791,
-      "matches": 115,
+      "bp_won": 297,
+      "bp_faced": 751,
+      "return_pts": 9410,
+      "return_pts_won": 3369,
+      "total_pts": 18935,
+      "matches": 116,
       "unforced": 0,
       "winners": 0
     },
@@ -1467,8 +1467,8 @@
       "return_pts_won": 2700,
       "total_pts": 14368,
       "matches": 86,
-      "unforced": 676,
-      "winners": 933
+      "unforced": 698,
+      "winners": 957
     },
     "cristian garin": {
       "bp_won": 47,
@@ -1531,12 +1531,12 @@
       "winners": 0
     },
     "jaume munar": {
-      "bp_won": 334,
-      "bp_faced": 829,
-      "return_pts": 8616,
-      "return_pts_won": 3364,
-      "total_pts": 17034,
-      "matches": 108,
+      "bp_won": 338,
+      "bp_faced": 837,
+      "return_pts": 8714,
+      "return_pts_won": 3406,
+      "total_pts": 17211,
+      "matches": 109,
       "unforced": 0,
       "winners": 0
     },
@@ -1581,12 +1581,12 @@
       "winners": 0
     },
     "patrick kypson": {
-      "bp_won": 6,
-      "bp_faced": 31,
-      "return_pts": 888,
-      "return_pts_won": 228,
-      "total_pts": 1875,
-      "matches": 13,
+      "bp_won": 8,
+      "bp_faced": 37,
+      "return_pts": 970,
+      "return_pts_won": 253,
+      "total_pts": 2047,
+      "matches": 14,
       "unforced": 0,
       "winners": 0
     },
@@ -1601,12 +1601,12 @@
       "winners": 0
     },
     "martin landaluce": {
-      "bp_won": 45,
-      "bp_faced": 159,
-      "return_pts": 2044,
-      "return_pts_won": 676,
-      "total_pts": 4063,
-      "matches": 23,
+      "bp_won": 124,
+      "bp_faced": 327,
+      "return_pts": 3628,
+      "return_pts_won": 1327,
+      "total_pts": 7185,
+      "matches": 42,
       "unforced": 0,
       "winners": 0
     },
@@ -1801,12 +1801,12 @@
       "winners": 0
     },
     "hamad medjedovic": {
-      "bp_won": 149,
-      "bp_faced": 429,
-      "return_pts": 5639,
-      "return_pts_won": 1946,
-      "total_pts": 11329,
-      "matches": 68,
+      "bp_won": 150,
+      "bp_faced": 432,
+      "return_pts": 5704,
+      "return_pts_won": 1967,
+      "total_pts": 11470,
+      "matches": 69,
       "unforced": 0,
       "winners": 0
     },
@@ -1912,11 +1912,11 @@
     },
     "mattia bellucci": {
       "bp_won": 149,
-      "bp_faced": 430,
-      "return_pts": 5663,
-      "return_pts_won": 1957,
-      "total_pts": 11287,
-      "matches": 73,
+      "bp_faced": 432,
+      "return_pts": 5707,
+      "return_pts_won": 1964,
+      "total_pts": 11411,
+      "matches": 74,
       "unforced": 0,
       "winners": 0
     },
@@ -1961,12 +1961,12 @@
       "winners": 0
     },
     "pierre hugues herbert": {
-      "bp_won": 12,
-      "bp_faced": 61,
-      "return_pts": 1153,
-      "return_pts_won": 328,
-      "total_pts": 2356,
-      "matches": 15,
+      "bp_won": 15,
+      "bp_faced": 67,
+      "return_pts": 1253,
+      "return_pts_won": 364,
+      "total_pts": 2545,
+      "matches": 16,
       "unforced": 0,
       "winners": 0
     },
@@ -2061,12 +2061,12 @@
       "winners": 0
     },
     "vit kopriva": {
-      "bp_won": 171,
-      "bp_faced": 406,
-      "return_pts": 4641,
-      "return_pts_won": 1721,
-      "total_pts": 9377,
-      "matches": 62,
+      "bp_won": 178,
+      "bp_faced": 420,
+      "return_pts": 4791,
+      "return_pts_won": 1788,
+      "total_pts": 9649,
+      "matches": 63,
       "unforced": 0,
       "winners": 0
     },
@@ -2237,8 +2237,8 @@
       "return_pts_won": 3591,
       "total_pts": 19034,
       "matches": 117,
-      "unforced": 659,
-      "winners": 599
+      "unforced": 595,
+      "winners": 542
     },
     "tristan schoolkate": {
       "bp_won": 354,
@@ -2297,8 +2297,8 @@
       "return_pts_won": 1524,
       "total_pts": 8481,
       "matches": 51,
-      "unforced": 265,
-      "winners": 257
+      "unforced": 242,
+      "winners": 238
     },
     "jozef kovalik": {
       "bp_won": 11,
@@ -2411,12 +2411,12 @@
       "winners": 0
     },
     "joel schwaerzler": {
-      "bp_won": 241,
-      "bp_faced": 562,
-      "return_pts": 5937,
-      "return_pts_won": 2323,
-      "total_pts": 11865,
-      "matches": 81,
+      "bp_won": 242,
+      "bp_faced": 567,
+      "return_pts": 5984,
+      "return_pts_won": 2338,
+      "total_pts": 11961,
+      "matches": 82,
       "unforced": 0,
       "winners": 0
     },
@@ -2631,12 +2631,12 @@
       "winners": 0
     },
     "federico cina": {
-      "bp_won": 30,
-      "bp_faced": 96,
-      "return_pts": 1405,
-      "return_pts_won": 465,
-      "total_pts": 2943,
-      "matches": 18,
+      "bp_won": 31,
+      "bp_faced": 101,
+      "return_pts": 1465,
+      "return_pts_won": 483,
+      "total_pts": 3063,
+      "matches": 19,
       "unforced": 0,
       "winners": 0
     },
@@ -2822,11 +2822,11 @@
     },
     "rei sakamoto": {
       "bp_won": 18,
-      "bp_faced": 56,
-      "return_pts": 1142,
-      "return_pts_won": 357,
-      "total_pts": 2294,
-      "matches": 15,
+      "bp_faced": 59,
+      "return_pts": 1212,
+      "return_pts_won": 375,
+      "total_pts": 2437,
+      "matches": 16,
       "unforced": 0,
       "winners": 0
     },
@@ -2897,8 +2897,8 @@
       "return_pts_won": 2214,
       "total_pts": 11155,
       "matches": 72,
-      "unforced": 1160,
-      "winners": 1167
+      "unforced": 1081,
+      "winners": 1123
     },
     "arthur gea": {
       "bp_won": 116,
@@ -3041,12 +3041,12 @@
       "winners": 241
     },
     "darwin blanch": {
-      "bp_won": 169,
-      "bp_faced": 408,
-      "return_pts": 4369,
-      "return_pts_won": 1692,
-      "total_pts": 8741,
-      "matches": 59,
+      "bp_won": 170,
+      "bp_faced": 409,
+      "return_pts": 4428,
+      "return_pts_won": 1705,
+      "total_pts": 8869,
+      "matches": 60,
       "unforced": 0,
       "winners": 0
     },
@@ -3920,6 +3920,16 @@
       "unforced": 0,
       "winners": 0
     },
+    "juan carlos prado angelo": {
+      "bp_won": 450,
+      "bp_faced": 951,
+      "return_pts": 8431,
+      "return_pts_won": 3670,
+      "total_pts": 16952,
+      "matches": 113,
+      "unforced": 0,
+      "winners": 0
+    },
     "tom gentzsch": {
       "bp_won": 168,
       "bp_faced": 386,
@@ -3977,16 +3987,6 @@
       "return_pts_won": 2765,
       "total_pts": 12536,
       "matches": 91,
-      "unforced": 0,
-      "winners": 0
-    },
-    "juan carlos prado angelo": {
-      "bp_won": 443,
-      "bp_faced": 932,
-      "return_pts": 8270,
-      "return_pts_won": 3605,
-      "total_pts": 16626,
-      "matches": 112,
       "unforced": 0,
       "winners": 0
     },
@@ -4067,6 +4067,16 @@
       "return_pts_won": 30,
       "total_pts": 197,
       "matches": 2,
+      "unforced": 0,
+      "winners": 0
+    },
+    "matias soto": {
+      "bp_won": 245,
+      "bp_faced": 564,
+      "return_pts": 5503,
+      "return_pts_won": 2287,
+      "total_pts": 10864,
+      "matches": 75,
       "unforced": 0,
       "winners": 0
     },
@@ -5087,16 +5097,6 @@
       "return_pts_won": 383,
       "total_pts": 2260,
       "matches": 17,
-      "unforced": 0,
-      "winners": 0
-    },
-    "matias soto": {
-      "bp_won": 245,
-      "bp_faced": 563,
-      "return_pts": 5455,
-      "return_pts_won": 2276,
-      "total_pts": 10769,
-      "matches": 74,
       "unforced": 0,
       "winners": 0
     },
@@ -10747,8 +10747,8 @@
       "return_pts_won": 6098,
       "total_pts": 27737,
       "matches": 193,
-      "unforced": 1031,
-      "winners": 1043
+      "unforced": 1083,
+      "winners": 1091
     },
     "elise mertens": {
       "bp_won": 588,
@@ -10827,8 +10827,8 @@
       "return_pts_won": 5435,
       "total_pts": 22873,
       "matches": 169,
-      "unforced": 1737,
-      "winners": 1435
+      "unforced": 1798,
+      "winners": 1515
     },
     "julia riera": {
       "bp_won": 19,
@@ -10877,8 +10877,8 @@
       "return_pts_won": 4840,
       "total_pts": 20739,
       "matches": 142,
-      "unforced": 669,
-      "winners": 582
+      "unforced": 711,
+      "winners": 604
     },
     "ana bogdan": {
       "bp_won": 36,
@@ -10917,8 +10917,8 @@
       "return_pts_won": 5460,
       "total_pts": 24571,
       "matches": 171,
-      "unforced": 685,
-      "winners": 500
+      "unforced": 726,
+      "winners": 526
     },
     "naomi osaka": {
       "bp_won": 419,
@@ -10997,8 +10997,8 @@
       "return_pts_won": 4113,
       "total_pts": 18602,
       "matches": 129,
-      "unforced": 716,
-      "winners": 647
+      "unforced": 807,
+      "winners": 725
     },
     "sara sorribes tormo": {
       "bp_won": 62,
@@ -11047,8 +11047,8 @@
       "return_pts_won": 6448,
       "total_pts": 27671,
       "matches": 189,
-      "unforced": 624,
-      "winners": 538
+      "unforced": 640,
+      "winners": 545
     },
     "ajla tomljanovic": {
       "bp_won": 91,
@@ -12027,8 +12027,8 @@
       "return_pts_won": 1209,
       "total_pts": 5854,
       "matches": 44,
-      "unforced": 551,
-      "winners": 501
+      "unforced": 594,
+      "winners": 514
     },
     "renata zarazua": {
       "bp_won": 87,
@@ -12477,8 +12477,8 @@
       "return_pts_won": 2655,
       "total_pts": 11529,
       "matches": 82,
-      "unforced": 1544,
-      "winners": 1228
+      "unforced": 1580,
+      "winners": 1259
     },
     "destanee aiava": {
       "bp_won": 4,
@@ -12717,8 +12717,8 @@
       "return_pts_won": 1445,
       "total_pts": 7103,
       "matches": 49,
-      "unforced": 479,
-      "winners": 454
+      "unforced": 505,
+      "winners": 469
     },
     "emerson jones": {
       "bp_won": 20,
@@ -12787,8 +12787,8 @@
       "return_pts_won": 2034,
       "total_pts": 9362,
       "matches": 64,
-      "unforced": 513,
-      "winners": 402
+      "unforced": 555,
+      "winners": 433
     },
     "leonie kung": {
       "bp_won": 3,
@@ -13137,8 +13137,8 @@
       "return_pts_won": 324,
       "total_pts": 2081,
       "matches": 17,
-      "unforced": 237,
-      "winners": 117
+      "unforced": 272,
+      "winners": 130
     },
     "nikola bartunkova": {
       "bp_won": 174,

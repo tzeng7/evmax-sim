@@ -6614,6 +6614,12 @@
         "svpt": 76
       },
       {
+        "date": "2026-08-13",
+        "surface": "hard",
+        "won": 52,
+        "svpt": 93
+      },
+      {
         "date": "2026-08-31",
         "surface": "hard",
         "won": 79,
@@ -10676,6 +10682,12 @@
         "surface": "hard",
         "won": 56,
         "svpt": 91
+      },
+      {
+        "date": "2026-03-18",
+        "surface": "hard",
+        "won": 60,
+        "svpt": 88
       }
     ],
     "ben shelton": [
@@ -38536,6 +38548,12 @@
         "svpt": 52
       },
       {
+        "date": "2026-03-18",
+        "surface": "hard",
+        "won": 38,
+        "svpt": 64
+      },
+      {
         "date": "2026-04-05",
         "surface": "clay",
         "won": 36,
@@ -39634,6 +39652,12 @@
         "surface": "clay",
         "won": 28,
         "svpt": 49
+      },
+      {
+        "date": "2026-05-06",
+        "surface": "clay",
+        "won": 42,
+        "svpt": 70
       },
       {
         "date": "2026-06-08",
@@ -42070,6 +42094,12 @@
         "surface": "hard",
         "won": 43,
         "svpt": 67
+      },
+      {
+        "date": "2026-08-13",
+        "surface": "hard",
+        "won": 47,
+        "svpt": 90
       }
     ],
     "alexander bublik": [
@@ -50312,6 +50342,12 @@
         "svpt": 86
       },
       {
+        "date": "2026-03-18",
+        "surface": "hard",
+        "won": 51,
+        "svpt": 80
+      },
+      {
         "date": "2026-04-22",
         "surface": "clay",
         "won": 80,
@@ -51100,6 +51136,12 @@
         "surface": "hard",
         "won": 32,
         "svpt": 60
+      },
+      {
+        "date": "2024-03-18",
+        "surface": "hard",
+        "won": 48,
+        "svpt": 79
       },
       {
         "date": "2024-04-01",
@@ -56172,6 +56214,12 @@
       {
         "date": "2026-05-25",
         "surface": "clay",
+        "won": 68,
+        "svpt": 122
+      },
+      {
+        "date": "2026-05-25",
+        "surface": "clay",
         "won": 94,
         "svpt": 162
       },
@@ -58720,6 +58768,12 @@
         "surface": "hard",
         "won": 67,
         "svpt": 101
+      },
+      {
+        "date": "2025-08-07",
+        "surface": "hard",
+        "won": 53,
+        "svpt": 90
       },
       {
         "date": "2025-10-27",
@@ -65472,6 +65526,12 @@
         "surface": "hard",
         "won": 56,
         "svpt": 94
+      },
+      {
+        "date": "2026-03-18",
+        "surface": "hard",
+        "won": 63,
+        "svpt": 100
       },
       {
         "date": "2026-03-30",
@@ -75146,6 +75206,12 @@
         "svpt": 54
       },
       {
+        "date": "2024-03-18",
+        "surface": "hard",
+        "won": 56,
+        "svpt": 98
+      },
+      {
         "date": "2024-04-22",
         "surface": "clay",
         "won": 28,
@@ -75176,6 +75242,12 @@
         "svpt": 121
       },
       {
+        "date": "2025-08-07",
+        "surface": "hard",
+        "won": 57,
+        "svpt": 82
+      },
+      {
         "date": "2025-10-27",
         "surface": "hard",
         "won": 29,
@@ -75200,6 +75272,30 @@
         "svpt": 91
       },
       {
+        "date": "2026-03-18",
+        "surface": "hard",
+        "won": 47,
+        "svpt": 64
+      },
+      {
+        "date": "2026-03-18",
+        "surface": "hard",
+        "won": 64,
+        "svpt": 99
+      },
+      {
+        "date": "2026-03-18",
+        "surface": "hard",
+        "won": 42,
+        "svpt": 61
+      },
+      {
+        "date": "2026-03-18",
+        "surface": "hard",
+        "won": 68,
+        "svpt": 98
+      },
+      {
         "date": "2026-04-13",
         "surface": "clay",
         "won": 33,
@@ -75218,16 +75314,52 @@
         "svpt": 107
       },
       {
+        "date": "2026-05-06",
+        "surface": "clay",
+        "won": 44,
+        "svpt": 65
+      },
+      {
+        "date": "2026-05-06",
+        "surface": "clay",
+        "won": 37,
+        "svpt": 44
+      },
+      {
+        "date": "2026-05-06",
+        "surface": "clay",
+        "won": 52,
+        "svpt": 78
+      },
+      {
         "date": "2026-05-25",
         "surface": "clay",
         "won": 129,
         "svpt": 199
       },
       {
+        "date": "2026-05-25",
+        "surface": "clay",
+        "won": 96,
+        "svpt": 161
+      },
+      {
+        "date": "2026-05-25",
+        "surface": "clay",
+        "won": 83,
+        "svpt": 150
+      },
+      {
         "date": "2026-06-08",
         "surface": "grass",
         "won": 80,
         "svpt": 116
+      },
+      {
+        "date": "2026-06-08",
+        "surface": "grass",
+        "won": 64,
+        "svpt": 100
       },
       {
         "date": "2026-06-15",
@@ -75254,6 +75386,18 @@
         "svpt": 90
       },
       {
+        "date": "2026-08-13",
+        "surface": "hard",
+        "won": 42,
+        "svpt": 69
+      },
+      {
+        "date": "2026-08-13",
+        "surface": "hard",
+        "won": 49,
+        "svpt": 85
+      },
+      {
         "date": "2026-08-23",
         "surface": "hard",
         "won": 53,
@@ -75266,6 +75410,12 @@
         "svpt": 151
       },
       {
+        "date": "2026-09-19",
+        "surface": "clay",
+        "won": 37,
+        "svpt": 48
+      },
+      {
         "date": "2026-10-07",
         "surface": "hard",
         "won": 37,
@@ -75276,6 +75426,30 @@
         "surface": "hard",
         "won": 80,
         "svpt": 121
+      },
+      {
+        "date": "2026-12-09",
+        "surface": "hard",
+        "won": 46,
+        "svpt": 59
+      },
+      {
+        "date": "2026-12-09",
+        "surface": "hard",
+        "won": 32,
+        "svpt": 47
+      },
+      {
+        "date": "2026-12-09",
+        "surface": "hard",
+        "won": 42,
+        "svpt": 60
+      },
+      {
+        "date": "2026-12-09",
+        "surface": "hard",
+        "won": 52,
+        "svpt": 70
       }
     ],
     "kei nishikori": [
@@ -75972,6 +76146,12 @@
         "surface": "hard",
         "won": 55,
         "svpt": 92
+      },
+      {
+        "date": "2026-12-09",
+        "surface": "hard",
+        "won": 42,
+        "svpt": 69
       }
     ],
     "matteo berrettini": [
@@ -80600,6 +80780,12 @@
         "svpt": 98
       },
       {
+        "date": "2026-05-06",
+        "surface": "clay",
+        "won": 44,
+        "svpt": 76
+      },
+      {
         "date": "2026-05-25",
         "surface": "clay",
         "won": 54,
@@ -82108,6 +82294,12 @@
         "svpt": 72
       },
       {
+        "date": "2026-06-08",
+        "surface": "grass",
+        "won": 55,
+        "svpt": 89
+      },
+      {
         "date": "2026-09-28",
         "surface": "hard",
         "won": 48,
@@ -82432,6 +82624,12 @@
         "surface": "clay",
         "won": 30,
         "svpt": 52
+      },
+      {
+        "date": "2026-05-06",
+        "surface": "clay",
+        "won": 45,
+        "svpt": 80
       },
       {
         "date": "2026-05-06",
@@ -89156,6 +89354,12 @@
         "surface": "hard",
         "won": 36,
         "svpt": 55
+      },
+      {
+        "date": "2026-12-09",
+        "surface": "hard",
+        "won": 25,
+        "svpt": 49
       }
     ],
     "andrea collarini": [
@@ -101452,6 +101656,12 @@
         "svpt": 80
       },
       {
+        "date": "2026-05-25",
+        "surface": "clay",
+        "won": 91,
+        "svpt": 165
+      },
+      {
         "date": "2026-07-13",
         "surface": "clay",
         "won": 28,
@@ -104990,6 +105200,12 @@
         "surface": "hard",
         "won": 31,
         "svpt": 58
+      },
+      {
+        "date": "2026-12-09",
+        "surface": "hard",
+        "won": 35,
+        "svpt": 60
       }
     ],
     "jelle sels": [
@@ -106524,6 +106740,12 @@
         "surface": "hard",
         "won": 29,
         "svpt": 40
+      },
+      {
+        "date": "2026-12-09",
+        "surface": "hard",
+        "won": 46,
+        "svpt": 73
       }
     ],
     "pedro araujo": [
@@ -193806,6 +194028,12 @@
         "surface": "clay",
         "won": 46,
         "svpt": 64
+      },
+      {
+        "date": "2026-09-19",
+        "surface": "clay",
+        "won": 28,
+        "svpt": 47
       },
       {
         "date": "2026-09-28",
