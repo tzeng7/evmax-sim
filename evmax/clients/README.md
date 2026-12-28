@@ -29,6 +29,11 @@ The file was originally written for esports but was extended to cover every spor
   which writes `data/novig/latest_<sector>.json`; `load_latest()` is what the scan reads
 - Used by: `NovigOddsAgent` (store only, no network), `evmax venues compare`
 
+### `soft_anchor.py` — stand-in anchor for sectors Pinnacle does not post
+- `ncaaw` only (`SOFT_ANCHOR_SECTORS`), used when the sharp fetch returns nothing
+- The Odds API when `ODDS_API_KEY` is set, else ESPN's inline DraftKings line
+- Shadow-only: rows carry the `soft_anchor` token, which `has_full_blend` rejects
+
 ### `mlb_statsapi.py` — `MLBStatsClient`
 - Official MLB Stats API (`statsapi.mlb.com`) — free, no credentials
 - `probable_starters(date)` — today's probable starters keyed by **stable team id**
