@@ -507,9 +507,9 @@
         "games": 112
       },
       "celtics": {
-        "attack": 0.9879651726856352,
-        "defense": 0.9209957691230419,
-        "games": 119
+        "attack": 0.9893099467869353,
+        "defense": 0.9218805242146485,
+        "games": 120
       },
       "lakers": {
         "attack": 1.0026841508066044,
@@ -557,19 +557,19 @@
         "games": 112
       },
       "raptors": {
-        "attack": 0.9850528182845355,
-        "defense": 0.9693692587995688,
-        "games": 117
+        "attack": 0.9842831133572081,
+        "defense": 0.9682397676176189,
+        "games": 118
       },
       "warriors": {
-        "attack": 0.9881525511887559,
-        "defense": 0.9944281471135461,
-        "games": 114
+        "attack": 0.9879159758274738,
+        "defense": 0.99423433659597,
+        "games": 115
       },
       "nuggets": {
-        "attack": 1.0398090064488408,
-        "defense": 1.007494362998617,
-        "games": 117
+        "attack": 1.0385273636028036,
+        "defense": 1.007207532834531,
+        "games": 118
       },
       "knicks": {
         "attack": 0.9924973848058216,
@@ -582,9 +582,9 @@
         "games": 119
       },
       "timberwolves": {
-        "attack": 1.0136009472187157,
-        "defense": 0.9779747793954623,
-        "games": 120
+        "attack": 1.0133195331267595,
+        "defense": 0.9767992385197256,
+        "games": 121
       },
       "hawks": {
         "attack": 1.011912913144688,
@@ -597,9 +597,9 @@
         "games": 117
       },
       "cavaliers": {
-        "attack": 1.0203077142342203,
-        "defense": 1.0031305414499307,
-        "games": 119
+        "attack": 1.0212878734004602,
+        "defense": 1.0044959579743797,
+        "games": 120
       },
       "hornets": {
         "attack": 0.9819829094158984,
@@ -607,9 +607,9 @@
         "games": 113
       },
       "pelicans": {
-        "attack": 0.9923426572187347,
-        "defense": 1.0391449051901573,
-        "games": 115
+        "attack": 0.9911664623504101,
+        "defense": 1.0383189340376948,
+        "games": 116
       },
       "trail blazers": {
         "attack": 0.9906855838019251,
@@ -617,9 +617,9 @@
         "games": 118
       },
       "suns": {
-        "attack": 0.9735636383667664,
-        "defense": 0.9724680482158042,
-        "games": 116
+        "attack": 0.9733771377567858,
+        "defense": 0.9722392077435981,
+        "games": 117
       },
       "spurs": {
         "attack": 1.0207967077383222,
@@ -682,7 +682,7 @@
         "games": 1
       }
     },
-    "last_updated": "2026-12-27"
+    "last_updated": "2026-12-28"
   },
   "worldcup": {
     "league_avg": {
@@ -1789,19 +1789,19 @@
     },
     "teams": {
       "minnesota wild": {
-        "attack": 1.003365404049437,
-        "defense": 0.9626595804594685,
-        "games": 286
+        "attack": 1.0044655141883483,
+        "defense": 0.9626023736348477,
+        "games": 287
       },
       "edmonton oilers": {
-        "attack": 1.1081731368337104,
-        "defense": 0.9635225002444113,
-        "games": 286
+        "attack": 1.1066996826810607,
+        "defense": 0.9643762679698797,
+        "games": 287
       },
       "san jose sharks": {
-        "attack": 0.8644357929217165,
-        "defense": 1.2248359189729479,
-        "games": 287
+        "attack": 0.868088253879504,
+        "defense": 1.2212774609209585,
+        "games": 288
       },
       "utah mammoth": {
         "attack": 1.041429162919433,
@@ -1809,19 +1809,19 @@
         "games": 122
       },
       "vegas golden knights": {
-        "attack": 1.063192127053193,
-        "defense": 0.9455495541498095,
-        "games": 285
+        "attack": 1.0631287250878614,
+        "defense": 0.946589898714548,
+        "games": 286
       },
       "detroit red wings": {
-        "attack": 0.9800720004018383,
-        "defense": 1.038181675717649,
-        "games": 284
+        "attack": 0.9835520319886589,
+        "defense": 1.036608194766442,
+        "games": 285
       },
       "washington capitals": {
-        "attack": 1.032036434568083,
-        "defense": 0.9786937716263815,
-        "games": 281
+        "attack": 1.032967125946333,
+        "defense": 0.9773694037996966,
+        "games": 282
       },
       "seattle kraken": {
         "attack": 0.9287381823880896,
@@ -1849,9 +1849,9 @@
         "games": 286
       },
       "tampa bay lightning": {
-        "attack": 1.1309957194631857,
-        "defense": 0.946157787227063,
-        "games": 284
+        "attack": 1.1297027149193577,
+        "defense": 0.9486312568008759,
+        "games": 285
       },
       "arizona coyotes": {
         "attack": 1.0089,
@@ -1859,9 +1859,9 @@
         "games": 82
       },
       "buffalo sabres": {
-        "attack": 1.0574765401633701,
-        "defense": 1.0203822806285014,
-        "games": 284
+        "attack": 1.055873815677653,
+        "defense": 1.0240054456263417,
+        "games": 285
       },
       "toronto maple leafs": {
         "attack": 1.0588491489714547,
@@ -1869,9 +1869,9 @@
         "games": 286
       },
       "florida panthers": {
-        "attack": 1.0228325953805462,
-        "defense": 0.9234826997501631,
-        "games": 284
+        "attack": 1.022430477299167,
+        "defense": 0.9226635883206397,
+        "games": 285
       },
       "columbus blue jackets": {
         "attack": 0.9932449157957561,
@@ -1904,24 +1904,24 @@
         "games": 82
       },
       "vancouver canucks": {
-        "attack": 0.9436250913321036,
-        "defense": 1.0840990629394365,
-        "games": 286
+        "attack": 0.9427435055985052,
+        "defense": 1.0839532924842255,
+        "games": 287
       },
       "los angeles kings": {
-        "attack": 0.9652422402063717,
-        "defense": 0.9030216902843293,
-        "games": 282
+        "attack": 0.9651106170439485,
+        "defense": 0.9021661140423798,
+        "games": 283
       },
       "winnipeg jets": {
-        "attack": 1.00880049120017,
-        "defense": 0.8749611492989064,
-        "games": 286
+        "attack": 1.0059823710217721,
+        "defense": 0.8786709638634205,
+        "games": 287
       },
       "nashville predators": {
-        "attack": 0.9719650389012483,
-        "defense": 1.0299756499600283,
-        "games": 284
+        "attack": 0.971102924567459,
+        "defense": 1.0295707236464755,
+        "games": 285
       },
       "colorado avalanche": {
         "attack": 1.169870068800385,
@@ -1949,9 +1949,9 @@
         "games": 285
       },
       "carolina hurricanes": {
-        "attack": 1.1331301707131005,
-        "defense": 0.8796067066768485,
-        "games": 283
+        "attack": 1.1361028586962283,
+        "defense": 0.8785975603545171,
+        "games": 284
       },
       "ottawa senators": {
         "attack": 1.0201534562090762,
@@ -1959,7 +1959,7 @@
         "games": 285
       }
     },
-    "last_updated": "2026-12-27"
+    "last_updated": "2026-12-28"
   },
   "soccer": {
     "league_avg": {
@@ -3937,9 +3937,9 @@
         "games": 1
       },
       "army": {
-        "attack": 2.8629943502824857,
-        "defense": 2.939814814814815,
-        "games": 12
+        "attack": 2.873533246414602,
+        "defense": 2.9444444444444446,
+        "games": 13
       },
       "bryant": {
         "attack": 2.5,
@@ -4047,9 +4047,9 @@
         "games": 12
       },
       "duke": {
-        "attack": 2.940141326647438,
-        "defense": 2.4722222222222228,
-        "games": 12
+        "attack": 2.9447458399822506,
+        "defense": 2.512820512820513,
+        "games": 13
       },
       "tulane": {
         "attack": 2.9242864054184805,
@@ -4253,8 +4253,8 @@
       },
       "virginia tech": {
         "attack": 3.0,
-        "defense": 2.9583333333333335,
-        "games": 12
+        "defense": 2.9615384615384617,
+        "games": 13
       },
       "vmi": {
         "attack": 2.5,
@@ -4318,8 +4318,8 @@
       },
       "arizona": {
         "attack": 3.0,
-        "defense": 2.7315962656871746,
-        "games": 12
+        "defense": 2.752242706788161,
+        "games": 13
       },
       "northern arizona": {
         "attack": 3.0,
@@ -4692,7 +4692,7 @@
         "games": 1
       }
     },
-    "last_updated": "2026-12-26"
+    "last_updated": "2026-12-28"
   },
   "ncaab": {
     "league_avg": {
