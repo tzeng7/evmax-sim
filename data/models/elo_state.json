@@ -11401,65 +11401,65 @@
       "thunder": 1586.38,
       "rockets": 1636.12,
       "lakers": 1651.91,
-      "warriors": 1465.7,
+      "warriors": 1457.65,
       "knicks": 1504.34,
-      "cavaliers": 1495.21,
+      "cavaliers": 1488.44,
       "hornets": 1522.23,
       "nets": 1406.29,
       "magic": 1527.09,
       "heat": 1558.25,
       "hawks": 1552.47,
-      "raptors": 1433.69,
-      "celtics": 1735.65,
+      "raptors": 1441.8,
+      "celtics": 1742.42,
       "76ers": 1546.17,
       "bulls": 1465.51,
       "pistons": 1578.88,
       "grizzlies": 1541.11,
-      "pelicans": 1306.24,
+      "pelicans": 1298.13,
       "bucks": 1260.78,
       "wizards": 1362.35,
       "jazz": 1350.53,
       "la clippers": 1340.81,
       "mavericks": 1559.8,
       "spurs": 1736.02,
-      "suns": 1487.62,
+      "suns": 1495.67,
       "kings": 1271.32,
       "trail blazers": 1500.24,
-      "timberwolves": 1568.88,
+      "timberwolves": 1594.99,
       "pacers": 1492.89,
-      "nuggets": 1590.5
+      "nuggets": 1564.39
     },
     "game_counts": {
       "thunder": 120,
       "rockets": 117,
       "lakers": 118,
-      "warriors": 114,
+      "warriors": 115,
       "knicks": 121,
-      "cavaliers": 119,
+      "cavaliers": 120,
       "hornets": 113,
       "nets": 114,
       "magic": 118,
       "heat": 114,
       "hawks": 118,
-      "raptors": 117,
-      "celtics": 119,
+      "raptors": 118,
+      "celtics": 120,
       "76ers": 119,
       "bulls": 113,
       "pistons": 119,
       "grizzlies": 116,
-      "pelicans": 115,
+      "pelicans": 116,
       "bucks": 115,
       "wizards": 115,
       "jazz": 115,
       "la clippers": 113,
       "mavericks": 112,
       "spurs": 125,
-      "suns": 116,
+      "suns": 117,
       "kings": 112,
       "trail blazers": 118,
-      "timberwolves": 120,
+      "timberwolves": 121,
       "pacers": 114,
-      "nuggets": 117
+      "nuggets": 118
     },
     "h2h": {
       "rockets::thunder": {
@@ -11714,8 +11714,8 @@
       },
       "nuggets::timberwolves": {
         "a_wins": 4,
-        "b_wins": 5,
-        "games": 9
+        "b_wins": 6,
+        "games": 10
       },
       "grizzlies::warriors": {
         "a_wins": 3,
@@ -11759,8 +11759,8 @@
       },
       "cavaliers::celtics": {
         "a_wins": 0,
-        "b_wins": 3,
-        "games": 3
+        "b_wins": 4,
+        "games": 4
       },
       "magic::pistons": {
         "a_wins": 6,
@@ -11963,9 +11963,9 @@
         "games": 2
       },
       "suns::warriors": {
-        "a_wins": 2,
+        "a_wins": 3,
         "b_wins": 4,
-        "games": 6
+        "games": 7
       },
       "la clippers::thunder": {
         "a_wins": 0,
@@ -13584,8 +13584,8 @@
       },
       "pelicans::raptors": {
         "a_wins": 1,
-        "b_wins": 1,
-        "games": 2
+        "b_wins": 2,
+        "games": 3
       },
       "hornets::kings": {
         "a_wins": 2,
@@ -13732,33 +13732,33 @@
       "thunder": 32,
       "rockets": 31,
       "lakers": 32,
-      "warriors": 32,
+      "warriors": 33,
       "knicks": 32,
-      "cavaliers": 32,
+      "cavaliers": 33,
       "hornets": 31,
       "nets": 32,
       "magic": 31,
       "heat": 32,
       "hawks": 31,
-      "raptors": 31,
-      "celtics": 32,
+      "raptors": 32,
+      "celtics": 33,
       "76ers": 32,
       "bulls": 31,
       "pistons": 32,
       "grizzlies": 34,
-      "pelicans": 33,
+      "pelicans": 34,
       "bucks": 33,
       "wizards": 33,
       "jazz": 33,
       "la clippers": 31,
       "mavericks": 30,
       "spurs": 35,
-      "suns": 31,
+      "suns": 32,
       "kings": 30,
       "trail blazers": 32,
-      "timberwolves": 33,
+      "timberwolves": 34,
       "pacers": 32,
-      "nuggets": 30
+      "nuggets": 31
     },
     "offseason_regression": {
       "applied_on": "2026-10-13",
@@ -13785,7 +13785,7 @@
         "celtics": -10.0
       }
     },
-    "last_updated": "2026-12-27"
+    "last_updated": "2026-12-28"
   },
   "worldcup": {
     "ratings": {
@@ -21314,103 +21314,103 @@
   },
   "nhl": {
     "ratings": {
-      "tampa bay lightning": 1541.17,
-      "nashville predators": 1490.53,
+      "tampa bay lightning": 1538.48,
+      "nashville predators": 1488.16,
       "pittsburgh penguins": 1468.56,
       "chicago blackhawks": 1401.52,
-      "vegas golden knights": 1512.0,
+      "vegas golden knights": 1509.38,
       "seattle kraken": 1445.61,
       "toronto maple leafs": 1452.77,
       "montreal canadiens": 1511.19,
-      "carolina hurricanes": 1610.07,
+      "carolina hurricanes": 1612.76,
       "ottawa senators": 1532.17,
       "boston bruins": 1507.26,
       "calgary flames": 1448.02,
-      "winnipeg jets": 1521.01,
-      "vancouver canucks": 1395.51,
-      "edmonton oilers": 1562.38,
-      "los angeles kings": 1489.67,
+      "winnipeg jets": 1515.78,
+      "vancouver canucks": 1393.01,
+      "edmonton oilers": 1559.21,
+      "los angeles kings": 1492.17,
       "colorado avalanche": 1578.42,
-      "buffalo sabres": 1530.06,
+      "buffalo sabres": 1525.37,
       "new york rangers": 1491.64,
       "columbus blue jackets": 1483.28,
       "philadelphia flyers": 1465.33,
       "new jersey devils": 1536.21,
-      "detroit red wings": 1465.91,
+      "detroit red wings": 1470.6,
       "dallas stars": 1564.29,
       "st louis blues": 1509.47,
-      "minnesota wild": 1532.1,
-      "florida panthers": 1534.91,
-      "san jose sharks": 1434.21,
-      "washington capitals": 1535.34,
+      "minnesota wild": 1534.72,
+      "florida panthers": 1537.28,
+      "san jose sharks": 1439.44,
+      "washington capitals": 1538.51,
       "new york islanders": 1492.11,
       "anaheim ducks": 1474.0,
       "utah mammoth": 1508.87
     },
     "game_counts": {
-      "tampa bay lightning": 284,
-      "nashville predators": 284,
+      "tampa bay lightning": 285,
+      "nashville predators": 285,
       "pittsburgh penguins": 284,
       "chicago blackhawks": 283,
-      "vegas golden knights": 285,
+      "vegas golden knights": 286,
       "seattle kraken": 282,
       "toronto maple leafs": 286,
       "montreal canadiens": 286,
-      "carolina hurricanes": 283,
+      "carolina hurricanes": 284,
       "ottawa senators": 285,
       "boston bruins": 285,
       "calgary flames": 285,
-      "winnipeg jets": 286,
-      "vancouver canucks": 286,
-      "edmonton oilers": 286,
-      "los angeles kings": 282,
+      "winnipeg jets": 287,
+      "vancouver canucks": 287,
+      "edmonton oilers": 287,
+      "los angeles kings": 283,
       "colorado avalanche": 283,
-      "buffalo sabres": 284,
+      "buffalo sabres": 285,
       "new york rangers": 285,
       "columbus blue jackets": 284,
       "philadelphia flyers": 286,
       "new jersey devils": 286,
-      "detroit red wings": 284,
+      "detroit red wings": 285,
       "dallas stars": 283,
       "st louis blues": 286,
-      "minnesota wild": 286,
-      "florida panthers": 284,
-      "san jose sharks": 287,
-      "washington capitals": 281,
+      "minnesota wild": 287,
+      "florida panthers": 285,
+      "san jose sharks": 288,
+      "washington capitals": 282,
       "new york islanders": 285,
       "anaheim ducks": 286,
       "utah mammoth": 122
     },
     "season_games": {
-      "tampa bay lightning": 284,
-      "nashville predators": 284,
+      "tampa bay lightning": 285,
+      "nashville predators": 285,
       "pittsburgh penguins": 284,
       "chicago blackhawks": 283,
-      "vegas golden knights": 285,
+      "vegas golden knights": 286,
       "seattle kraken": 282,
       "toronto maple leafs": 286,
       "montreal canadiens": 286,
-      "carolina hurricanes": 283,
+      "carolina hurricanes": 284,
       "ottawa senators": 285,
       "boston bruins": 285,
       "calgary flames": 285,
-      "winnipeg jets": 286,
-      "vancouver canucks": 286,
-      "edmonton oilers": 286,
-      "los angeles kings": 282,
+      "winnipeg jets": 287,
+      "vancouver canucks": 287,
+      "edmonton oilers": 287,
+      "los angeles kings": 283,
       "colorado avalanche": 283,
-      "buffalo sabres": 284,
+      "buffalo sabres": 285,
       "new york rangers": 285,
       "columbus blue jackets": 284,
       "philadelphia flyers": 286,
       "new jersey devils": 286,
-      "detroit red wings": 284,
+      "detroit red wings": 285,
       "dallas stars": 283,
       "st louis blues": 286,
-      "minnesota wild": 286,
-      "florida panthers": 284,
-      "san jose sharks": 287,
-      "washington capitals": 281,
+      "minnesota wild": 287,
+      "florida panthers": 285,
+      "san jose sharks": 288,
+      "washington capitals": 282,
       "new york islanders": 285,
       "anaheim ducks": 286,
       "utah mammoth": 122
@@ -21802,9 +21802,9 @@
         "games": 13
       },
       "carolina hurricanes::tampa bay lightning": {
-        "a_wins": 5,
+        "a_wins": 6,
         "b_wins": 5,
-        "games": 10
+        "games": 11
       },
       "montreal canadiens::new jersey devils": {
         "a_wins": 3,
@@ -22528,8 +22528,8 @@
       },
       "edmonton oilers::washington capitals": {
         "a_wins": 4,
-        "b_wins": 3,
-        "games": 7
+        "b_wins": 4,
+        "games": 8
       },
       "nashville predators::st louis blues": {
         "a_wins": 8,
@@ -22768,8 +22768,8 @@
       },
       "buffalo sabres::detroit red wings": {
         "a_wins": 4,
-        "b_wins": 7,
-        "games": 11
+        "b_wins": 8,
+        "games": 12
       },
       "new york islanders::san jose sharks": {
         "a_wins": 5,
@@ -22922,9 +22922,9 @@
         "games": 10
       },
       "san jose sharks::winnipeg jets": {
-        "a_wins": 4,
+        "a_wins": 5,
         "b_wins": 5,
-        "games": 9
+        "games": 10
       },
       "montreal canadiens::pittsburgh penguins": {
         "a_wins": 3,
@@ -23447,9 +23447,9 @@
         "games": 7
       },
       "florida panthers::nashville predators": {
-        "a_wins": 4,
+        "a_wins": 5,
         "b_wins": 2,
-        "games": 6
+        "games": 7
       },
       "philadelphia flyers::tampa bay lightning": {
         "a_wins": 3,
@@ -23567,9 +23567,9 @@
         "games": 8
       },
       "minnesota wild::vegas golden knights": {
-        "a_wins": 5,
+        "a_wins": 6,
         "b_wins": 5,
-        "games": 10
+        "games": 11
       },
       "st louis blues::toronto maple leafs": {
         "a_wins": 3,
@@ -23677,9 +23677,9 @@
         "games": 10
       },
       "los angeles kings::vancouver canucks": {
-        "a_wins": 7,
+        "a_wins": 8,
         "b_wins": 5,
-        "games": 12
+        "games": 13
       },
       "dallas stars::san jose sharks": {
         "a_wins": 10,
@@ -23897,7 +23897,7 @@
         "games": 2
       }
     },
-    "last_updated": "2026-12-27"
+    "last_updated": "2026-12-28"
   },
   "soccer": {
     "ratings": {
@@ -39794,12 +39794,12 @@
       "albany": 1468.03,
       "alcorn state": 1394.4,
       "app state": 1493.72,
-      "arizona": 1749.4,
+      "arizona": 1772.84,
       "arizona state": 1560.11,
       "arkansas": 1480.23,
       "arkansas state": 1469.49,
       "arkansas-pine bluff": 1433.88,
-      "army": 1574.46,
+      "army": 1612.04,
       "auburn": 1665.9,
       "austin peay": 1463.44,
       "ball state": 1330.33,
@@ -39832,7 +39832,7 @@
       "delaware state": 1425.71,
       "dixie state": 1461.28,
       "drake": 1487.92,
-      "duke": 1636.15,
+      "duke": 1612.71,
       "duquesne": 1359.83,
       "east carolina": 1542.51,
       "east tennessee state": 1443.15,
@@ -40023,7 +40023,7 @@
       "villanova": 1503.83,
       "virginia": 1599.72,
       "virginia lynchburg": 1485.44,
-      "virginia tech": 1468.18,
+      "virginia tech": 1430.6,
       "vmi": 1420.96,
       "wagner": 1356.41,
       "wake forest": 1874.94,
@@ -40062,12 +40062,12 @@
       "albany": 4,
       "alcorn state": 7,
       "app state": 77,
-      "arizona": 74,
+      "arizona": 75,
       "arizona state": 77,
       "arkansas": 75,
       "arkansas state": 75,
       "arkansas-pine bluff": 6,
-      "army": 76,
+      "army": 77,
       "auburn": 74,
       "austin peay": 10,
       "ball state": 72,
@@ -40100,7 +40100,7 @@
       "delaware state": 6,
       "dixie state": 4,
       "drake": 2,
-      "duke": 77,
+      "duke": 78,
       "duquesne": 13,
       "east carolina": 75,
       "east tennessee state": 9,
@@ -40291,7 +40291,7 @@
       "villanova": 11,
       "virginia": 73,
       "virginia lynchburg": 1,
-      "virginia tech": 74,
+      "virginia tech": 75,
       "vmi": 6,
       "wagner": 12,
       "wake forest": 77,
@@ -40409,7 +40409,7 @@
       "ohio": 12,
       "uconn": 13,
       "lafayette": 1,
-      "army": 12,
+      "army": 13,
       "bryant": 1,
       "bowling green": 12,
       "tarleton state": 1,
@@ -40431,7 +40431,7 @@
       "baylor": 12,
       "cincinnati": 13,
       "boston college": 12,
-      "duke": 12,
+      "duke": 13,
       "tulane": 13,
       "charlotte": 12,
       "the citadel": 2,
@@ -40472,7 +40472,7 @@
       "sam houston": 12,
       "mississippi state": 12,
       "ul monroe": 12,
-      "virginia tech": 12,
+      "virginia tech": 13,
       "vmi": 1,
       "louisiana tech": 13,
       "northwestern state": 1,
@@ -40485,7 +40485,7 @@
       "louisiana": 13,
       "lamar": 1,
       "mercyhurst lakers": 2,
-      "arizona": 12,
+      "arizona": 13,
       "northern arizona": 1,
       "san diego state": 14,
       "portland state": 2,
@@ -45127,9 +45127,19 @@
         "a_wins": 0,
         "b_wins": 1,
         "games": 1
+      },
+      "arizona::duke": {
+        "a_wins": 1,
+        "b_wins": 0,
+        "games": 1
+      },
+      "army::virginia tech": {
+        "a_wins": 1,
+        "b_wins": 0,
+        "games": 1
       }
     },
-    "last_updated": "2026-12-26"
+    "last_updated": "2026-12-28"
   },
   "ncaab": {
     "ratings": {
