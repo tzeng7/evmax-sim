@@ -2586,6 +2586,14 @@
     ],
     "giants": [
       {
+        "date": "2026-12-28",
+        "won": false,
+        "opp": "lions",
+        "home": false,
+        "drew": false,
+        "margin": -7.0
+      },
+      {
         "date": "2026-12-20",
         "won": true,
         "opp": "browns",
@@ -2725,12 +2733,6 @@
         "date": "2025-12-02",
         "won": false,
         "opp": "patriots",
-        "home": false
-      },
-      {
-        "date": "2025-11-23",
-        "won": false,
-        "opp": "lions",
         "home": false
       }
     ],
@@ -3800,6 +3802,14 @@
     ],
     "lions": [
       {
+        "date": "2026-12-28",
+        "won": true,
+        "opp": "giants",
+        "home": true,
+        "drew": false,
+        "margin": 7.0
+      },
+      {
         "date": "2026-12-20",
         "won": true,
         "opp": "vikings",
@@ -3939,12 +3949,6 @@
         "date": "2025-12-05",
         "won": true,
         "opp": "cowboys",
-        "home": true
-      },
-      {
-        "date": "2025-11-27",
-        "won": false,
-        "opp": "packers",
         "home": true
       }
     ],
@@ -137458,6 +137462,14 @@
     ],
     "northern arizona lumberjacks": [
       {
+        "date": "2026-12-28",
+        "won": true,
+        "opp": "benedictine mesa redhawks",
+        "home": true,
+        "drew": false,
+        "margin": 24.0
+      },
+      {
         "date": "2026-12-21",
         "won": false,
         "opp": "iowa state",
@@ -137608,14 +137620,6 @@
         "home": true,
         "drew": false,
         "margin": 5.0
-      },
-      {
-        "date": "2026-02-13",
-        "won": false,
-        "opp": "portland state vikings",
-        "home": true,
-        "drew": false,
-        "margin": -9.0
       }
     ],
     "tennessee": [
@@ -138513,6 +138517,14 @@
       }
     ],
     "fort lauderdale eagles": [
+      {
+        "date": "2026-12-28",
+        "won": false,
+        "opp": "jacksonville",
+        "home": false,
+        "drew": false,
+        "margin": -42.0
+      },
       {
         "date": "2026-11-17",
         "won": false,
@@ -140006,6 +140018,14 @@
     ],
     "north carolina central eagles": [
       {
+        "date": "2026-12-28",
+        "won": true,
+        "opp": "truett mcconnell bears",
+        "home": true,
+        "drew": false,
+        "margin": 33.0
+      },
+      {
         "date": "2026-12-22",
         "won": false,
         "opp": "south carolina",
@@ -140156,14 +140176,6 @@
         "home": true,
         "drew": false,
         "margin": -16.0
-      },
-      {
-        "date": "2026-03-03",
-        "won": true,
-        "opp": "maryland eastern shore hawks",
-        "home": false,
-        "drew": false,
-        "margin": 4.0
       }
     ],
     "duke": [
@@ -140654,6 +140666,14 @@
     ],
     "james madison": [
       {
+        "date": "2026-12-28",
+        "won": true,
+        "opp": "notre dame md gators",
+        "home": true,
+        "drew": false,
+        "margin": 64.0
+      },
+      {
         "date": "2026-12-22",
         "won": true,
         "opp": "coppin state",
@@ -140804,14 +140824,6 @@
         "home": false,
         "drew": false,
         "margin": 15.0
-      },
-      {
-        "date": "2026-02-19",
-        "won": true,
-        "opp": "coastal carolina chanticleers",
-        "home": false,
-        "drew": false,
-        "margin": 2.0
       }
     ],
     "marquette": [
@@ -141302,6 +141314,14 @@
     ],
     "ul monroe warhawks": [
       {
+        "date": "2026-12-28",
+        "won": false,
+        "opp": "oklahoma",
+        "home": false,
+        "drew": false,
+        "margin": -9.0
+      },
+      {
         "date": "2026-12-16",
         "won": true,
         "opp": "louisiana",
@@ -141452,17 +141472,17 @@
         "home": true,
         "drew": false,
         "margin": -1.0
-      },
-      {
-        "date": "2026-02-14",
-        "won": false,
-        "opp": "texas state bobcats",
-        "home": false,
-        "drew": false,
-        "margin": -11.0
       }
     ],
     "arizona": [
+      {
+        "date": "2026-12-28",
+        "won": true,
+        "opp": "incarnate word",
+        "home": true,
+        "drew": false,
+        "margin": 30.0
+      },
       {
         "date": "2026-12-21",
         "won": true,
@@ -141614,14 +141634,6 @@
         "home": true,
         "drew": false,
         "margin": 5.0
-      },
-      {
-        "date": "2026-03-13",
-        "won": true,
-        "opp": "iowa state",
-        "home": true,
-        "drew": false,
-        "margin": 2.0
       }
     ],
     "morgan state bears": [
@@ -142760,6 +142772,14 @@
     ],
     "kentucky": [
       {
+        "date": "2026-12-28",
+        "won": true,
+        "opp": "gardner-webb",
+        "home": true,
+        "drew": false,
+        "margin": 13.0
+      },
+      {
         "date": "2026-12-22",
         "won": true,
         "opp": "sacred heart",
@@ -142910,14 +142930,6 @@
         "home": true,
         "drew": false,
         "margin": -7.0
-      },
-      {
-        "date": "2026-03-04",
-        "won": false,
-        "opp": "texas a m aggies",
-        "home": false,
-        "drew": false,
-        "margin": -11.0
       }
     ],
     "new mexico state aggies": [
@@ -143570,6 +143582,14 @@
     ],
     "incarnate word cardinals": [
       {
+        "date": "2026-12-28",
+        "won": false,
+        "opp": "arizona",
+        "home": false,
+        "drew": false,
+        "margin": -30.0
+      },
+      {
         "date": "2026-12-21",
         "won": true,
         "opp": "lsu new orleans",
@@ -143720,14 +143740,6 @@
         "home": true,
         "drew": false,
         "margin": -14.0
-      },
-      {
-        "date": "2026-02-14",
-        "won": false,
-        "opp": "nicholls colonels",
-        "home": true,
-        "drew": false,
-        "margin": -8.0
       }
     ],
     "north carolina": [
@@ -145768,6 +145780,14 @@
     ],
     "gardner-webb runnin bulldogs": [
       {
+        "date": "2026-12-28",
+        "won": false,
+        "opp": "kentucky",
+        "home": false,
+        "drew": false,
+        "margin": -13.0
+      },
+      {
         "date": "2026-12-20",
         "won": false,
         "opp": "georgia",
@@ -145918,14 +145938,6 @@
         "home": false,
         "drew": false,
         "margin": -12.0
-      },
-      {
-        "date": "2026-02-17",
-        "won": false,
-        "opp": "charleston southern buccaneers",
-        "home": false,
-        "drew": false,
-        "margin": -9.0
       }
     ],
     "erskine flying fleet": [
@@ -146720,6 +146732,14 @@
     ],
     "unc wilmington seahawks": [
       {
+        "date": "2026-12-28",
+        "won": true,
+        "opp": "columbia fighting koalas",
+        "home": true,
+        "drew": false,
+        "margin": 47.0
+      },
+      {
         "date": "2026-12-19",
         "won": true,
         "opp": "radford",
@@ -146870,14 +146890,6 @@
         "home": true,
         "drew": false,
         "margin": 23.0
-      },
-      {
-        "date": "2026-02-21",
-        "won": true,
-        "opp": "campbell fighting camels",
-        "home": false,
-        "drew": false,
-        "margin": 5.0
       }
     ],
     "mount olive trojans": [
@@ -147264,6 +147276,14 @@
     ],
     "stetson hatters": [
       {
+        "date": "2026-12-28",
+        "won": false,
+        "opp": "central arkansas",
+        "home": false,
+        "drew": false,
+        "margin": -2.0
+      },
+      {
         "date": "2026-12-21",
         "won": false,
         "opp": "tarleton state",
@@ -147414,14 +147434,6 @@
         "home": true,
         "drew": false,
         "margin": 5.0
-      },
-      {
-        "date": "2026-02-20",
-        "won": false,
-        "opp": "central arkansas bears",
-        "home": true,
-        "drew": false,
-        "margin": -12.0
       }
     ],
     "trinity college of jacksonville eagles": [
@@ -147539,6 +147551,14 @@
       }
     ],
     "jacksonville dolphins": [
+      {
+        "date": "2026-12-28",
+        "won": true,
+        "opp": "fort lauderdale eagles",
+        "home": true,
+        "drew": false,
+        "margin": 42.0
+      },
       {
         "date": "2026-12-19",
         "won": false,
@@ -147690,14 +147710,6 @@
         "home": false,
         "drew": false,
         "margin": -2.0
-      },
-      {
-        "date": "2026-02-14",
-        "won": true,
-        "opp": "north florida ospreys",
-        "home": true,
-        "drew": false,
-        "margin": 7.0
       }
     ],
     "johnson university florida suns": [
@@ -148300,6 +148312,14 @@
     ],
     "high point panthers": [
       {
+        "date": "2026-12-28",
+        "won": true,
+        "opp": "pfeiffer falcons",
+        "home": true,
+        "drew": false,
+        "margin": 63.0
+      },
+      {
         "date": "2026-12-21",
         "won": true,
         "opp": "loyola maryland",
@@ -148450,14 +148470,6 @@
         "home": true,
         "drew": false,
         "margin": 15.0
-      },
-      {
-        "date": "2026-03-07",
-        "won": true,
-        "opp": "unc asheville bulldogs",
-        "home": true,
-        "drew": false,
-        "margin": 4.0
       }
     ],
     "st. andrews knights": [
@@ -148535,6 +148547,14 @@
       }
     ],
     "charleston southern buccaneers": [
+      {
+        "date": "2026-12-28",
+        "won": false,
+        "opp": "old dominion",
+        "home": false,
+        "drew": false,
+        "margin": -1.0
+      },
       {
         "date": "2026-12-22",
         "won": false,
@@ -148686,14 +148706,6 @@
         "home": true,
         "drew": false,
         "margin": -11.0
-      },
-      {
-        "date": "2026-02-17",
-        "won": true,
-        "opp": "gardner-webb runnin bulldogs",
-        "home": true,
-        "drew": false,
-        "margin": 9.0
       }
     ],
     "toccoa falls eagles": [
@@ -153802,6 +153814,14 @@
     ],
     "winthrop eagles": [
       {
+        "date": "2026-12-28",
+        "won": true,
+        "opp": "morris hornets",
+        "home": true,
+        "drew": false,
+        "margin": 20.0
+      },
+      {
         "date": "2026-12-21",
         "won": true,
         "opp": "toccoa falls eagles",
@@ -153952,14 +153972,6 @@
         "home": true,
         "drew": false,
         "margin": 4.0
-      },
-      {
-        "date": "2026-02-27",
-        "won": false,
-        "opp": "charleston southern buccaneers",
-        "home": false,
-        "drew": false,
-        "margin": -2.0
       }
     ],
     "george mason": [
@@ -155448,6 +155460,14 @@
     ],
     "old dominion": [
       {
+        "date": "2026-12-28",
+        "won": true,
+        "opp": "charleston southern",
+        "home": true,
+        "drew": false,
+        "margin": 1.0
+      },
+      {
         "date": "2026-12-22",
         "won": true,
         "opp": "apprentice school builders",
@@ -155598,14 +155618,6 @@
         "home": false,
         "drew": false,
         "margin": -5.0
-      },
-      {
-        "date": "2026-02-16",
-        "won": true,
-        "opp": "louisiana ragin cajuns",
-        "home": true,
-        "drew": false,
-        "margin": 11.0
       }
     ],
     "virginia wesleyan blue marlins": [
@@ -160394,6 +160406,14 @@
     ],
     "tarleton state texans": [
       {
+        "date": "2026-12-28",
+        "won": true,
+        "opp": "west florida",
+        "home": true,
+        "drew": false,
+        "margin": 7.0
+      },
+      {
         "date": "2026-12-21",
         "won": true,
         "opp": "stetson",
@@ -160544,17 +160564,17 @@
         "home": true,
         "drew": false,
         "margin": -8.0
-      },
-      {
-        "date": "2026-02-20",
-        "won": true,
-        "opp": "southern utah thunderbirds",
-        "home": true,
-        "drew": false,
-        "margin": 4.0
       }
     ],
     "st. bonaventure": [
+      {
+        "date": "2026-12-28",
+        "won": true,
+        "opp": "roberts wesleyan redhawks",
+        "home": true,
+        "drew": false,
+        "margin": 47.0
+      },
       {
         "date": "2026-12-19",
         "won": false,
@@ -160706,17 +160726,17 @@
         "home": false,
         "drew": false,
         "margin": -13.0
-      },
-      {
-        "date": "2026-02-26",
-        "won": true,
-        "opp": "rhode island",
-        "home": true,
-        "drew": false,
-        "margin": 18.0
       }
     ],
     "longwood lancers": [
+      {
+        "date": "2026-12-28",
+        "won": true,
+        "opp": "lynchburg hornets",
+        "home": true,
+        "drew": false,
+        "margin": 60.0
+      },
       {
         "date": "2026-12-22",
         "won": false,
@@ -160868,14 +160888,6 @@
         "home": false,
         "drew": false,
         "margin": -7.0
-      },
-      {
-        "date": "2026-02-14",
-        "won": true,
-        "opp": "south carolina upstate spartans",
-        "home": true,
-        "drew": false,
-        "margin": 7.0
       }
     ],
     "richmond": [
@@ -162534,6 +162546,14 @@
     ],
     "cornell big red": [
       {
+        "date": "2026-12-28",
+        "won": false,
+        "opp": "washington",
+        "home": false,
+        "drew": false,
+        "margin": -21.0
+      },
+      {
         "date": "2026-12-21",
         "won": false,
         "opp": "monmouth",
@@ -162684,14 +162704,6 @@
         "home": false,
         "drew": false,
         "margin": 24.0
-      },
-      {
-        "date": "2026-02-14",
-        "won": false,
-        "opp": "pennsylvania quakers",
-        "home": false,
-        "drew": false,
-        "margin": -6.0
       }
     ],
     "georgia tech": [
@@ -163726,6 +163738,14 @@
     ],
     "fairleigh dickinson knights": [
       {
+        "date": "2026-12-28",
+        "won": true,
+        "opp": "manhattanville valiants",
+        "home": true,
+        "drew": false,
+        "margin": 43.0
+      },
+      {
         "date": "2026-12-22",
         "won": false,
         "opp": "indiana",
@@ -163876,14 +163896,6 @@
         "home": false,
         "drew": false,
         "margin": 1.0
-      },
-      {
-        "date": "2026-02-14",
-        "won": false,
-        "opp": "central connecticut blue devils",
-        "home": true,
-        "drew": false,
-        "margin": -6.0
       }
     ],
     "colorado": [
@@ -164050,6 +164062,14 @@
     ],
     "towson tigers": [
       {
+        "date": "2026-12-28",
+        "won": true,
+        "opp": "johns hopkins blue jays",
+        "home": true,
+        "drew": false,
+        "margin": 4.0
+      },
+      {
         "date": "2026-12-22",
         "won": false,
         "opp": "ucf",
@@ -164200,14 +164220,6 @@
         "home": true,
         "drew": false,
         "margin": 2.0
-      },
-      {
-        "date": "2026-02-22",
-        "won": false,
-        "opp": "drexel dragons",
-        "home": false,
-        "drew": false,
-        "margin": -6.0
       }
     ],
     "seton hall": [
@@ -166200,6 +166212,14 @@
     ],
     "grambling tigers": [
       {
+        "date": "2026-12-28",
+        "won": true,
+        "opp": "college of biblical studies ambassadors",
+        "home": true,
+        "drew": false,
+        "margin": 7.0
+      },
+      {
         "date": "2026-12-21",
         "won": true,
         "opp": "app state",
@@ -166350,14 +166370,6 @@
         "home": true,
         "drew": false,
         "margin": -5.0
-      },
-      {
-        "date": "2026-02-24",
-        "won": true,
-        "opp": "mississippi valley state delta devils",
-        "home": true,
-        "drew": false,
-        "margin": 21.0
       }
     ],
     "unt dallas trailblazers": [
@@ -166427,6 +166439,14 @@
       }
     ],
     "south alabama jaguars": [
+      {
+        "date": "2026-12-28",
+        "won": true,
+        "opp": "mobile rams",
+        "home": true,
+        "drew": false,
+        "margin": 49.0
+      },
       {
         "date": "2026-12-19",
         "won": false,
@@ -166578,17 +166598,17 @@
         "home": true,
         "drew": false,
         "margin": 11.0
-      },
-      {
-        "date": "2026-02-20",
-        "won": false,
-        "opp": "texas state bobcats",
-        "home": true,
-        "drew": false,
-        "margin": -8.0
       }
     ],
     "mobile rams": [
+      {
+        "date": "2026-12-28",
+        "won": false,
+        "opp": "south alabama",
+        "home": false,
+        "drew": false,
+        "margin": -49.0
+      },
       {
         "date": "2025-12-30",
         "won": false,
@@ -166982,6 +167002,14 @@
     ],
     "southern indiana screaming eagles": [
       {
+        "date": "2026-12-28",
+        "won": true,
+        "opp": "brescia bearcats",
+        "home": true,
+        "drew": false,
+        "margin": 33.0
+      },
+      {
         "date": "2026-12-21",
         "won": true,
         "opp": "wright state-lake lakers",
@@ -167132,14 +167160,6 @@
         "home": true,
         "drew": false,
         "margin": -8.0
-      },
-      {
-        "date": "2026-02-13",
-        "won": false,
-        "opp": "tennessee state tigers",
-        "home": true,
-        "drew": false,
-        "margin": -2.0
       }
     ],
     "little rock trojans": [
@@ -167900,6 +167920,14 @@
     ],
     "campbell fighting camels": [
       {
+        "date": "2026-12-28",
+        "won": false,
+        "opp": "mississippi state",
+        "home": false,
+        "drew": false,
+        "margin": -22.0
+      },
+      {
         "date": "2026-12-18",
         "won": true,
         "opp": "east carolina",
@@ -168048,14 +168076,6 @@
         "won": false,
         "opp": "drexel dragons",
         "home": false,
-        "drew": false,
-        "margin": -5.0
-      },
-      {
-        "date": "2026-02-21",
-        "won": false,
-        "opp": "unc wilmington seahawks",
-        "home": true,
         "drew": false,
         "margin": -5.0
       }
@@ -168548,6 +168568,14 @@
     ],
     "ole miss": [
       {
+        "date": "2026-12-28",
+        "won": true,
+        "opp": "jackson state",
+        "home": true,
+        "drew": false,
+        "margin": 45.0
+      },
+      {
         "date": "2026-12-22",
         "won": true,
         "opp": "southern miss",
@@ -168698,14 +168726,6 @@
         "home": true,
         "drew": false,
         "margin": -3.0
-      },
-      {
-        "date": "2026-03-01",
-        "won": true,
-        "opp": "auburn",
-        "home": false,
-        "drew": false,
-        "margin": 6.0
       }
     ],
     "alabama state hornets": [
@@ -170008,6 +170028,14 @@
     ],
     "idaho state bengals": [
       {
+        "date": "2026-12-28",
+        "won": true,
+        "opp": "northwest indian redhawks",
+        "home": true,
+        "drew": false,
+        "margin": 51.0
+      },
+      {
         "date": "2026-12-20",
         "won": false,
         "opp": "north dakota state",
@@ -170158,14 +170186,6 @@
         "home": true,
         "drew": false,
         "margin": 4.0
-      },
-      {
-        "date": "2026-02-14",
-        "won": false,
-        "opp": "idaho vandals",
-        "home": false,
-        "drew": false,
-        "margin": -30.0
       }
     ],
     "warner pacific knights": [
@@ -171484,6 +171504,14 @@
     ],
     "lsu": [
       {
+        "date": "2026-12-28",
+        "won": true,
+        "opp": "washington state",
+        "home": true,
+        "drew": false,
+        "margin": 23.0
+      },
+      {
         "date": "2026-12-22",
         "won": true,
         "opp": "louisiana",
@@ -171634,17 +171662,17 @@
         "home": true,
         "drew": false,
         "margin": -7.0
-      },
-      {
-        "date": "2026-02-18",
-        "won": false,
-        "opp": "texas",
-        "home": false,
-        "drew": false,
-        "margin": -3.0
       }
     ],
     "mississippi valley state delta devils": [
+      {
+        "date": "2026-12-28",
+        "won": false,
+        "opp": "texas tech",
+        "home": false,
+        "drew": false,
+        "margin": -38.0
+      },
       {
         "date": "2026-12-22",
         "won": false,
@@ -171796,14 +171824,6 @@
         "home": true,
         "drew": false,
         "margin": -10.0
-      },
-      {
-        "date": "2026-02-17",
-        "won": false,
-        "opp": "alabama state hornets",
-        "home": false,
-        "drew": false,
-        "margin": -37.0
       }
     ],
     "army": [
@@ -172132,6 +172152,14 @@
     ],
     "oklahoma": [
       {
+        "date": "2026-12-28",
+        "won": true,
+        "opp": "louisiana monroe",
+        "home": true,
+        "drew": false,
+        "margin": 9.0
+      },
+      {
         "date": "2026-12-22",
         "won": false,
         "opp": "smu",
@@ -172282,14 +172310,6 @@
         "home": true,
         "drew": false,
         "margin": 12.0
-      },
-      {
-        "date": "2026-03-08",
-        "won": true,
-        "opp": "texas",
-        "home": false,
-        "drew": false,
-        "margin": 3.0
       }
     ],
     "central michigan": [
@@ -172942,6 +172962,14 @@
     ],
     "jackson state tigers": [
       {
+        "date": "2026-12-28",
+        "won": false,
+        "opp": "ole miss",
+        "home": false,
+        "drew": false,
+        "margin": -45.0
+      },
+      {
         "date": "2026-12-22",
         "won": false,
         "opp": "louisiana tech",
@@ -173092,14 +173120,6 @@
         "home": false,
         "drew": false,
         "margin": -9.0
-      },
-      {
-        "date": "2026-02-21",
-        "won": false,
-        "opp": "alcorn state braves",
-        "home": false,
-        "drew": false,
-        "margin": -18.0
       }
     ],
     "kansas city roos": [
@@ -177418,6 +177438,14 @@
     ],
     "central arkansas bears": [
       {
+        "date": "2026-12-28",
+        "won": true,
+        "opp": "stetson",
+        "home": true,
+        "drew": false,
+        "margin": 2.0
+      },
+      {
         "date": "2026-12-19",
         "won": true,
         "opp": "oral roberts",
@@ -177568,17 +177596,17 @@
         "home": false,
         "drew": false,
         "margin": 5.0
-      },
-      {
-        "date": "2026-02-21",
-        "won": false,
-        "opp": "florida gulf coast eagles",
-        "home": false,
-        "drew": false,
-        "margin": -4.0
       }
     ],
     "austin peay governors": [
+      {
+        "date": "2026-12-28",
+        "won": true,
+        "opp": "ut southern firehawks",
+        "home": true,
+        "drew": false,
+        "margin": 33.0
+      },
       {
         "date": "2026-12-21",
         "won": true,
@@ -177730,14 +177758,6 @@
         "home": false,
         "drew": false,
         "margin": 1.0
-      },
-      {
-        "date": "2026-02-14",
-        "won": true,
-        "opp": "bellarmine knights",
-        "home": true,
-        "drew": false,
-        "margin": 20.0
       }
     ],
     "life university running eagles": [
@@ -177767,6 +177787,14 @@
       }
     ],
     "western kentucky": [
+      {
+        "date": "2026-12-28",
+        "won": true,
+        "opp": "bethel tn wildcats",
+        "home": true,
+        "drew": false,
+        "margin": 23.0
+      },
       {
         "date": "2026-12-22",
         "won": true,
@@ -177918,14 +177946,6 @@
         "home": false,
         "drew": false,
         "margin": 21.0
-      },
-      {
-        "date": "2026-02-19",
-        "won": true,
-        "opp": "delaware blue hens",
-        "home": false,
-        "drew": false,
-        "margin": 1.0
       }
     ],
     "kentucky wesleyan panthers": [
@@ -179420,6 +179440,14 @@
     ],
     "uc davis aggies": [
       {
+        "date": "2026-12-28",
+        "won": true,
+        "opp": "pacific union pioneers",
+        "home": true,
+        "drew": false,
+        "margin": 54.0
+      },
+      {
         "date": "2026-12-22",
         "won": false,
         "opp": "seattle u",
@@ -179570,14 +179598,6 @@
         "home": false,
         "drew": false,
         "margin": 5.0
-      },
-      {
-        "date": "2026-02-20",
-        "won": false,
-        "opp": "cal state fullerton titans",
-        "home": false,
-        "drew": false,
-        "margin": -1.0
       }
     ],
     "jessup warriors": [
@@ -181846,6 +181866,14 @@
     ],
     "northwest indian redhawks": [
       {
+        "date": "2026-12-28",
+        "won": false,
+        "opp": "idaho state",
+        "home": false,
+        "drew": false,
+        "margin": -51.0
+      },
+      {
         "date": "2026-12-18",
         "won": false,
         "opp": "idaho",
@@ -182106,6 +182134,14 @@
     ],
     "southern jaguars": [
       {
+        "date": "2026-12-28",
+        "won": true,
+        "opp": "southern new orleans knights",
+        "home": true,
+        "drew": false,
+        "margin": 22.0
+      },
+      {
         "date": "2026-12-20",
         "won": false,
         "opp": "california",
@@ -182256,14 +182292,6 @@
         "home": true,
         "drew": false,
         "margin": -3.0
-      },
-      {
-        "date": "2026-02-27",
-        "won": false,
-        "opp": "florida a m rattlers",
-        "home": true,
-        "drew": false,
-        "margin": -11.0
       }
     ],
     "cincinnati": [
@@ -186684,6 +186712,14 @@
     ],
     "portland": [
       {
+        "date": "2026-12-28",
+        "won": true,
+        "opp": "evergreen state geoducks",
+        "home": true,
+        "drew": false,
+        "margin": 41.0
+      },
+      {
         "date": "2026-12-22",
         "won": true,
         "opp": "long beach state",
@@ -186834,14 +186870,6 @@
         "home": true,
         "drew": false,
         "margin": 13.0
-      },
-      {
-        "date": "2026-02-26",
-        "won": false,
-        "opp": "gonzaga",
-        "home": false,
-        "drew": false,
-        "margin": -41.0
       }
     ],
     "long beach state beach": [
@@ -187504,6 +187532,14 @@
     ],
     "washington state": [
       {
+        "date": "2026-12-28",
+        "won": false,
+        "opp": "lsu",
+        "home": false,
+        "drew": false,
+        "margin": -23.0
+      },
+      {
         "date": "2026-12-22",
         "won": true,
         "opp": "eastern washington",
@@ -187654,14 +187690,6 @@
         "home": true,
         "drew": false,
         "margin": -16.0
-      },
-      {
-        "date": "2026-02-19",
-        "won": true,
-        "opp": "pacific",
-        "home": true,
-        "drew": false,
-        "margin": 17.0
       }
     ],
     "idaho vandals": [
@@ -187828,6 +187856,14 @@
     ],
     "washington": [
       {
+        "date": "2026-12-28",
+        "won": true,
+        "opp": "cornell",
+        "home": true,
+        "drew": false,
+        "margin": 21.0
+      },
+      {
         "date": "2026-12-19",
         "won": false,
         "opp": "baylor",
@@ -187978,14 +188014,6 @@
         "home": false,
         "drew": false,
         "margin": 7.0
-      },
-      {
-        "date": "2026-02-21",
-        "won": false,
-        "opp": "maryland",
-        "home": false,
-        "drew": false,
-        "margin": -4.0
       }
     ],
     "bellarmine knights": [
@@ -188638,6 +188666,14 @@
     ],
     "brescia bearcats": [
       {
+        "date": "2026-12-28",
+        "won": false,
+        "opp": "southern indiana",
+        "home": false,
+        "drew": false,
+        "margin": -33.0
+      },
+      {
         "date": "2026-12-11",
         "won": false,
         "opp": "evansville",
@@ -188906,6 +188942,14 @@
     ],
     "drexel dragons": [
       {
+        "date": "2026-12-28",
+        "won": true,
+        "opp": "cairn highlanders",
+        "home": true,
+        "drew": false,
+        "margin": 73.0
+      },
+      {
         "date": "2026-12-22",
         "won": true,
         "opp": "norfolk state",
@@ -189056,14 +189100,6 @@
         "home": false,
         "drew": false,
         "margin": 9.0
-      },
-      {
-        "date": "2026-02-17",
-        "won": false,
-        "opp": "stony brook seawolves",
-        "home": false,
-        "drew": false,
-        "margin": -3.0
       }
     ],
     "app state mountaineers": [
@@ -189426,6 +189462,14 @@
     ],
     "florida gulf coast eagles": [
       {
+        "date": "2026-12-28",
+        "won": true,
+        "opp": "florida tech panthers",
+        "home": true,
+        "drew": false,
+        "margin": 23.0
+      },
+      {
         "date": "2026-12-21",
         "won": false,
         "opp": "abilene christian",
@@ -189576,14 +189620,6 @@
         "home": false,
         "drew": false,
         "margin": -6.0
-      },
-      {
-        "date": "2026-02-21",
-        "won": true,
-        "opp": "central arkansas bears",
-        "home": true,
-        "drew": false,
-        "margin": 4.0
       }
     ],
     "creighton": [
@@ -193134,6 +193170,14 @@
     ],
     "presbyterian blue hose": [
       {
+        "date": "2026-12-28",
+        "won": true,
+        "opp": "columbia international rams",
+        "home": true,
+        "drew": false,
+        "margin": 31.0
+      },
+      {
         "date": "2026-12-22",
         "won": false,
         "opp": "wake forest",
@@ -193284,14 +193328,6 @@
         "home": false,
         "drew": false,
         "margin": -2.0
-      },
-      {
-        "date": "2026-02-20",
-        "won": true,
-        "opp": "longwood lancers",
-        "home": true,
-        "drew": false,
-        "margin": 7.0
       }
     ],
     "rice": [
@@ -194537,6 +194573,14 @@
       }
     ],
     "benedictine mesa redhawks": [
+      {
+        "date": "2026-12-28",
+        "won": false,
+        "opp": "northern arizona",
+        "home": false,
+        "drew": false,
+        "margin": -24.0
+      },
       {
         "date": "2025-12-30",
         "won": false,
@@ -196322,6 +196366,14 @@
     ],
     "florida atlantic": [
       {
+        "date": "2026-12-28",
+        "won": true,
+        "opp": "st. thomas fl bobcats",
+        "home": true,
+        "drew": false,
+        "margin": 48.0
+      },
+      {
         "date": "2026-12-20",
         "won": false,
         "opp": "colorado state",
@@ -196472,14 +196524,6 @@
         "home": false,
         "drew": false,
         "margin": -1.0
-      },
-      {
-        "date": "2026-02-19",
-        "won": true,
-        "opp": "utsa",
-        "home": false,
-        "drew": false,
-        "margin": 8.0
       }
     ],
     "suny morrisville mustangs": [
@@ -197056,6 +197100,14 @@
     ],
     "texas tech": [
       {
+        "date": "2026-12-28",
+        "won": true,
+        "opp": "mississippi valley state",
+        "home": true,
+        "drew": false,
+        "margin": 38.0
+      },
+      {
         "date": "2026-12-21",
         "won": false,
         "opp": "duke",
@@ -197206,14 +197258,6 @@
         "home": true,
         "drew": false,
         "margin": 12.0
-      },
-      {
-        "date": "2026-02-21",
-        "won": true,
-        "opp": "kansas state",
-        "home": true,
-        "drew": false,
-        "margin": 28.0
       }
     ],
     "drake": [
@@ -197500,6 +197544,14 @@
     ],
     "mississippi state": [
       {
+        "date": "2026-12-28",
+        "won": true,
+        "opp": "campbell",
+        "home": true,
+        "drew": false,
+        "margin": 22.0
+      },
+      {
         "date": "2026-12-19",
         "won": true,
         "opp": "vcu",
@@ -197650,14 +197702,6 @@
         "home": false,
         "drew": false,
         "margin": -8.0
-      },
-      {
-        "date": "2026-02-19",
-        "won": true,
-        "opp": "auburn",
-        "home": true,
-        "drew": false,
-        "margin": 6.0
       }
     ],
     "arizona state": [
@@ -198729,6 +198773,14 @@
       }
     ],
     "columbia international rams": [
+      {
+        "date": "2026-12-28",
+        "won": false,
+        "opp": "presbyterian",
+        "home": false,
+        "drew": false,
+        "margin": -31.0
+      },
       {
         "date": "2026-11-05",
         "won": false,
@@ -199902,6 +199954,14 @@
     ],
     "college of biblical studies ambassadors": [
       {
+        "date": "2026-12-28",
+        "won": false,
+        "opp": "grambling",
+        "home": false,
+        "drew": false,
+        "margin": -7.0
+      },
+      {
         "date": "2026-12-16",
         "won": false,
         "opp": "rice",
@@ -200052,14 +200112,6 @@
         "home": false,
         "drew": false,
         "margin": -54.0
-      },
-      {
-        "date": "2024-11-05",
-        "won": false,
-        "opp": "prairie view a m panthers",
-        "home": false,
-        "drew": false,
-        "margin": -21.0
       }
     ],
     "florida state": [
@@ -200868,6 +200920,14 @@
     ],
     "cairn highlanders": [
       {
+        "date": "2026-12-28",
+        "won": false,
+        "opp": "drexel",
+        "home": false,
+        "drew": false,
+        "margin": -73.0
+      },
+      {
         "date": "2023-11-11",
         "won": false,
         "opp": "maryland eastern shore hawks",
@@ -200895,6 +200955,14 @@
       }
     ],
     "southern new orleans knights": [
+      {
+        "date": "2026-12-28",
+        "won": false,
+        "opp": "southern",
+        "home": false,
+        "drew": false,
+        "margin": -22.0
+      },
       {
         "date": "2026-11-14",
         "won": false,
@@ -202126,6 +202194,14 @@
     ],
     "evergreen state geoducks": [
       {
+        "date": "2026-12-28",
+        "won": false,
+        "opp": "portland",
+        "home": false,
+        "drew": false,
+        "margin": -41.0
+      },
+      {
         "date": "2026-12-08",
         "won": false,
         "opp": "portland state",
@@ -202399,6 +202475,14 @@
       }
     ],
     "roberts wesleyan redhawks": [
+      {
+        "date": "2026-12-28",
+        "won": false,
+        "opp": "st. bonaventure",
+        "home": false,
+        "drew": false,
+        "margin": -47.0
+      },
       {
         "date": "2026-11-06",
         "won": false,
@@ -203750,6 +203834,14 @@
     ],
     "notre dame md gators": [
       {
+        "date": "2026-12-28",
+        "won": false,
+        "opp": "james madison",
+        "home": false,
+        "drew": false,
+        "margin": -64.0
+      },
+      {
         "date": "2026-11-23",
         "won": false,
         "opp": "howard",
@@ -205060,6 +205152,14 @@
     ],
     "pfeiffer falcons": [
       {
+        "date": "2026-12-28",
+        "won": false,
+        "opp": "high point",
+        "home": false,
+        "drew": false,
+        "margin": -63.0
+      },
+      {
         "date": "2026-11-02",
         "won": false,
         "opp": "longwood",
@@ -206216,6 +206316,14 @@
     ],
     "bethel tn wildcats": [
       {
+        "date": "2026-12-28",
+        "won": false,
+        "opp": "western kentucky",
+        "home": false,
+        "drew": false,
+        "margin": -23.0
+      },
+      {
         "date": "2025-12-13",
         "won": false,
         "opp": "tennessee tech golden eagles",
@@ -206513,6 +206621,14 @@
       }
     ],
     "lynchburg hornets": [
+      {
+        "date": "2026-12-28",
+        "won": false,
+        "opp": "longwood",
+        "home": false,
+        "drew": false,
+        "margin": -60.0
+      },
       {
         "date": "2025-11-06",
         "won": false,
@@ -208306,6 +208422,14 @@
     ],
     "truett mcconnell bears": [
       {
+        "date": "2026-12-28",
+        "won": false,
+        "opp": "north carolina central",
+        "home": false,
+        "drew": false,
+        "margin": -33.0
+      },
+      {
         "date": "2025-12-28",
         "won": false,
         "opp": "presbyterian blue hose",
@@ -208541,6 +208665,14 @@
       }
     ],
     "morris hornets": [
+      {
+        "date": "2026-12-28",
+        "won": false,
+        "opp": "winthrop",
+        "home": false,
+        "drew": false,
+        "margin": -20.0
+      },
       {
         "date": "2026-11-02",
         "won": false,
@@ -210512,6 +210644,14 @@
     ],
     "florida tech panthers": [
       {
+        "date": "2026-12-28",
+        "won": false,
+        "opp": "florida gulf coast",
+        "home": false,
+        "drew": false,
+        "margin": -23.0
+      },
+      {
         "date": "2024-12-22",
         "won": false,
         "opp": "florida gulf coast eagles",
@@ -211162,6 +211302,14 @@
     ],
     "columbia fighting koalas": [
       {
+        "date": "2026-12-28",
+        "won": false,
+        "opp": "unc wilmington",
+        "home": false,
+        "drew": false,
+        "margin": -47.0
+      },
+      {
         "date": "2026-11-18",
         "won": false,
         "opp": "west georgia wolves",
@@ -211337,6 +211485,14 @@
       }
     ],
     "manhattanville valiants": [
+      {
+        "date": "2026-12-28",
+        "won": false,
+        "opp": "fairleigh dickinson",
+        "home": false,
+        "drew": false,
+        "margin": -43.0
+      },
       {
         "date": "2025-11-16",
         "won": false,
@@ -212506,6 +212662,14 @@
     ],
     "ut southern firehawks": [
       {
+        "date": "2026-12-28",
+        "won": false,
+        "opp": "austin peay",
+        "home": false,
+        "drew": false,
+        "margin": -33.0
+      },
+      {
         "date": "2026-12-20",
         "won": false,
         "opp": "middle tennessee",
@@ -213162,6 +213326,14 @@
     ],
     "west florida argonauts": [
       {
+        "date": "2026-12-28",
+        "won": false,
+        "opp": "tarleton state",
+        "home": false,
+        "drew": false,
+        "margin": -7.0
+      },
+      {
         "date": "2026-12-21",
         "won": false,
         "opp": "north alabama",
@@ -213303,6 +213475,14 @@
       }
     ],
     "pacific union pioneers": [
+      {
+        "date": "2026-12-28",
+        "won": false,
+        "opp": "uc davis",
+        "home": false,
+        "drew": false,
+        "margin": -54.0
+      },
       {
         "date": "2026-11-17",
         "won": false,
@@ -214215,6 +214395,26 @@
         "drew": false,
         "margin": -45.0
       }
+    ],
+    "st. thomas fl bobcats": [
+      {
+        "date": "2026-12-28",
+        "won": false,
+        "opp": "florida atlantic",
+        "home": false,
+        "drew": false,
+        "margin": -48.0
+      }
+    ],
+    "johns hopkins blue jays": [
+      {
+        "date": "2026-12-28",
+        "won": false,
+        "opp": "towson",
+        "home": false,
+        "drew": false,
+        "margin": -4.0
+      }
     ]
   },
   "ncaaw": {
@@ -214544,6 +214744,14 @@
     ],
     "south carolina": [
       {
+        "date": "2026-12-28",
+        "won": true,
+        "opp": "gardner-webb",
+        "home": true,
+        "drew": false,
+        "margin": 69.0
+      },
+      {
         "date": "2026-12-20",
         "won": true,
         "opp": "notre dame",
@@ -214694,17 +214902,17 @@
         "home": true,
         "drew": false,
         "margin": 26.0
-      },
-      {
-        "date": "2026-03-24",
-        "won": true,
-        "opp": "usc",
-        "home": true,
-        "drew": false,
-        "margin": 40.0
       }
     ],
     "notre dame": [
+      {
+        "date": "2026-12-28",
+        "won": true,
+        "opp": "pittsburgh",
+        "home": false,
+        "drew": false,
+        "margin": 17.0
+      },
       {
         "date": "2026-12-20",
         "won": false,
@@ -214856,14 +215064,6 @@
         "home": false,
         "drew": false,
         "margin": 18.0
-      },
-      {
-        "date": "2026-03-05",
-        "won": true,
-        "opp": "miami",
-        "home": true,
-        "drew": false,
-        "margin": 15.0
       }
     ],
     "usc": [
@@ -215192,6 +215392,14 @@
     ],
     "virginia tech": [
       {
+        "date": "2026-12-28",
+        "won": true,
+        "opp": "charleston",
+        "home": true,
+        "drew": false,
+        "margin": 36.0
+      },
+      {
         "date": "2026-12-21",
         "won": true,
         "opp": "radford",
@@ -215342,14 +215550,6 @@
         "home": true,
         "drew": false,
         "margin": 11.0
-      },
-      {
-        "date": "2026-02-19",
-        "won": false,
-        "opp": "north carolina",
-        "home": true,
-        "drew": false,
-        "margin": -3.0
       }
     ],
     "high point panthers": [
@@ -217220,6 +217420,14 @@
     ],
     "duke": [
       {
+        "date": "2026-12-28",
+        "won": true,
+        "opp": "syracuse",
+        "home": true,
+        "drew": false,
+        "margin": 19.0
+      },
+      {
         "date": "2026-12-20",
         "won": false,
         "opp": "usc",
@@ -217370,14 +217578,6 @@
         "home": true,
         "drew": false,
         "margin": 14.0
-      },
-      {
-        "date": "2026-03-01",
-        "won": false,
-        "opp": "north carolina",
-        "home": false,
-        "drew": false,
-        "margin": -5.0
       }
     ],
     "richmond spiders": [
@@ -217544,6 +217744,14 @@
     ],
     "clemson": [
       {
+        "date": "2026-12-28",
+        "won": true,
+        "opp": "kennesaw state",
+        "home": true,
+        "drew": false,
+        "margin": 19.0
+      },
+      {
         "date": "2026-12-20",
         "won": false,
         "opp": "louisville",
@@ -217694,14 +217902,6 @@
         "home": false,
         "drew": false,
         "margin": -35.0
-      },
-      {
-        "date": "2026-02-27",
-        "won": true,
-        "opp": "california golden bears",
-        "home": false,
-        "drew": false,
-        "margin": 7.0
       }
     ],
     "winthrop eagles": [
@@ -218192,6 +218392,14 @@
     ],
     "charleston cougars": [
       {
+        "date": "2026-12-28",
+        "won": false,
+        "opp": "virginia tech",
+        "home": false,
+        "drew": false,
+        "margin": -36.0
+      },
+      {
         "date": "2026-12-20",
         "won": false,
         "opp": "richmond",
@@ -218342,14 +218550,6 @@
         "home": true,
         "drew": false,
         "margin": 22.0
-      },
-      {
-        "date": "2026-02-21",
-        "won": true,
-        "opp": "towson tigers",
-        "home": false,
-        "drew": false,
-        "margin": 10.0
       }
     ],
     "pfeiffer falcons": [
@@ -218541,6 +218741,14 @@
       }
     ],
     "auburn montgomery senators": [
+      {
+        "date": "2026-12-28",
+        "won": false,
+        "opp": "west georgia",
+        "home": false,
+        "drew": false,
+        "margin": -30.0
+      },
       {
         "date": "2026-11-30",
         "won": false,
@@ -218900,6 +219108,14 @@
     ],
     "vanderbilt": [
       {
+        "date": "2026-12-28",
+        "won": true,
+        "opp": "little rock",
+        "home": true,
+        "drew": false,
+        "margin": 52.0
+      },
+      {
         "date": "2026-12-21",
         "won": true,
         "opp": "tennessee state",
@@ -219050,17 +219266,17 @@
         "home": false,
         "drew": false,
         "margin": 10.0
-      },
-      {
-        "date": "2026-02-27",
-        "won": true,
-        "opp": "alabama",
-        "home": true,
-        "drew": false,
-        "margin": 25.0
       }
     ],
     "kennesaw state owls": [
+      {
+        "date": "2026-12-28",
+        "won": false,
+        "opp": "clemson",
+        "home": false,
+        "drew": false,
+        "margin": -19.0
+      },
       {
         "date": "2026-12-19",
         "won": false,
@@ -219212,14 +219428,6 @@
         "home": true,
         "drew": false,
         "margin": -6.0
-      },
-      {
-        "date": "2026-02-14",
-        "won": false,
-        "opp": "middle tennessee blue raiders",
-        "home": false,
-        "drew": false,
-        "margin": -18.0
       }
     ],
     "kansas city roos": [
@@ -219736,6 +219944,14 @@
     ],
     "se louisiana lady lions": [
       {
+        "date": "2026-12-28",
+        "won": true,
+        "opp": "louisiana christian wildcats",
+        "home": true,
+        "drew": false,
+        "margin": 53.0
+      },
+      {
         "date": "2026-12-19",
         "won": false,
         "opp": "east texas a m",
@@ -219886,14 +220102,6 @@
         "home": false,
         "drew": false,
         "margin": -15.0
-      },
-      {
-        "date": "2026-02-13",
-        "won": false,
-        "opp": "east texas a m lions",
-        "home": false,
-        "drew": false,
-        "margin": -9.0
       }
     ],
     "millsaps majors": [
@@ -222824,6 +223032,14 @@
     ],
     "old dominion monarchs": [
       {
+        "date": "2026-12-28",
+        "won": true,
+        "opp": "morgan state",
+        "home": true,
+        "drew": false,
+        "margin": 16.0
+      },
+      {
         "date": "2026-12-22",
         "won": false,
         "opp": "illinois",
@@ -222974,14 +223190,6 @@
         "home": true,
         "drew": false,
         "margin": -34.0
-      },
-      {
-        "date": "2026-02-11",
-        "won": false,
-        "opp": "coastal carolina chanticleers",
-        "home": true,
-        "drew": false,
-        "margin": -7.0
       }
     ],
     "lincoln pa lions": [
@@ -223830,6 +224038,14 @@
     ],
     "dartmouth big green": [
       {
+        "date": "2026-12-28",
+        "won": false,
+        "opp": "vermont",
+        "home": true,
+        "drew": false,
+        "margin": -33.0
+      },
+      {
         "date": "2026-12-18",
         "won": false,
         "opp": "rhode island",
@@ -223980,14 +224196,6 @@
         "home": false,
         "drew": false,
         "margin": -28.0
-      },
-      {
-        "date": "2026-02-07",
-        "won": false,
-        "opp": "harvard crimson",
-        "home": false,
-        "drew": false,
-        "margin": -40.0
       }
     ],
     "smu mustangs": [
@@ -224478,6 +224686,14 @@
     ],
     "norfolk state spartans": [
       {
+        "date": "2026-12-28",
+        "won": false,
+        "opp": "virginia",
+        "home": false,
+        "drew": false,
+        "margin": -39.0
+      },
+      {
         "date": "2026-12-23",
         "won": true,
         "opp": "high point",
@@ -224628,14 +224844,6 @@
         "home": false,
         "drew": false,
         "margin": 9.0
-      },
-      {
-        "date": "2026-03-12",
-        "won": true,
-        "opp": "morgan state lady bears",
-        "home": true,
-        "drew": false,
-        "margin": 26.0
       }
     ],
     "lehigh mountain hawks": [
@@ -224982,6 +225190,14 @@
     ],
     "njit highlanders": [
       {
+        "date": "2026-12-28",
+        "won": false,
+        "opp": "drexel",
+        "home": false,
+        "drew": false,
+        "margin": -22.0
+      },
+      {
         "date": "2026-12-13",
         "won": true,
         "opp": "sacred heart",
@@ -225132,14 +225348,6 @@
         "home": true,
         "drew": false,
         "margin": 21.0
-      },
-      {
-        "date": "2026-02-12",
-        "won": true,
-        "opp": "new hampshire wildcats",
-        "home": true,
-        "drew": false,
-        "margin": 8.0
       }
     ],
     "wake forest": [
@@ -225468,6 +225676,14 @@
     ],
     "vermont catamounts": [
       {
+        "date": "2026-12-28",
+        "won": true,
+        "opp": "dartmouth",
+        "home": false,
+        "drew": false,
+        "margin": 33.0
+      },
+      {
         "date": "2026-12-19",
         "won": true,
         "opp": "boston university",
@@ -225618,14 +225834,6 @@
         "home": true,
         "drew": false,
         "margin": 30.0
-      },
-      {
-        "date": "2026-02-19",
-        "won": false,
-        "opp": "umbc retrievers",
-        "home": true,
-        "drew": false,
-        "margin": -2.0
       }
     ],
     "miami oh redhawks": [
@@ -226440,6 +226648,14 @@
     ],
     "morgan state lady bears": [
       {
+        "date": "2026-12-28",
+        "won": false,
+        "opp": "old dominion",
+        "home": false,
+        "drew": false,
+        "margin": -16.0
+      },
+      {
         "date": "2026-12-20",
         "won": false,
         "opp": "miami",
@@ -226590,14 +226806,6 @@
         "home": true,
         "drew": false,
         "margin": -19.0
-      },
-      {
-        "date": "2026-02-26",
-        "won": false,
-        "opp": "norfolk state spartans",
-        "home": true,
-        "drew": false,
-        "margin": -9.0
       }
     ],
     "washington adventist shock": [
@@ -228772,6 +228980,14 @@
     ],
     "south alabama jaguars": [
       {
+        "date": "2026-12-28",
+        "won": false,
+        "opp": "auburn",
+        "home": false,
+        "drew": false,
+        "margin": -18.0
+      },
+      {
         "date": "2026-12-19",
         "won": false,
         "opp": "marshall",
@@ -228919,14 +229135,6 @@
         "date": "2026-03-05",
         "won": true,
         "opp": "texas state bobcats",
-        "home": false,
-        "drew": false,
-        "margin": 10.0
-      },
-      {
-        "date": "2026-03-04",
-        "won": true,
-        "opp": "coastal carolina chanticleers",
         "home": false,
         "drew": false,
         "margin": 10.0
@@ -230264,6 +230472,14 @@
     ],
     "little rock trojans": [
       {
+        "date": "2026-12-28",
+        "won": false,
+        "opp": "vanderbilt",
+        "home": false,
+        "drew": false,
+        "margin": -52.0
+      },
+      {
         "date": "2026-12-21",
         "won": true,
         "opp": "hendrix warriors",
@@ -230414,14 +230630,6 @@
         "home": false,
         "drew": false,
         "margin": 20.0
-      },
-      {
-        "date": "2026-02-12",
-        "won": false,
-        "opp": "western illinois leathernecks",
-        "home": false,
-        "drew": false,
-        "margin": -11.0
       }
     ],
     "missouri state lady bears": [
@@ -231124,6 +231332,14 @@
     ],
     "stonehill skyhawks": [
       {
+        "date": "2026-12-28",
+        "won": false,
+        "opp": "new hampshire",
+        "home": false,
+        "drew": false,
+        "margin": -2.0
+      },
+      {
         "date": "2026-12-20",
         "won": false,
         "opp": "arkansas-pine bluff",
@@ -231274,14 +231490,6 @@
         "home": true,
         "drew": false,
         "margin": 4.0
-      },
-      {
-        "date": "2026-02-14",
-        "won": true,
-        "opp": "wagner seahawks",
-        "home": false,
-        "drew": false,
-        "margin": 15.0
       }
     ],
     "northeastern huskies": [
@@ -231934,6 +232142,14 @@
     ],
     "bethune-cookman wildcats": [
       {
+        "date": "2026-12-28",
+        "won": false,
+        "opp": "miami",
+        "home": false,
+        "drew": false,
+        "margin": -39.0
+      },
+      {
         "date": "2026-12-21",
         "won": true,
         "opp": "longwood",
@@ -232084,14 +232300,6 @@
         "home": true,
         "drew": false,
         "margin": -12.0
-      },
-      {
-        "date": "2026-02-19",
-        "won": false,
-        "opp": "alabama state lady hornets",
-        "home": true,
-        "drew": false,
-        "margin": -1.0
       }
     ],
     "tennessee state lady tigers": [
@@ -232608,6 +232816,14 @@
     ],
     "new hampshire wildcats": [
       {
+        "date": "2026-12-28",
+        "won": true,
+        "opp": "stonehill",
+        "home": true,
+        "drew": false,
+        "margin": 2.0
+      },
+      {
         "date": "2026-12-19",
         "won": false,
         "opp": "massachusetts",
@@ -232758,14 +232974,6 @@
         "home": true,
         "drew": false,
         "margin": -3.0
-      },
-      {
-        "date": "2026-02-14",
-        "won": false,
-        "opp": "umbc retrievers",
-        "home": false,
-        "drew": false,
-        "margin": -17.0
       }
     ],
     "new england noreasters": [
@@ -235698,6 +235906,14 @@
     ],
     "harvard crimson": [
       {
+        "date": "2026-12-28",
+        "won": false,
+        "opp": "texas",
+        "home": false,
+        "drew": false,
+        "margin": -16.0
+      },
+      {
         "date": "2026-12-20",
         "won": true,
         "opp": "uc davis",
@@ -235848,14 +236064,6 @@
         "home": false,
         "drew": false,
         "margin": 2.0
-      },
-      {
-        "date": "2026-03-07",
-        "won": true,
-        "opp": "columbia lions",
-        "home": false,
-        "drew": false,
-        "margin": 4.0
       }
     ],
     "baylor": [
@@ -236670,6 +236878,14 @@
     ],
     "cal poly mustangs": [
       {
+        "date": "2026-12-28",
+        "won": false,
+        "opp": "stanford",
+        "home": false,
+        "drew": false,
+        "margin": -13.0
+      },
+      {
         "date": "2026-12-19",
         "won": true,
         "opp": "utah tech",
@@ -236820,17 +237036,17 @@
         "home": false,
         "drew": false,
         "margin": -15.0
-      },
-      {
-        "date": "2026-01-31",
-        "won": false,
-        "opp": "uc riverside highlanders",
-        "home": true,
-        "drew": false,
-        "margin": -4.0
       }
     ],
     "mississippi state": [
+      {
+        "date": "2026-12-28",
+        "won": true,
+        "opp": "jackson state",
+        "home": true,
+        "drew": false,
+        "margin": 41.0
+      },
       {
         "date": "2026-12-20",
         "won": true,
@@ -236982,14 +237198,6 @@
         "home": false,
         "drew": false,
         "margin": 9.0
-      },
-      {
-        "date": "2026-02-13",
-        "won": true,
-        "opp": "georgia lady bulldogs",
-        "home": true,
-        "drew": false,
-        "margin": 14.0
       }
     ],
     "alcorn state lady braves": [
@@ -238052,6 +238260,14 @@
     ],
     "abilene christian wildcats": [
       {
+        "date": "2026-12-28",
+        "won": true,
+        "opp": "nelson tx lions",
+        "home": true,
+        "drew": false,
+        "margin": 68.0
+      },
+      {
         "date": "2026-12-21",
         "won": true,
         "opp": "florida gulf coast",
@@ -238202,17 +238418,17 @@
         "home": true,
         "drew": false,
         "margin": 1.0
-      },
-      {
-        "date": "2026-02-27",
-        "won": true,
-        "opp": "utah tech trailblazers",
-        "home": true,
-        "drew": false,
-        "margin": 10.0
       }
     ],
     "nelson tx lions": [
+      {
+        "date": "2026-12-28",
+        "won": false,
+        "opp": "abilene christian",
+        "home": false,
+        "drew": false,
+        "margin": -68.0
+      },
       {
         "date": "2025-12-29",
         "won": false,
@@ -238938,6 +239154,14 @@
     ],
     "florida gulf coast eagles": [
       {
+        "date": "2026-12-28",
+        "won": true,
+        "opp": "new college mighty banyans",
+        "home": true,
+        "drew": false,
+        "margin": 88.0
+      },
+      {
         "date": "2026-12-21",
         "won": false,
         "opp": "abilene christian",
@@ -239088,14 +239312,6 @@
         "home": true,
         "drew": false,
         "margin": 3.0
-      },
-      {
-        "date": "2026-02-21",
-        "won": false,
-        "opp": "jacksonville dolphins",
-        "home": false,
-        "drew": false,
-        "margin": -9.0
       }
     ],
     "georgetown": [
@@ -241206,6 +241422,14 @@
     ],
     "st. thomas tommies": [
       {
+        "date": "2026-12-28",
+        "won": true,
+        "opp": "wisconsin superior yellowjackets",
+        "home": true,
+        "drew": false,
+        "margin": 65.0
+      },
+      {
         "date": "2026-12-22",
         "won": false,
         "opp": "green bay",
@@ -241356,14 +241580,6 @@
         "home": false,
         "drew": false,
         "margin": -6.0
-      },
-      {
-        "date": "2026-02-14",
-        "won": true,
-        "opp": "omaha mavericks",
-        "home": true,
-        "drew": false,
-        "margin": 30.0
       }
     ],
     "manhattan jaspers": [
@@ -244184,6 +244400,14 @@
     ],
     "georgia lady bulldogs": [
       {
+        "date": "2026-12-28",
+        "won": true,
+        "opp": "georgia southern",
+        "home": true,
+        "drew": false,
+        "margin": 38.0
+      },
+      {
         "date": "2026-12-21",
         "won": true,
         "opp": "alabama state",
@@ -244334,14 +244558,6 @@
         "home": false,
         "drew": false,
         "margin": 22.0
-      },
-      {
-        "date": "2026-02-19",
-        "won": false,
-        "opp": "oklahoma",
-        "home": true,
-        "drew": false,
-        "margin": -4.0
       }
     ],
     "north carolina a t aggies": [
@@ -246138,6 +246354,14 @@
     ],
     "ut arlington mavericks": [
       {
+        "date": "2026-12-28",
+        "won": false,
+        "opp": "west florida",
+        "home": false,
+        "drew": false,
+        "margin": -12.0
+      },
+      {
         "date": "2026-12-19",
         "won": false,
         "opp": "florida gulf coast",
@@ -246288,14 +246512,6 @@
         "home": false,
         "drew": false,
         "margin": -2.0
-      },
-      {
-        "date": "2026-02-14",
-        "won": false,
-        "opp": "southern utah thunderbirds",
-        "home": false,
-        "drew": false,
-        "margin": -11.0
       }
     ],
     "rutgers": [
@@ -246462,6 +246678,14 @@
     ],
     "monmouth hawks": [
       {
+        "date": "2026-12-28",
+        "won": true,
+        "opp": "cheyney pa wolves",
+        "home": true,
+        "drew": false,
+        "margin": 37.0
+      },
+      {
         "date": "2026-12-20",
         "won": true,
         "opp": "cornell",
@@ -246612,17 +246836,17 @@
         "home": true,
         "drew": false,
         "margin": -1.0
-      },
-      {
-        "date": "2026-02-28",
-        "won": false,
-        "opp": "north carolina a t aggies",
-        "home": true,
-        "drew": false,
-        "margin": -6.0
       }
     ],
     "iu indianapolis jaguars": [
+      {
+        "date": "2026-12-28",
+        "won": true,
+        "opp": "grace in lancers",
+        "home": true,
+        "drew": false,
+        "margin": 43.0
+      },
       {
         "date": "2026-12-20",
         "won": false,
@@ -246774,14 +246998,6 @@
         "home": false,
         "drew": false,
         "margin": -29.0
-      },
-      {
-        "date": "2026-02-15",
-        "won": false,
-        "opp": "youngstown state penguins",
-        "home": true,
-        "drew": false,
-        "margin": -4.0
       }
     ],
     "eastern illinois panthers": [
@@ -248564,6 +248780,14 @@
     ],
     "auburn": [
       {
+        "date": "2026-12-28",
+        "won": true,
+        "opp": "south alabama",
+        "home": true,
+        "drew": false,
+        "margin": 18.0
+      },
+      {
         "date": "2026-12-21",
         "won": false,
         "opp": "tulsa",
@@ -248714,14 +248938,6 @@
         "home": true,
         "drew": false,
         "margin": -22.0
-      },
-      {
-        "date": "2026-02-20",
-        "won": true,
-        "opp": "missouri",
-        "home": false,
-        "drew": false,
-        "margin": 13.0
       }
     ],
     "jacksonville state gamecocks": [
@@ -251104,6 +251320,14 @@
     ],
     "fresno state bulldogs": [
       {
+        "date": "2026-12-28",
+        "won": true,
+        "opp": "bowling green",
+        "home": false,
+        "drew": false,
+        "margin": 5.0
+      },
+      {
         "date": "2026-12-22",
         "won": true,
         "opp": "hawaii",
@@ -251254,14 +251478,6 @@
         "home": false,
         "drew": false,
         "margin": -9.0
-      },
-      {
-        "date": "2026-02-15",
-        "won": true,
-        "opp": "utah state aggies",
-        "home": false,
-        "drew": false,
-        "margin": 14.0
       }
     ],
     "fresno pacific sunbirds": [
@@ -254982,6 +255198,14 @@
     ],
     "santa clara broncos": [
       {
+        "date": "2026-12-28",
+        "won": true,
+        "opp": "dominican ca penguins",
+        "home": true,
+        "drew": false,
+        "margin": 65.0
+      },
+      {
         "date": "2026-12-21",
         "won": false,
         "opp": "montana state",
@@ -255132,14 +255356,6 @@
         "home": false,
         "drew": false,
         "margin": -17.0
-      },
-      {
-        "date": "2026-02-20",
-        "won": true,
-        "opp": "saint marys gaels",
-        "home": true,
-        "drew": false,
-        "margin": 8.0
       }
     ],
     "loyola marymount": [
@@ -257212,6 +257428,14 @@
     ],
     "unc wilmington seahawks": [
       {
+        "date": "2026-12-28",
+        "won": false,
+        "opp": "north carolina",
+        "home": false,
+        "drew": false,
+        "margin": -43.0
+      },
+      {
         "date": "2026-12-22",
         "won": true,
         "opp": "gardner-webb",
@@ -257362,14 +257586,6 @@
         "home": true,
         "drew": false,
         "margin": 5.0
-      },
-      {
-        "date": "2026-02-07",
-        "won": false,
-        "opp": "charleston cougars",
-        "home": false,
-        "drew": false,
-        "margin": -20.0
       }
     ],
     "apprentice school builders": [
@@ -258064,6 +258280,14 @@
     ],
     "bowling green falcons": [
       {
+        "date": "2026-12-28",
+        "won": false,
+        "opp": "fresno state",
+        "home": true,
+        "drew": false,
+        "margin": -5.0
+      },
+      {
         "date": "2026-12-21",
         "won": true,
         "opp": "purdue fort wayne",
@@ -258214,17 +258438,17 @@
         "home": false,
         "drew": false,
         "margin": -15.0
-      },
-      {
-        "date": "2026-02-11",
-        "won": true,
-        "opp": "buffalo bulls",
-        "home": true,
-        "drew": false,
-        "margin": 11.0
       }
     ],
     "cleveland state vikings": [
+      {
+        "date": "2026-12-28",
+        "won": true,
+        "opp": "defiance yellow jackets",
+        "home": true,
+        "drew": false,
+        "margin": 52.0
+      },
       {
         "date": "2026-12-20",
         "won": false,
@@ -258376,17 +258600,17 @@
         "home": true,
         "drew": false,
         "margin": 14.0
-      },
-      {
-        "date": "2026-02-26",
-        "won": true,
-        "opp": "wright state raiders",
-        "home": false,
-        "drew": false,
-        "margin": 26.0
       }
     ],
     "jacksonville dolphins": [
+      {
+        "date": "2026-12-28",
+        "won": true,
+        "opp": "fort lauderdale eagles",
+        "home": true,
+        "drew": false,
+        "margin": 63.0
+      },
       {
         "date": "2026-12-17",
         "won": false,
@@ -258536,14 +258760,6 @@
         "won": true,
         "opp": "north florida ospreys",
         "home": false,
-        "drew": false,
-        "margin": 6.0
-      },
-      {
-        "date": "2026-02-12",
-        "won": true,
-        "opp": "stetson hatters",
-        "home": true,
         "drew": false,
         "margin": 6.0
       }
@@ -259888,6 +260104,14 @@
     ],
     "pittsburgh": [
       {
+        "date": "2026-12-28",
+        "won": false,
+        "opp": "notre dame",
+        "home": true,
+        "drew": false,
+        "margin": -17.0
+      },
+      {
         "date": "2026-12-20",
         "won": true,
         "opp": "duquesne",
@@ -260038,14 +260262,6 @@
         "home": true,
         "drew": false,
         "margin": -15.0
-      },
-      {
-        "date": "2026-02-05",
-        "won": false,
-        "opp": "stanford",
-        "home": true,
-        "drew": false,
-        "margin": -21.0
       }
     ],
     "yale bulldogs": [
@@ -262480,6 +262696,14 @@
     ],
     "syracuse": [
       {
+        "date": "2026-12-28",
+        "won": false,
+        "opp": "duke",
+        "home": false,
+        "drew": false,
+        "margin": -19.0
+      },
+      {
         "date": "2026-12-18",
         "won": true,
         "opp": "bucknell",
@@ -262630,14 +262854,6 @@
         "home": false,
         "drew": false,
         "margin": -13.0
-      },
-      {
-        "date": "2026-02-15",
-        "won": true,
-        "opp": "clemson",
-        "home": true,
-        "drew": false,
-        "margin": 4.0
       }
     ],
     "lafayette leopards": [
@@ -262804,6 +263020,14 @@
     ],
     "kentucky": [
       {
+        "date": "2026-12-28",
+        "won": true,
+        "opp": "kent state",
+        "home": true,
+        "drew": false,
+        "margin": 39.0
+      },
+      {
         "date": "2026-12-20",
         "won": true,
         "opp": "virginia",
@@ -262954,14 +263178,6 @@
         "home": true,
         "drew": false,
         "margin": 30.0
-      },
-      {
-        "date": "2026-03-01",
-        "won": false,
-        "opp": "south carolina",
-        "home": true,
-        "drew": false,
-        "margin": -4.0
       }
     ],
     "east tennessee state buccaneers": [
@@ -263776,6 +263992,14 @@
     ],
     "arkansas": [
       {
+        "date": "2026-12-28",
+        "won": true,
+        "opp": "ul monroe",
+        "home": true,
+        "drew": false,
+        "margin": 27.0
+      },
+      {
         "date": "2026-12-19",
         "won": true,
         "opp": "missouri state",
@@ -263926,17 +264150,17 @@
         "home": false,
         "drew": false,
         "margin": -23.0
-      },
-      {
-        "date": "2026-02-08",
-        "won": false,
-        "opp": "florida",
-        "home": false,
-        "drew": false,
-        "margin": -6.0
       }
     ],
     "ul monroe warhawks": [
+      {
+        "date": "2026-12-28",
+        "won": false,
+        "opp": "arkansas",
+        "home": false,
+        "drew": false,
+        "margin": -27.0
+      },
       {
         "date": "2026-12-21",
         "won": false,
@@ -264088,14 +264312,6 @@
         "home": true,
         "drew": false,
         "margin": -7.0
-      },
-      {
-        "date": "2026-02-26",
-        "won": true,
-        "opp": "texas state bobcats",
-        "home": true,
-        "drew": false,
-        "margin": 9.0
       }
     ],
     "pepperdine waves": [
@@ -264968,6 +265184,14 @@
     ],
     "drexel dragons": [
       {
+        "date": "2026-12-28",
+        "won": true,
+        "opp": "njit",
+        "home": true,
+        "drew": false,
+        "margin": 22.0
+      },
+      {
         "date": "2026-12-21",
         "won": true,
         "opp": "buffalo",
@@ -265118,14 +265342,6 @@
         "home": true,
         "drew": false,
         "margin": 2.0
-      },
-      {
-        "date": "2026-02-27",
-        "won": true,
-        "opp": "northeastern huskies",
-        "home": true,
-        "drew": false,
-        "margin": 11.0
       }
     ],
     "niagara purple eagles": [
@@ -265454,6 +265670,14 @@
     ],
     "georgia southern eagles": [
       {
+        "date": "2026-12-28",
+        "won": false,
+        "opp": "georgia",
+        "home": false,
+        "drew": false,
+        "margin": -38.0
+      },
+      {
         "date": "2026-12-22",
         "won": false,
         "opp": "james madison",
@@ -265604,14 +265828,6 @@
         "home": true,
         "drew": false,
         "margin": 13.0
-      },
-      {
-        "date": "2026-02-19",
-        "won": true,
-        "opp": "marshall thundering herd",
-        "home": true,
-        "drew": false,
-        "margin": 21.0
       }
     ],
     "allen yellow jackets": [
@@ -266444,6 +266660,14 @@
     ],
     "texas": [
       {
+        "date": "2026-12-28",
+        "won": true,
+        "opp": "harvard",
+        "home": true,
+        "drew": false,
+        "margin": 16.0
+      },
+      {
         "date": "2026-12-20",
         "won": true,
         "opp": "ucla",
@@ -266594,17 +266818,17 @@
         "home": true,
         "drew": false,
         "margin": 42.0
-      },
-      {
-        "date": "2026-03-20",
-        "won": true,
-        "opp": "missouri state lady bears",
-        "home": true,
-        "drew": false,
-        "margin": 42.0
       }
     ],
     "stanford": [
+      {
+        "date": "2026-12-28",
+        "won": true,
+        "opp": "cal poly",
+        "home": true,
+        "drew": false,
+        "margin": 13.0
+      },
       {
         "date": "2026-12-20",
         "won": false,
@@ -266756,14 +266980,6 @@
         "home": true,
         "drew": false,
         "margin": 35.0
-      },
-      {
-        "date": "2026-02-27",
-        "won": true,
-        "opp": "smu mustangs",
-        "home": true,
-        "drew": false,
-        "margin": 30.0
       }
     ],
     "hawaii rainbow wahine": [
@@ -266930,6 +267146,14 @@
     ],
     "north carolina": [
       {
+        "date": "2026-12-28",
+        "won": true,
+        "opp": "unc wilmington",
+        "home": true,
+        "drew": false,
+        "margin": 43.0
+      },
+      {
         "date": "2026-12-21",
         "won": true,
         "opp": "norfolk state",
@@ -267080,17 +267304,17 @@
         "home": true,
         "drew": false,
         "margin": 17.0
-      },
-      {
-        "date": "2026-03-07",
-        "won": false,
-        "opp": "louisville",
-        "home": false,
-        "drew": false,
-        "margin": -8.0
       }
     ],
     "gardner-webb runnin bulldogs": [
+      {
+        "date": "2026-12-28",
+        "won": false,
+        "opp": "south carolina",
+        "home": false,
+        "drew": false,
+        "margin": -69.0
+      },
       {
         "date": "2026-12-22",
         "won": false,
@@ -267242,17 +267466,17 @@
         "home": false,
         "drew": false,
         "margin": 12.0
-      },
-      {
-        "date": "2026-02-12",
-        "won": true,
-        "opp": "charleston southern buccaneers",
-        "home": true,
-        "drew": false,
-        "margin": 12.0
       }
     ],
     "jackson state lady tigers": [
+      {
+        "date": "2026-12-28",
+        "won": false,
+        "opp": "mississippi state",
+        "home": false,
+        "drew": false,
+        "margin": -41.0
+      },
       {
         "date": "2026-12-19",
         "won": false,
@@ -267404,14 +267628,6 @@
         "home": false,
         "drew": false,
         "margin": 14.0
-      },
-      {
-        "date": "2026-02-05",
-        "won": false,
-        "opp": "arkansas-pine bluff golden lions",
-        "home": false,
-        "drew": false,
-        "margin": -6.0
       }
     ],
     "lemoyne-owen magicians": [
@@ -267836,6 +268052,14 @@
     ],
     "virginia": [
       {
+        "date": "2026-12-28",
+        "won": true,
+        "opp": "norfolk state",
+        "home": true,
+        "drew": false,
+        "margin": 39.0
+      },
+      {
         "date": "2026-12-22",
         "won": true,
         "opp": "stony brook",
@@ -267986,14 +268210,6 @@
         "home": true,
         "drew": false,
         "margin": 2.0
-      },
-      {
-        "date": "2026-03-05",
-        "won": false,
-        "opp": "clemson",
-        "home": true,
-        "drew": false,
-        "margin": -13.0
       }
     ],
     "toledo rockets": [
@@ -269324,6 +269540,14 @@
     ],
     "miami": [
       {
+        "date": "2026-12-28",
+        "won": true,
+        "opp": "bethune-cookman",
+        "home": true,
+        "drew": false,
+        "margin": 39.0
+      },
+      {
         "date": "2026-12-22",
         "won": true,
         "opp": "boston college",
@@ -269474,14 +269698,6 @@
         "home": true,
         "drew": false,
         "margin": 7.0
-      },
-      {
-        "date": "2026-03-01",
-        "won": false,
-        "opp": "georgia tech",
-        "home": false,
-        "drew": false,
-        "margin": -30.0
       }
     ],
     "trinity college of jacksonville eagles": [
@@ -269723,6 +269939,14 @@
       }
     ],
     "louisiana christian wildcats": [
+      {
+        "date": "2026-12-28",
+        "won": false,
+        "opp": "se louisiana",
+        "home": false,
+        "drew": false,
+        "margin": -53.0
+      },
       {
         "date": "2026-11-13",
         "won": false,
@@ -275308,6 +275532,14 @@
     ],
     "kent state golden flashes": [
       {
+        "date": "2026-12-28",
+        "won": false,
+        "opp": "kentucky",
+        "home": false,
+        "drew": false,
+        "margin": -39.0
+      },
+      {
         "date": "2026-12-20",
         "won": false,
         "opp": "florida atlantic",
@@ -275458,14 +275690,6 @@
         "home": true,
         "drew": false,
         "margin": 3.0
-      },
-      {
-        "date": "2026-02-14",
-        "won": false,
-        "opp": "ohio bobcats",
-        "home": false,
-        "drew": false,
-        "margin": -10.0
       }
     ],
     "schreiner mountaineers": [
@@ -277715,6 +277939,14 @@
       }
     ],
     "cheyney pa wolves": [
+      {
+        "date": "2026-12-28",
+        "won": false,
+        "opp": "monmouth",
+        "home": false,
+        "drew": false,
+        "margin": -37.0
+      },
       {
         "date": "2026-12-17",
         "won": false,
@@ -281326,6 +281558,14 @@
     ],
     "west georgia wolves": [
       {
+        "date": "2026-12-28",
+        "won": true,
+        "opp": "auburn montgomery senators",
+        "home": true,
+        "drew": false,
+        "margin": 30.0
+      },
+      {
         "date": "2026-12-21",
         "won": false,
         "opp": "georgia tech",
@@ -281476,14 +281716,6 @@
         "home": false,
         "drew": false,
         "margin": 1.0
-      },
-      {
-        "date": "2026-02-14",
-        "won": true,
-        "opp": "austin peay governors",
-        "home": false,
-        "drew": false,
-        "margin": 21.0
       }
     ],
     "faulkner eagles": [
@@ -282030,6 +282262,14 @@
     ],
     "fort lauderdale eagles": [
       {
+        "date": "2026-12-28",
+        "won": false,
+        "opp": "jacksonville",
+        "home": false,
+        "drew": false,
+        "margin": -63.0
+      },
+      {
         "date": "2026-12-07",
         "won": false,
         "opp": "stetson",
@@ -282331,6 +282571,14 @@
       }
     ],
     "defiance yellow jackets": [
+      {
+        "date": "2026-12-28",
+        "won": false,
+        "opp": "cleveland state",
+        "home": false,
+        "drew": false,
+        "margin": -52.0
+      },
       {
         "date": "2026-12-20",
         "won": false,
@@ -283153,6 +283401,14 @@
       }
     ],
     "new college mighty banyans": [
+      {
+        "date": "2026-12-28",
+        "won": false,
+        "opp": "florida gulf coast",
+        "home": false,
+        "drew": false,
+        "margin": -88.0
+      },
       {
         "date": "2024-12-04",
         "won": false,
@@ -285590,6 +285846,14 @@
     ],
     "west florida argonauts": [
       {
+        "date": "2026-12-28",
+        "won": true,
+        "opp": "ut arlington",
+        "home": true,
+        "drew": false,
+        "margin": 12.0
+      },
+      {
         "date": "2026-12-21",
         "won": false,
         "opp": "north alabama",
@@ -286196,6 +286460,14 @@
     ],
     "grace in lancers": [
       {
+        "date": "2026-12-28",
+        "won": false,
+        "opp": "iu indianapolis",
+        "home": false,
+        "drew": false,
+        "margin": -43.0
+      },
+      {
         "date": "2026-11-23",
         "won": false,
         "opp": "purdue fort wayne",
@@ -286452,6 +286724,26 @@
         "home": false,
         "drew": false,
         "margin": -41.0
+      }
+    ],
+    "wisconsin superior yellowjackets": [
+      {
+        "date": "2026-12-28",
+        "won": false,
+        "opp": "st. thomas",
+        "home": false,
+        "drew": false,
+        "margin": -65.0
+      }
+    ],
+    "dominican ca penguins": [
+      {
+        "date": "2026-12-28",
+        "won": false,
+        "opp": "santa clara",
+        "home": false,
+        "drew": false,
+        "margin": -65.0
       }
     ]
   }
