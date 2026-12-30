@@ -59,3 +59,17 @@ A PASS allows a shadow lane. It does not authorize real orders or stakes.
 ## Secondary, descriptive only
 
 Results by move size, sector and market type; the same rule without condition 2.
+
+## Addendum, 2026-12-29, before any counted data
+
+A code review and a short trial (discarded, never scored) led to these changes.
+Collection counts only from recordings made by the merged version.
+
+- Condition 2: "recorded before the move" means stored no later than the last
+  Pinnacle copy that did NOT show the move. Pinnacle moved somewhere between the
+  two copies, so an ask stored between them may already have followed. That ask is
+  one copy older, so its age limit at the look is 45 minutes, not 30.
+- Spreads are excluded for ncaaf and nhl. evmax reads only Pinnacle's main spread
+  there, so a rung loses its close exactly when the line keeps moving.
+- The close uses the latest known start time, so a slipped start keeps its score.
+- At most 20 books per poll and 3 per game, moves with a usable earlier ask first.
