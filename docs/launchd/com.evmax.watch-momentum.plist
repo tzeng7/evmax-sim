@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.evmax.watch-momentum</string>
+
+    <!-- Paper-only Pinnacle momentum recorder (docs/pinnacle-momentum-prereg.md).
+         One long-running process: a move needs two consecutive Pinnacle copies
+         at most 35 minutes apart. Writes data/momentum.db only. Needs
+         com.evmax.watch-novig running. -->
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/bin/caffeinate</string>
+        <string>-i</string>
+        <string>/Users/ktzeng/Projects/evmax/.venv/bin/evmax</string>
+        <string>cleanup</string>
+        <string>watch-momentum</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>/Users/ktzeng/Projects/evmax</string>
+
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <key>ThrottleInterval</key>
+    <integer>60</integer>
+
+    <key>ProcessType</key>
+    <string>Background</string>
+
+    <key>StandardOutPath</key>
+    <string>/Users/ktzeng/Projects/evmax/logs/launchd.watch-momentum.out</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/ktzeng/Projects/evmax/logs/launchd.watch-momentum.err</string>
+</dict>
+</plist>

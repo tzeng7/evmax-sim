@@ -973,6 +973,107 @@ def watch_novig(
         time.sleep(max(0.0, interval - (time.monotonic() - t0)))
 
 
+@app.command("watch-momentum")
+def watch_momentum(
+    sectors: str = typer.Option(
+        "nba,ncaab,nhl,nfl,ncaaf", "--sectors", "-s", help="Comma-separated sectors.",
+    ),
+    minutes: Optional[float] = typer.Option(
+        None, "--minutes", help="Stop after this many minutes (default: run until stopped).",
+    ),
+    report: bool = typer.Option(
+        False, "--report", help="Print the results so far and exit; record nothing.",
+    ),
+    db: Optional[Path] = typer.Option(None, "--db", help="Default: data/momentum.db."),
+) -> None:
+    """Paper test: does Novig lag a Pinnacle move? (docs/pinnacle-momentum-prereg.md)
+
+    Polls each league's Pinnacle prices once per cache expiry (~15 min, the limit
+    of the public feed). When a price moves, fetches the Novig book at once and
+    records whether the old price was still there. Needs watch-novig running: its
+    stored prices are the "before the move" side of the comparison.
+
+    Writes only data/momentum.db. No account, no orders, no predictions rows.
+    """
+    import asyncio
+
+    from evmax.agents.cleanup import momentum_watch as mw
+
+    path = db or mw.DEFAULT_DB
+    if report:
+        if not path.exists():
+            console.print(f"[yellow]No recording yet at {path}[/yellow]")
+            raise typer.Exit(1)
+        _momentum_report(path)
+        return
+    chosen = tuple(s.strip().lower() for s in sectors.split(",") if s.strip())
+    unknown = [s for s in chosen if s not in mw.DEFAULT_SECTORS]
+    if unknown or not chosen:
+        console.print(f"[red]Unsupported sectors: {', '.join(unknown) or 'none given'}[/red]")
+        raise typer.Exit(2)
+    try:
+        asyncio.run(mw.record(
+            chosen, path, minutes,
+            lambda msg: console.print(f"[dim]{datetime.now():%H:%M:%S}[/dim] {msg}"),
+        ))
+    except KeyboardInterrupt:
+        pass
+
+
+def _momentum_report(path: Path) -> None:
+    from evmax.agents.cleanup import momentum_watch as mw
+
+    conn = mw.connect(path)
+    try:
+        now = datetime.now(timezone.utc)
+        polls, errors = conn.execute("SELECT COUNT(*), COUNT(error) FROM polls").fetchone()
+        no_look = conn.execute(
+            "SELECT COUNT(*) FROM moves WHERE id NOT IN (SELECT move_id FROM looks)").fetchone()[0]
+        n_moves = conn.execute("SELECT COUNT(*) FROM moves").fetchone()[0]
+        found = mw.entries(conn, now)
+        any_move = mw.entries(conn, now, require_unmoved=False)
+    finally:
+        conn.close()
+    table = Table(title="Momentum paper entries (one per game)")
+    table.add_column("Event", min_width=24, no_wrap=False)
+    table.add_column("Outcome", no_wrap=False)
+    for col in ("Move pp", "Ask", "Edge pp", "+2/5/15m", "CLV net pp"):
+        table.add_column(col, justify="right")
+    for e in found:
+        after = "/".join(
+            "-" if k not in e.later_edges else
+            "Y" if (e.later_edges[k] or 0) >= mw.MIN_EDGE_PP else "n" for k in mw.FOLLOW_UP_MIN
+        )
+        table.add_row(
+            e.title, e.outcome, f"{e.move_pp:+.1f}", f"{e.ask:.3f}", f"{e.edge_pp:+.2f}", after,
+            f"{e.clv_pp:+.2f}" if e.clv_pp is not None else ("no close" if e.started else "open"),
+        )
+    console.print(table)
+    scored = [e.clv_pp for e in found if e.clv_pp is not None]
+    result, mean, z = mw.verdict(scored)
+    no_close = sum(e.started and e.clv_pp is None for e in found)
+    console.print(
+        f"{result}: {len(scored)} scored games, mean {mean:+.2f}pp after fees, z {z:+.2f}  "
+        f"(looks at {mw.FIRST_LOOK_GAMES} and {mw.FINAL_LOOK_GAMES} games)"
+    )
+    console.print(
+        f"[dim]{polls} polls ({errors} failed), {n_moves} moves looked at, {len(found)} entries, "
+        f"{no_close} with no close, {no_look} moves whose book could not be read. "
+        f"+2/5/15m: Y = still >= {mw.MIN_EDGE_PP}pp then, n = gone, - = not checked.[/dim]"
+    )
+    # Descriptive only: the verdict above uses the pooled primary rule.
+    groups: dict[str, list[float]] = {}
+    for e in found:
+        if e.clv_pp is not None:
+            size = "move 1-2pp" if e.move_pp < 2 else "move 2-3pp" if e.move_pp < 3 else "move 3pp+"
+            for key in (size, e.sector, e.market_type):
+                groups.setdefault(key, []).append(e.clv_pp)
+    if moved := [e.clv_pp for e in any_move if e.clv_pp is not None]:
+        groups["ignoring whether Novig moved"] = moved
+    for key, xs in sorted(groups.items()):
+        console.print(f"[dim]  {key}: {len(xs)} games, mean {sum(xs) / len(xs):+.2f}pp[/dim]")
+
+
 def resolve_watch_sectors(sectors: str) -> list[str]:
     """Expand the --sectors option: 'all' → every game sector in SECTOR_SERIES_MAP.
 
