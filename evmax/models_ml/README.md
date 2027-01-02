@@ -20,6 +20,12 @@ Key-number-aware discrete margin PMF for NFL alt-spread pricing (`MarginPMF`). L
 Pinnacle's devigged main line. `spread_distribution.py` delegates to it for sectors in
 `_PMF_SECTORS` and falls back to the normal CDF when the artifact is missing or invalid.
 
+### `line_pmf.py`
+`LinePMF` — fitted discrete outcome model for spread and total rungs Pinnacle does not post
+(artifacts `data/models/line_pmf/{sector}_{spread|total}.json`, fit with `scripts/fit_line_pmf.py`).
+`spread_distribution.py` uses it for NBA/NCAAB/NCAAW spreads and `total_distribution.py` for
+NFL/NBA/NCAAB/NCAAW totals; a missing or invalid artifact falls back to the Normal CDF.
+
 ### `total_distribution.py`
 Converts projected total points + standard deviation into over/under probability.
 Uses Normal CDF. Used by `EVGapAgent` (`agents/odds/ev_gap_agent.py`) to price alternate total lines.

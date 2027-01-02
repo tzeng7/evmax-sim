@@ -1629,11 +1629,11 @@ All sectors draw sharp lines from the keyless **Pinnacle guest API** (`guest.api
 | Category | Models | Market Types | Resolver | Mode |
 |----------|--------|--------------|----------|------|
 | `nba` | Efficiency + PossessionSim + ShotQuality + Matchup + Elo + Form | moneyline, spread, total (all three **shadow** via `shadow_market_types` for the 2026-27 opening weeks) | espn_scoreboard | `live` |
-| `nfl` | NFL Efficiency + NFL QB Elo + Elo + Form | moneyline + `total` live (`spread` **shadow**; Kalshi `total` **shadow** via `shadow_venue_market_types` — models price ML only) | espn_scoreboard | `live` |
-| `ncaab` | NCAAB Efficiency + PossessionSim + Elo + Form | moneyline, spread, total | espn_scoreboard | `live` |
+| `nfl` | NFL Efficiency + NFL QB Elo + Elo + Form | moneyline live (`spread` **shadow**; `total` **shadow** on Kalshi and PolyUS via `shadow_venue_market_types` — models price ML only) | espn_scoreboard | `live` |
+| `ncaab` | NCAAB Efficiency + PossessionSim + Elo + Form | moneyline (`spread` + `total` **shadow** since 2026-11-15) | espn_scoreboard | `live` |
 | `ncaaw` | NCAAW Efficiency + PossessionSim + Elo + Form (soft-book / model anchor; Pinnacle posts no NCAAW) | moneyline, spread, total | espn_scoreboard | `shadow` |
 | `ncaaf` | NCAAF Efficiency (opponent-adjusted EPA + preseason-prior ramp) + Elo + Form | moneyline (`spread` + `total` disabled) | espn_scoreboard | `live` (wip; moneyline promoted 2026-11-20) |
-| `soccer` | Poisson + xG + Elo + Form | moneyline, total | espn_scoreboard | `live` |
+| `soccer` | Poisson + xG + Elo + Form | moneyline, total (both **shadow** via `shadow_market_types`) | espn_scoreboard | `live` |
 | `worldcup` | Poisson + xG + Elo + Form (national-team namespaces) | moneyline, advance | espn_scoreboard (`fifa.world`) | `disabled` (wip) |
 | `tennis` | Surface Elo + Serve/Return + Form + Advanced + H2H + Ranking Trend | moneyline | kalshi_settlement | `live` |
 | `tennis_minor` | sharp-only (ATP Challenger / WTA 125 / ITF; tennis agents return None off-sector) | moneyline | kalshi_settlement | `shadow` |
@@ -1659,7 +1659,7 @@ Every category runs in one of three modes (`evmax.modes.get_mode`):
 | `shadow` | EVGaps + pre-game YES ask persisted with `mode='shadow'`; **bankroll untouched** (Kelly skipped). Used for live-wiring validation before promotion. |
 | `disabled` | Scanner skips persistence entirely (gap still shows in the session's in-memory CLI output). |
 
-**Override precedence (highest wins):** runtime CLI flag (`--shadow`/`--live`/`--disabled`) > env var `EVMAX_CATEGORY_MODES` > YAML base. Per-market-type refinements `shadow_market_types` and `disabled_market_types` narrow a category to specific market types (e.g. baseball `total`, WNBA `spread`+`total`, and NCAAF `spread`+`total` are all in `disabled_market_types`; NFL `spread` is in `shadow_market_types` for the 2026 season — sharp-only pricing, promote per side via the CLV lens; NFL `total` was promoted 2026-09-30). The per-venue form `shadow_venue_market_types: {venue: [types]}` forces a type to shadow on one venue only — NFL `kalshi: [total]` keeps Kalshi totals shadow while PolyUS totals stay live (`get_mode(cat, market_type, venue=...)`). Promote a category with `evmax cleanup shadow promote <category>` once validation passes.
+**Override precedence (highest wins):** runtime CLI flag (`--shadow`/`--live`/`--disabled`) > env var `EVMAX_CATEGORY_MODES` > YAML base. Per-market-type refinements `shadow_market_types` and `disabled_market_types` narrow a category to specific market types (e.g. baseball `total`, WNBA `spread`+`total`, and NCAAF `spread`+`total` are all in `disabled_market_types`; NFL `spread` is in `shadow_market_types` for the 2026 season — sharp-only pricing, promote per side via the CLV lens; NFL `total` was promoted 2026-09-30 and is shadow again on both venues, next sentence). The per-venue form `shadow_venue_market_types: {venue: [types]}` forces a type to shadow on one venue only — NFL ships `kalshi: [total]` (2026-10-03) and `polymarket_us: [total]` (2026-10-18) (`get_mode(cat, market_type, venue=...)`). Promote a category with `evmax cleanup shadow promote <category>` once validation passes.
 
 **Kalshi series tickers per sector** (from `SECTOR_SERIES_MAP` in `kalshi.py`):
 
@@ -1673,9 +1673,10 @@ Every category runs in one of three modes (`evmax.modes.get_mode`):
 | Baseball | `KXMLBGAME`, `KXMLBSPREAD`, `KXMLBTOTAL` |
 | NHL | `KXNHLGAME`, `KXNHLSPREAD`, `KXNHLTOTAL` |
 | WNBA | `KXWNBAGAME`, `KXWNBASPREAD`, `KXWNBATOTAL` |
-| Soccer | `KXEPLGAME`, `KXUCLGAME`, `KXMLSGAME`, `KXLALIGAGAME`, `KXBUNDESLIGAGAME`, `KXSERIEAGAME`, `KXLIGUE1GAME`, `KXUELGAME` |
+| Soccer | `KXEPLGAME`, `KXUCLGAME`, `KXMLSGAME`, `KXLALIGAGAME`, `KXBUNDESLIGAGAME`, `KXSERIEAGAME`, `KXLIGUE1GAME`, `KXUELGAME`, plus the league-shadowed `KXLIGAMXGAME`, `KXJLEAGUEGAME`, `KXEREDIVISIEGAME`, `KXBRASILEIROGAME`, `KXEFLCHAMPIONSHIPGAME` |
 | World Cup | `KXWCGAME` (3-way regulation), `KXWCADVANCE` (knockout advance) |
 | Tennis | `KXATPMATCH`, `KXWTAMATCH` |
+| Tennis (lower tiers) | `KXATPCHALLENGERMATCH`, `KXWTACHALLENGERMATCH`, `KXITFMATCH`, `KXITFWMATCH` |
 | LoL | `KXLOLGAME` |
 | CS2 | `KXCS2GAME`, `KXCS2GAMES` |
 | UFC | `KXUFCFIGHT` |
@@ -1692,7 +1693,7 @@ Every category runs in one of three modes (`evmax.modes.get_mode`):
 - **Advance (World Cup knockouts)** — "Team X advances" including extra time / penalties. Distinct from `KXWCGAME`, which settles on the 90' regulation result. Pinnacle has no live per-match advance market, so both the sharp anchor and model prob are derived from the same game's regulation 3-way via `derive_advance_prob` in `evmax/ev/devig.py`. Advance records carry a `::advance` event-key suffix so they can never cross-match regulation records.
 - **Player props** — over/under a player stat line (NBA / NFL / MLB props)
 
-**Polymarket US coverage:** 8 sectors fetch from the Polymarket US gateway alongside Kalshi (`POLYMARKET_US_LEAGUE_MAP` in `evmax/clients/polymarket_us.py`): NBA, WNBA, NFL, NCAAB (`cbb`), MLB, NHL, soccer (`epl`/`ucl`/`mls`), tennis (`atp`/`wta`). Polymarket US gaps log as shadow unless the `polymarket_us_live` master switch is on (shipped default since 2026-09-18: ON, so every sector is cleared) or their sector is on the `polymarket_us_live_sectors` allowlist (`wnba`). A sector still needs its category mode to resolve to `live`.
+**Polymarket US coverage:** 8 sectors fetch from the Polymarket US gateway alongside Kalshi (`POLYMARKET_US_LEAGUE_MAP` in `evmax/clients/polymarket_us.py`): NBA, WNBA, NFL, NCAAB (`cbb`), MLB, NHL, soccer (`epl`/`ucl`/`mls`/`lmx`/`bra`/`eflch`), tennis (`atp`/`wta`). Polymarket US gaps log as shadow unless the `polymarket_us_live` master switch is on (shipped default since 2026-09-18: ON, so every sector is cleared) or their sector is on the `polymarket_us_live_sectors` allowlist (`wnba`). A sector still needs its category mode to resolve to `live`.
 
 ---
 
@@ -1701,7 +1702,7 @@ Every category runs in one of three modes (`evmax.modes.get_mode`):
 ### Parallel API Fetching
 
 Data sources run concurrently per sector using `asyncio.gather`:
-- **Kalshi**: All series-prefix requests fired in parallel, throttled by a single token-bucket `AsyncLimiter(10, 1.0)` (10 req/s) to respect Kalshi's rate limits and prevent 429s.
+- **Kalshi**: All series-prefix requests fired in parallel, throttled by a single token-bucket `AsyncLimiter(20, 1.0)` (20 req/s, retries included). Reads are RSA-signed when a key is configured, because unsigned reads share Kalshi's ~8 req/s anonymous bucket.
 - **Pinnacle**: All `(sport_key × market_type)` combinations fetched simultaneously.
 - **ESPN injury agent**: Shares a single `httpx.AsyncClient` across all parallel endpoint fetches to reuse TCP/TLS connections.
 
