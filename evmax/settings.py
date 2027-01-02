@@ -347,7 +347,7 @@ class Settings(BaseSettings):
 
     # Soft-book anchor (evmax/clients/soft_anchor.py) for sectors Pinnacle does
     # not post (ncaaw). ODDS_API_KEY empty = ESPN's free inline line only. Each
-    # Odds API request costs markets x regions = 6 credits, hence the long TTL.
+    # Odds API request costs 3 credits (3 markets x 1 book group), hence the long TTL.
     # Accepts the legacy THE_ODDS_API_KEY name (the client retired 2026-06-19
     # left that line in existing .env files).
     odds_api_key: str = Field(

@@ -257,6 +257,69 @@ def test_odds_api_names_map_to_the_school_name_and_extra_books_parse():
     assert recs[0].outcome_a_label == "Central Michigan"
 
 
+def _mock_odds_api(monkeypatch, tmp_path, status, payload):
+    """Serve every httpx request from memory; returns the captured requests."""
+    import httpx
+
+    sent = []
+
+    def handler(request):
+        sent.append(request)
+        return httpx.Response(status, json=payload, headers={
+            "x-requests-last": "3", "x-requests-remaining": "100"})
+
+    real = httpx.AsyncClient
+    monkeypatch.setattr(httpx, "AsyncClient", lambda **kw: real(
+        **{**kw, "transport": httpx.MockTransport(handler)}))
+    monkeypatch.setattr(sa, "_CACHE_DIR", tmp_path)
+    return sent
+
+
+@pytest.mark.asyncio
+async def test_odds_api_request_names_the_books_and_logs_its_cost(monkeypatch, tmp_path):
+    from structlog.testing import capture_logs
+
+    sent = _mock_odds_api(monkeypatch, tmp_path, 200, [])
+    with capture_logs() as logs:
+        assert await sa._fetch_odds_api("ncaaw", "test-key", 0) == []
+    params = sent[0].url.params
+    assert params["bookmakers"].split(",") == list(sa.ODDS_API_BOOK_PREFERENCE)
+    assert "regions" not in params
+    assert params["markets"] == "h2h,spreads,totals"
+    fetched = [e for e in logs if e["event"] == "soft_anchor_odds_api_fetched"]
+    assert fetched[0]["requests_last"] == "3" and fetched[0]["credits_remaining"] == "100"
+
+
+def test_odds_api_book_list_stays_within_one_billing_group():
+    # 10 bookmakers bill as one region; an 11th doubles every request's cost.
+    assert len(sa.ODDS_API_BOOK_PREFERENCE) <= 10
+
+
+@pytest.mark.asyncio
+async def test_odds_api_error_falls_back_to_espn(monkeypatch, tmp_path):
+    from evmax.models.market import MarketSource, MarketType, PredictionMarket
+
+    sent = _mock_odds_api(monkeypatch, tmp_path, 422, {"error_code": "INVALID_BOOKMAKERS"})
+
+    async def fake_espn(sector, days):
+        return [_espn_event()]
+
+    monkeypatch.setattr(sa, "_fetch_espn", fake_espn)
+    monkeypatch.setattr(sa, "parse_espn_event",
+                        lambda e, s, now=None: sa.build_records(
+                            s, SharpBook.draftkings, "Central Michigan", "Michigan", _dt(START),
+                            total=(142.5, 1.87, 1.95)))
+    monkeypatch.setattr("evmax.settings.get_settings", lambda: SimpleNamespace(
+        odds_api_key="test-key", soft_anchor_cache_ttl_secs=0))
+    market = PredictionMarket(id="k", source=MarketSource.kalshi, sector="ncaaw",
+                              market_type=MarketType.moneyline, yes_price=0.5, no_price=0.5,
+                              team_home="central michigan", team_away="michigan",
+                              yes_team="michigan", event_date=_dt(START))
+    recs = await sa.soft_anchor_odds("ncaaw", [market])
+    assert len(sent) == 1
+    assert [r.book for r in recs] == [SharpBook.draftkings]
+
+
 def test_settings_accept_the_legacy_key_name(monkeypatch):
     from evmax.settings import Settings
     monkeypatch.delenv("ODDS_API_KEY", raising=False)
